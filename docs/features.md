@@ -30,8 +30,8 @@ explicitly decide to revive something.
 | 5 | Live activity | Focus / Do Not Disturb | later | No public API |
 | 7 | Live activity | Screen recording indicator | later | |
 | 10 | Live activity | Network connectivity changes | later | |
-| 16 | Productivity | Clipboard history | later | Privacy-sensitive. 2026-11-17: gets a panel tab. |
-| 17 | Productivity | Color picker | later | 2026-11-17: gets a panel tab. |
+| 16 | Productivity | Clipboard history | later | Privacy-sensitive. 2026-11-17: gets a panel tab. 2026-11-28: planned for the first update after 1.0 (1.1). |
+| 17 | Productivity | Color picker | later | 2026-11-17: gets a panel tab. 2026-11-28: planned for the first update after 1.0 (1.1). |
 | 19 | Productivity | Webcam mirror | later | Needs Camera permission. 2026-11-17: gets a panel tab (tap to see the camera). |
 | 21 | System | Stats: CPU, GPU, memory, network, disk, temperatures | later | Temps need SMC access. 2026-11-17: lives in the menu bar, not as a panel tab. |
 | 24 | Productivity | Claude Code usage limits: plan name; 5-hour, weekly (all models) and weekly per-model limits, each with a percentage bar and reset time; Refresh button with an "Updated …" label; "Usage settings…" button | later | Revived 2026-11-11, narrowed from "LLM usage tracking". Modelled on the usage panel in Claude's own menu bar app. Where the numbers come from is undecided — settle it at design time 2026-11-17: gets a panel tab (one of the 8 the top row is designed for). |
@@ -56,7 +56,7 @@ explicitly decide to revive something.
 | 42 | Media | The song's name when it changes: the pill grows down like the volume strip, title and artist under it; volume and brightness come first | done | Asked 2026-11-22. Spec docs/specs/now-playing.md, plan part 2 Built 2026-11-23 (no symbol, text centred). |
 | 43 | Media | Arranging the Music tab's buttons by dragging on a preview in Settings (replaces Show shuffle and Show repeat) | done | Asked 2026-11-22. Spec docs/specs/now-playing.md, plan part 3 Built 2026-11-23: two places on each side of play/pause, a drop on a filled place swaps, the preview looks like the tab. |
 | 46 | Media | Back / forward 10 seconds in the Music tab | done | Split from #33 on 2026-11-23 and built the same day: ⟲10 and 10⟳ in the Buttons row (#43), which now has six places, room for every button at once. Spec docs/specs/now-playing.md |
-| 48 | Customization | Tabs in a sidebar: a Top row / Sidebar choice in Settings → General → Tabs; with Sidebar the tabs sit in a rail down the panel's left side with the tab's name beside it, each placement with its own order | done | Asked and built 2026-11-27 (the user likes the look; seen in another notch app). No scrolling: the icons get smaller when the tabs do not fit, like the top row (8 fit). The panel grows by the rail's room. Spec docs/specs/tab-sidebar.md, plan docs/plans/tab-sidebar.md. |
+| 48 | Customization | Tabs in a sidebar: a Top row / Sidebar choice in Settings → General → Tabs; with Sidebar the tabs sit in a rail down the panel's left side with the tab's name beside it, each placement with its own order | done | Asked and built 2026-11-27 (the user likes the look; seen in another notch app). No scrolling: the icons get smaller when the tabs do not fit, like the top row (8 fit). The panel grows by the rail's room. Spec docs/specs/tab-sidebar.md, plan docs/plans/tab-sidebar.md. 2026-11-28: the sidebar is the default; the top row is the other choice. |
 
 ## Dropped — decided 2026-11-10
 

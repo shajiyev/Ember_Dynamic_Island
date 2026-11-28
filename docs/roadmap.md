@@ -289,6 +289,10 @@
   toward the notch), Style B stacked; Timer's A the ring in the middle, B the ring beside.
   The panel is 187 pt tall. Spec docs/specs/panel-layouts.md (top section). Tested on
   macOS 26.6.2; checked on screen by the user.
+- **Done (2026-11-28):** the tabs sit in the sidebar by default; the top row is the other
+  choice in Settings → General → Tabs.
+- **Decided (2026-11-28):** 1.0 ships without the Color picker (#17) and Clipboard history
+  (#16); they come in the next update, which is also the first real test of updating.
 - **Next:** "Ship it" (milestone 3): the macOS 15 smoke test and the release.
   Website: paused until v1 of the app is done. Then the page is reworked and every demo is
   rebuilt from scratch to match the real app: a hero with the pill playing live

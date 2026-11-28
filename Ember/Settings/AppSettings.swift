@@ -408,7 +408,7 @@ final class AppSettings {
         timerStyle = defaults.string(forKey: Key.timerStyle).flatMap(TabStyle.init(rawValue:)) ?? .a
         tabArrangement = TabArrangement(left: defaults.stringArray(forKey: Key.tabsLeft) ?? [],
                                         right: defaults.stringArray(forKey: Key.tabsRight) ?? [])
-        tabPlacement = defaults.string(forKey: Key.tabPlacement).flatMap(TabPlacement.init(rawValue:)) ?? .topRow
+        tabPlacement = defaults.string(forKey: Key.tabPlacement).flatMap(TabPlacement.init(rawValue:)) ?? .sidebar
         railArrangement = RailArrangement(saved: defaults.stringArray(forKey: Key.tabsRail) ?? [])
         musicButtons = defaults.stringArray(forKey: Key.musicButtons).map(MusicButtonRow.init(saved:)) ?? .standard
         showsSongOnChange = bool(Key.showsSongOnChange)

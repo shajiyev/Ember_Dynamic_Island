@@ -6,8 +6,8 @@ Agreed with the user 2026-11-27. Status: built 2026-11-27, checked on screen by 
 ## Goal
 
 The open panel's tabs can sit in a **sidebar** on the left, a rail, instead of the top row
-beside the notch. Today's top row stays the default; the sidebar is a choice in Settings,
-like Compact and Wide. Why: the user likes how it looks (more like an app, the tabs read as a
+beside the notch. The top row was the default at first; **since 2026-11-28 the sidebar is
+the default** (asked by the user before 1.0), and the top row is the other choice in Settings. Why: the user likes how it looks (more like an app, the tabs read as a
 list), and saw it in another notch app (name unknown; only the idea is borrowed).
 
 When this is done, a user picks Sidebar in Settings → General → Tabs, opens the panel, and
@@ -89,7 +89,7 @@ dropped).
 - At the top of the Tabs section, two clickable preview cards side by side, **Top row** and
   **Sidebar**, drawn in the app like the Panel layout cards: a small drawing of the panel
   with the tabs in the top row or in the rail, the name under it. The chosen card has the
-  Ember rose outline. Top row is the default.
+  Ember rose outline. Sidebar is the default (Top row until 2026-11-28).
 - Under the cards, the drag preview follows the choice:
   - **Top row:** today's drawing of the top of the panel, unchanged.
   - **Sidebar:** a drawing of the panel's left part with the rail and the tab's name, at real
@@ -99,7 +99,7 @@ dropped).
 - **Each placement keeps its own order.** Arranging the rail never changes the top row and
   the other way round. A tab missing from a saved order (a new feature) joins the end of it.
 - A new choice applies the next time the panel opens, like Panel layout.
-- Reset to Defaults on General brings back Top row and the rail's standard order.
+- Reset to Defaults on General brings back Sidebar and the rail's standard order.
 - Search finds the choice (Tab position) with "sidebar", "rail", "top row".
 
 ## Not in this feature

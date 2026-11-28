@@ -1471,3 +1471,11 @@ release. Reproduced by restarting BetterDisplay after Ember; the tap list
   centred on the notch, and the content sits about 21 pt right of the notch's centre
   because the rail takes the left side. **Why:** the user wanted only the outline even on
   both sides, which it already is.
+
+## 2026-11-28 — The sidebar by default; two tabs wait for 1.1
+- **Decision:** the open panel's tabs sit in the sidebar by default; the top row stays a
+  choice in Settings → General → Tabs. A saved choice is kept. **Why:** asked by the user
+  before 1.0.
+- **Decision:** the Color picker (#17) and Clipboard history (#16) tabs are not in 1.0;
+  they come in the next update. **Why:** the user wants 1.0 out first, and that update
+  will also be the first real check of how updates reach users.

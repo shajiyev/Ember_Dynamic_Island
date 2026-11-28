@@ -1,7 +1,7 @@
 import CoreGraphics
 
 /// Where the open panel's tabs sit (Settings → General → Tabs): in the top row beside the
-/// notch, the default, or in a rail down the panel's left side (docs/specs/tab-sidebar.md).
+/// notch, or in a rail down the panel's left side, the default (docs/specs/tab-sidebar.md).
 nonisolated enum TabPlacement: String, CaseIterable {
     case topRow
     case sidebar

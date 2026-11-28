@@ -260,6 +260,7 @@ struct AppSettingsTests {
     @Test func theTabArrangementIsSavedAndListsTheTabsThatAreOn() {
         let defaults = freshDefaults()
         let settings = AppSettings(defaults: defaults)
+        settings.tabPlacement = .topRow
         #expect(settings.tabArrangement == .standard)
         settings.tabArrangement = settings.tabArrangement.moving(.music, to: .right, before: nil)
         settings.timerOn = false
@@ -273,6 +274,7 @@ struct AppSettingsTests {
 
     @Test func theRoomBesideTheNotchFollowsTheTabsThatAreOnAndTheBattery() {
         let settings = AppSettings(defaults: freshDefaults())
+        settings.tabPlacement = .topRow
         #expect(settings.openSideRoom == TopRowLayout.sideRoom(left: 4, right: 0, showsBattery: true))
         settings.musicOn = false
         settings.batteryInPanelOn = false
@@ -566,6 +568,7 @@ struct AppSettingsTests {
 
     @Test func theKeepAwakeTabTakesItsRoomOnlyWhileOn() {
         let settings = AppSettings(defaults: freshDefaults())
+        settings.tabPlacement = .topRow
         #expect(settings.shownTabs(on: .right) == [.keepAwake])
         #expect(settings.openSideRoom == TopRowLayout.sideRoom(left: 4, right: 1, showsBattery: true))
         settings.keepAwakeOn = false
@@ -597,23 +600,24 @@ struct AppSettingsTests {
         #expect(settings.timerOn && settings.shelfOn && settings.calendarOn)   // need no permission
     }
 
-    @Test func theTabsAreInTheTopRowUntilTheSidebarIsChosen() {
+    @Test func theTabsAreInTheSidebarUntilTheTopRowIsChosen() {
         let defaults = freshDefaults()
         let settings = AppSettings(defaults: defaults)
-        #expect(settings.tabPlacement == .topRow && settings.railArrangement == .standard)
-        settings.tabPlacement = .sidebar
+        #expect(settings.tabPlacement == .sidebar && settings.railArrangement == .standard)
+        settings.tabPlacement = .topRow
         settings.railArrangement = settings.railArrangement.moving(.calendar, before: .music)
 
         let relaunched = AppSettings(defaults: defaults)
-        #expect(relaunched.tabPlacement == .sidebar)
+        #expect(relaunched.tabPlacement == .topRow)
         #expect(relaunched.railArrangement.tabs == [.calendar, .music, .shelf, .timer, .keepAwake])
         #expect(relaunched.tabArrangement == .standard)   // the top row keeps its own order
         relaunched.reset(.general)
-        #expect(relaunched.tabPlacement == .topRow && relaunched.railArrangement == .standard)
+        #expect(relaunched.tabPlacement == .sidebar && relaunched.railArrangement == .standard)
     }
 
     @Test func withTheSidebarTheTabsFollowTheRailsOrder() {
         let settings = AppSettings(defaults: freshDefaults())
+        settings.tabPlacement = .topRow
         settings.railArrangement = settings.railArrangement.moving(.calendar, before: .music)
         #expect(settings.tabOrder == settings.tabArrangement.all)
         settings.tabPlacement = .sidebar
@@ -624,6 +628,7 @@ struct AppSettingsTests {
 
     @Test func theSidebarWidensThePanelAndLeavesTheTopRowToTheBatteryAndTheGear() {
         let settings = AppSettings(defaults: freshDefaults())
+        settings.tabPlacement = .topRow
         let topRowWidth = settings.panelSize.width
         settings.tabPlacement = .sidebar
         #expect(settings.panelSize.width == topRowWidth + RailLayout.panelRoom)
