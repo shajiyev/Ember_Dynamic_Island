@@ -1479,3 +1479,21 @@ release. Reproduced by restarting BetterDisplay after Ember; the tap list
 - **Decision:** the Color picker (#17) and Clipboard history (#16) tabs are not in 1.0;
   they come in the next update. **Why:** the user wants 1.0 out first, and that update
   will also be the first real check of how updates reach users.
+
+## 2026-12-02 — AirPods alert (#8) stays dropped: macOS's own card cannot be hidden
+- **Decision:** #8 stays dropped. **Why:** the user asked for it back only if Ember could
+  replace macOS's AirPods card the way it replaces the volume and brightness indicators;
+  showing both would be two alerts for one event.
+- **What was found (macOS 26.6.2), worth knowing if it comes up again:**
+  - Volume and brightness can be replaced because Ember catches the key press before
+    macOS sees it (an event tap). AirPods connecting has no key press, so there is
+    nothing to catch.
+  - Control Center draws the card itself, as one of its "system banners"
+    (`HEADPHONES_CONNECTED`, through the private `SystemBanner.framework`). Its settings
+    (`com.apple.controlcenter`) have no switch to turn banners off.
+  - The only candidate is an undocumented `EnableSystemBanners` key read by
+    `OSD.framework`, likely choosing between the macOS 26 banners and the old centred
+    indicators. Not tested (the user chose to stop); it is a hidden setting of another
+    app, which a sandboxed Ember may not be allowed to write and an update could remove.
+  - AirBuddy, an app built for AirPods, says it cannot hide the system indicators on
+    macOS 26.3 and later.

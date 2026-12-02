@@ -68,7 +68,7 @@ explicitly decide to revive something.
 | 23 | AI screen assistant | Requires users' API keys; out of scope |
 | 25 | Extensions API for third-party apps | A platform of its own; out of scope |
 | 6 | Camera / mic in-use (privacy) indicator | Dropped 2026-11-12: macOS already shows the camera light and the microphone dot; see decisions |
-| 8 | Bluetooth device connected (AirPods + battery) | Dropped 2026-11-13: macOS already shows its own animation with the battery when AirPods connect; see decisions |
+| 8 | Bluetooth device connected (AirPods + battery) | Dropped 2026-11-13: macOS already shows its own animation with the battery when AirPods connect; see decisions. 2026-12-02: looked at again; kept dropped because macOS's own card cannot be hidden (see decisions) |
 | 2 | Audio visualizer | Dropped 2026-11-13: already covered by the equalizer bars in the wings while music plays (#1); a real visualizer would need audio-capture permission; see decisions |
 | 44 | Minimal mode (from #26b) | Dropped 2026-11-23: Ember's point is several features in one place; turning features off in Settings already gives a smaller Ember |
 | 45 | Animation styles (from #26b) | Dropped 2026-11-23: the open and close speeds can be set, and the motion is designed for the notch; more styles would mostly be more settings |
