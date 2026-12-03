@@ -305,7 +305,9 @@ read from the code; when those defaults change, the site follows.
   plus the sidebar's 42, `AppSettings.panelSize`). It opens with the app's spring (a slight
   overshoot, damping 0.8) and closes without one (damping 1), at the default speeds; top
   flares 19, bottom corners 24, a 1 pt edge line; the open panel's glow at its defaults:
-  strength 80%, spread 10, fade 60%, centred, in Ember rose.
+  strength 80%, spread 10, fade 60%, centred, in Ember rose. The flares lie inside the
+  502 (`NotchShape`), so the black body is 464 wide; until 2026-12-04 the site drew them
+  outside a 502 body, 38 too wide.
 - **"hello"** is the app's own line (`HelloPath`: 23 curves in a 100 × 40 box), 190 × 66,
   a 5 pt round line in a left-to-right gradient of Ember rose `#D9786B`, pink `#ED739E`,
   violet `#A87AF2` and blue `#6B9EFF`.

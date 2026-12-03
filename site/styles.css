@@ -851,14 +851,16 @@ html { scroll-padding-top: 76px; }   /* section links land below the bar */
 
 /* Open: the welcome panel at a fresh install's size, 502 × 187 (the default width 460 plus
    the sidebar's 42, AppSettings.panelSize; height PanelLayout.height). PillStyle open:
-   flares 19, bottom corners 24; glow strength 80%, spread 10, fade 60%; a 1 pt edge line. */
+   flares 19, bottom corners 24; glow strength 80%, spread 10, fade 60%; a 1 pt edge line.
+   In the app the flares lie inside the 502 (NotchShape), so the black body is 502 − 2 × 19
+   = 464 wide; here the flares hang outside the box, so the box is the body. */
 .pill[data-state="open"] {
   --flare: 19px;
   --glow-strength: 80%;
   --glow-spread: 10px;
   --glow-fade: 0.6;
   --line: 1px;
-  width: 502px;
+  width: 464px;
   height: 187px;
   border-radius: 0 0 24px 24px;
   transition-timing-function: cubic-bezier(0.3, 1.2, 0.5, 1), cubic-bezier(0.3, 1.2, 0.5, 1), ease, ease;
