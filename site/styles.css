@@ -438,6 +438,14 @@ html { scroll-padding-top: 76px; }   /* section links land below the bar */
 
 .hero-visual { position: relative; isolation: isolate; margin-top: 96px; }
 
+/* On phones the facts shrink a little so the first two share a line (the third goes below),
+   and the screen sits closer to them: 96 px left a gap as tall as the screen itself. */
+@media (max-width: 480px) {
+  .facts { gap: 8px; }
+  .facts li { gap: 6px; padding: 5px 11px; font-size: clamp(12px, 3.4vw, 14px); }
+  .hero-visual { margin-top: 56px; }
+}
+
 /* The brand glow, like the light around the logo's E, centred on the notch. */
 .hero-glow {
   position: absolute;

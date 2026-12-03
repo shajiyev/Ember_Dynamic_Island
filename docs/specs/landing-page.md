@@ -374,6 +374,9 @@ points wide) the 502-wide welcome panel fills 33%.
   sits 96 px below the fact chips (was 120), so in a browser window on a 14" MacBook
   (about 1512 × 785 of page) the open panel and its glow are in view without scrolling:
   measured, the glow ends at 767 px. Most visitors will be on 13–14" MacBooks.
+- **Phones (up to 480 px):** the screen sits 56 px below the fact chips (96 left a gap as
+  tall as the screen), and the chips shrink a little (text 12–14 px) so the first two share
+  a line and the third sits centred below, from 360 px up. At 320 px all three stack.
 
 ### Edge cases
 
