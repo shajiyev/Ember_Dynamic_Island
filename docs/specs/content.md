@@ -1,11 +1,9 @@
 # Content: what we say about Ember
 
-Status: **draft, paused 2026-11-27.** Agreed with the user, section by section, on
-2026-11-18: who we write for, the core message and voice (part 1), the hero and the
-moment cards (part 2a). The rest of the page (part 2b, below) was shown twice but not yet
-confirmed. Paused while the app's design and tabs change; when work resumes, re-check the
-cards and "the little things" against docs/features.md, confirm part 2b, then design the
-redesign's look and motion in docs/specs/landing-page.md.
+Status: **agreed 2026-11-30.** Agreed with the user, section by section: who we write for,
+the core message and voice, the hero and the moment cards (2026-11-18); re-checked against
+docs/features.md and the rest of the page confirmed (2026-11-30). Next: the redesign's look
+and motion in docs/specs/landing-page.md.
 
 ## Goal
 
@@ -49,7 +47,8 @@ Then the supporting facts: free, open source, private, light on the Mac.
 
 ## The page, top to bottom
 
-Wording below is a first draft, to be polished when the page is built.
+Every section below is agreed. Small polish while building is fine; a change of meaning
+comes back here first.
 
 ### Hero (agreed)
 
@@ -58,12 +57,15 @@ Wording below is a first draft, to be polished when the page is built.
 - **Subline** (it has to say what Ember is): "Ember is a free Dynamic Island for your
   MacBook. The black notch lights up when something happens, and opens into quick tools
   when you need them."
-- **Demo:** the pill playing a short loop of live activities (still to design).
-- **Good to know**, three facts with bold lead-ins:
+- **No scene** (decided 2026-12-03): the Mac screen with the pill at rest and its glow,
+  still. Every scene would show a feature, and the moment cards below show each one; the
+  subline says what Ember is, and the first card proves it one scroll down.
+- **Good to know**, four facts with bold lead-ins:
   - **Free and open source.** No ads, no account, no catch.
   - **Private.** Nothing leaves your Mac.
   - **Made for the notch.** MacBooks with a notch, macOS 15 or later.
-  "Light on battery" may join, backed by the numbers in docs/performance.md.
+  - **Light on battery.** Almost no power at rest. (docs/performance.md: 0.00 % CPU at rest
+    and while a song plays in the wings.)
 
 ### Moment cards (agreed)
 
@@ -84,61 +86,101 @@ for the landing page spec), each with its own demo of the real pill.
    tick beside it, with a chime when time's up.
 4. **Calendar:** "Five minutes before your next class." A gentle heads-up by the notch
    with a soft sound; today's events and reminders are one hover away.
-5. **Keep awake:** "Close the lid, keep it working." Built since the draft (it was
-   "Coming"); wording to check against docs/specs/keep-awake.md.
+5. **Keep awake:** "Close the lid, keep it working." Keep your Mac awake for half an
+   hour, a few hours or until you stop it, right from the notch. Turn on "Also with the lid
+   closed" in Settings, and it keeps working with the lid shut too (macOS asks for your
+   password).
 6. **And the little things:** one line each, no story: a glance when you plug in and a
    nudge when the battery runs low; volume and brightness shown in the notch instead of
-   over your work; the song's name when it changes; the panel opening where you left it.
-   Re-check this list against docs/features.md when work resumes.
+   over your work; the song's name when it changes; the panel opening where you left it;
+   a keyboard shortcut (⌃⌥N) that opens it from anywhere.
 
 Under the cards: **Explore everything Ember does**, which opens the full list
 (docs/specs/landing-page.md, "Redesign after v1").
 
-### Make it yours (shown, not yet confirmed)
+### Make it yours (agreed)
 
-Straight after the cards. "Make it yours" is the heading candidate.
+Straight after the cards.
 
+- **Heading:** "Make it yours."
 - "Ember does as much or as little as you like. Every feature has its own switch, so keep
   only the shelf if that's all you need. Love the glow? Pick its colour. Rather not? Turn
   it off, and the notch stays plain black."
-- Examples, each built: glow on or off, and its colour · each feature on or off · open on
-  hover or only on click · which tab opens first · a compact or wide panel · arrange the
-  Music buttons.
-- Demo idea, for the design: the same pill with glow, then without; features switching off
-  one by one until only the shelf is left.
+- Six examples, each built: glow on or off, and its colour · each feature on or off · open
+  on hover, or only on a click or the shortcut · the panel's width, and a look for Music
+  and Timer · tabs down the side or along the top · hide Ember in screenshots and
+  full-screen apps. (Left out as too small for newcomers: which tab opens first, arranging
+  the Music buttons.)
+- Demo idea, for the design: the same pill with glow, then plain black; features switching
+  off one by one until only the shelf is left.
 
-### Privacy (shown, not yet confirmed)
+### Privacy (agreed)
 
-The three cards stay, brought up to date:
-- **Permissions:** the list matches the README: Music and Spotify, Calendar, Reminders,
-  your screenshots folder, Accessibility (volume and brightness keys), and your admin
-  password only for Keep awake with the lid closed. Each is asked only when its feature is
-  turned on.
-- **What stays on your Mac:** "Ember only goes online for a daily update check from
-  getember.online, which sends nothing about your Mac, and for the cover of the song
-  Spotify is playing." (Today's card still says the check goes to GitHub.)
+Heading "Safe to open. Private by design." with three cards:
 
-### FAQ (shown, not yet confirmed)
+- **Why macOS warns you the first time:** unchanged from today's page.
+- **Why it asks for permissions:** "Some features need macOS's permission, and Ember asks
+  only when you turn that feature on:" then a short list (matching the README):
+  - Music and Spotify, to show what's playing and control it
+  - Calendar and Reminders, to show what's next
+  - your screenshots folder, to put new screenshots on the shelf
+  - Accessibility, to show volume and brightness in the notch
+  - your password, only to keep the Mac awake with the lid closed (asked by macOS, never
+    seen by Ember)
 
-Stays, plus "Can I turn off what I don't need?" (yes: every feature, and the glow).
-"How do I install it?" and "How does it update?" get their 1.0 answers.
+  "Say no, and only that feature stays off. You can change your mind any time in System
+  Settings → Privacy & Security."
+- **What stays on your Mac: everything:** "No account, no analytics, no tracking. Your
+  music, calendar and files are read on your Mac, shown in the notch, and never sent
+  anywhere. Ember only goes online for a daily update check from getember.online, which
+  sends nothing about your Mac, and to fetch the cover of the song Spotify is playing."
 
-### What's new (agreed: a page on our site; section text shown, not yet confirmed)
+### FAQ (agreed)
 
-- A small section before the closing: "Ember keeps getting better. See every update →",
-  which opens `getember.online/updates` in a new tab. Hidden until 1.0 ships.
+In this order; unchanged answers stay as on today's page.
+
+- **What is Ember?** Unchanged.
+- **Which Macs does it work on?** Unchanged.
+- **How do I install it?** "Download it here, drag it into Applications, and open it. The
+  first time, macOS asks you to confirm, and the three steps under "Light up your notch."
+  show how."
+- **Does it cost anything?** Unchanged.
+- **Can I turn off what I don't need?** (new) "Yes. Every feature has its own switch in
+  Settings, and so does the glow. Turn off everything but the shelf, and that's all Ember
+  does."
+- **Will it slow down my Mac or drain the battery?** "No. We measured it: at rest, and even
+  while a song plays in the notch, Ember uses almost none of your Mac's power (0.0% of the
+  processor). It only does real work while you have the panel open."
+- **How does it update?** "Once a day Ember checks getember.online for a new version and
+  asks before installing it. The check sends nothing about your Mac."
+
+### What's new (agreed)
+
+- A small section before the closing, heading "What's new": "Ember keeps getting better.
+  See every update →", which opens `getember.online/updates` in a new tab. Hidden until
+  1.0 ships.
 - **The updates page:** newest first; each release has its version, date and a one-line
   headline, then items in the "You can now…" voice; small fixes grouped under "Smaller
-  fixes". Chosen over GitHub Releases because non-technical visitors should land on a
+  fixes". First entry, Ember 1.0: "Your notch, lit up for the first time." You can now see
+  and control what's playing in Music and Spotify · keep files on a shelf in the notch and
+  AirDrop them · run a timer and see it count down by the notch · get a heads-up before
+  your next event · keep your Mac awake, even with the lid closed. Chosen over GitHub Releases because non-technical visitors should land on a
   page that looks like Ember, not on a developer site.
 - The in-app update window shows the same page, so each release is written once. Needs
   `scripts/release.sh`'s `sparkle:releaseNotesLink` to point there (today it points to
   the GitHub release).
 
-### Closing (shown, not yet confirmed)
+### Closing (agreed for now)
 
-"Light up your notch." and the three install steps. When 1.0 ships, the Download buttons
-switch on and the "Coming soon" badges go.
+- **Heading:** "Light up your notch.", with its burning letters.
+- **Intro:** "Free, for every MacBook with a notch." (replaces "Ember is almost ready…").
+- **Buttons:** Download for macOS first, as the main rose button; GitHub second. Under them,
+  small: "Ember 1.0 · macOS 15 or later" (the version follows each release).
+- **The three steps on the fuse:** unchanged (Download · Drag to Applications · Open
+  Anyway).
+- **Outro:** "Then Ember says hello in the notch and walks you through the glow and each
+  feature. Turn on what you want and leave the rest."
+- Switched on in the rework's last step, once 1.0 is out (docs/specs/landing-page.md).
 
 ## For the videos
 
@@ -166,3 +208,6 @@ None yet.
 ## Last updated
 
 2026-11-27: written from the 2026-11-18 discussion and paused.
+2026-11-30: resumed; checked against docs/features.md (Keep awake card, the shortcut in
+the little things, Make it yours brought up to date) and every remaining section agreed.
+2026-12-03: the hero has no scene (the pill at rest on the Mac screen).

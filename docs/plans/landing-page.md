@@ -3265,3 +3265,100 @@ Spec: Page sections, item 5.
 
 - [x] **Step 1:** under the steps, inside the card, `<p class="cta-outro">` (the user's idea, worded to follow step 3 and to match how Ember asks: only when a feature that needs it is turned on): "Then turn on the features you want, give each one the permission it asks for, and enjoy your notch." Centred, 16 px, the secondary text colour, up to 560 px wide, 48 px below the steps.
 - [x] **Step 2: Check.** Headless Chrome at 1440 px (dark and light) and 390 px (dark): the line sits 48 px under the steps and 65 px above the card's bottom; no sideways scrolling; the 24 tests pass.
+
+## Part 16: The hero's pill says hello (2026-12-03)
+
+Spec: "The hero's hello".
+
+**Goal:** the hero's 23 s scene (songs, timer, charger) is replaced by Ember's first-launch
+greeting: the panel opens, "hello" writes itself, "Welcome to Ember" and Get Started come
+in, the panel closes; a 9.45 s loop, true to the app, on desktop and phones.
+
+**Architecture:** `site/hello.js` is pure: the app's `HelloPath` as SVG path data, and the
+loop's times. `site/demo.js` (rewritten) sets the path, then plays the loop by setting the
+pill's `data-state` (`rest`/`open`) and the hello's classes (`is-writing`, `is-welcome`,
+`is-button`); everything visual is CSS. The old scene's script, test, markup, styles and
+covers go.
+
+### Commands
+
+```bash
+python3 scripts/serve-site.py        # SERVE (background), http://localhost:8765
+node --test 'site/tests/*.test.mjs'  # TEST
+```
+
+- [x] **Step 1: Test first.** `site/tests/hello.test.mjs`: the path starts where
+  `HelloPath` starts and has its 23 curves, ending in the flourish; the loop's times are
+  the spec's table (open at 2.5 s, writing 0.3 s after opening for 2.5 s, welcome at 2.5 s
+  and the button at 2.9 s after opening, closing at 9 s, 9.45 s in all), and the button
+  shows well before the panel closes. Run: fails (no `hello.js`).
+- [x] **Step 2: `site/hello.js`.** The curves copied from `HelloPath.swift`, `helloPath()`,
+  `LOOP`. Run: passes.
+- [x] **Step 3: Markup.** In the pill, the wings and the Music/Timer panel give way to the
+  hello: an SVG (190 × 66, viewBox fitted like the app, the gradient across the app's 190
+  frame), "Welcome to Ember", Get Started. Unused icon symbols go. The screen's label
+  changes.
+- [x] **Step 4: Styles.** The open panel 502 × 187; opening with the overshoot, closing
+  without; the hello's layout and its fades; the old wings, panel, timer, press and cover
+  rules go; Reduce Motion keeps it open and still.
+- [x] **Step 5: `site/demo.js`.** Sets the path and the line's length, starts when half the
+  screen is seen, plays the loop; with Reduce Motion, shows it open and written.
+  `screen.js`: the panel width is 502. `demo-steps.js`, its test and `assets/covers/` go.
+- [x] **Step 6: Check.** Tests pass. Headless Chrome, light and dark: desktop (1440, 1280,
+  1024, 800) and phones (320, 375, 390, 430, emulated through the debugging protocol) at
+  rest, mid-writing and fully shown; nothing cut off or scrolling sideways; Reduce Motion
+  still and open; without JavaScript at rest; no console errors.
+
+## Part 17: No Get Started; phones show the whole screen (2026-12-03)
+
+Spec: "The hero's hello", "The screen". Asked by the user at the first look at part 16.
+
+- [x] **Step 1: Test first.** `hello.test.mjs`: `LOOP` has no `button`; "Welcome to Ember"
+  is shown well before the panel closes. Run: fails.
+- [x] **Step 2: No Get Started.** Gone from `hello.js` (`LOOP.button`), `demo.js`
+  (`is-button`), the markup and the styles; "hello" and the line under it are centred
+  together. Run: 7 pass.
+- [x] **Step 3: The whole screen on phones.** The below-800 px close-up and the 80% pill
+  go; the screen is scaled at every width and stays at least 190 px tall (the wallpaper
+  grows to `max(300px, 190px / scale − 12px)`); `screen.js` no longer sets `--open-scale`
+  and the open pill is no longer scaled on its own.
+- [x] **Step 4: Check.** Headless Chrome at 1440, 1280, 1024, 800 and (as phones) 430, 390,
+  375, 320 px, light and dark, Reduce Motion, no JavaScript: the panel is 40% of the
+  screen's width everywhere, inside the screen, no sideways scrolling, no console errors;
+  the screen is 190 px tall on phones.
+
+## Part 18: The app's defaults, the same strip on phones, the panel above the fold (2026-12-03)
+
+Spec: "The hero's hello", "The screen". Asked by the user at the second look.
+
+- [x] **Step 1: The app's defaults.** The pill: 32 tall (was 33), no flare at rest (was 6),
+  a `.light` layer like `PillLight` (black copy, edge line outside, glow, faded from the
+  top by `fade`) instead of a drop shadow on the pill: rest 75% / 6 / 55% with a 2 pt line,
+  open 80% / 10 / 60% with a 1 pt line (was rest 60% / 8, open 55% / 16 pushed down 8).
+- [x] **Step 2: The same strip on phones.** The 190 px minimum from part 17 goes: the screen
+  is 312 × scale tall everywhere (87 px at 390 px wide). Replaced by part 19.
+- [x] **Step 3: Above the fold.** `.hero` top padding 72 → 24 px, `.hero-visual` margin 120 →
+  96 px. Measured in Chrome's debugging protocol at 1512 × 785 (a 14" MacBook's browser
+  window), 1440 × 790, 1470 × 805, 1512 × 830 and 1728 × 990: the open panel ends at 747 px
+  and its glow at 767, in view at every one.
+- [x] **Step 4: Check.** 7 tests pass. Headless Chrome at 1440, 1280, 1024, 800 and (as
+  phones) 430, 390, 375, 320 px, light and dark, Reduce Motion, no JavaScript: the panel
+  40% of the screen's width, inside it; no sideways scrolling; no console errors.
+
+## Part 19: Phones zoom in on the notch (2026-12-03)
+
+Spec: "The screen". The user found part 18's phone view too small.
+
+- [x] **Step 1: Test first.** `site/tests/screen-scale.test.mjs`: the whole strip on wide
+  windows (never above 1:1); on phones the panel at least 230 px wide; no jump where the
+  zoom takes over. Run: fails (no module).
+- [x] **Step 2: `site/screen-scale.js`.** `screenScale(width) = min(1, max(width / 1280,
+  230 / 502))`. `screen.js` uses it and marks the screen `is-zoomed` when the stage is wider
+  than the box; `styles.css` hides the menus then. Run: 10 pass.
+- [x] **Step 3: The bezel on the sides.** Zoomed, the sides of the stage are cropped, so
+  `.screen.is-zoomed::after` draws the black bezel down both sides, 12 px × the scale like
+  the top edge, corners 24 outside and 12 inside, scaled (asked by the user).
+- [x] **Step 4: Check.** Headless Chrome: 1440 to 800 px unchanged (the panel 39% of the
+  screen); phones 430 / 390 / 375 / 320 px: the panel 230 × 86, 58 / 64 / 67 / 80% of the
+  143 px tall screen, inside it, menus hidden; light, dark, Reduce Motion, no JavaScript;
+  no sideways scrolling, no console errors.

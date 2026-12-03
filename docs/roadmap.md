@@ -300,15 +300,28 @@
 - **Done (2026-12-03):** Settings' sidebar puts Permissions under System and Feedback and
   About under a Help header; the menu bar menu has a Glow section (Glow, Resting, Live
   activity, Open panel glow). Checked on macOS 26 by the user.
+- **Done (website, 2026-12-03):** the hero's pill says hello instead of playing a scene:
+  the panel (502 × 187, a fresh install's size) opens by itself, "hello" writes itself in
+  the app's own line and colours, "Welcome to Ember" comes in (no Get Started), the panel
+  closes; a 9.45 s loop. The pill follows the app's defaults (no flare at rest, the
+  default glows, 32 pt tall). On phones the screen zooms in on the notch so the open panel
+  is at least 230 px wide (64% of a 390 px iPhone's screen) instead of filling a close-up. The hero starts higher,
+  so on a 14" MacBook the open panel is in view without scrolling. The old scene (songs, timer,
+  charger), its script and the covers are gone. Spec docs/specs/landing-page.md ("The hero's hello"), plan
+  docs/plans/landing-page.md, parts 16 to 19. 10 tests pass; checked in headless Chrome on macOS
+  26.6.2 at 1440, 1280, 1024, 800 and (as phones) 430, 390, 375 and 320 px, light and
+  dark, with Reduce Motion and without JavaScript.
+- **In progress (website):** the redesign (docs/specs/landing-page.md, "Redesign after
+  v1"). Agreed 2026-11-30 to 2026-12-03: every word of the page (docs/specs/content.md);
+  the hero keeps the Mac screen with the hello, no feature scene; the feature cards in
+  Canopy's style, one at a time with dots, each with its own scene of the real app on a
+  whole Mac screen, a pointer doing what a person would. Next: the screen's wallpaper for
+  the cards (the plain graphite looked empty), then each card's scene, starting with Music.
 - **Next:** "Ship it" (milestone 3): the macOS 27 check on the real Mac (release plan, task
   5b: Time Machine backup, update, full checklist), then release 1.0 (task 6).
-  Website: paused until v1 of the app is done. Then the page is reworked and every demo is
-  rebuilt from scratch to match the real app: a hero with the pill playing live
-  activities and "Good to know", highlights with their own demos, and "Explore everything
-  Ember does" (docs/specs/landing-page.md, "Redesign after v1"; decided 2026-11-16). Until
-  then the page is left as it is, although it is out of date: Calendar and the file shelf
-  still say "Planned", volume and brightness has no card, the permissions card leaves out
-  Accessibility, and the demo shows the old Wide panel and Timer layout.
+  Website: until the redesign ships, the rest of the page is out of date: Calendar and the
+  file shelf still say "Planned", volume and brightness has no card, and the permissions
+  card leaves out Accessibility.
   Website content: **paused 2026-11-27, to resume in a fresh session** once the app's
   design and tab changes settle. Draft spec docs/specs/content.md: audience, core message,
   hero and moment cards agreed; the rest of the page (Make it yours, Privacy, FAQ, What's

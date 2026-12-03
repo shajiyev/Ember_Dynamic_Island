@@ -1530,3 +1530,40 @@ release. Reproduced by restarting BetterDisplay after Ember; the tap list
   need a real notch. A second volume did not fit on the disk; other user accounts share
   the same macOS, so they cannot hold a different version. macOS 26 stays covered by the
   checks already done.
+
+## 2026-12-03 — The website's hero says hello; feature scenes go in the cards
+- **Decision:** the hero's pill no longer plays a scene of features. It opens and says
+  hello, exactly as Ember's first launch does (the app's `HelloPath` line, colours and
+  times), then closes, in a loop on the same Mac screen. **Why:** the old scene felt
+  unrealistic (the panel opened and buttons pressed by themselves, a timer was set and
+  cancelled seconds later) and showed the old panel; any feature scene in the hero repeats
+  what the feature cards below will show. The hello is Ember introducing itself, true to
+  the app, and the "spark" under the headline. Built ahead of the rest of the redesign.
+- **Decision:** the hero's hello leaves out the app's Get Started button, and phones show
+  the whole Mac screen scaled down (the panel at its true share) instead of a close-up the
+  panel filled. **Why:** the user's call: a button in a picture invites a click that does
+  nothing, and the panel should open like on an actual screen. The cost, accepted: on a
+  phone "Welcome to Ember" is about 4 px tall.
+- **Decision:** every demo on the website (the hero now, the cards' scenes later) is built
+  from the app's default settings, read from the code: the panel's size, the glows'
+  strength, spread and fade, the speeds, the layout. **Why:** the user's rule: that is what
+  visitors will see once they install Ember. The hero's pill was brought in line the same
+  day (it still had the November look: a flare and a lower glow at rest, an offset glow
+  when open, 33 pt tall).
+- **Decision:** the hero starts higher (24 px instead of 72 above the headline, 96 instead
+  of 120 above the screen). **Why:** on a 14" MacBook the open panel must be seen whole
+  without scrolling.
+- **Decision:** on phones the screen zooms in on the notch so the open panel is at least
+  230 px wide (64% of a 390 px iPhone's screen), the sides cropped, the menus hidden and
+  the bezel drawn again down the sides.
+  **Why:** the user found both ends wrong: the old close-up, where the panel filled the
+  screen, and the whole strip shrunk to fit (the panel 40% of a 358 px box, "very small").
+- **Decision:** the redesign's feature cards follow Canopy's highlights: one large card at
+  a time, words on the left, a whole Mac screen on the right, dots and a pause button
+  below; each card has its own scene with a pointer doing what a person would. A window of
+  someone's work on the screen was mocked up and not chosen (cleaner without). **Why:** the
+  user likes how Canopy shows each feature; the pointer gives every change a visible cause.
+- **Decision:** the page's words (docs/specs/content.md) are all agreed, including a
+  fourth Good to know fact, "Light on battery", backed by docs/performance.md. **Why:**
+  checked against the app as it is now (Keep awake as a tab, the shortcut, the sidebar,
+  one Width slider).

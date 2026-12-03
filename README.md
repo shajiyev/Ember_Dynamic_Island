@@ -172,5 +172,4 @@ To build it, you need a Mac with Xcode 27 or later.
 Ember is licensed under the [GNU General Public License v3.0](LICENSE). Small portions of
 code are adapted from [Atoll](https://github.com/Ebullioscopic/Atoll) and
 [Boring Notch](https://github.com/TheBoredTeam/boring.notch) (GPL-3.0). Auto-updates use
-[Sparkle](https://sparkle-project.org) (MIT). The two album covers in the website's demo
-(`site/assets/covers/`) belong to their owners and are not covered by this licence.
+[Sparkle](https://sparkle-project.org) (MIT).

@@ -391,28 +391,29 @@ of the app, and `.gitattributes` keeps it out of GitHub's language statistics.
 | File | Job |
 |---|---|
 | `site/index.html` | All page content, meta tags and the inline SVG icons |
-| `site/styles.css` | Colour variables (defined once, at the top), then layout, then the pill demo |
-| `site/demo.js` | Plays `demo-steps.js` on the page: sets the pill's `data-state` (rest, active, open), `data-song`, `data-tab`, `data-timer` and the pressed button. With Reduce Motion it shows charging, still |
-| `site/demo-steps.js` | The pill demo's script: the steps, their timings, wing text and the panel's timer. Pure, tested in `site/tests/`; the timings are in `docs/specs/landing-page.md` ("The pill demo") |
-| `site/screen.js` | Sizes the hero's mock screen: drawn at 1280 px and scaled to fit from 800 px up (`--screen-scale`), a close-up below that; scales the open panel to fit narrow screens (`--open-scale`); runs the menu bar clock |
+| `site/styles.css` | Colour variables (defined once, at the top), then layout, then the hero's pill and its hello |
+| `site/demo.js` | Plays the hero's hello: draws the line from `hello.js`, then loops the pill's `data-state` (rest, open) and the greeting's classes (`is-writing`, `is-welcome`). With Reduce Motion it shows the greeting whole, still |
+| `site/hello.js` | The app's "hello" line (`HelloPath`) as SVG path data, and the loop's times. Pure, tested in `site/tests/`; the times are in `docs/specs/landing-page.md` ("The hero's hello") |
+| `site/screen.js` | Sizes the hero's mock screen: drawn at 1280 px and scaled to fit (`--screen-scale`, from `screen-scale.js`); zoomed in on phones, it marks the screen `is-zoomed` so the cropped menus hide; runs the menu bar clock |
+| `site/screen-scale.js` | The screen's scale for a width: the whole strip on computers, zoomed in on phones so the open panel is at least 230 px wide. Pure, tested in `site/tests/` |
 | `site/clock.js` | The menu bar clock's text in the visitor's own format. Pure, tested in `site/tests/` |
 | `site/motion.js` | Scroll reveals and the cards' light. All motion styles sit in one block at the end of `styles.css`, inside `prefers-reduced-motion: no-preference` |
 | `site/theme.js` | The light/dark switch: shows it, sets `data-theme` on `<html>`, saves the choice in `localStorage` (`theme`) and keeps the switch in step with a system change; an inline script in `<head>` applies a saved choice before the page is drawn. Without a choice the page follows the system's mode in CSS (`prefers-color-scheme`); the dark colours are a second set of job variables in `styles.css` |
-| `site/assets/` | The app icon in small sizes (hero, favicon, iOS home screen); `covers/` holds the demo songs' album covers (192 px) |
+| `site/assets/` | The app icon in small sizes (hero, favicon, iOS home screen) |
 
 The page's sections, their order and their text are set in
 `docs/specs/landing-page.md`.
 
-The pill demo copies the app's sizes and colours (`PillMetrics`, `PillStyle`,
-`BatteryAlert`) and its open panel (`PanelView`, `NowPlayingPanelView`,
-`TimerPanelView`) as they were in the Wide layout; when those change in the app, update the
-pill section of `styles.css`.
-Everything the demo shows is in the markup; CSS shows the right part from the pill's data
-attributes, so `demo.js` only sets attributes and text.
+The hero's pill copies the app's default sizes, glow and speeds (`PillMetrics`, `PillStyle`,
+`GlowSettings`, `PillTiming`) and its
+first-launch greeting (`HelloView`, `HelloPath`) in a fresh install's panel (502 × 187);
+when those change in the app, update `hello.js` and the pill section of `styles.css`.
+Everything the hello shows is in the markup; CSS shows it from the pill's `data-state` and
+the greeting's classes, so `demo.js` only sets those.
 Serve locally with `python3 scripts/serve-site.py` (http://localhost:8765). It sends
 `Cache-Control: no-cache`, so the browser never mixes a new page with an old stylesheet
 (plain `python3 -m http.server` let Chrome keep stale CSS).
-Test the demo's steps with `node --test 'site/tests/*.test.mjs'` (Node 22.12 or later); the
+Test the hello's line and times with `node --test 'site/tests/*.test.mjs'` (Node 22.12 or later); the
 tests are kept out of the deploy by `site/.vercelignore`.
 
 ### Deploying (Vercel)

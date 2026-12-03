@@ -3,7 +3,8 @@
 Date: 2026-11-12. Status: built 2026-11-12 (light mode; the "Later" list still to come).
 Later rounds, each agreed with the user and built: the pill demo opens the panel, with real
 songs (2026-11-13); a wider, true-scale Mac screen in the hero (2026-11-13); the "And many
-more" card (2026-11-13); dark mode with a sun/moon switch (2026-11-13).
+more" card (2026-11-13); dark mode with a sun/moon switch (2026-11-13); the hero's pill
+says hello instead of playing a scene (2026-12-03).
 This is the one spec for the site: later changes
 are made here, and the work for each round is a part of docs/plans/landing-page.md.
 
@@ -83,7 +84,7 @@ sparks). No text, images, code or assets come from that site, and the site never
      with a notch", each with a small clay rose icon (code, a laptop, a screen with a
      notch). (This replaces the separate Requirements section.)
    - The visual, well below the badges (120 px) so the glow doesn't sit behind them: the
-     pill demo (see below) at the top of a MacBook screen. The glow
+     pill saying hello (see "The hero's hello") at the top of a MacBook screen. The glow
      behind it breathes slowly, and a few sparks drift up from the notch.
 2. **Features** (`#features`): small label "Features", heading **"It glows when it
    matters."**, the line "At rest, Ember is a black pill that blends into the notch. When
@@ -126,7 +127,7 @@ called finished):
 - **Support / donations** (for example GitHub Sponsors).
 - **Live GitHub star count** in the hero, like the reference site's stars counter.
 - **An interactive Mac view in the hero:** hover the notch to see what Ember offers, like
-  the reference site. Until then, the pill demo stays.
+  the reference site. Until then, the hero's hello stays.
 
 Not on the page: changelog, screenshots, and any mention of other notch projects (see
 "Credit" below).
@@ -274,34 +275,74 @@ Text, as agreed:
   "only when you turn on the feature" promise true before release. (Done 2026-11-23: Music
   and Volume & Brightness stay off until onboarding or Settings turns them on.)
 
-## The pill demo
+## The hero's hello
 
-The hero's visual: the pill on a mock MacBook screen, playing a short loop of what Ember
-does. It shows only features that are built; others join the loop only when the user says
-they are finished. A real screen recording may replace the CSS demo later. (Until
-2026-11-13 it was a 736 px strip with one abstract song, and timer and charging in the
-wings only.)
+The hero's visual: the pill on a mock MacBook screen. It opens by itself and says hello,
+exactly as on Ember's first launch (docs/specs/onboarding.md, section 1), then closes, in
+a loop. Agreed 2026-12-03: the hero says what Ember *is*; each feature gets its own scene
+in the feature cards of the redesign, so the hero shows none.
 
-**Matches the app:** shapes, sizes and glow are taken from the app's pill metrics, its
-open panel and its battery, timer and Now Playing views (`NowPlayingLook`,
-`EqualizerView`: bars 2.5 px wide, 2 px apart, 4–12 px tall at their own speeds). The pill
-and the open panel are drawn at the app's size: 1 CSS px = 1 point.
+Until 2026-12-03 the hero played a 23 s scene (two songs, the panel skipping between them,
+a 25-minute timer set and cancelled, a charger plugged in). The user found it unrealistic
+(the panel opened and buttons pressed by themselves, a timer was cancelled seconds after
+it was set) and it showed the old panel (tabs in a top row, 620 × 200). The feature
+scenes will be rebuilt for the cards, with a pointer doing what a person would.
+
+**Matches the app's defaults** (`Ember/Onboarding/HelloView.swift`, `HelloPath.swift`,
+`PillStyle.swift`, `GlowSettings`, `PillTiming`, `AppSettings.panelSize`), drawn at the app's
+size, 1 CSS px = 1 point. Rule (the user's, 2026-12-03): every demo on the site shows what
+a fresh install shows, so sizes, glow, speeds and layout are the app's default settings,
+read from the code; when those defaults change, the site follows.
+
+- **At rest:** 185 × 32 (the notch height macOS reports; `bottomExtension` 0), no flared
+  corners, bottom corners 14, a 2 pt edge line wholly outside the black; the resting glow at
+  its defaults: strength 75%, spread 6, fade 55%, centred, in Ember rose `#D9776B`.
+- **The light** is drawn like the app's `PillLight`: behind the black, the edge line and the
+  glow, clear at the top of the shape and full strength `fade` of its height down, so the
+  glow never covers the top of the screen.
+
+- **The panel** is the size it has on a fresh install: 502 × 187 (the default width 460
+  plus the sidebar's 42, `AppSettings.panelSize`). It opens with the app's spring (a slight
+  overshoot, damping 0.8) and closes without one (damping 1), at the default speeds; top
+  flares 19, bottom corners 24, a 1 pt edge line; the open panel's glow at its defaults:
+  strength 80%, spread 10, fade 60%, centred, in Ember rose.
+- **"hello"** is the app's own line (`HelloPath`: 23 curves in a 100 × 40 box), 190 × 66,
+  a 5 pt round line in a left-to-right gradient of Ember rose `#D9786B`, pink `#ED739E`,
+  violet `#A87AF2` and blue `#6B9EFF`.
+- **Under it**, 8 apart: "Welcome to Ember" (14 pt medium, white at 65%). The two are
+  centred in the room below the notch.
+- **No Get Started** (the user's choice, 2026-12-03): the app's button is left out, since in
+  a picture it would only invite a click that does nothing; visitors meet it once they
+  install Ember. The whole screen is a picture.
+
+### The loop (9.45 s)
+
+| Time | What happens |
+|---|---|
+| 0 s | Rest: the pill around the notch with its resting glow |
+| 2.5 s | The panel opens; its content sharpens out of a blur (0.3 s, after 0.1 s) |
+| 2.8 s | "hello" writes itself, left to right, 2.5 s, ease in and out |
+| 5.0 s | "Welcome to Ember" fades in (0.5 s) |
+| 9.0 s | The panel closes; its content leaves quickly (0.15 s) |
+| 9.45 s | Rest again, and the loop starts over |
+
+The times after opening are the app's (`HelloView.play()`); the hold before closing (3.5 s
+after "Welcome to Ember") and the rest before opening are the site's, so it can be read.
 
 **Starts when seen:** the loop starts once half of the screen is in view, so on phones,
-where it begins below the first screenful, it is seen from its first step. On desktop it
-is in view at once, so it starts as the page opens.
+where the screen begins below the first screenful, it is seen from the start.
 
 ### The screen
 
 Agreed 2026-11-13 (option A of two shown side by side; B, a whole MacBook drawn at about
 60%, was not chosen). On the old 736 px strip the 620-wide open panel filled 84% of the
 screen, as if it opened across the whole top of the Mac; on a real 14" MacBook (1512
-points wide) it fills 41%.
+points wide) the 502-wide welcome panel fills 33%.
 
 - **Up to 1280 px wide**, the nav bar's width, so wider than the page's 960 px text column.
   It sits in its own wide container below the hero's text. At full width the open panel
-  fills about 48% of the screen, close to the real 41%.
-- **Wallpaper 300 px tall**, so the open panel (200) and its glow fit inside.
+  fills about 39% of the screen, close to the real 33%.
+- **Wallpaper 300 px tall**, so the open panel (187) and its glow fit inside.
 - **A menu bar** gives the eye a scale: on the left "Finder File Edit View Go Window Help"
   (Finder in bold), on the right our own Wi-Fi and battery icons and a clock. No Apple
   logo: it is Apple's trademark, and the site uses none of Apple's assets. The open panel
@@ -313,141 +354,41 @@ points wide) it fills 41%.
 - **Look:** black bezel, neutral graphite wallpaper (`#232326` → `#141416`), shadow. The
   wallpaper was warm orange-brown until 2026-11-14; the user chose neutral so the only
   colour on the screen is Ember's own glow (four warmth levels were compared side by side).
-- **800 px wide and up:** the whole screen (bezel, menu bar, pill, panel) is drawn at
-  1280 px and scaled down together to fit, so the panel keeps its true share of the
-  width. At a 1024 px window it is drawn at about 75%; at 800 px about 60%.
-- **Below 800 px** (phones and narrow windows): scaling would make everything tiny, so the
-  screen is a close-up around the notch: the wallpaper just taller than the open panel
-  (132 px + 80 px × the panel's scale, about 173 px at 390 px wide; it was a fixed 220 px
-  until 2026-11-14, when the user had the space below the panel cut by 40%), no menu items (the bar
-  stays). Below 420 px the pill is drawn at 80%, so the wide pill fits inside the mock
-  screen. The open panel is scaled down to fit the screen's width.
-
-### The scene
-
-Agreed 2026-11-13. Skipping to a second song with a very different cover shows that the
-glow follows the artwork (one song with one glow colour read as "the music glow is
-blue"), and opening the panel shows the controls. The skip happens about 5 seconds in, so
-nearly every visitor sees it.
-
-1. **Song A** plays in the wings: cover on the left, equalizer on the right, glowing in
-   the cover's colour.
-2. The pill **springs open into the panel** on the Music tab, as in the app
-   (`PanelView.swift`, `NowPlayingPanelView.swift`, open size 620 × 200): a top row with
-   the tab icons on the left (Music selected, Timer) and the battery ("82%" and a battery
-   symbol) on the right; below it the 96 × 96 cover, title, artist, scrubber with times,
-   and ⏮ ⏸ ⏭.
-3. **⏭ "presses"**: it shrinks and dims for a moment, then springs back. No cursor is
-   drawn.
-4. **Song B** comes in: the cover crossfades, title and artist change, the scrubber goes
-   back to the start, and the glow shifts to song B's colour.
-
-   While a song is in the panel it **plays**: its time ticks once a second and the
-   scrubber glides along at the song's real pace (added 2026-11-14: in the shorter panel
-   steps the scrubber stood still and the song looked paused). The real pace was chosen
-   over a faster scrubber: the line only creeps (about 2 px a second), so the ticking time
-   carries most of it. The song keeps playing while the panel is closed, so song B is at
-   0:04 when the panel opens on it again.
-5. The **panel closes** back to the pill, now with song B in the wings.
-6. Straight from the song, with no rest between, the panel **opens on the Music tab**
-   again (song B), and the **Timer tab icon presses**: the panel switches to the Timer tab
-   (`TimerPanelView.swift`) and the glow changes to the timer's orange. It shows hours,
-   minutes and seconds (0:00:00) with arrows above and below, and beside them the presets
-   5m, 25m, 45m above Start and Reset (dimmed: nothing is set yet).
-7. **25m presses**; the digits jump to 0:25:00 and Start and Reset light up.
-8. **Start presses**; the timer runs (0:24:59), Start and Reset turn into Pause and
-   Cancel, and the presets and arrows dim.
-9. The **panel closes**; the countdown carries on in the wings, in orange.
-10. A charger is **plugged in**: the charging alert takes the wings over from the timer
-    (green bolt battery, "82%", green glow), showing that an alert comes first, as in the
-    app (`PillController.show(_:)`: a brief activity shows over the ongoing one).
-    From here the Mac is plugged in: the menu bar's battery and the panel's battery show a
-    bolt, as in macOS and the app (`BatteryReading.symbolName`). Added 2026-11-14: with
-    plain batteries the plug-in looked like it changed nothing.
-11. The alert ends and the **countdown comes back**, having kept counting.
-12. The panel **opens on the running timer** and **Cancel presses**: the timer stops and
-    the panel shows the time that was set (0:25:00) with Start and Reset, as in the app.
-13. The panel **closes to rest**: no timer any more. Then again from the start. The
-    charger comes out quietly while the loop rests (no unplugged alert, by the user's
-    choice, to keep the loop short), so each loop starts on battery.
-
-### The two songs
-
-The user chose to show the real songs: their real artwork, title and artist, in the wings
-and the panel. Each glows in the colour the app gave it.
-
-| | Song A | Song B |
-|---|---|---|
-| Song | "Empire State Of Mind", JAŸ-Z | "Ultraviolence", Lana Del Rey |
-| Cover | `site/assets/covers/empire-state-of-mind.jpg` | `site/assets/covers/ultraviolence.jpg` |
-| Glow and equalizer | `#FF4C53` red | `#E6E6E6` soft white (a black-and-white cover) |
-| Panel times | from 1:15 of 4:36 (1:13 in the wings) | from 0:00 of 4:11 |
-
-The covers are 192 × 192, cropped from the user's screenshots of the app's open panel
-(2026-11-13). The glows are what the app's `CoverColor` gives those covers, computed by
-running `Ember/NowPlaying/CoverColor.swift` on them, so the demo matches the app exactly.
-(Two earlier choices, an abstract slate-blue song and a sunset song, were replaced.)
-
-Album artwork belongs to its owners, not to Ember's GPL-3.0 licence; the user accepted
-that (2026-11-13). Before the first deploy (2026-11-14) the cover files were blurred
-(Gaussian, radius 6 on the 192 px image, with Core Image), so the site never serves the
-sharp artwork: the colours and the glow stay, the details don't. If an owner objects, the
-covers go back to abstract drawings.
-
-### Timings (one loop, 23.15 s)
-
-Kept here so the user can ask for changes later.
-
-| # | Step | Length |
-|---|---|---|
-| 1 | Rest | 2 s |
-| 2 | Song A in the wings | 2 s |
-| 3 | Panel opens on Music, song A (1:15 → 1:16) | 2 s |
-| 4 | ⏭ press | 0.25 s |
-| 5 | Song B crossfades in (0.4 s), glow shifts to song B's colour (0:00 → 0:01) | 2 s |
-| 6 | Panel closes, song B in the wings | 2 s |
-| 7 | Panel opens on Music, song B (0:04) | 0.8 s |
-| 8 | Timer tab press | 0.25 s |
-| 9 | Timer tab, 0:00:00 (glow turns orange) | 1 s |
-| 10 | 25m press | 0.25 s |
-| 11 | 0:25:00; hold | 0.6 s |
-| 12 | Start press | 0.25 s |
-| 13 | Running: 0:24:59, Pause and Cancel; hold | 0.9 s |
-| 14 | Panel closes, countdown in the wings (24:58 → 24:56) | 3 s |
-| 15 | Charger plugged in: the charging alert takes over the wings | 2.5 s |
-| 16 | The countdown comes back (24:53 → 24:52) | 1.5 s |
-| 17 | Panel opens on the running timer (0:24:52) | 1 s |
-| 18 | Cancel press | 0.25 s |
-| 19 | Stopped: 0:25:00, Start and Reset; then the panel closes to rest | 0.6 s |
-
-The countdown ticks once a second. The charging alert is shorter than the app's 3 s, by
-the user's choice, to keep the loop short.
-
-### The demo's motion
-
-- Opening and closing use the pill's existing spring; opening overshoots slightly, like
-  `PillStyle.openAnimation`. The open shape uses the app's open style: top flares 19,
-  bottom corners 24, a wider glow pushed down (opacity 0.55, radius 16, offset 8).
-- The panel's content sharpens out of a blur just after the shape starts to grow, and
-  leaves quickly, like the wings (`PillStyle.contentTransition`).
-- The glow colour, the cover and the title change with a short crossfade; the scrubber
-  jumps to the new song at once.
-- A press: the button shrinks and dims for a moment, then springs back.
+- **Computers:** the strip of the screen (1280 × 312: bezel, menu bar, pill, panel) is
+  drawn and scaled down together to fit, so the panel keeps its true share of the width
+  (about 40%), as on a real MacBook. At a 1024 px window it is drawn at about 77%; at 800 px
+  about 60%.
+- **Phones: zoomed in on the notch.** The same drawing, but never so small that the open
+  panel is under 230 px wide (`site/screen-scale.js`): about 46%, so the panel is 64% of
+  a 390 px iPhone's screen (58% at 430, 80% at 320), with wallpaper and glow on both sides;
+  "hello" is about 87 px wide and "Welcome to Ember" about 6 px tall. The sides are
+  cropped, so the menus and the clock are hidden (the bar stays), and the black bezel is
+  drawn again down both sides (asked by the user), as thick as its top edge and with the
+  same rounded corners. The zoom takes over
+  smoothly below about 590 px wide, where the whole strip's panel would be under 230 px.
+- History, all 2026-12-03 at the user's looks: below 800 px the screen was a close-up at
+  1:1 with the panel scaled to fill it (~90%: "should open like on an actual screen"); a
+  taller whole-screen view, then the same strip as computers, smaller (40% of a 358 px box:
+  "looks very small"), were tried and dropped for the zoom.
+- **Above the fold on a MacBook:** the hero's top padding is 24 px (was 72) and the screen
+  sits 96 px below the fact chips (was 120), so in a browser window on a 14" MacBook
+  (about 1512 × 785 of page) the open panel and its glow are in view without scrolling:
+  measured, the glow ends at 767 px. Most visitors will be on 13–14" MacBooks.
 
 ### Edge cases
 
-- **Reduce Motion:** the loop stops and shows the charging pill, still, with the menu
-  bar's battery plugged in (bolt). The screen still
-  scales to fit (sizing is not motion), and the clock still shows the time.
+- **Reduce Motion:** nothing moves: the panel is open, with "hello" written and "Welcome
+  to Ember" shown (as the app does with Reduce Motion). The screen still
+  scales to fit, and the clock still shows the time.
 - **Without JavaScript:** the pill rests. The screen is not scaled: it shows its middle at
   1:1, cut off at the sides on narrower windows.
-- **Screen readers:** the mock screen is an image (`role="img"`), so the menu names, the
-  clock and the panel's text are not read out.
+- **Screen readers:** the mock screen is an image (`role="img"`) labelled "The top of a
+  MacBook screen: Ember's panel opens from the notch and says hello".
 
 ### Not now
 
-Clicking or hovering the demo (that is the "interactive Mac view" in the "Later" list), a
-third song, rotating songs between loops.
+Clicking or hovering the screen (the "interactive Mac view" in the "Later" list); a
+pointer in the hero.
 
 ## Redesign after v1 (idea agreed 2026-11-16, not designed in detail)
 
@@ -456,10 +397,11 @@ sections); the words and visuals stay our own. Kept as an idea: once v1 of the a
 done, **every demo is rebuilt from scratch** to match the real app. The current demo's
 animations were judged not true enough to it.
 
-- **Hero (direction A):** no Mac screen. Ember's pill hangs at the top of the hero and
-  plays a short loop of live activities, each in its own glow colour: rest → song 1 →
-  timer → song 2 → charging → rest. The headline and the "Dynamic Island for your MacBook"
-  line stay, so the hero says what Ember is at once. Under the buttons, **Good to know**:
+- **Hero:** changed 2026-12-03: the Mac screen stays, and the pill says hello (built
+  before the rest of the redesign; see "The hero's hello"). Direction A (no Mac screen, the
+  pill hanging at the top of the hero playing live activities) was mocked up and dropped:
+  any scene shows a feature, and the cards below show each one. The headline and the
+  "Dynamic Island for your MacBook" line stay, so the hero says what Ember is at once. Under the buttons, **Good to know**:
   three short facts with bold lead-ins (first draft: Free and open source · Made for the
   notch · macOS 15 or later), replacing the fact chips.
 - **Highlights:** the main features, each with a title, one sentence and its own live
@@ -563,9 +505,9 @@ replaced: the site moved to Ember rose with the new logo.)
 - `site/index.html`: all page content, plus page title, description and link-preview
   (Open Graph) tags.
 - `site/styles.css`: colour variables, then the layout and the demo's look.
-- `site/demo-steps.js`: the pill demo's script (steps, timings, what the pill shows); pure,
-  tested in `site/tests/`.
-- `site/demo.js`: runs the pill demo loop and respects Reduce Motion.
+- `site/hello.js`: the hero's hello: the app's "hello" line as SVG path data and the
+  loop's times; pure, tested in `site/tests/`.
+- `site/demo.js`: plays the hello loop in the hero and respects Reduce Motion.
 - `site/screen.js`: sizes the mock screen and the open panel; runs the menu bar clock.
 - `site/clock.js`: the clock's text in the visitor's own format; pure, tested in
   `site/tests/`.
@@ -574,7 +516,7 @@ replaced: the site moved to Ember rose with the new logo.)
 - `site/assets/`: the app icon in small sizes for the hero and the favicon, resized from
   the repo's `assets/` (Vercel only sees files inside `site/`). The link-preview image
   points at the full app icon on GitHub, because link previews need an absolute URL and
-  the site has no domain yet. `covers/` holds the demo songs' covers (192 px, blurred).
+  the site has no domain yet.
 - `.gitattributes` (repo root): hides `site/` from GitHub's language statistics.
 
 ## Credit
@@ -590,7 +532,7 @@ carry no per-file header (see the 2026-11-10 credit decision).
 ## Checks before calling it done
 
 - The page served locally looks right at desktop, tablet and phone widths.
-- With Reduce Motion on, the demo is still and shows charging, nothing moves, and all
+- With Reduce Motion on, the hero shows the panel open with hello written, nothing moves, and all
   content is visible.
 - With JavaScript off, all content is visible.
 - The download buttons cannot be clicked or focused; the GitHub buttons open the repo in a

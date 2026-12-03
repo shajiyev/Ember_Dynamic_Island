@@ -1,20 +1,17 @@
 // Sizes the hero's mock screen and runs its menu bar clock. The screen is drawn at 1280 px
-// wide (styles.css) and scaled down to fit, so the open panel keeps its true share of the
-// width; below 800 px the screen is a close-up instead, and the open panel is scaled to fit.
+// wide (styles.css) and scaled to fit, so the open panel keeps its true share of the width;
+// on phones it zooms in on the notch instead (screen-scale.js), cropping the sides.
 import { clockText } from './clock.js';
-
-const SCREEN_WIDTH = 1280;
-const PANEL_WIDTH = 620;   // the app's open panel
+import { screenScale, SCREEN_WIDTH } from './screen-scale.js';
 
 const screen = document.querySelector('.screen');
-const wallpaper = screen.querySelector('.wallpaper');
 const clock = screen.querySelector('.menu-clock');
 
 function fit() {
-  screen.style.setProperty('--screen-scale', Math.min(1, screen.clientWidth / SCREEN_WIDTH));
-  const room = wallpaper.clientWidth - 16;
-  // On the screen, so the pill and, below 800 px, the wallpaper's height both use it.
-  screen.style.setProperty('--open-scale', Math.min(1, room / PANEL_WIDTH));
+  const scale = screenScale(screen.clientWidth);
+  screen.style.setProperty('--screen-scale', scale);
+  // Zoomed in, the menus and the clock would be cut in half at the sides: styles.css hides them.
+  screen.classList.toggle('is-zoomed', scale * SCREEN_WIDTH > screen.clientWidth + 0.5);
 }
 
 function showTime() {
