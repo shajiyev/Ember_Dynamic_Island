@@ -297,7 +297,11 @@
   machine with macOS 15.6.1. Fixed from it: scrolling in Settings froze the screen (no
   background behind the sidebar layout before macOS 26), footers on the right, tiny
   arrows in the number boxes; and on every macOS, a search now scrolls to its first match.
-- **Next:** "Ship it" (milestone 3): release 1.0 (release plan, task 6).
+- **Done (2026-12-03):** Settings' sidebar puts Permissions under System and Feedback and
+  About under a Help header; the menu bar menu has a Glow section (Glow, Resting, Live
+  activity, Open panel glow). Checked on macOS 26 by the user.
+- **Next:** "Ship it" (milestone 3): the macOS 27 check on the real Mac (release plan, task
+  5b: Time Machine backup, update, full checklist), then release 1.0 (task 6).
   Website: paused until v1 of the app is done. Then the page is reworked and every demo is
   rebuilt from scratch to match the real app: a hero with the pill playing live
   activities and "Good to know", highlights with their own demos, and "Explore everything

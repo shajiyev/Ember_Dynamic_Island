@@ -10,9 +10,10 @@ nonisolated enum SettingsGroup: CaseIterable {
 
     var title: String? {
         switch self {
-        case .main, .help: return nil
+        case .main: return nil
         case .tabs: return "Tabs"
         case .system: return "System"
+        case .help: return "Help"
         }
     }
 }
@@ -87,8 +88,8 @@ nonisolated enum SettingsPage: CaseIterable, Hashable {
         switch self {
         case .general, .glow: return .main
         case .music, .timer, .calendar, .shelf, .keepAwake: return .tabs
-        case .battery, .levels: return .system
-        case .permissions, .feedback, .about: return .help
+        case .battery, .levels, .permissions: return .system
+        case .feedback, .about: return .help
         }
     }
 }

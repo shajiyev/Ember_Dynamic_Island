@@ -61,8 +61,9 @@ Taken from Atoll's settings (`SettingsView.swift`), adapted to Ember.
 - **Sidebar:** a search field at the top, a divider, then the pages in groups with small
   grey headers: General and Glow (no header), **Tabs** (Music, Timer, Calendar, Shelf, Keep
   Awake since 2026-11-27: the panel's tabs; one header since 2026-11-21, before that Media
-  and Productivity), **System** (Battery, Volume & Brightness), then Permissions, Feedback and About (no
-  header; Permissions and About since 2026-11-18).
+  and Productivity), **System** (Battery, Volume & Brightness, Permissions), then **Help**
+  (Feedback, About). Permissions and About since 2026-11-18; until 2026-12-03 Permissions,
+  Feedback and About sat last without a header.
   Rows about 36–44 pt tall, about 210 pt wide.
 - **Icons:** a 26 pt rounded square (corner 8) filled with a gradient from the page's
   colour to 70% of it, a thin white edge, a soft shadow in the same colour, and a white SF
@@ -126,6 +127,15 @@ Quit Ember
 
 This brings switches back into the menu, which were taken out on 2026-11-15 when the
 Settings window came: the user wants them at hand.
+
+**Glow** (2026-12-03): a section after Features with the Glow page's four switches: Glow,
+Resting glow, Live activity glow, Open panel glow. The last three grey out while Glow is
+off, as on the page. Strengths, colours and each tab's own glow stay in Settings only.
+
+```
+Glow
+  ✓ Glow · ✓ Resting glow · ✓ Live activity glow · ✓ Open panel glow
+```
 
 ### Settings from the panel
 

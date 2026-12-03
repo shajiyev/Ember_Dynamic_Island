@@ -266,7 +266,7 @@
   opens or closes the panel; opened this way, Esc (a temporary hot key) and a click outside
   (a global mouse monitor) close it.
 - `Ember/Settings/` — the Settings window (#0, #26a). (The menu bar menu, `PillMenu` in
-  `EmberApp.swift`, has a Features section with the same switches.)
+  `EmberApp.swift`, has a Features section and a Glow section with the same switches.)
   - `AppSettings.swift`: hover, the two delays, the opening tab and the two tab cooldowns,
     the glows (switches, strengths, spreads, fades; `glow` builds the pill's
     `GlowSettings`), and a switch per feature, saved in UserDefaults; `onChange` after every change.

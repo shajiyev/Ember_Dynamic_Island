@@ -73,6 +73,15 @@ page's rework (docs/specs/landing-page.md, "Redesign after v1").
   question (Ember talks to Music only for a playing song or the open Music tab), checked
   on macOS 26 in Task 4.
 
+### Task 5b: macOS 27 check on the real Mac (the user)
+- [ ] After a Time Machine backup, update the Mac to macOS 27 (27.2.1 offered on
+  2026-12-03; a second volume did not fit on the disk, and other user accounts share one
+  macOS). Install the 1.0 test DMG and run the full checklist with the real notch: the pill
+  sits around the notch; hover, open, close; each tab (Music with Apple Music and Spotify,
+  Timer, Calendar, Shelf with drops and screenshots, Keep awake); the volume and brightness
+  keys; battery alerts; each permission question; Settings; Check for Updates. Fix what 27
+  changed, then release as tested on macOS 15, 26 and 27.
+
 ### Task 6: Release 1.0
 - [ ] `scripts/release.sh 1.0`, release notes, the GitHub Release v1.0 with the DMG and the
   zip, the appcast committed and deployed. Checkpoint

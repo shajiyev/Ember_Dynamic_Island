@@ -1516,3 +1516,17 @@ release. Reproduced by restarting BetterDisplay after Ember; the tap list
   talks to Music only for a playing song or the open Music tab, and there is no pill
   there); it was checked on macOS 26 at the first run (release plan, task 4) and uses the
   same macOS calls on 15.
+
+## 2026-12-03 — Sidebar groups, glow switches in the menu, macOS 27
+- **Decision:** Permissions moves under System; Feedback and About get a Help header.
+  **Why:** asked by the user; the last pages had no header, and Permissions is about the
+  Mac.
+- **Decision:** the menu bar menu gets a Glow section with the Glow page's four switches
+  (not strengths, colours or each tab's own glow). **Why:** asked by the user, to turn the
+  glows on and off without opening Settings.
+- **Decision:** 1.0 is checked on macOS 27 on the real Mac before it is released, by
+  updating the Mac after a Time Machine backup. **Why:** macOS 27 (27.2.1) is out, and the
+  parts a new macOS is most likely to break (the pill at the notch, the glow, the panel)
+  need a real notch. A second volume did not fit on the disk; other user accounts share
+  the same macOS, so they cannot hold a different version. macOS 26 stays covered by the
+  checks already done.

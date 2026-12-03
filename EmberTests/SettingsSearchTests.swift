@@ -78,6 +78,12 @@ struct SettingsSearchTests {
         #expect(SettingsGroup.tabs.title == "Tabs")
     }
 
+    @Test func permissionsSitsUnderSystemAndFeedbackAndAboutUnderHelp() {
+        #expect(SettingsPage.allCases.filter { $0.group == .system } == [.battery, .levels, .permissions])
+        #expect(SettingsPage.allCases.filter { $0.group == .help } == [.feedback, .about])
+        #expect(SettingsGroup.system.title == "System" && SettingsGroup.help.title == "Help")
+    }
+
     @Test func theScreenshotSwitchAndTheTabCooldownAreFound() {
         #expect(SettingsSearch.matches("screenshot") == [.hidesInCaptures, .screenshotsToShelf])
         #expect(SettingsSearch.matches("cooldown") == [.tabCooldown, .shelfCooldown])

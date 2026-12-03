@@ -186,6 +186,16 @@ struct PillMenu: View {
                 Toggle(kind.title, isOn: Binding(get: { levels.isOn(kind) }, set: { levels.turn(kind, on: $0) }))
             }
         }
+        // The Glow page's switches; the three glows grey out while Glow is off, as there.
+        Section(SettingsPage.glow.title) {
+            Toggle(SettingsItem.glowOn.title, isOn: $settings.glowOn)
+            Group {
+                Toggle(SettingsItem.alwaysOnGlow.title, isOn: $settings.alwaysOnGlow)
+                Toggle(SettingsItem.activityGlow.title, isOn: $settings.activityGlowOn)
+                Toggle(SettingsItem.panelGlow.title, isOn: $settings.panelGlowOn)
+            }
+            .disabled(!settings.glowOn)
+        }
         if settings.keepAwakeOn {
             Menu(SettingsItem.keepAwake.title) {
                 KeepAwakeMenuItems(model: keepAwake, settings: settings)
