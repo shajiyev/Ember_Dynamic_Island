@@ -310,10 +310,12 @@ read from the code; when those defaults change, the site follows.
   a 5 pt round line in a left-to-right gradient of Ember rose `#D9786B`, pink `#ED739E`,
   violet `#A87AF2` and blue `#6B9EFF`.
 - **Under it**, 8 apart: "Welcome to Ember" (14 pt medium, white at 65%). The two are
-  centred in the room below the notch.
+  sit where they do in the app: "hello" 44 pt from the panel's top.
 - **No Get Started** (the user's choice, 2026-12-03): the app's button is left out, since in
   a picture it would only invite a click that does nothing; visitors meet it once they
-  install Ember. The whole screen is a picture.
+  install Ember. The whole screen is a picture. Its room (4 + 8 + a 28 pt button) is kept
+  as padding below: the app centres all three together, so without it the greeting sat
+  20 pt lower than in the app and looked stuck to the panel's bottom.
 
 ### The loop (9.45 s)
 

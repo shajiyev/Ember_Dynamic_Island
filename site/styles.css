@@ -882,6 +882,11 @@ html { scroll-padding-top: 76px; }   /* section links land below the bar */
   gap: 8px;
   width: 502px;
   height: 155px;
+  /* The app centres "hello", "Welcome to Ember" and Get Started together below the notch
+     (HelloView). The site leaves the button out, so its room (4 + 8 spacing + 28 button)
+     stays here, keeping the greeting where it sits in the app: 44 px from the top. */
+  padding-bottom: 40px;
+  box-sizing: border-box;
   color: #FFFFFF;
   font-family: var(--font);
   opacity: 0;
