@@ -293,7 +293,11 @@
   choice in Settings → General → Tabs.
 - **Decided (2026-11-28):** 1.0 ships without the Color picker (#17) and Clipboard history
   (#16); they come in the next update, which is also the first real test of updating.
-- **Next:** "Ship it" (milestone 3): the macOS 15 smoke test and the release.
+- **Done (2026-12-03):** the macOS 15 smoke test (release plan, task 5) in a UTM virtual
+  machine with macOS 15.6.1. Fixed from it: scrolling in Settings froze the screen (no
+  background behind the sidebar layout before macOS 26), footers on the right, tiny
+  arrows in the number boxes; and on every macOS, a search now scrolls to its first match.
+- **Next:** "Ship it" (milestone 3): release 1.0 (release plan, task 6).
   Website: paused until v1 of the app is done. Then the page is reworked and every demo is
   rebuilt from scratch to match the real app: a hero with the pill playing live
   activities and "Good to know", highlights with their own demos, and "Explore everything

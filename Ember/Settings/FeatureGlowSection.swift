@@ -33,6 +33,7 @@ struct FeatureGlowSection: View {
         } footer: {
             Text(glowsOn ? "Shared uses the live activity glow on the Glow page; Custom gives \(subject) its own."
                          : "Glow or Live activity glow is off on the Glow page.")
+                .settingsFooter()
         }
         .disabled(!glowsOn || !isFeatureOn)
     }

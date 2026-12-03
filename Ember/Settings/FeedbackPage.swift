@@ -11,6 +11,7 @@ struct FeedbackPage: View {
                 .settingsItem(.shareFeedback)
             } footer: {
                 Text("Opens a new email to \(Feedback.address) in your mail app, with your Ember and macOS versions at the bottom. Bugs and ideas are both welcome.")
+                    .settingsFooter()
             }
         }
     }

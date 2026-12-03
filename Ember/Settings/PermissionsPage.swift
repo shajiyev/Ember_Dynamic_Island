@@ -20,6 +20,7 @@ struct PermissionsPage: View {
                 }
             } footer: {
                 Text("Ember asks for each one only when you turn on the feature that needs it. Nothing here asks for anything.")
+                    .settingsFooter()
             }
             .settingsItem(.permissionsList)
         }

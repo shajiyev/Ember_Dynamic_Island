@@ -13,12 +13,14 @@ struct MusicPage: View {
                     .settingsItem(.music)
             } footer: {
                 Text("The Music tab and the song in the wings. Works with Apple Music and Spotify. Off, Ember never contacts either player.")
+                    .settingsFooter()
             }
             Section {
                 Toggle(SettingsItem.songOnChange.title, isOn: $settings.showsSongOnChange)
                     .settingsItem(.songOnChange)
             } footer: {
                 Text("When another song starts, the pill grows down for a moment to show its name and artist. Not when the music starts or resumes, or while the panel is open. A volume or brightness change takes its place.")
+                    .settingsFooter()
             }
             .disabled(!settings.musicOn)
             Section {
@@ -28,6 +30,7 @@ struct MusicPage: View {
                 Text(SettingsItem.musicButtons.title)
             } footer: {
                 Text("The Music tab's buttons. Drag one onto another place to swap them, or down to Spare to take it out; drag a spare one up to add it. Play/pause stays in the middle. Shuffle and repeat switch the player's own setting; repeat goes from the whole list to one song (Apple Music only).")
+                    .settingsFooter()
             }
             .disabled(!settings.musicOn)
             Section {
@@ -37,6 +40,7 @@ struct MusicPage: View {
                 Text(SettingsItem.musicStyle.title)
             } footer: {
                 Text("How the Music tab is arranged. Style A puts the cover beside the title, bar and buttons; Style B stacks the cover and title above the bar. The panel's width stays as set in General.")
+                    .settingsFooter()
             }
             .disabled(!settings.musicOn)
             Section {
@@ -44,6 +48,7 @@ struct MusicPage: View {
                                 ownName: "The song's colour", ownColor: nil)
             } footer: {
                 Text("The equalizer and glow in the notch, and the Music tab's glow. The first circle keeps each song's own colour, taken from its cover.")
+                    .settingsFooter()
             }
             .disabled(!settings.musicOn)
             FeatureGlowSection(settings: settings, feature: .music, isFeatureOn: settings.musicOn, showExample: showExample)
@@ -64,6 +69,7 @@ struct TimerPage: View {
                     .settingsItem(.timer)
             } footer: {
                 Text("The Timer tab and the countdown in the wings. Turning it off cancels a running timer.")
+                    .settingsFooter()
             }
             Section {
                 LabeledContent(SettingsItem.timerPresets.title) {
@@ -76,6 +82,7 @@ struct TimerPage: View {
                 .settingsItem(.timerPresets)
             } footer: {
                 Text("The Timer tab's three buttons, in minutes, from 1 to 180.")
+                    .settingsFooter()
             }
             .disabled(!settings.timerOn)
             Section {
@@ -85,6 +92,7 @@ struct TimerPage: View {
                 Text(SettingsItem.timerStyle.title)
             } footer: {
                 Text("How the Timer tab is arranged. Style A keeps the ring on the left and slides it to the middle while the timer runs; Style B keeps the ring beside the time. The panel's width stays as set in General.")
+                    .settingsFooter()
             }
             .disabled(!settings.timerOn)
             Section {
@@ -95,6 +103,7 @@ struct TimerPage: View {
                     .disabled(!settings.timerInWings)
             } footer: {
                 Text("Off, a running timer is seen only in the Timer tab, and a playing song keeps the notch. \"Time's up\" still shows there when the timer finishes. A hidden paused timer comes back when it resumes.")
+                    .settingsFooter()
             }
             .disabled(!settings.timerOn)
             Section {
@@ -102,6 +111,7 @@ struct TimerPage: View {
                                 ownName: "Timer orange", ownColor: TimerLook.color)
             } footer: {
                 Text("The countdown in the notch and its glow, and the Timer tab.")
+                    .settingsFooter()
             }
             .disabled(!settings.timerOn)
             Section {
@@ -122,6 +132,7 @@ struct TimerPage: View {
                 Text("When time's up")
             } footer: {
                 Text("\"Time's up\" in the notch, its glow and its sound, when the timer finishes. The sound repeats until you see it.")
+                    .settingsFooter()
             }
             FeatureGlowSection(settings: settings, feature: .timer, isFeatureOn: settings.timerOn, showExample: showExample)
             ResetSection(page: .timer, settings: settings)
@@ -140,11 +151,46 @@ struct PresetField: View {
             TextField("", value: $minutes, format: .number)
                 .frame(width: 40)
                 .multilineTextAlignment(.trailing)
-            Stepper("", value: $minutes, in: range)
-                .labelsHidden()
+            if #available(macOS 26.0, *) {
+                Stepper("", value: $minutes, in: range)
+                    .labelsHidden()
+            } else {
+                PresetArrows(minutes: $minutes, range: range)
+            }
         }
         .accessibilityElement(children: .combine)
         .accessibilityLabel("Preset, \(minutes) minutes")
+    }
+}
+
+/// Before macOS 26 the system's stepper is tiny next to the number; these arrows are the
+/// size macOS 26 gives it. Held, they keep counting.
+private struct PresetArrows: View {
+    @Binding var minutes: Int
+    let range: ClosedRange<Int>
+
+    var body: some View {
+        VStack(spacing: 0) {
+            arrow("chevron.up") { minutes = min(minutes + 1, range.upperBound) }
+            arrow("chevron.down") { minutes = max(minutes - 1, range.lowerBound) }
+        }
+        .padding(.vertical, 2)
+        .background(.quaternary, in: RoundedRectangle(cornerRadius: 6, style: .continuous))
+        .accessibilityAdjustableAction { direction in
+            switch direction {
+            case .increment: minutes = min(minutes + 1, range.upperBound)
+            case .decrement: minutes = max(minutes - 1, range.lowerBound)
+            @unknown default: break
+            }
+        }
+    }
+
+    private func arrow(_ symbol: String, action: @escaping () -> Void) -> some View {
+        HoldRepeatButton(action: action) {
+            Image(systemName: symbol)
+                .font(.system(size: 11, weight: .semibold))
+                .frame(width: 20, height: 13)
+        }
     }
 }
 
@@ -161,6 +207,7 @@ struct CalendarPage: View {
                     .settingsItem(.calendar)
             } footer: {
                 Text("The Calendar tab, and a heads-up in the notch before each event.")
+                    .settingsFooter()
             }
             Section {
                 ForEach(CalendarSource.allCases, id: \.self) { source in
@@ -182,6 +229,7 @@ struct CalendarPage: View {
                 Text("In the Calendar tab")
             } footer: {
                 Text("Each asks for its own permission the first time. Off, Ember never reads them.")
+                    .settingsFooter()
             }
             .disabled(!settings.calendarOn)
             Section {
@@ -203,6 +251,7 @@ struct CalendarPage: View {
                 Text("Heads-up")
             } footer: {
                 Text("Shows in the notch before each event with a time, with its sound. A heads-up whose time has passed when an event is added is skipped. The first colour circle keeps each event's calendar colour.")
+                    .settingsFooter()
             }
             FeatureGlowSection(settings: settings, feature: .calendar, isFeatureOn: settings.calendarOn, showExample: showExample)
             ResetSection(page: .calendar, settings: settings)
@@ -221,6 +270,7 @@ struct ShelfPage: View {
                     .settingsItem(.shelf)
             } footer: {
                 Text("Drop files on the notch to keep them here, or send them with AirDrop. The shelf keeps links, not copies.")
+                    .settingsFooter()
             }
             Section {
                 Toggle(SettingsItem.screenshotsToShelf.title, isOn: $settings.screenshotsToShelf)
@@ -231,6 +281,7 @@ struct ShelfPage: View {
                 CooldownRow(item: .shelfCooldown, seconds: $settings.shelfCooldown)
             } footer: {
                 Text("A new screenshot goes first on the shelf; macOS asks once to let Ember see the folder screenshots go to (the Desktop, unless you changed it). After a screenshot or a drop on the shelf, the panel opens on the Shelf tab for the time above, so the file is right there to drag out.")
+                    .settingsFooter()
             }
             .disabled(!settings.shelfOn)
             Section {
@@ -238,6 +289,7 @@ struct ShelfPage: View {
                                 ownName: "The glow colour", ownColor: settings.glowColor)
             } footer: {
                 Text("The Shelf tab's glow, and its outline while files are dragged over it. The first circle follows the glow colour on the Glow page.")
+                    .settingsFooter()
             }
             .disabled(!settings.shelfOn)
             Section {
@@ -250,6 +302,7 @@ struct ShelfPage: View {
                 }
             } footer: {
                 Text("macOS can open Mission Control when something is dragged to the top of the screen, where the notch is. To drop files on the notch without it, turn off \"Drag windows to top of screen to enter Mission Control\" in Desktop & Dock → Mission Control.")
+                    .settingsFooter()
             }
             ResetSection(page: .shelf, settings: settings)
         }
@@ -295,12 +348,14 @@ struct BatteryPage: View {
                 .disabled(!settings.batteryAlertsOn)
             } footer: {
                 Text("Alerts show in the notch when you plug in or unplug, and at 20% and 10%. Each alert shows in its own colour, or one you choose. The low battery sound plays with Low and Very low.")
+                    .settingsFooter()
             }
             Section {
                 Toggle(SettingsItem.batteryInPanel.title, isOn: $settings.batteryInPanelOn)
                     .settingsItem(.batteryInPanel)
             } footer: {
                 Text("The percentage sits at the top right of the open panel.")
+                    .settingsFooter()
             }
             FeatureGlowSection(settings: settings, feature: .battery, isFeatureOn: settings.batteryAlertsOn, showExample: showExample)
             ResetSection(page: .battery, settings: settings)
@@ -352,6 +407,7 @@ struct LevelsPage: View {
                     .settingsItem(.brightnessInPill)
             } footer: {
                 Text("Shows the volume, or the built-in screen's brightness, in the pill instead of macOS's own indicator; the other keeps macOS's. Needs Accessibility, which Ember asks for when you turn the first one on.")
+                    .settingsFooter()
             }
         }
     }

@@ -71,9 +71,14 @@ Taken from Atoll's settings (`SettingsView.swift`), adapted to Ember.
   Ember's timer orange (`TimerLook.color`), Calendar cyan, Shelf brown, Battery green,
   Volume & Brightness indigo, Feedback grey.
 - **Pages:** a grouped `Form` (`.formStyle(.grouped)`). Each section has a header and,
-  where it helps, a short grey footer saying what its settings do.
+  where it helps, a short grey footer saying what its settings do, starting at the left
+  edge on every macOS (`settingsFooter()`).
 - **Background:** glass on macOS 26 (`glassEffect`, inside `if #available(macOS 26, *)`);
-  the window's own background with a thin material on macOS 15.
+  before 26 nothing of our own: the window keeps macOS's standard look (changed 2026-12-03;
+  a thin material there froze scrolling, see Gotchas).
+- **Number boxes with arrows** (Timer presets, Keep awake times): the system stepper on
+  macOS 26; before 26, larger arrows of Ember's own (`PresetArrows`), since the system's
+  are tiny there.
 
 ### Reset to Defaults (built 2026-11-18)
 
@@ -89,12 +94,15 @@ The search field finds settings by name or by a few extra words (for example "st
 finds Launch at login, "hover" finds the open delay).
 - While there is text, the sidebar shows only the pages with a match, and the first one is
   selected if the current page has none.
-- The matching settings on the page are highlighted with a soft tint.
+- The matching settings on the page are highlighted with a soft tint, and the page scrolls
+  so the first of them (top to bottom) sits in the middle (built 2026-12-03).
 - Clearing the field shows every page again; the selected page stays.
 - No match: the sidebar shows "No Results".
 
 Every setting is listed once in the search index (`SettingsItem`), with its page, name and
-extra words; adding a setting to a page means adding one case there.
+extra words; adding a setting to a page means adding one case there, in the sidebar's page
+order and in the order its page shows the rows, top to bottom (the scroll goes to the first
+match in that order; a test keeps the pages in order).
 
 ### The menu bar menu
 
@@ -715,13 +723,27 @@ with their permission flows; the pages bind to those models.
 | `SettingsPage.swift` | `SettingsPage` and `SettingsGroup`: each page's title, symbol, colour and sidebar group. |
 | `SettingsSearch.swift` | The search index (`SettingsItem`) and the pure matching rule. |
 | `SettingsView.swift` | The sidebar (search field, grouped pages, the icon square) and the selected page. |
-| `SettingsRow.swift` | What the pages share: the search tint, the delay and cooldown slider rows. |
+| `SettingsRow.swift` | What the pages share: the search tint and scroll target (`settingsItem`), the footer's alignment (`settingsFooter`), the slider rows. |
 | `GeneralPage.swift` | General and Glow. |
-| `LayoutCards.swift` | General's panel layout cards. |
+| `StyleCards.swift` | The Style cards on Music and Timer (`ChoiceCard`, shared with the tab position cards). |
 | `FeaturePages.swift` | Music, Timer, Calendar, Shelf, Battery, Volume & Brightness. |
 | `FeedbackPage.swift`, `Feedback.swift` | The Feedback page; the feedback destination (`nil` for now). |
 
 In `Ember/Panel/`: `PanelSettingsButton.swift` (the gear) and `AllFeaturesOffView.swift`.
+
+### Gotchas (found on macOS 15, 2026-12-03)
+
+- **No background behind the sidebar layout before macOS 26.** Any view behind the whole
+  `NavigationSplitView` (even `Color.clear`) made WindowServer check the window layer by
+  layer on every scroll event: in a macOS 15 virtual machine each scroll froze the screen
+  for 10–15 s. `SettingsBackground` is a modifier that adds the glass on 26 and nothing
+  before. Found by elimination in the VM (decisions 2026-12-03).
+- **Footers:** macOS 15 sets a section footer against the right edge; `settingsFooter()`
+  starts it at the left. Wrapping the footer in a frame stops macOS 15 from greying it, so
+  the modifier greys it itself.
+- **Steppers** are tiny on macOS 15; `PresetField` uses `PresetArrows` there.
+- **Search order:** `SettingsItem` must follow the pages top to bottom, or a search
+  scrolls to a match lower than the first.
 
 ---
 
@@ -730,7 +752,9 @@ In `Ember/Panel/`: `PanelSettingsButton.swift` (the gear) and `AllFeaturesOffVie
 Unit tests, written first, per part:
 - **The window:** `SettingsSearchTests`: empty text matches every page; a name and an extra
   word each find their setting, ignoring case; pages keep sidebar order; no match gives no
-  pages; every page has at least one entry in the index; each new setting is found.
+  pages; every page has at least one entry in the index; each new setting is found; a
+  search's scroll target is the first match on the page; the index lists the pages in
+  sidebar order, each page top to bottom (checked for the rows once out of place).
 - **Every page:** `AppSettingsTests`: every default; values survive a new `AppSettings` on
   the same UserDefaults suite; values outside their range are held to it.
 - **General:** `PillModelTests` (hover off: entering does not open, a click does);
@@ -752,6 +776,10 @@ Manual checks on macOS 26 (the plan has the full lists):
 5. **Performance:** with Music, Calendar and both battery switches off, Activity Monitor
    shows Ember idle; with the window closed, memory returns to what it was before opening it.
 6. **Glow:** the sliders change the real pill at once; each switch hides its glow.
+
+On macOS 15 (a virtual machine, 2026-12-03): every page opens; scrolling with two fingers
+does not freeze; footers start at the left, in grey; the number boxes' arrows are large; a
+search scrolls to its first match.
 
 ---
 

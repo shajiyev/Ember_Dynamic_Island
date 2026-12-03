@@ -7,9 +7,19 @@ extension EnvironmentValues {
 }
 
 extension View {
-    /// Marks a row as the given setting, so a search that finds it tints the row.
+    /// Marks a row as the given setting, so a search that finds it tints the row and can
+    /// scroll to it.
     func settingsItem(_ item: SettingsItem) -> some View {
-        modifier(SettingsHighlight(item: item))
+        modifier(SettingsHighlight(item: item)).id(item)
+    }
+
+    /// A section's footer text, from the leading edge like the rows above it. macOS 15 sets
+    /// footers against the trailing edge; macOS 26 already starts them at the leading one.
+    /// The frame stops macOS 15 from greying the footer itself, so it is greyed here.
+    func settingsFooter() -> some View {
+        multilineTextAlignment(.leading)
+            .foregroundStyle(.secondary)
+            .frame(maxWidth: .infinity, alignment: .leading)
     }
 }
 

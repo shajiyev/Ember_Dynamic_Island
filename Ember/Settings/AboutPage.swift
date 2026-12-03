@@ -51,6 +51,7 @@ struct AboutPage: View {
                 Text("Updates")
             } footer: {
                 Text("Once a day Ember looks for a newer version on its website. The check sends nothing about your Mac.")
+                    .settingsFooter()
             }
             Section {
                 Link("Website", destination: AboutInfo.website)
@@ -58,6 +59,7 @@ struct AboutPage: View {
                 Link("License: GPL-3.0", destination: AboutInfo.license)
             } footer: {
                 Text("Small portions of code are adapted from Atoll and Boring Notch (GPL-3.0).")
+                    .settingsFooter()
             }
             Section {
                 LabeledContent("The greeting in the notch and the first-launch questions.") {

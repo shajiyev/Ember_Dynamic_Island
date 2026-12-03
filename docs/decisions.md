@@ -1497,3 +1497,22 @@ release. Reproduced by restarting BetterDisplay after Ember; the tap list
     app, which a sandboxed Ember may not be allowed to write and an update could remove.
   - AirBuddy, an app built for AirPods, says it cannot hide the system indicators on
     macOS 26.3 and later.
+
+## 2026-12-03 — The macOS 15 test: Settings fixes
+- **Decision:** before macOS 26 the Settings window has no background of its own (it had a
+  thin material); macOS 26 keeps its glass. **Why:** in a macOS 15 virtual machine every
+  scroll in Settings froze the screen for 10–15 s. A recording showed WindowServer checking
+  the window layer by layer on each scroll event while its memory grew; by elimination
+  (test builds that removed one part at a time) any background behind the sidebar layout
+  caused it, even a clear one, and nothing else did. The standard macOS look is what
+  System Settings uses there.
+- **Decision:** footers start at the left edge on every macOS, and the number boxes get
+  larger arrows of Ember's own before macOS 26. **Why:** macOS 15 put footers against the
+  right edge and draws a tiny stepper; the user wanted it to look as on macOS 26.
+- **Decision:** a search scrolls the page to its first match, and the search index
+  (`SettingsItem`) lists the settings page by page, top to bottom. **Why:** the user found
+  that a search only chose the page; the order is what picks the first match.
+- **Note:** the Automation question could not be tested in the virtual machine (Ember
+  talks to Music only for a playing song or the open Music tab, and there is no pill
+  there); it was checked on macOS 26 at the first run (release plan, task 4) and uses the
+  same macOS calls on 15.

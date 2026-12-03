@@ -210,6 +210,27 @@ struct SettingsSearchTests {
         #expect(SettingsItem.showWelcome.page == .about)
     }
 
+    @Test func aSearchScrollsToTheFirstMatchOnThePage() {
+        #expect(SettingsSearch.firstMatch(on: .music, for: "style") == .musicStyle)
+        #expect(SettingsSearch.firstMatch(on: .timer, for: "style") == .timerStyle)
+        #expect(SettingsSearch.firstMatch(on: .music, for: "custom") == .musicGlow)
+        #expect(SettingsSearch.firstMatch(on: .general, for: "style") == nil)
+        #expect(SettingsSearch.firstMatch(on: .music, for: "") == nil)
+    }
+
+    @Test func settingsAreListedPageByPageTopToBottom() {
+        let pages = SettingsItem.allCases.map(\.page)
+        let order = SettingsPage.allCases
+        #expect(pages == pages.sorted { order.firstIndex(of: $0)! < order.firstIndex(of: $1)! })
+        func above(_ first: SettingsItem, _ second: SettingsItem) -> Bool {
+            SettingsItem.allCases.firstIndex(of: first)! < SettingsItem.allCases.firstIndex(of: second)!
+        }
+        #expect(above(.tabCooldown, .tapsTrackpadOnOpen) && above(.tabPlacement, .tabArrangement) && above(.tabArrangement, .panelWidth))
+        #expect(above(.musicStyle, .musicColor) && above(.musicColor, .musicGlow))
+        #expect(above(.hidesPausedTimer, .timerColor) && above(.timesUpExample, .timerGlow))
+        #expect(above(.pluggedInAlert, .pluggedInColor) && above(.pluggedInColor, .unpluggedAlert))
+    }
+
     @Test func theTabPositionIsFoundBySidebarRailAndTopRow() {
         #expect(SettingsSearch.matches("sidebar") == [.tabPlacement])
         #expect(SettingsSearch.matches("rail") == [.tabPlacement])

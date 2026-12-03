@@ -271,15 +271,17 @@
     the glows (switches, strengths, spreads, fades; `glow` builds the pill's
     `GlowSettings`), and a switch per feature, saved in UserDefaults; `onChange` after every change.
   - `SettingsPage.swift`, `SettingsSearch.swift`: the pure rules: the pages and their
-    sidebar groups, every setting once with its extra search words, and which pages and
-    settings match a search.
+    sidebar groups, every setting once with its extra search words (listed page by page,
+    top to bottom), which pages and settings match a search, and the setting a search
+    scrolls to (`firstMatch`).
   - `SettingsWindow.swift`: the AppKit window, built once just after launch (`prepare()`)
     and hidden on close, so it opens in front at once (decisions 2026-11-24); the Dock icon
     (activation policy `.regular`) only while it is open.
   - `SettingsView.swift`: the sidebar (search, groups, icon squares) and the selected page,
-    styled after Atoll's settings; glass on macOS 26.
+    styled after Atoll's settings; glass on macOS 26, the standard look before (a
+    background behind the sidebar layout froze scrolling on macOS 15).
   - `GeneralPage.swift`, `FeaturePages.swift`, `FeedbackPage.swift`, `SettingsRow.swift`:
-    the pages, the search tint, and the delay, speed, cooldown, strength, spread and fade
+    the pages, the search tint and scroll target, the footers' alignment, and the delay, speed, cooldown, strength, spread and fade
     rows, and `ResetSection` (each page's Reset to Defaults; `AppSettings.reset(_:)` forgets
     that page's keys and reads their defaults). `ShortcutRecorder.swift`: the keyboard
     shortcut's box, ⓧ, caution and refusal. `AboutPage.swift` (with `AboutInfo`: version

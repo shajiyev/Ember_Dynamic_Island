@@ -12,6 +12,7 @@ struct KeepAwakePage: View {
                     .settingsItem(.keepAwake)
             } footer: {
                 Text("Keeps your Mac from sleeping for a while, from the Keep awake tab in the panel or Ember's menu bar menu. The screen still dims and turns off as usual. Off stops it and removes the tab.")
+                    .settingsFooter()
             }
             Section {
                 LabeledContent(SettingsItem.keepAwakeTimes.title) {
@@ -39,6 +40,7 @@ struct KeepAwakePage: View {
                 }
             } footer: {
                 Text("The menu's four times, in minutes, from 5 to 720. With the lid closed on, every start also keeps the Mac awake with the lid closed: macOS asks for your password when it starts and when you stop it, unless you allow it without one (asked once; it lets this account switch lid-closed sleep, and nothing else, without a password). Sleep comes back by itself at the end, at 10% battery, or when Ember quits.")
+                    .settingsFooter()
             }
             .disabled(!settings.keepAwakeOn)
             ResetSection(page: .keepAwake, settings: settings)

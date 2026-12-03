@@ -52,15 +52,25 @@ struct SettingsView: View {
             .navigationSplitViewColumnWidth(210)
             .toolbar(removing: .sidebarToggle)
         } detail: {
-            detail(for: navigation.page)
-                .formStyle(.grouped)
-                .toggleStyle(.switch)
-                .environment(\.settingsMatches, SettingsSearch.matches(navigation.searchText))
-                .navigationTitle(navigation.page.title)
+            ScrollViewReader { proxy in
+                detail(for: navigation.page)
+                    .formStyle(.grouped)
+                    .toggleStyle(.switch)
+                    .environment(\.settingsMatches, SettingsSearch.matches(navigation.searchText))
+                    .navigationTitle(navigation.page.title)
+                    // A search brings its first match on the page into view; on another
+                    // page, once that page is laid out.
+                    .onChange(of: SettingsSearch.firstMatch(on: navigation.page, for: navigation.searchText)) { _, item in
+                        guard let item else { return }
+                        DispatchQueue.main.async {
+                            withAnimation { proxy.scrollTo(item, anchor: .center) }
+                        }
+                    }
+            }
         }
         .searchable(text: $navigation.searchText, placement: .sidebar, prompt: "Search")
         .frame(width: 700, height: 500)
-        .background { SettingsBackground() }
+        .modifier(SettingsBackground())
         .onChange(of: navigation.searchText) {
             let pages = SettingsSearch.pages(for: navigation.searchText)
             if !pages.contains(navigation.page), let first = pages.first {
@@ -125,17 +135,21 @@ private struct SettingsIcon: View {
     }
 }
 
-/// Glass on macOS 26 and later; a thin material before.
-private struct SettingsBackground: View {
-    var body: some View {
-        Group {
-            if #available(macOS 26.0, *) {
+/// Glass behind the whole window on macOS 26 and later. Before 26 the window keeps its
+/// standard look: any background behind the sidebar layout (even a clear one) made
+/// WindowServer stall for seconds on every scroll on macOS 15 (found in a macOS 15 virtual
+/// machine, 2026-12-03; docs/decisions.md).
+private struct SettingsBackground: ViewModifier {
+    @ViewBuilder
+    func body(content: Content) -> some View {
+        if #available(macOS 26.0, *) {
+            content.background {
                 Color.clear   // only the glass shows, not a filled shape
                     .glassEffect(.clear.tint(.white.opacity(0.1)), in: .rect(cornerRadius: 18))
-            } else {
-                Rectangle().fill(.ultraThinMaterial)
+                    .ignoresSafeArea()
             }
+        } else {
+            content
         }
-        .ignoresSafeArea()
     }
 }

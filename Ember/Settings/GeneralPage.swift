@@ -57,6 +57,7 @@ struct GeneralPage: View {
                 Text("Opening the panel")
             } footer: {
                 Text("With hover off, click the pill to open it. The open delay is how long the pointer rests on the pill first; the close delay, how long after it leaves the panel. The speeds are how fast the panel grows and shrinks. The keyboard shortcut opens and closes it from anywhere; Esc or a click elsewhere also closes it. On the last tab, the panel opens on the tab of what the wings show, such as Music while a song plays, but reopened within the time above it comes back to the tab it was on. A chosen tab always opens. Alerts (Time's up, a calendar heads-up) and files dropped on the shelf open their own tab either way.")
+                    .settingsFooter()
             }
             Section {
                 Toggle(SettingsItem.hidesInCaptures.title, isOn: $settings.hidesInCaptures)
@@ -70,6 +71,7 @@ struct GeneralPage: View {
                 Text("Privacy and full screen")
             } footer: {
                 Text("Hidden in screenshots and screen sharing, your songs, events and files stay private, but Ember itself cannot be captured either. In full-screen apps, alerts such as Time's up, a low battery or a calendar heads-up can still show.")
+                    .settingsFooter()
             }
             Section {
                 Picker(SettingsItem.lastingPriority.title, selection: $settings.lastingPriority) {
@@ -83,6 +85,7 @@ struct GeneralPage: View {
                 Text("Live activities")
             } footer: {
                 Text("When a timer and a song are both going. The last tab you used: the song if you last closed the panel on Music, otherwise the timer. Alerts, such as Time's up or a low battery, always show first.")
+                    .settingsFooter()
             }
             Section {
                 TabPlacementCards(selection: $settings.tabPlacement)
@@ -100,8 +103,10 @@ struct GeneralPage: View {
                 switch settings.tabPlacement {
                 case .topRow:
                     Text("Drag a tab to reorder it, or across the notch to the other side. A faded tab is turned off; it keeps its place. If a side needs more room, the panel grows on both sides; it goes back when tabs are turned off. A change of position shows the next time the panel opens.")
+                        .settingsFooter()
                 case .sidebar:
-                    Text("Drag a tab to reorder the rail; the top row keeps its own order. A faded tab is turned off; it keeps its place. With more tabs than fit, the rail scrolls. The sidebar makes the panel a little wider, so every tab keeps its room. A change of position shows the next time the panel opens.")
+                    Text("Drag a tab to reorder the rail; the top row keeps its own order. A faded tab is turned off; it keeps its place. With more tabs than fit, the icons get smaller. The sidebar makes the panel a little wider, so every tab keeps its room. A change of position shows the next time the panel opens.")
+                        .settingsFooter()
                 }
             }
             Section {
@@ -110,6 +115,7 @@ struct GeneralPage: View {
                 Text(SettingsItem.panelWidth.title)
             } footer: {
                 Text("One width for every tab. It never gets narrower than the tabs need: with more tabs on, the slider starts higher. Music and Timer each have a style on their own page; every style fits any width. A change shows the next time the panel opens.")
+                    .settingsFooter()
             }
             ResetSection(page: .general, settings: settings)
         }
@@ -133,6 +139,7 @@ struct GlowPage: View {
                     .disabled(!settings.glowOn)
             } footer: {
                 Text("Off, nothing glows: not at rest, not around live activities, not around the open panel. The colour is for the resting glow, the open panel and songs without a cover; timer, battery and calendar alerts, and songs with a cover, keep their own colours.")
+                    .settingsFooter()
             }
             // Every glow's own settings, greyed out while Glow is off.
             Group {
@@ -147,6 +154,7 @@ struct GlowPage: View {
                     .disabled(!settings.alwaysOnGlow)
                 } footer: {
                     Text("A soft glow around the notch even when nothing is happening. Off, the notch lights up only for activity. Strength is how bright a glow is, Spread how far it reaches, and Fade how far down the sides it takes to reach full strength (at 0% the sides are lit right up to the top).")
+                        .settingsFooter()
                 }
                 Section {
                     Toggle(SettingsItem.activityGlow.title, isOn: $settings.activityGlowOn)
@@ -159,6 +167,7 @@ struct GlowPage: View {
                     .disabled(!settings.activityGlowOn)
                 } footer: {
                     Text("The glow around the wings while something happens: a song, a timer, a battery alert or a calendar heads-up. Music, Timer, Battery and Calendar each choose on their own page: these values (Shared), their own (Custom), or no glow.")
+                        .settingsFooter()
                 }
                 Section {
                     Toggle(SettingsItem.panelGlow.title, isOn: $settings.panelGlowOn)
@@ -171,6 +180,7 @@ struct GlowPage: View {
                     .disabled(!settings.panelGlowOn)
                 } footer: {
                     Text("The glow around the open panel: the glow colour, or the song's colour in the Music tab.")
+                        .settingsFooter()
                 }
             }
             .disabled(!settings.glowOn)

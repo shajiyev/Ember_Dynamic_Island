@@ -1,11 +1,12 @@
 import Foundation
 
 /// Every setting, once: its page, its name (the row's own label) and extra words the search
-/// also finds it by. Adding a setting to a page means adding a case here.
+/// also finds it by. Adding a setting to a page means adding a case here, in the sidebar's
+/// page order and in the order the page shows its rows, top to bottom: a search scrolls to
+/// the first one it finds (`SettingsSearch.firstMatch`).
 nonisolated enum SettingsItem: CaseIterable, Hashable {
     case launchAtLogin
     case showsMenuBarIcon
-    case tapsTrackpadOnOpen
     case opensOnHover
     case openDelay
     case closeDelay
@@ -14,13 +15,14 @@ nonisolated enum SettingsItem: CaseIterable, Hashable {
     case panelShortcut
     case opensOnTab
     case tabCooldown
+    case tapsTrackpadOnOpen
     case hidesInCaptures
     case hidesInFullScreen
     case alertsInFullScreen
     case lastingPriority
-    case panelWidth
-    case tabArrangement
     case tabPlacement
+    case tabArrangement
+    case panelWidth
     case glowOn
     case glowColor
     case alwaysOnGlow
@@ -31,15 +33,6 @@ nonisolated enum SettingsItem: CaseIterable, Hashable {
     case activityGlowStrength
     case activityGlowSpread
     case activityGlowFade
-    case musicGlow
-    case timerGlow
-    case batteryGlow
-    case calendarGlow
-    case musicColor
-    case timerColor
-    case timesUpColor
-    case calendarColor
-    case shelfColor
     case panelGlow
     case panelGlowStrength
     case panelGlowSpread
@@ -48,48 +41,57 @@ nonisolated enum SettingsItem: CaseIterable, Hashable {
     case songOnChange
     case musicButtons
     case musicStyle
+    case musicColor
+    case musicGlow
     case timer
     case timerPresets
     case timerStyle
     case timerInWings
     case hidesPausedTimer
+    case timerColor
+    case timesUpColor
     case timesUpSound
     case timesUpExample
+    case timerGlow
     case calendar
     case calendarEvents
-    case reminders
     case hidesAllDayEvents
+    case reminders
     case hidesCompletedReminders
     case headsUps
+    case calendarColor
     case headsUpSound
     case headsUpExample
+    case calendarGlow
     case shelf
     case screenshotsToShelf
     case shelfCooldown
-    case batteryAlerts
-    case batteryInPanel
-    case batteryExample
-    case pluggedInAlert
-    case unpluggedAlert
-    case lowAlert
-    case veryLowAlert
-    case lowBatterySound
-    case pluggedInColor
-    case unpluggedColor
-    case lowColor
-    case veryLowColor
-    case volumeInPill
-    case brightnessInPill
+    case shelfColor
     case keepAwake
     case keepAwakeTimes
     case keepAwakeLidClosed
     case keepAwakeWithoutPassword
+    case batteryAlerts
+    case batteryExample
+    case pluggedInAlert
+    case pluggedInColor
+    case unpluggedAlert
+    case unpluggedColor
+    case lowAlert
+    case lowColor
+    case veryLowAlert
+    case veryLowColor
+    case lowBatterySound
+    case batteryInPanel
+    case batteryGlow
+    case volumeInPill
+    case brightnessInPill
     case permissionsList
     case shareFeedback
     case aboutEmber
-    case showWelcome
     case checkForUpdates
     case checksForUpdates
+    case showWelcome
 
     var page: SettingsPage {
         switch self {
@@ -289,6 +291,12 @@ nonisolated enum SettingsSearch {
         return Set(SettingsItem.allCases.filter { item in
             ([item.title] + item.keywords).contains { $0.localizedStandardContains(query) }
         })
+    }
+
+    /// The setting a search scrolls to on `page`: the highest one there that matches.
+    static func firstMatch(on page: SettingsPage, for text: String) -> SettingsItem? {
+        let found = matches(text)
+        return SettingsItem.allCases.first { $0.page == page && found.contains($0) }
     }
 
     /// The pages the sidebar lists, in order: all of them for an empty text, otherwise

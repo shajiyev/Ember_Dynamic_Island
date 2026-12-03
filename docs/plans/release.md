@@ -60,8 +60,18 @@ page's rework (docs/specs/landing-page.md, "Redesign after v1").
   is gone.
 
 ### Task 5: macOS 15 smoke test (the user)
-- [ ] In a virtual machine (no notch: it launches, onboarding and Settings work, nothing
+- [x] In a virtual machine (no notch: it launches, onboarding and Settings work, nothing
   crashes).
+
+  Done 2026-11-30 to 2026-12-03 in a UTM virtual machine with macOS 15.6.1 (4 GB, 4 cores;
+  the DMG from `DRY_RUN=1 scripts/release.sh 1.0` through a shared folder). No pill, as
+  expected without a notch; onboarding, the menu bar menu and every Settings page work and
+  nothing crashed. Found and fixed: scrolling in Settings froze the whole screen for
+  10–15 s (a background behind the sidebar layout; none before macOS 26 now); footers sat
+  against the right edge; the number boxes' arrows were tiny. Also found on both systems:
+  a search did not scroll to its match; now it does. Not testable there: the Automation
+  question (Ember talks to Music only for a playing song or the open Music tab), checked
+  on macOS 26 in Task 4.
 
 ### Task 6: Release 1.0
 - [ ] `scripts/release.sh 1.0`, release notes, the GitHub Release v1.0 with the DMG and the
