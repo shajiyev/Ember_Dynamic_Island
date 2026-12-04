@@ -1,0 +1,377 @@
+/* The moment cards (docs/specs/landing-page.md, "The moment cards"): one card at a time, the
+   words beside a Mac screen where the scene plays (cards.js). The pill is the hero's
+   (styles.css: shape, flares, light, rest and open); this file adds the wings, the song's
+   strip, the Music panel and what the scenes need. Every size here is the app's default,
+   1 px = 1 point on the screen; change them only with the app's defaults. */
+
+/* Registered so they animate: the glow changes colour and strength with the state. */
+@property --glow { syntax: '<color>'; inherits: true; initial-value: #D9776B; }
+@property --glow-strength { syntax: '<percentage>'; inherits: true; initial-value: 75%; }
+@property --glow-spread { syntax: '<length>'; inherits: true; initial-value: 6px; }
+
+.moments { margin-top: 36px; }
+
+.moment {
+  display: grid;
+  grid-template-columns: minmax(0, 0.75fr) minmax(0, 1.6fr);
+  align-items: center;
+  gap: 40px;
+  padding: 56px 56px 56px 72px;
+  border: 1px solid var(--line);
+  border-radius: 30px;
+  background: var(--surface);
+}
+.moment-name {
+  margin: 0 0 10px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--link);
+}
+.moment-words p:last-child {
+  margin: 0;
+  font-size: 26px;
+  font-weight: 600;
+  line-height: 1.28;
+  letter-spacing: -0.01em;
+  color: var(--text-secondary);
+}
+.moment-words b { font-weight: 700; color: var(--text); }
+
+/* Narrower windows: the words above the screen. */
+@media (max-width: 900px) {
+  .moment { grid-template-columns: minmax(0, 1fr); gap: 24px; padding: 28px 20px 20px; border-radius: 24px; }
+  .moment-words p:last-child { font-size: 21px; }
+}
+
+/* The screen: a 14" MacBook Pro's, 1512 × 982 points, drawn at that size on a stage and
+   scaled to the box (cards.js sets --mac-scale from screen-scale.js); on phones it zooms
+   in on the notch, so the open panel stays at least 230 px wide, and the box is 4:3.
+   Without JavaScript the stage shows its middle at 1:1. */
+.mac {
+  --mac-scale: 1;
+  position: relative;
+  aspect-ratio: 1512 / 982;
+  overflow: hidden;
+  border-radius: 14px;
+  background: #111113;
+  box-shadow: 0 30px 60px -20px color-mix(in srgb, var(--screen-shadow), transparent 55%), 0 0 0 1px rgb(0 0 0 / 0.4);
+  container-type: inline-size;
+}
+@media (max-width: 700px) { .mac { aspect-ratio: 4 / 3; } }
+.mac-stage {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 1512px;
+  height: 982px;
+  translate: -50% 0;
+  transform-origin: top center;
+  scale: var(--mac-scale);
+}
+.mac-waves { position: absolute; inset: 0; width: 100%; height: 100%; }
+.mac .menubar { position: relative; }
+/* Zoomed in on phones (cards.js), only the top of the screen shows: the menus and clock
+   would be cut at the sides, and the waves would be below the view, so they reach 260
+   higher (stretched, so nothing shows under them). */
+.mac.is-zoomed .menu-items { visibility: hidden; }
+.mac.is-zoomed .mac-waves { top: -260px; height: calc(100% + 260px); }
+
+/* ---- The pill's wings and strip (not in the hero) ----
+   Wings (NotchGeometry, PillStyle .active): 185 + 2 × 48 = 281 wide with flares 6 inside,
+   so the body is 269; the glow in the song's colour at 70% / 6 / fade 55%, a 1 pt line.
+   The new song's strip (SongStrip, on by default) adds 44 below for 2.5 s. Open, the
+   panel glows in the song's colour too (the Music tab asks for it). */
+.mac .pill {
+  z-index: 5;
+  transition: width 0.45s cubic-bezier(0.25, 1, 0.5, 1), height 0.45s cubic-bezier(0.25, 1, 0.5, 1),
+    border-radius 0.45s ease, --flare 0.45s ease, --glow 0.45s ease, --glow-strength 0.45s ease, --glow-spread 0.45s ease;
+}
+.mac .pill[data-state="active"] {
+  --glow: var(--song);
+  --flare: 6px;
+  --glow-strength: 70%;
+  --line: 1px;
+  width: 269px;
+}
+.mac .pill[data-state="active"].with-strip { height: 76px; }
+.mac .pill[data-state="open"] {
+  --glow: var(--song);
+  transition-timing-function: cubic-bezier(0.3, 1.2, 0.5, 1), cubic-bezier(0.3, 1.2, 0.5, 1), ease, ease, ease, ease, ease;
+}
+
+/* What the pill holds is laid out on the state's whole frame (flares included) and
+   centred, so the growing body uncovers it from the middle. It sharpens out of a blur 0.1 s
+   after the shape starts to grow and leaves in 0.15 s (PillStyle.contentTransition). */
+.pill-frame {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  translate: -50% 0;
+  color: #fff;
+  font-family: var(--font);
+  opacity: 0;
+  filter: blur(4px);
+  transition: opacity 0.15s, filter 0.15s;
+}
+.mac .pill[data-state="active"] .wings,
+.mac .pill[data-state="active"].with-strip .song-strip,
+.mac .pill[data-state="open"] .music-panel {
+  opacity: 1;
+  filter: none;
+  transition: opacity 0.3s 0.1s, filter 0.3s 0.1s;
+}
+
+/* The wings (ActivityWings): each 48 − 6 = 42 wide inside its flare, centred in the
+   notch's 32: the cover (20, corners 5) on the left, the equalizer on the right. Closing
+   onto them, they start at the open panel's edges, (502 − 281) / 2 = 110.5 further out,
+   and come in with the shrinking shape (PillStyle.wingsFromPanel). */
+.wings { display: flex; justify-content: space-between; width: 281px; height: 32px; padding: 0 6px; }
+.wing {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 32px;
+  transition: translate 0.45s cubic-bezier(0.25, 1, 0.5, 1);
+}
+.pill.wings-from-panel .wing { transition: none; }
+.pill.wings-from-panel .wing:first-child { translate: -110.5px 0; }
+.pill.wings-from-panel .wing:last-child { translate: 110.5px 0; }
+.wing-cover { width: 20px; height: 20px; border-radius: 5px; background: center / cover; }
+
+/* EqualizerView: four bars 2.5 wide and 2 apart, 12 tall, each bouncing from 4 around its
+   middle on its own loop, in the song's colour (fading 0.3 s to a new one). */
+.equalizer { display: flex; gap: 2px; height: 12px; }
+.equalizer i {
+  width: 2.5px;
+  height: 12px;
+  border-radius: 1.25px;
+  background: var(--song);
+  transition: background 0.3s;
+  animation: equalizer 0.95s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+}
+.equalizer i:nth-child(2) { animation-duration: 0.75s; animation-delay: -0.3s; }
+.equalizer i:nth-child(3) { animation-duration: 1.1s; animation-delay: -0.55s; }
+.equalizer i:nth-child(4) { animation-duration: 0.85s; animation-delay: -0.15s; }
+@keyframes equalizer {
+  0%, 100% { scale: 1 0.333; }
+  30% { scale: 1 1; }
+  50% { scale: 1 0.533; }
+  75% { scale: 1 0.85; }
+}
+
+/* The new song's strip: below the wings, the title (12 semibold) over the artist (11,
+   white at 55%), 1 apart, centred, 6 + 14 = 20 from each side. */
+.song-strip {
+  top: 32px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1px;
+  width: 281px;
+  height: 44px;
+  padding: 0 20px;
+  white-space: nowrap;
+}
+.song-strip .song-title { font-size: 12px; font-weight: 600; line-height: 15px; }
+.song-strip .song-artist { font-size: 11px; line-height: 13px; color: rgb(255 255 255 / 0.55); }
+
+/* ---- The open panel (PanelView with the sidebar, the default), 502 × 187 ---- */
+.music-panel { width: 502px; height: 187px; }
+.music-panel p { margin: 0; }
+/* The rail: 24 from the left, 36 wide, 6 from the top and 8 from the bottom, white at 7%,
+   with the five tabs, large (22, 13 pt icons), 4 apart; Music chosen. */
+.panel-rail {
+  position: absolute;
+  top: 6px;
+  bottom: 8px;
+  left: 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  width: 36px;
+  padding-top: 6px;
+  border-radius: 18px;
+  background: rgb(255 255 255 / 0.07);
+}
+.panel-rail span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 11px;
+  color: rgb(255 255 255 / 0.55);
+}
+.panel-rail .is-chosen { background: rgb(255 255 255 / 0.15); color: #fff; }
+/* The tab's name, in line with the content (74 in), level with the first tab's middle. */
+.panel-tab-name {
+  position: absolute;
+  top: 23px;
+  left: 74px;
+  translate: 0 -50%;
+  font-size: 10px;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  color: rgb(255 255 255 / 0.5);
+}
+/* The top row's right end, 24 from the edge: the battery (34) and the gear (22), 4 apart. */
+.panel-status { position: absolute; top: 0; right: 24px; display: flex; align-items: center; gap: 4px; height: 32px; }
+.panel-battery { display: flex; align-items: center; justify-content: center; gap: 1px; width: 34px; }
+.panel-battery-shell { position: relative; width: 30px; height: 14px; overflow: hidden; border-radius: 4px; background: rgb(255 255 255 / 0.45); }
+.panel-battery-level { position: absolute; inset: 0 auto 0 0; width: 82%; background: #fff; }
+.panel-battery-number {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 10px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: #000;
+}
+.panel-battery-nub { width: 2px; height: 5px; border-radius: 1px; background: rgb(255 255 255 / 0.45); }
+.panel-gear { display: flex; align-items: center; justify-content: center; width: 22px; height: 22px; color: rgb(255 255 255 / 0.55); }
+
+/* The Music tab, Style A (NowPlayingPanelView): from 74 in to 32 from the right, below the
+   top row and 7 above the middle; the cover 96 (corners 12), 18 from the words. */
+.now-playing { position: absolute; top: 32px; right: 32px; bottom: 14px; left: 74px; display: flex; align-items: center; gap: 18px; }
+.now-playing-cover { flex: none; width: 96px; height: 96px; border-radius: 12px; background: center / cover; }
+.now-playing-text { display: flex; flex: 1; flex-direction: column; justify-content: flex-end; gap: 6px; min-width: 0; height: 96px; }
+.now-playing-text .song-title { overflow: hidden; font-size: 15px; font-weight: 600; line-height: 19px; white-space: nowrap; }
+.now-playing-text .song-artist { font-size: 13px; line-height: 16px; white-space: nowrap; color: rgb(255 255 255 / 0.6); }
+/* The bar: the time played, a 4 pt track, the length; 10 pt, white at 50%. */
+.song-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 13px;
+  font-size: 10px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  color: rgb(255 255 255 / 0.5);
+}
+.song-track { flex: 1; height: 4px; overflow: hidden; border-radius: 2px; background: #4D4D4D; }
+.song-track i { display: block; width: var(--played, 1%); height: 100%; border-radius: 2px; background: #fff; }
+.song-length { width: 26px; text-align: right; }
+/* Seven places, play/pause in the middle on a 32 white circle; the standard row
+   (MusicButtonRow.standard): back 10, previous | next, forward 10, an empty 24 at each end.
+   The others are white at 70%, white under the pointer (PlainButton). */
+.song-buttons { display: flex; align-items: center; justify-content: space-between; height: 32px; }
+.song-buttons > span { width: 24px; }
+.song-button { display: flex; justify-content: center; color: rgb(255 255 255 / 0.7); transition: color 0.15s, opacity 0.1s; }
+.song-button.is-hovered { color: #fff; }
+.song-buttons > .song-play {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: #fff;
+  color: #000;
+  transition: opacity 0.1s;
+}
+.song-buttons .is-pressed { opacity: 0.55; }
+
+/* The pointer, 1.4 × its real 17 × 25 so it can be followed; cards.js moves it. */
+.mac-pointer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 9;
+  translate: 700px 330px;
+  opacity: 0;
+  transition: translate var(--move, 0.8s) cubic-bezier(0.45, 0, 0.25, 1);
+}
+.moment.is-playing .mac-pointer { opacity: 1; }
+
+/* The next-track key, drawn over the screen (not on the stage, so it stays the same size
+   when the screen zooms on phones): it rises, is pressed, and goes. */
+.mac-key {
+  position: absolute;
+  bottom: 9%;
+  left: 50%;
+  z-index: 8;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10%;
+  width: clamp(48px, 10cqw, 72px);
+  aspect-ratio: 1;
+  border-radius: 22%;
+  background: linear-gradient(#2a2a2d, #1d1d1f);
+  box-shadow: 0 0 0 1px #000, 0 4px 0 #0c0c0d, 0 12px 28px rgb(0 0 0 / 0.6), inset 0 1px 0 rgb(255 255 255 / 0.08);
+  color: rgb(255 255 255 / 0.9);
+  opacity: 0;
+  translate: -50% 14px;
+  transition: opacity 0.35s, translate 0.35s cubic-bezier(0.25, 1, 0.5, 1), box-shadow 0.1s;
+}
+.mac-key svg { width: 32%; height: auto; }
+.mac-key small { font: 500 clamp(9px, 1.5cqw, 11px)/1 var(--font); color: rgb(255 255 255 / 0.55); }
+.mac-key.is-shown { opacity: 1; translate: -50% 0; }
+.mac-key.is-down {
+  translate: -50% 3px;
+  box-shadow: 0 0 0 1px #000, 0 1px 0 #0c0c0d, 0 6px 16px rgb(0 0 0 / 0.6), inset 0 1px 0 rgb(255 255 255 / 0.05);
+  transition: translate 0.08s, box-shadow 0.08s;
+}
+
+/* A short fade to black between one play of the scene and the next. */
+.mac-curtain { position: absolute; inset: 0; z-index: 20; background: #000; opacity: 0; pointer-events: none; transition: opacity 0.5s; }
+.mac-curtain.is-shown { opacity: 1; }
+
+/* Under the cards: the dots (the current one a bar that fills as its scene plays) and
+   pause, like Canopy's highlights. */
+.moments-nav { display: flex; justify-content: center; gap: 14px; margin-top: 28px; }
+.moments-dots {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 24px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface);
+}
+.moments-dots i { width: 8px; height: 8px; border-radius: 4px; background: color-mix(in srgb, var(--text-secondary), transparent 50%); }
+.moments-dots .is-current { position: relative; width: 52px; overflow: hidden; }
+.moments-dots .is-current::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: var(--progress, 100%);
+  border-radius: 4px;
+  background: var(--text);
+}
+.moments-pause {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 54px;
+  height: 54px;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: var(--surface);
+  color: var(--text);
+  cursor: pointer;
+}
+.moments-pause:focus-visible { outline: 2px solid var(--link); outline-offset: 3px; }
+/* Paused, the bars stand still too. */
+.moment.is-paused .equalizer i { animation-play-state: paused; }
+
+/* Without JavaScript nothing plays, so there is nothing to follow or pause. */
+html:not(.js) .moments-nav { display: none; }
+
+/* Reduce Motion: the key moment, still (as drawn in the markup); nothing moves. */
+@media (prefers-reduced-motion: reduce) {
+  .equalizer i { animation: none; scale: 1 0.7; }
+  .mac .pill, .pill-frame, .wing { transition: none; }
+  .moments-nav { display: none; }
+}

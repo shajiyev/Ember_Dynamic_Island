@@ -14,6 +14,7 @@
   <link rel="icon" type="image/png" href="assets/icon-64.png">
   <link rel="apple-touch-icon" href="assets/icon-180.png">
   <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="cards.css">
   <!-- Before anything is drawn: the mode the visitor chose with the switch (theme.js), so
        the page never flashes the other one. Without a choice it follows the system. -->
   <script>
@@ -28,6 +29,7 @@
   <script src="motion.js" defer onerror="document.documentElement.classList.remove('js')"></script>
   <script type="module" src="demo.js"></script>
   <script type="module" src="screen.js"></script>
+  <script type="module" src="cards.js"></script>
 </head>
 <body>
   <!-- Icons, drawn for this site. Used with <svg><use href="#icon-…"/></svg>; each <svg> also
@@ -55,6 +57,23 @@
     <symbol id="icon-code" viewBox="0 0 16 16"><path d="M5.5 5 2.5 8l3 3M10.5 5l3 3-3 3"/></symbol>
     <symbol id="icon-laptop" viewBox="0 0 16 16"><rect x="2" y="3" width="12" height="8.5" rx="1.5"/><path d="M1 13.5h14"/></symbol>
     <symbol id="icon-notch" viewBox="0 0 16 16"><rect x="1.5" y="3" width="13" height="10" rx="2"/><path d="M6 3v1.2a1 1 0 0 0 1 1h2a1 1 0 0 0 1-1V3"/></symbol>
+    <!-- The open panel's tabs and buttons in the moment cards, drawn like the app's symbols
+         (music.note, tray.full, timer, calendar, cup.and.saucer, gearshape.fill, play.fill,
+         pause.fill, backward.end.fill, forward.end.fill, gobackward.10, goforward.10), and
+         the F9 key's ▶▶. -->
+    <symbol id="icon-tab-music" viewBox="0 0 16 16"><path fill="currentColor" d="M6 3.2 14 1.4v9.5a2.3 2.3 0 1 1-1.5-2.2V4.4L7.5 5.5v7.1A2.3 2.3 0 1 1 6 10.4z"/></symbol>
+    <symbol id="icon-tab-shelf" viewBox="0 0 16 16"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M1.8 9 3.6 3.5h8.8L14.2 9v4.3H1.8z"/><path d="M1.8 9h3.6l1 1.6h3.2l1-1.6h3.6M5 5.6h6M5.4 7.2h5.2"/></g></symbol>
+    <symbol id="icon-tab-timer" viewBox="0 0 16 16"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="8" cy="9" r="5.8"/><path d="M8 9 10.2 6.8M6.4 1.6h3.2M8 1.6v1.6"/></g></symbol>
+    <symbol id="icon-tab-calendar" viewBox="0 0 16 16"><g fill="none" stroke="currentColor" stroke-width="1.5"><rect x="1.8" y="2.8" width="12.4" height="11.4" rx="2.4"/><path d="M1.8 6.4h12.4"/><path d="M5 9h1.2M7.4 9h1.2M9.8 9H11M5 11.4h1.2M7.4 11.4h1.2" stroke-linecap="round"/></g></symbol>
+    <symbol id="icon-tab-awake" viewBox="0 0 16 16"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M2.6 6h8.6v3.4a3.6 3.6 0 0 1-3.6 3.6H6.2a3.6 3.6 0 0 1-3.6-3.6z"/><path d="M11.2 7h.9a1.7 1.7 0 0 1 0 3.4h-1.1M1.6 14.6h11"/></g></symbol>
+    <symbol id="icon-gear" viewBox="0 0 16 16"><path fill="currentColor" fill-rule="evenodd" d="M6.8 1h2.4l.4 1.9 1.3.6 1.7-1 1.7 1.7-1 1.7.6 1.3 1.9.4v2.4l-1.9.4-.6 1.3 1 1.7-1.7 1.7-1.7-1-1.3.6-.4 1.9H6.8l-.4-1.9-1.3-.6-1.7 1-1.7-1.7 1-1.7-.6-1.3L.2 9.2V6.8l1.9-.4.6-1.3-1-1.7 1.7-1.7 1.7 1 1.3-.6zM8 5.6a2.4 2.4 0 1 0 0 4.8 2.4 2.4 0 0 0 0-4.8z"/></symbol>
+    <symbol id="icon-play" viewBox="0 0 14 14"><path fill="currentColor" d="M3 1.3v11.4c0 .6.6.9 1.1.6l9-5.7c.5-.3.5-.9 0-1.2l-9-5.7C3.6.4 3 .7 3 1.3z"/></symbol>
+    <symbol id="icon-pause" viewBox="0 0 14 14"><g fill="currentColor"><rect x="2.5" y="1.2" width="3.4" height="11.6" rx="1.1"/><rect x="8.1" y="1.2" width="3.4" height="11.6" rx="1.1"/></g></symbol>
+    <symbol id="icon-previous" viewBox="0 0 17 12"><g fill="currentColor"><rect y=".5" width="2" height="11" rx=".8"/><path d="M9.3 1.2v9.6L2.6 6zM16.6 1.2v9.6L9.9 6z"/></g></symbol>
+    <symbol id="icon-next" viewBox="0 0 17 12"><g fill="currentColor"><path d="M.4 1.2v9.6L7.1 6zM7.7 1.2v9.6L14.4 6z"/><rect x="15" y=".5" width="2" height="11" rx=".8"/></g></symbol>
+    <symbol id="icon-back10" viewBox="0 0 20 20"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M10 3.5A7.5 7.5 0 1 1 4.4 6"/></g><path fill="currentColor" d="M7.4 3.5 11 1v5z"/><text x="10" y="14" fill="currentColor" font-family="-apple-system, Helvetica, Arial, sans-serif" font-size="6.8" font-weight="700" text-anchor="middle">10</text></symbol>
+    <symbol id="icon-forward10" viewBox="0 0 20 20"><g transform="matrix(-1 0 0 1 20 0)"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" d="M10 3.5A7.5 7.5 0 1 1 4.4 6"/><path fill="currentColor" d="M7.4 3.5 11 1v5z"/></g><text x="10" y="14" fill="currentColor" font-family="-apple-system, Helvetica, Arial, sans-serif" font-size="6.8" font-weight="700" text-anchor="middle">10</text></symbol>
+    <symbol id="icon-fast-forward" viewBox="0 0 46 26"><path fill="currentColor" d="M1 2.2v21.6c0 1 1.1 1.6 2 1L20 14.2c.8-.5.8-1.6 0-2.1L3 1.2c-.9-.6-2 0-2 1zM24 2.2v21.6c0 1 1.1 1.6 2 1L43 14.2c.8-.5.8-1.6 0-2.1L26 1.2c-.9-.6-2 0-2 1z"/></symbol>
   </svg>
 
   <nav class="nav" aria-label="Main">
@@ -159,34 +178,96 @@
     <section class="section" id="features" aria-labelledby="features-title">
       <div class="container">
         <p class="eyebrow" data-reveal>Features</p>
-        <h2 id="features-title" data-reveal>It glows when it matters.</h2>
-        <p class="section-intro" data-reveal>At rest, Ember is a black pill that blends into the notch. When something happens, it glows. Hover, and it opens.</p>
-        <!-- Follows the v1 table in docs/features.md. "Planned" = not built yet. -->
-        <div class="grid">
-          <article class="card" data-reveal>
-            <h3>Now Playing</h3>
-            <p>Apple Music and Spotify: the cover and a little equalizer beside the notch, glowing in the cover's colour. Open it to play, pause, skip and scrub.</p>
+        <h2 id="features-title" data-reveal>What your notch can do.</h2>
+      </div>
+      <!-- The moment cards (docs/specs/landing-page.md, "The moment cards"): one at a time,
+           each with its scene on a Mac screen at the app's defaults. cards.js plays them;
+           the look is in cards.css. Without JavaScript, or with Reduce Motion, each shows
+           its scene's key moment, still, as drawn here. -->
+      <div class="container-wide">
+        <div class="moments" data-reveal>
+          <article class="moment" data-scene="music" aria-labelledby="moment-music">
+            <div class="moment-words">
+              <p class="moment-name">Music</p>
+              <p id="moment-music"><b>See what's playing at a glance.</b> The song sits by the notch in its cover's colour, and the next one's name drops down as it starts. Open it to jump to any second.</p>
+            </div>
+            <div class="mac" role="img" aria-label="A MacBook screen: a song plays by the notch, the next-track key is pressed, and the pill grows to show the new song's name">
+              <div class="mac-stage">
+                <!-- Wallpaper B, Soft waves: three graphite curves with faint light edges. -->
+                <svg class="mac-waves" viewBox="0 0 1512 982" preserveAspectRatio="none" aria-hidden="true">
+                  <defs>
+                    <radialGradient id="waves-sky" cx="50%" cy="0%" r="110%"><stop offset="0" stop-color="#202024"/><stop offset=".7" stop-color="#111113"/></radialGradient>
+                    <linearGradient id="waves-1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2c2c31"/><stop offset="1" stop-color="#18181b"/></linearGradient>
+                    <linearGradient id="waves-2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#232327"/><stop offset="1" stop-color="#121214"/></linearGradient>
+                    <linearGradient id="waves-3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1a1a1d"/><stop offset="1" stop-color="#0b0b0c"/></linearGradient>
+                  </defs>
+                  <rect width="1512" height="982" fill="url(#waves-sky)"/>
+                  <path d="M0 520 C 320 420, 620 640, 940 540 S 1380 400, 1512 470 V982 H0Z" fill="url(#waves-1)" stroke="rgba(255,255,255,.07)" stroke-width="2"/>
+                  <path d="M0 690 C 360 580, 720 790, 1060 680 S 1420 600, 1512 640 V982 H0Z" fill="url(#waves-2)" stroke="rgba(255,255,255,.06)" stroke-width="2"/>
+                  <path d="M0 830 C 420 750, 820 920, 1512 780 V982 H0Z" fill="url(#waves-3)" stroke="rgba(255,255,255,.05)" stroke-width="2"/>
+                </svg>
+                <div class="menubar">
+                  <span class="menu-items"><b>Finder</b><span>File</span><span>Edit</span><span>View</span><span>Go</span><span>Window</span><span>Help</span></span>
+                  <span class="menu-items"><svg width="16" height="12"><use href="#icon-wifi"/></svg><svg class="battery" width="22" height="11"><use href="#icon-battery"/></svg><span class="menu-clock"></span></span>
+                </div>
+                <div class="pill with-strip" data-state="active" style="--song: #FF4951">
+                  <span class="flare flare-left"></span>
+                  <span class="flare flare-right"></span>
+                  <span class="light"></span>
+                  <div class="pill-body">
+                    <div class="pill-frame song-strip is-shown"><b class="song-title">Empire State Of Mind</b><span class="song-artist">JAY-Z, Alicia Keys</span></div>
+                    <div class="pill-frame wings is-shown">
+                      <span class="wing"><span class="wing-cover song-cover" style="background-image: url('assets/covers/empire-state-of-mind.jpg')"></span></span>
+                      <span class="wing"><span class="equalizer"><i></i><i></i><i></i><i></i></span></span>
+                    </div>
+                    <div class="pill-frame music-panel">
+                      <div class="panel-rail">
+                        <span class="is-chosen"><svg width="13" height="13"><use href="#icon-tab-music"/></svg></span>
+                        <span><svg width="13" height="13"><use href="#icon-tab-shelf"/></svg></span>
+                        <span><svg width="13" height="13"><use href="#icon-tab-timer"/></svg></span>
+                        <span><svg width="13" height="13"><use href="#icon-tab-calendar"/></svg></span>
+                        <span><svg width="13" height="13"><use href="#icon-tab-awake"/></svg></span>
+                      </div>
+                      <p class="panel-tab-name">Music</p>
+                      <div class="panel-status">
+                        <span class="panel-battery"><span class="panel-battery-shell"><span class="panel-battery-level"></span><span class="panel-battery-number">82</span></span><span class="panel-battery-nub"></span></span>
+                        <span class="panel-gear"><svg width="13" height="13"><use href="#icon-gear"/></svg></span>
+                      </div>
+                      <div class="now-playing">
+                        <span class="now-playing-cover song-cover" style="background-image: url('assets/covers/empire-state-of-mind.jpg')"></span>
+                        <div class="now-playing-text">
+                          <p class="song-title">Empire State Of Mind</p>
+                          <p class="song-artist">JAY-Z, Alicia Keys</p>
+                          <div class="song-bar"><span class="song-played">0:02</span><span class="song-track"><i></i></span><span class="song-length">4:36</span></div>
+                          <!-- The standard row (MusicButtonRow.standard): an empty place, back 10
+                               seconds, previous, play/pause, next, forward 10 seconds, an empty place. -->
+                          <div class="song-buttons">
+                            <span></span>
+                            <span class="song-button" data-button="back10"><svg width="18" height="18"><use href="#icon-back10"/></svg></span>
+                            <span class="song-button" data-button="previous"><svg width="17" height="12"><use href="#icon-previous"/></svg></span>
+                            <span class="song-play" data-button="play"><svg width="14" height="14"><use href="#icon-pause"/></svg></span>
+                            <span class="song-button" data-button="next"><svg width="17" height="12"><use href="#icon-next"/></svg></span>
+                            <span class="song-button" data-button="forward10"><svg width="18" height="18"><use href="#icon-forward10"/></svg></span>
+                            <span></span>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <svg class="mac-pointer" width="24" height="35" viewBox="0 0 17 25" aria-hidden="true"><path d="M1.5 1.5v19l4.6-4.4 3 7 3-1.3-3-6.8h6.4z" fill="#000" stroke="#fff" stroke-width="1.3" stroke-linejoin="round"/></svg>
+              </div>
+              <!-- The next-track key (a MacBook's F9), drawn because a key press can't be seen. -->
+              <span class="mac-key" aria-hidden="true"><svg width="46" height="26"><use href="#icon-fast-forward"/></svg><small>F9</small></span>
+              <span class="mac-curtain" aria-hidden="true"></span>
+            </div>
           </article>
-          <article class="card" data-reveal>
-            <h3>Battery and charging</h3>
-            <p>A glance when you plug in or unplug, and a heads-up at 20% and 10%.</p>
-          </article>
-          <article class="card" data-reveal>
-            <h3>Timers</h3>
-            <p>Start a countdown from the notch and watch it tick beside it. A glow and a chime when time's up.</p>
-          </article>
-          <article class="card" data-reveal>
-            <h3>Calendar and reminders <span class="tag">Planned</span></h3>
-            <p>What's next today, one hover away.</p>
-          </article>
-          <article class="card" data-reveal>
-            <h3>File shelf <span class="tag">Planned</span></h3>
-            <p>Drop files on the notch to keep them handy, or send them with AirDrop.</p>
-          </article>
-          <article class="card" data-reveal>
-            <h3>And many more</h3>
-            <p>A glow you can make your own, colour picker, clipboard history and more. A few are here today; the rest are on the way.</p>
-          </article>
+        </div>
+        <div class="moments-nav">
+          <div class="moments-dots" aria-hidden="true"><i class="is-current"></i></div>
+          <button class="moments-pause" type="button" aria-label="Pause">
+            <svg width="14" height="14" aria-hidden="true"><use href="#icon-pause"/></svg>
+          </button>
         </div>
       </div>
     </section>

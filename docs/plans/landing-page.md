@@ -3362,3 +3362,63 @@ Spec: "The screen". The user found part 18's phone view too small.
   screen); phones 430 / 390 / 375 / 320 px: the panel 230 × 86, 58 / 64 / 67 / 80% of the
   143 px tall screen, inside it, menus hidden; light, dark, Reduce Motion, no JavaScript;
   no sideways scrolling, no console errors.
+
+## Part 20: The moment cards, starting with Music (2026-12-04)
+
+Spec: "The moment cards". Built, checked locally, and deployed as it is built (the site
+is not shared yet).
+
+**Goal:** the features grid gives way to "What your notch can do.": one card at a time
+with dots and a pause button, the first card Music, whose 17 s scene plays on a Mac screen
+at the app's defaults.
+
+**Architecture:** `site/music-scene.js` is pure: the songs and the scene's timed steps
+(what changes when), so the timing is tested against the app's delays. `site/cards.js`
+plays a card's steps on its screen (pill state, song, strip, pointer, key), fills the
+dot, pauses and resumes, and starts the scene when the card is on screen.
+`site/screen-scale.js` takes the screen's width, so the 1512-wide card screen zooms on
+phones like the 1280-wide hero. The cards' look is in `site/cards.css`, apart from
+`styles.css`. The two blurred covers come back from git.
+
+- [x] **Step 1: Test first.** `site/tests/music-scene.test.mjs`: the panel opens 0.1 s after
+  the pointer reaches the notch and closes 0.2 s after it leaves; the new song plays 0.3 s
+  after the key comes up (plus the read); the strip shows for 2.5 s; the glows are
+  `CoverColor`'s; the steps are in time order and end before `TOTAL`.
+  `screen-scale.test.mjs`: a 1512-wide screen zooms to the same 230 px panel. Run: fails.
+- [x] **Step 2: `music-scene.js`, `screen-scale.js`.** Run: passes.
+- [x] **Step 3: Markup.** The features section: eyebrow, heading, the gallery with the Music
+  card (words, screen: wallpaper, menu bar, pill with wings, strip and panel, pointer,
+  key), the next card peeking, dots and pause. Still state in the markup: the red wings
+  with the name below (Reduce Motion, no JavaScript).
+- [x] **Step 4: `cards.css`.** The card, the screen and its zoom on phones, the pill's three
+  states and its strip, the panel, the key, the dots; light and dark.
+- [x] **Step 5: `cards.js`.** Plays the steps; the dot fills; pause; starts when half the card
+  is seen and stops off screen; Reduce Motion keeps the still.
+- [x] **Step 6: Check.** Tests pass. Headless Chrome at 1440, 1280, 1024, 800 and as phones
+  430, 390, 375, 320 px, light and dark: the scene's moments match the preview; nothing
+  cut off or scrolling sideways; Reduce Motion and no JavaScript still; no console errors.
+  Done: 18 tests pass; at 1440 the screen is 756 × 491 (scale 0.5); at 1024, 390 and 320
+  it zooms (0.458: the open panel 230 wide), the menus hidden and the waves stretched up so
+  they show; the scene's states and the pill's sizes match the spec at each moment; dark,
+  Reduce Motion and no JavaScript show the still; no sideways scrolling, no console errors.
+
+## Part 21: The 10-second jumps on by default, and in the Music scene (2026-12-04)
+
+Spec: "The Music card"; app: docs/specs/now-playing.md ("Default row"). Asked by the user:
+back and forward 10 seconds on by default, as in their own setup, and the scene ends by
+opening the panel again and jumping the song 10 s forward.
+
+- [x] **Step 1: The app, test first.** `MusicButtonRowTests` and `AppSettingsTests` expect
+  the standard row `[nil, .back10, .previous, .next, .forward10, nil]` with Shuffle and
+  Repeat spare. Run: 8 issues. `MusicButtonRow.standard` changed. Run: 604 tests pass.
+- [x] **Step 2: The scene, test first.** `music-scene.test.mjs`: the panel opens twice and
+  closes twice at the app's delays; after the name goes up it opens, forward 10 is pressed,
+  the song jumps `APP.jump` (10 s), it closes, and the wings stay before the end. Run: 3
+  fail. `music-scene.js`: the new steps (`hover`, `jump`, buttons by name); 22.1 s. Run: 19
+  pass.
+- [x] **Step 3: The panel.** The two buttons (drawn like `gobackward.10` and
+  `goforward.10`) in places 1 and 4 with `data-button` names; `cards.js` finds buttons by
+  name, hovers, presses and jumps; `cards.css` the hover and press.
+- [x] **Step 4: Check.** Headless Chrome at 1440 and 390: the panel opens again at 14.6 s,
+  the time goes 0:06 → 0:17 at the click, the wings at 18.7 s; no console errors, no
+  sideways scrolling.

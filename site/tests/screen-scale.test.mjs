@@ -16,6 +16,11 @@ test('phones zoom in on the notch so the open panel is at least 230 px wide', ()
   near(screenScale(288) * 502, 230);   // a 320 px phone
 });
 
+test("the cards' 1512 px screen fits whole on computers and zooms to the same 230 px panel on phones", () => {
+  near(screenScale(756, 1512), 0.5);
+  near(screenScale(358, 1512) * 502, 230);
+});
+
 test('the zoom takes over smoothly, with no jump', () => {
   const at = 230 / 502 * 1280;   // where the whole strip's panel would be 230 px wide
   near(screenScale(at - 1), screenScale(at));

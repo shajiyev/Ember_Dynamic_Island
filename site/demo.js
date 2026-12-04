@@ -3,7 +3,7 @@
 // in styles.css.
 import { helloPath, LOOP } from './hello.js';
 
-const pill = document.querySelector('.pill');
+const pill = document.querySelector('.screen .pill');
 const hello = pill.querySelector('.hello');
 const line = hello.querySelector('.hello-line');
 

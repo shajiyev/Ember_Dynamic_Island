@@ -76,9 +76,10 @@ The most widely recognised moment comes first, because many visitors never swipe
 The cards are skippable, in the style of getcanopy.pro's highlights (layout and motion are
 for the landing page spec), each with its own demo of the real pill.
 
-1. **Music:** "Pause the song without leaving your work." What's playing sits by the
-   notch, glowing in its cover's colour; play, pause or skip from there. Apple Music and
-   Spotify.
+1. **Music:** "See what's playing at a glance." The song sits by the notch in its cover's
+   colour, and the next one's name drops down as it starts. Open it to jump to any second.
+   (Changed 2026-12-04 from "Pause the song without leaving your work.": the keyboard
+   already pauses; the feature is for seeing the song, its changes, and jumping in it.)
 2. **File shelf:** "Group project files, one drop away." Drop files on the notch to keep
    them handy, drag them where they go, or AirDrop them to your phone. New screenshots
    land there too.

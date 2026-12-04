@@ -315,8 +315,16 @@
   v1"). Agreed 2026-11-30 to 2026-12-03: every word of the page (docs/specs/content.md);
   the hero keeps the Mac screen with the hello, no feature scene; the feature cards in
   Canopy's style, one at a time with dots, each with its own scene of the real app on a
-  whole Mac screen, a pointer doing what a person would. Next: the screen's wallpaper for
-  the cards (the plain graphite looked empty), then each card's scene, starting with Music.
+  whole Mac screen, a pointer doing what a person would. 2026-12-04: the cards' wallpaper
+  (Soft waves) and the first card, **Music**, built locally (plan part 20): "See what's
+  playing at a glance."; a 17 s scene at the app's defaults (the panel opens, play, the
+  wings in white, the F9 key skips to a red song whose name drops down below the pill).
+  Then the panel opens again and 10⟳ jumps the song 10 s (22.1 s in all, plan part 21).
+  Each card goes live on `main` as it is built (the site is not shared yet). Also: the hero's open panel is now the app's width (464 body, flares
+  inside the 502). Next: the File shelf card's scene.
+- **Done (2026-12-04, app):** back and forward 10 seconds are on by default in the Music
+  tab (⟲10, previous, play/pause, next, 10⟳); saved rows stay. 604 tests pass; to check by
+  hand on macOS 26 with a fresh settings domain.
 - **Next:** "Ship it" (milestone 3): the macOS 27 check on the real Mac (release plan, task
   5b: Time Machine backup, update, full checklist), then release 1.0 (task 6).
   Website: until the redesign ships, the rest of the page is out of date: Calendar and the

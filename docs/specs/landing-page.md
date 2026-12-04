@@ -429,6 +429,74 @@ animations were judged not true enough to it.
   permissions card without Accessibility). Ember 1.0 itself is released before the
   rework, through GitHub Releases only; the appcast is already on the site.
 
+## The moment cards (from 2026-12-04, being built)
+
+The redesign's features section (words: docs/specs/content.md, "Moment cards"). It takes
+the place of the features grid ("It glows when it matters."). Each card goes live on `main`
+as soon as it is built (the user's choice, 2026-12-04: the site is not shared with anyone
+yet, so an unfinished section costs nothing).
+
+### Layout (Canopy's highlights, layout A)
+
+- Heading "What your notch can do." One big card at a time: the words on the left (the
+  feature's name small, the moment as a bold lead-in, one sentence), a whole Mac screen on
+  the right. Under the card, dots (the current one a bar that fills as its scene plays) and
+  a pause button. The next card peeks in from the right.
+- **The screen:** a 14" MacBook Pro's, 1512 × 982 points, drawn at that size and scaled to
+  the card; the menu bar as in the hero (32 tall, Finder's menus, Wi-Fi, battery, the
+  visitor's time). Wallpaper **B, Soft waves** (chosen 2026-12-04 over plain graphite,
+  "too empty", Ember dusk and Night hills): three layered graphite curves with faint light
+  edges, so the glow stays the only colour.
+- **Phones (up to 700 px):** the words above the screen; the screen box is 4:3 and zooms in
+  on the notch as in the hero, so the open panel is at least 230 px wide.
+- Every scene is a person using the real app at **its defaults** (memory rule, 2026-12-03):
+  sizes, glows, timing and layout are read from the code, as below. A pointer, drawn 1.4×
+  its real 17 × 25 so it can be followed, does what a person would.
+
+### The Music card
+
+Words: **Music** · "See what's playing at a glance." The song sits by the notch in its
+cover's colour, and the next one's name drops down as it starts. Open it to jump to any
+second.
+
+The scene (22.1 s, then again):
+
+| s | What happens | From the app |
+|---|---|---|
+| 0 | At rest, Ember rose. "Ultraviolence" is paused in the player, so no wings. | Wings only while a song plays (`NowPlayingModel`) |
+| 1.4 → 2.3 | The pointer goes to the notch. | |
+| 2.4 | The panel opens on Music, glowing soft white. | Open delay 0.1 (`PillTiming`); Music at launch (`PanelSelection`); a cover with no colour glows white 0.9 (`CoverColor`) |
+| 3.6 → 4.75 | The pointer clicks play: the button turns to pause, the time counts. | |
+| 5.75 → 6.25 | The pointer leaves; the panel closes onto the wings, which come in from its edges. | Close delay 0.2; `PillStyle.wingsFromPanel` |
+| 9.25 → 10.0 | The F9 key (▶▶) rises at the bottom of the screen and is pressed. | Drawn, not the app's: a key press can't be seen |
+| 10.35 | "Empire State Of Mind" plays: cover, bars and glow red; the pill grows 44 to show its name and artist. | Read 0.3 after the player's notices settle (`NowPlayingModel.settleDelay`); `SongStrip`, on by default, 2.5 s; red `#FF4951` from `CoverColor` on the real cover |
+| 12.85 | The name goes back up. | |
+| 13.6 → 14.6 | The pointer goes to the notch again; the panel opens on Music, glowing red. | The tab of what the wings show (`PanelSelection.openingTab`) |
+| 15.8 → 16.95 | The pointer clicks forward 10, 10⟳ (white under the pointer): the time jumps 10 s. | On by default since 2026-12-04 (`MusicButtonRow.standard`); `NowPlayingLook.jumpTarget` |
+| 18.2 → 18.7 | The pointer leaves; the panel closes onto the red wings. | |
+| 21.5 → 22.1 | The live activity stays; a short fade to black, and again. | |
+
+- **The pill** (`NotchGeometry`, `PillStyle`, `GlowSettings`): rest 185 × 32, no flare,
+  bottom corners 14, a 2 pt line, Ember rose 75% / 6 / fade 55%. Wings 281 wide (48 a
+  side), flares 6, the song's colour 70% / 6 / 55%: the cover 20 (corners 5) and the
+  equalizer (4 bars 2.5 × 12, bouncing from 4, `EqualizerView`), each in its 42-wide wing.
+  Open 502 × 187, flares 19, bottom 24, the song's colour 80% / 10 / 60%. The flares lie
+  inside those widths. Springs: response 0.38, opening damping 0.8, all else 1.
+- **The panel** (`PanelView`, sidebar, the default): the rail 24 from the left, 36 wide,
+  6 from the top and 8 from the bottom, white at 7%, with five large tabs (22, 13 pt icons,
+  4 apart): Music (chosen, white at 15%), Shelf, Timer, Calendar, Keep awake; "MUSIC" at
+  74, level with the first tab; the battery (34) and the gear (22) 24 from the right.
+  Style A (`NowPlayingPanelView`): a 96 cover (corners 12), 18 apart from the title (15
+  semibold), artist (13, 60%), the bar (10 pt times at 50%, a 4 pt track `#4D4D4D`) and
+  the standard row (an empty place, ⟲10, previous, play/pause on a 32 white circle, next,
+  10⟳, an empty place), 7 above the middle.
+- **Not the app's:** the player's icon after the title is left out (the site uses none of
+  Apple's or Spotify's); the tab and button icons are drawn like Apple's symbols; the
+  covers are blurred (as before, 2026-11-14), though the glow is the real cover's; the F9
+  key.
+- **Reduce Motion / no JavaScript:** the scene's key moment, still: the wings in red with
+  the new song's name below.
+
 ## Look (light mode)
 
 Colours come from the palette the user chose; the text colours come from the dark-mode
@@ -516,6 +584,10 @@ replaced: the site moved to Ember rose with the new logo.)
   loop's times; pure, tested in `site/tests/`.
 - `site/demo.js`: plays the hello loop in the hero and respects Reduce Motion.
 - `site/screen.js`: sizes the mock screen and the open panel; runs the menu bar clock.
+- `site/screen-scale.js`: a mock screen's scale for a width; pure, tested.
+- `site/cards.css`, `site/cards.js`: the moment cards' look and their scenes' player.
+- `site/music-scene.js`: the Music card's songs and timed steps; pure, tested.
+- `site/assets/covers/`: the two blurred covers the Music card shows.
 - `site/clock.js`: the clock's text in the visitor's own format; pure, tested in
   `site/tests/`.
 - `site/motion.js`: scroll reveals and the cards' light; respects Reduce Motion.

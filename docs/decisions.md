@@ -1567,3 +1567,29 @@ release. Reproduced by restarting BetterDisplay after Ember; the tap list
   fourth Good to know fact, "Light on battery", backed by docs/performance.md. **Why:**
   checked against the app as it is now (Keep awake as a tab, the shortcut, the sidebar,
   one Width slider).
+
+## 2026-12-04 — Website: the Music card, and the cards ship as they are built
+- **Decision:** the moment cards' Mac screen uses wallpaper B, Soft waves (three graphite
+  curves), over plain graphite, Ember dusk and Night hills. **Why:** plain graphite looked
+  empty; the waves give the screen shape without adding colour, so the glow stays the
+  only colour.
+- **Decision:** the Music card says "See what's playing at a glance." (was "Pause the song
+  without leaving your work."). **Why:** the keyboard already pauses; the feature is for
+  seeing the song, its changes and jumping in it.
+- **Decision:** its scene: the panel opens, play is clicked, the panel closes onto the
+  wings; then the F9 key (drawn) skips, and the pill grows to show the new song's name.
+  **Why:** the user wanted the second change made from the keyboard, to show the live
+  activity and the song's name without opening the panel.
+- **Decision:** every value in a scene is read from the app's code (sizes, glows from
+  `CoverColor` on the real covers, delays, the sidebar panel, Style A). Reading it found
+  that the open panel's flares lie inside its 502 width, so the hero's panel was 38 too
+  wide; fixed to a 464 body.
+- **Decision:** the cards replace the features grid and go live on `main` one by one, as
+  each is built. First chosen: ship only once all five were built, on a branch; changed
+  the same day. **Why:** the user's choice; the site is not shared with anyone yet, so a
+  half-done section costs nothing and a branch only adds work.
+- **Decision:** back and forward 10 seconds are on by default in the app: the standard row
+  is ⟲10, previous, play/pause, next, 10⟳ (Shuffle and Repeat spare). Rows people already
+  saved stay. The Music scene ends by opening the panel and jumping 10 s forward. **Why:**
+  the user's own setup; jumping is part of what the Music card promises ("Open it to jump
+  to any second").
