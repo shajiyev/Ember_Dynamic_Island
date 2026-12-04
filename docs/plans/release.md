@@ -73,16 +73,28 @@ page's rework (docs/specs/landing-page.md, "Redesign after v1").
   question (Ember talks to Music only for a playing song or the open Music tab), checked
   on macOS 26 in Task 4.
 
-### Task 5b: macOS 27 check on the real Mac (the user)
-- [ ] After a Time Machine backup, update the Mac to macOS 27 (27.2.1 offered on
-  2026-12-03; a second volume did not fit on the disk, and other user accounts share one
-  macOS). Install the 1.0 test DMG and run the full checklist with the real notch: the pill
-  sits around the notch; hover, open, close; each tab (Music with Apple Music and Spotify,
-  Timer, Calendar, Shelf with drops and screenshots, Keep awake); the volume and brightness
-  keys; battery alerts; each permission question; Settings; Check for Updates. Fix what 27
-  changed, then release as tested on macOS 15, 26 and 27.
-
 ### Task 6: Release 1.0
-- [ ] `scripts/release.sh 1.0`, release notes, the GitHub Release v1.0 with the DMG and the
-  zip, the appcast committed and deployed. Checkpoint
-  and commit.
+- [x] `scripts/release.sh 1.0`, then the GitHub Release v1.0 with the DMG, the zip and the
+  notes in docs/releases/1.0.md (`gh release create v1.0 build/release/Ember-1.0.dmg
+  build/release/Ember-1.0.zip --title "Ember 1.0" --notes-file docs/releases/1.0.md`), the
+  appcast committed and deployed. Checkpoint and commit.
+
+  Released as tested on macOS 26 and 15; the macOS 27 check comes after (Task 7, decided
+  2026-12-04).
+
+  Done 2026-12-04: 604 tests passed from a clean build; 1.0 is build 2 (the test DMGs
+  before it were build 1, so copies installed from them are offered 1.0 as an update).
+  Checked before publishing: arm64 and x86_64, macOS 15.0 minimum, signed with Ember Code
+  Signing, the zip's Sparkle signature verified, the app's `SUPublicEDKey` matches the
+  signing key, the DMG's checksum valid. The commit is tagged v1.0 and pushed (Vercel
+  deploys the appcast with the site), then the release is made from the tag.
+
+### Task 7: macOS 27 check on the real Mac, after 1.0 (the user)
+- [ ] When the user updates the Mac to macOS 27 (27.2.1 offered on 2026-12-03; a Time
+  Machine backup first is insurance, not a step of the update; a second volume did not fit
+  on the disk, and other user accounts share one macOS), or on someone else's MacBook with
+  a notch and macOS 27: install the 1.0 DMG and run the full checklist with the real notch:
+  the pill sits around the notch; hover, open, close; each tab (Music with Apple Music and
+  Spotify, Timer, Calendar, Shelf with drops and screenshots, Keep awake); the volume and
+  brightness keys; battery alerts; each permission question; Settings; Check for Updates.
+  What 27 changed is fixed in 1.0.1 (or 1.1), which is also the first real update.

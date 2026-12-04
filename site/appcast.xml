@@ -7,5 +7,14 @@
     <link>https://www.getember.online/appcast.xml</link>
     <description>Ember's versions.</description>
     <language>en</language>
+    <item>
+      <title>Version 1.0</title>
+      <pubDate>Fri, 04 Dec 2026 18:42:48 +0000</pubDate>
+      <sparkle:version>2</sparkle:version>
+      <sparkle:shortVersionString>1.0</sparkle:shortVersionString>
+      <sparkle:minimumSystemVersion>15.0</sparkle:minimumSystemVersion>
+      <sparkle:releaseNotesLink>https://github.com/shajiyev/Ember_Dynamic_Island/releases/tag/v1.0</sparkle:releaseNotesLink>
+      <enclosure url="https://github.com/shajiyev/Ember_Dynamic_Island/releases/download/v1.0/Ember-1.0.zip" type="application/octet-stream" sparkle:edSignature="baUL6D3G7GMwspRzv//ETsUw6BmV8j8+hb44lqgvh3qHi20CN5yF2L+yDp6h1nIgUOfwedU6/mLM095ylVC4Dg==" length="4812001" />
+    </item>
   </channel>
 </rss>
