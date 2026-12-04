@@ -2,11 +2,11 @@
 # Makes a release of Ember (docs/specs/auto-updates.md, "Releasing a version"):
 #   1. sets the version (and the build number one higher) in the project,
 #   2. builds Release, signed with "Ember Code Signing",
-#   3. makes Ember-<version>.zip (for Sparkle) and Ember-<version>.dmg in build/release/,
+#   3. makes Ember-<version>.zip (for Sparkle) and Ember.dmg in build/release/,
 #   4. signs the zip with Sparkle's key from the login keychain,
 #   5. adds the version to site/appcast.xml.
-# Then, by hand: create the GitHub Release v<version> with the zip, the DMG and its notes,
-# and commit the project and the appcast.
+# Then, by hand: create the GitHub Release v<version> with the zip, the DMG and its notes
+# (docs/releases/<version>.md), and commit the project and the appcast.
 #
 # Run from anywhere, on the Mac that holds the keys:
 #     scripts/release.sh 1.1
@@ -51,7 +51,9 @@ esac
 
 # 3. The zip for Sparkle and the DMG for first downloads (with a link to Applications).
 ZIP="$OUT/Ember-$VERSION.zip"
-DMG="$OUT/Ember-$VERSION.dmg"
+# The DMG keeps one name, so the README's button (releases/latest/download/Ember.dmg)
+# always gets the newest. The zip keeps its version: each appcast entry points at its own.
+DMG="$OUT/Ember.dmg"
 ditto -c -k --keepParent "$APP" "$ZIP"
 STAGE="$OUT/dmg"
 mkdir -p "$STAGE"
@@ -83,4 +85,5 @@ else
 fi
 
 echo "Made $ZIP and $DMG."
-echo "Next: create the GitHub Release v$VERSION with both files and its notes, then commit the project and the appcast."
+echo "Next: gh release create v$VERSION \"$DMG\" \"$ZIP\" --title \"Ember $VERSION\" --notes-file docs/releases/$VERSION.md"
+echo "(after committing and pushing the project and the appcast, with the tag v$VERSION)."

@@ -11,8 +11,11 @@ activities and quick tools.
 </p>
 
 <p>
-<a href="https://github.com/shajiyev/Ember_Dynamic_Island/releases/latest"><strong>Download Ember</strong></a>
-· free and open source · macOS 15 or later
+<a href="https://github.com/shajiyev/Ember_Dynamic_Island/releases/latest/download/Ember.dmg"><img src="assets/download-button.svg" width="300" alt="Download Ember for Mac: free, macOS 15 or later"></a>
+</p>
+
+<p>
+<sub>Open source · <a href="https://github.com/shajiyev/Ember_Dynamic_Island/releases/latest">Release notes and all versions</a></sub>
 </p>
 
 </div>
@@ -48,7 +51,7 @@ The full list, including what comes later, is in [docs/features.md](docs/feature
 
 ## Install
 
-1. Download `Ember-<version>.dmg` from the
+1. Download **Ember.dmg** with the button at the top, or from the
    [latest release](https://github.com/shajiyev/Ember_Dynamic_Island/releases/latest).
 2. Open it and drag **Ember** onto **Applications**.
 3. Open Ember from Applications. macOS says **"Ember" Not Opened**. Click **Done** (not

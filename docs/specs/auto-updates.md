@@ -49,15 +49,19 @@ GPL-3.0). It is Ember's first outside dependency, added as a Swift package.
 `scripts/release.sh <version>` on the release Mac:
 1. sets the version (marketing version, and the build number one higher), builds Release
    signed with Ember Code Signing;
-2. makes `Ember-<version>.zip` (for Sparkle) and `Ember-<version>.dmg` (for the website and
-   first downloads) in `build/release/` (ignored by git);
+2. makes `Ember-<version>.zip` (for Sparkle) and `Ember.dmg` (for first downloads) in
+   `build/release/` (ignored by git). The DMG keeps one name in every release, so the
+   README's download button (`releases/latest/download/Ember.dmg`) always gets the newest;
 3. signs the zip with Sparkle's `sign_update` (the key from the keychain);
 4. adds the version to `site/appcast.xml` with its signature, size, the download address
    and a link to its release notes.
 
-Then, by hand: create the GitHub Release `v<version>` with the zip and the DMG and its
-notes, and commit (the version change and the appcast). The site deploys the appcast;
-installed copies see it within a day.
+Then, by hand: commit the version change and the appcast, tag it `v<version>` and push
+(the site deploys the appcast), then create the GitHub Release from the tag with the zip,
+the DMG and the notes in `docs/releases/<version>.md`:
+`gh release create v<version> build/release/Ember.dmg build/release/Ember-<version>.zip
+--title "Ember <version>" --notes-file docs/releases/<version>.md --verify-tag`.
+Installed copies see it within a day.
 
 ## Before the first release
 

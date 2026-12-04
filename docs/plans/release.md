@@ -89,6 +89,13 @@ page's rework (docs/specs/landing-page.md, "Redesign after v1").
   signing key, the DMG's checksum valid. The commit is tagged v1.0 and pushed (Vercel
   deploys the appcast with the site), then the release is made from the tag.
 
+  Then, the same day: the README's link became a download button (Ember's own, drawn in
+  `assets/download-button.svg`: the black pill with the rose glow and the E; chosen over a
+  shields.io badge, a row of small badges and an App Store–style badge) that downloads the
+  DMG at once from `releases/latest/download/Ember.dmg`. So the DMG is `Ember.dmg` in every
+  release from now on (the zip keeps its version); on v1.0, `Ember-1.0.dmg` was replaced
+  by the same file named `Ember.dmg`, and the notes say so.
+
 ### Task 7: macOS 27 check on the real Mac, after 1.0 (the user)
 - [ ] When the user updates the Mac to macOS 27 (27.2.1 offered on 2026-12-03; a Time
   Machine backup first is insurance, not a step of the update; a second volume did not fit

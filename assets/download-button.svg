@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="300" height="96" viewBox="0 0 300 96" role="img" aria-label="Download Ember for Mac: free, macOS 15 or later">
+  <title>Download Ember for Mac</title>
+  <!-- The README's download button: Ember's black pill with its rose glow and the E.
+       Colours from docs/specs/logo.md. The room around the pill is for the glow. -->
+  <defs>
+    <linearGradient id="ground" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#26262A"/>
+      <stop offset="1" stop-color="#111114"/>
+    </linearGradient>
+    <filter id="glow" x="-20%" y="-60%" width="140%" height="220%">
+      <feGaussianBlur stdDeviation="7"/>
+    </filter>
+    <filter id="e-glow" x="-100%" y="-100%" width="300%" height="300%">
+      <feGaussianBlur stdDeviation="1.6"/>
+    </filter>
+    <!-- The logo's block E: one bar and three blocks. -->
+    <g id="e">
+      <rect x="0" y="0" width="7.6" height="25" rx="0.9"/>
+      <rect x="8.7" y="0" width="7.6" height="7.6" rx="0.9"/>
+      <rect x="8.7" y="8.7" width="7.6" height="7.6" rx="0.9"/>
+      <rect x="8.7" y="17.4" width="7.6" height="7.6" rx="0.9"/>
+    </g>
+  </defs>
+  <rect x="18" y="18" width="264" height="60" rx="30" fill="#D9776B" opacity="0.85" filter="url(#glow)"/>
+  <rect x="18" y="18" width="264" height="60" rx="30" fill="url(#ground)"/>
+  <rect x="18.5" y="18.5" width="263" height="59" rx="29.5" fill="none" stroke="#F2A496" stroke-opacity="0.35"/>
+  <use href="#e" x="44" y="35.5" fill="#F2A496" filter="url(#e-glow)"/>
+  <use href="#e" x="44" y="35.5" fill="#FFF1E2"/>
+  <text x="78" y="45" fill="#FFF1E2" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="17" font-weight="600">Download for Mac</text>
+  <text x="78" y="63" fill="#B9B2AA" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12">Free · macOS 15 or later</text>
+</svg>
