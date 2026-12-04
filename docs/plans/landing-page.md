@@ -3548,3 +3548,8 @@ be held, to see the demo from any moment.
   full: the fill's fallback was 100%, and no frame came to set it. The fallback is 0%, and
   a new current card's bar is set at once. Checked: paused, each dot gives an empty bar;
   playing again fills it.
+- [x] **Step 6: More found by the user.** The bar grows with the mouse anywhere on the dots
+  (moving to another dot shrank it); the handle is kept inside the bar (centred on the
+  start it covered the gap to the dot before: 12 now at both ends); the fill is painted
+  inside the bar (a gradient on it), so it starts in the bar's own rounded end instead of
+  as a separate small pill. Checked in headless Chrome close up.
