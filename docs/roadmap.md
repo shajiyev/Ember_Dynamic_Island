@@ -329,7 +329,8 @@
   peeking, the dots as buttons, the next card at a scene's end. Then the **Glow** card,
   now first (plan part 24): "Light it your way.", Settings → Glow turns the glow blue, white
   and brighter, then Ember's menu turns it off (14.7 s; on phones the view pans to the
-  menu). Next: the Timer card.
+  menu). Then the timeline (plan part 25): the current card's bar grows and can be dragged
+  to any second of its scene. Next: the Timer card.
 - **Done (2026-12-04, app):** back and forward 10 seconds are on by default in the Music
   tab (⟲10, previous, play/pause, next, 10⟳); saved rows stay. 604 tests pass; to check by
   hand on macOS 26 with a fresh settings domain.

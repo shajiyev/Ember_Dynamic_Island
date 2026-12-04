@@ -692,26 +692,65 @@
   border-radius: 999px;
   background: var(--surface);
 }
+/* Each dot is a button 28 tall, so it is easy to press, with the dot (or the current card's
+   bar, its fill --progress) drawn in its middle. */
 .moments-dots button {
+  position: relative;
   width: 8px;
-  height: 8px;
+  height: 28px;
   padding: 0;
   border: 0;
-  border-radius: 4px;
-  background: color-mix(in srgb, var(--text-secondary), transparent 50%);
+  background: none;
   cursor: pointer;
-  transition: width 0.3s;
+  touch-action: none;
+  transition: width 0.25s;
 }
-.moments-dots button:focus-visible { outline: 2px solid var(--link); outline-offset: 3px; }
-.moments-dots .is-current { position: relative; width: 52px; overflow: hidden; }
+.moments-dots button::before,
 .moments-dots .is-current::after {
   content: "";
   position: absolute;
-  inset: 0;
-  width: var(--progress, 100%);
-  border-radius: 4px;
-  background: var(--text);
+  top: 50%;
+  left: 0;
+  height: var(--bar, 8px);
+  border-radius: 999px;
+  translate: 0 -50%;
+  transition: height 0.25s;
 }
+.moments-dots button::before { right: 0; background: color-mix(in srgb, var(--text-secondary), transparent 50%); }
+.moments-dots button:focus-visible { outline: 2px solid var(--link); outline-offset: 3px; border-radius: 999px; }
+.moments-dots .is-current { width: 52px; }
+.moments-dots .is-current::after { width: var(--progress, 0%); background: var(--text); }
+/* The timeline, held: with a mouse anywhere on the dots (so moving to another dot doesn't
+   shrink it under the pointer; the user's request), focused from the keyboard, or while
+   dragged, the current bar grows (160 × 14) and shows a handle where the scene is
+   (cards.js). */
+.moments-dots button > i {
+  position: absolute;
+  top: 50%;
+  /* Kept inside the bar: centred on the start it would cover the gap to the dot before. */
+  left: clamp(11px, var(--progress, 0%), calc(100% - 11px));
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--text);
+  box-shadow: 0 1px 4px rgb(0 0 0 / 0.25);
+  translate: -50% -50%;
+  scale: 0;
+  transition: scale 0.2s;
+}
+@media (hover: hover) {
+  .moments-dots:hover .is-current { width: 160px; --bar: 14px; }
+  .moments-dots:hover .is-current > i { scale: 1; }
+}
+.moments-dots .is-current:focus-visible,
+.moments-nav.is-scrubbing .is-current { width: 160px; --bar: 14px; }
+.moments-dots .is-current:focus-visible > i,
+.moments-nav.is-scrubbing .is-current > i { scale: 1; }
+.moments-nav.is-scrubbing .is-current { cursor: grabbing; }
+/* While dragged, the screen shows each moment as it stands: nothing animates. */
+.moment.is-scrubbing *,
+.moment.is-scrubbing *::before,
+.moment.is-scrubbing *::after { transition: none !important; }
 .moments-pause {
   display: flex;
   align-items: center;

@@ -15,12 +15,14 @@ export function glowCard(card) {
   const icon = stage.querySelector('.menu-ember');
   const menu = stage.querySelector('.ember-menu');
   let drag = null;   // the Strength drag under way: { at, seconds, from, to }
+  let isGlowOn = true;
 
-  /** The resting glow's strength: the slider's knob and number, and the pill's glow. */
+  /** The resting glow's strength: the slider's knob and number, and the pill's glow (none
+      while Glow is off, even if a drag's last moment comes after: a seek applies it so). */
   function showStrength(strength) {
     slider.style.setProperty('--value', (strength - STRENGTH.min) / (STRENGTH.max - STRENGTH.min));
     value.textContent = `${Math.round(strength * 100)}%`;
-    pill.style.setProperty('--glow-strength', `${Math.round(strength * 100)}%`);
+    pill.style.setProperty('--glow-strength', isGlowOn ? `${Math.round(strength * 100)}%` : '0%');
   }
 
   function pick(name) {
@@ -33,6 +35,7 @@ export function glowCard(card) {
     reset() {
       screen.reset();
       drag = null;
+      isGlowOn = true;
       pick('emberRose');
       showStrength(APP.restStrength);
       settings.classList.remove('is-glow-off');
@@ -50,6 +53,7 @@ export function glowCard(card) {
     // Glow off: nothing glows (Settings → Glow's switch, here from the menu); the Glow page
     // shows it too, its switch off and the rest greyed out.
     glow(step) {
+      isGlowOn = step.on;
       pill.style.setProperty('--glow-strength', step.on ? value.textContent : '0%');
       settings.classList.toggle('is-glow-off', !step.on);
     },

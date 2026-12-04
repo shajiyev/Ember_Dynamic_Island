@@ -3522,3 +3522,29 @@ it off; built before Timer; "Make it yours" leaves the glow to the card.
   the view (`--shown` from `mac-stage.js`). Blue instead of Mint as the first colour (test
   changed first: 1 failed, then 32 pass). The shelf demo's windows 1.4× and 72 apart on
   the full screen.
+
+## Part 25: The timeline (2026-12-04)
+
+Spec: "Switching cards" → "The timeline". The user: the bar should be draggable, growing to
+be held, to see the demo from any moment.
+
+- [x] **Step 1: The sums, test first.** `scene-time.test.mjs`: steps done by a second (ties
+  together, on the Music scene too); the second a place points at, clamped, never the end.
+  Run: fails (no module). `scene-time.js`. Run: 3 pass.
+- [x] **Step 2: Seeking.** `cards.js` `seek`: rewind, apply the steps done at their own
+  times, the tick at the second; `.is-scrubbing` holds the screen's transitions. The
+  current dot: pointer capture (a mouse seeks at once; a touch from its first move, as the
+  bar grows), let go plays on; keys; slider roles and values.
+- [x] **Step 3: The look.** `cards.css`: dots as 28-tall buttons with the dot drawn inside;
+  the current bar 160 × 14 with a handle when hovered, focused or dragged.
+- [x] **Step 4: Check.** Headless Chrome, a real mouse on the Music bar: 3 s open, 7 s the
+  wings playing 0:02, 11 s the new song's strip, 17.5 s the panel after the jump (0:17),
+  1 s at rest; let go plays on; arrow keys and End. Touch at 390: it seeks, the row does
+  not move, the bar shrinks after. Glow at 7 s mid-drag (95%), Shelf at 6 s (files on the
+  shelf). Found: seeking past Glow off showed the glow at 100% (the drag's last moment
+  applied after the off step); the pill stays dark while Glow is off. 35 site tests pass;
+  no console errors.
+- [x] **Step 5: Found by the user.** Paused, a dot went to another card and its bar showed
+  full: the fill's fallback was 100%, and no frame came to set it. The fallback is 0%, and
+  a new current card's bar is set at once. Checked: paused, each dot gives an empty bar;
+  playing again fills it.

@@ -475,6 +475,17 @@ yet, so an unfinished section costs nothing).
   its first moment. With the last card in view, a sliver of the one before shows at the
   left. Reduce Motion: no scene plays and no row slides by itself, but the row still
   scrolls (and the peek still jumps there); without JavaScript, the same, with no dots.
+- **The timeline (built 2026-12-04, asked by the user):** the current card's bar can be
+  dragged to any second of its scene. With a mouse anywhere on the dots (not only on the
+  bar: moving to another dot keeps it held), focused from the keyboard, or pressed
+  by a finger, it grows from 52 × 8 to 160 × 14 with a round handle where the scene is;
+  each dot is a button 28 tall, so it is easy to press. Dragging shows that moment as it
+  stands: the scene goes back to its start and every step up to then is applied at once,
+  with the screen's animations held (`.is-scrubbing`); a step's own animation shows from
+  before or after it, not between. Letting go plays on from there (or stays, if paused).
+  The arrow keys move a second, Home and End to the start and the last moment; screen
+  readers hear a slider ("12 of 22 seconds"). A drag never reaches the very end, which
+  would move on to the next card. Dragging the bar never swipes the cards.
 - **The screen:** a 14" MacBook Pro's, 1512 × 982 points, drawn at that size and scaled to
   the card; the menu bar as in the hero (32 tall, Finder's menus, Wi-Fi, battery, the
   visitor's time). Wallpaper **B, Soft waves** (chosen 2026-12-04 over plain graphite,
@@ -706,6 +717,8 @@ replaced: the site moved to Ember rose with the new logo.)
   to its screen.
 - `site/glow-scene.js`, `site/music-scene.js`, `site/shelf-scene.js`: each card's timed
   steps; pure, tested.
+- `site/scene-time.js`: the timeline's sums (steps done by a second, the second a drag
+  points at); pure, tested.
 - `site/assets/covers/`: the two blurred covers the Music card shows.
 - `site/clock.js`: the clock's text in the visitor's own format; pure, tested in
   `site/tests/`.

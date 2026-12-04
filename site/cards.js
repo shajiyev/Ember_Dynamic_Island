@@ -2,18 +2,20 @@
 // time in a row that scrolls sideways, each with its scene (glow-card.js, music-card.js,
 // shelf-card.js). A scene plays from its start while its card is the current one and its
 // Mac screen is on screen; at its end the next card slides in, and after the last, the
-// first. The dots go to a card and the current one fills as its scene plays; pause holds
-// it all. The look is in cards.css. With Reduce Motion nothing plays and each card keeps
+// first. The dots go to a card and the current one fills as its scene plays: drag it (it
+// grows to be held) or use the arrow keys to move through the scene. Pause holds it all. The look is in cards.css. With Reduce Motion nothing plays and each card keeps
 // the still moment drawn in index.html; the row still scrolls.
 import { glowCard } from './glow-card.js';
 import { musicCard } from './music-card.js';
 import { shelfCard } from './shelf-card.js';
+import { stepsDone, secondAt, LAST_MOMENT } from './scene-time.js';
 
 const SCENES = { glow: glowCard, music: musicCard, shelf: shelfCard };
 
 const track = document.querySelector('.moments');
 const cards = [...track.querySelectorAll('.moment')];
 const dots = [...document.querySelectorAll('.moments-dots button')];
+const nav = document.querySelector('.moments-nav');
 const pauseButton = document.querySelector('.moments-pause');
 const playsScenes = !matchMedia('(prefers-reduced-motion: reduce)').matches;
 // Each card's screen is sized and its clock set even when nothing plays.
@@ -30,6 +32,14 @@ function showCurrent() {
   dots.forEach((dot, index) => {
     dot.classList.toggle('is-current', index === current);
     dot.setAttribute('aria-current', index === current ? 'true' : 'false');
+    // The current dot is the scene's timeline: a slider, in whole seconds.
+    if (index === current && playsScenes) {
+      dot.setAttribute('role', 'slider');
+      dot.setAttribute('aria-valuemin', 0);
+      dot.setAttribute('aria-valuemax', Math.floor(scenes[index].total));
+    } else {
+      ['role', 'aria-valuemin', 'aria-valuemax', 'aria-valuenow', 'aria-valuetext'].forEach((name) => dot.removeAttribute(name));
+    }
   });
   cards.forEach((card, index) => card.classList.toggle('is-current', index === current));
 }
@@ -44,6 +54,8 @@ function settle() {
   current = inView;
   showCurrent();
   restart();
+  // Its bar starts empty at once: paused, no frame comes to set it.
+  if (playsScenes) showProgress();
 }
 
 /** Slides the row to a card. If the visitor scrolls elsewhere meanwhile, the card the row
@@ -86,7 +98,9 @@ let isTicking = false;    // a frame is asked for
 let isPausedByVisitor = false;
 const isOnScreen = cards.map(() => false);
 
-const isRunning = () => playsScenes && isOnScreen[current] && !isPausedByVisitor && heading === null;
+let isScrubbing = false;   // the visitor is dragging the timeline
+
+const isRunning = () => playsScenes && isOnScreen[current] && !isPausedByVisitor && heading === null && !isScrubbing;
 
 /** A scene back at its first moment, ready to play from its start. */
 function rewind(scene) {
@@ -119,9 +133,37 @@ function frame(timestamp) {
     next += 1;
   }
   scene.tick?.(elapsed);
-  dots[current].style.setProperty('--progress', `${(elapsed / scene.total) * 100}%`);
+  showProgress();
   isTicking = true;
   requestAnimationFrame(frame);
+}
+
+/** The current dot's fill, and the slider's value for screen readers. */
+function showProgress() {
+  const dot = dots[current];
+  const total = scenes[current].total;
+  dot.style.setProperty('--progress', `${(elapsed / total) * 100}%`);
+  dot.setAttribute('aria-valuenow', Math.floor(elapsed));
+  dot.setAttribute('aria-valuetext', `${Math.floor(elapsed)} of ${Math.floor(total)} seconds`);
+}
+
+/** The current scene at `seconds`: back to its start, then every step up to then applied
+    at once, with the screen's animations held (cards.css, .is-scrubbing), so it shows that
+    moment as it stands. A step's own animation shows from before or after it, not between. */
+function seek(seconds) {
+  const scene = scenes[current];
+  const card = cards[current];
+  card.classList.add('is-scrubbing', 'is-playing');
+  rewind(scene);
+  const done = stepsDone(scene.steps, seconds);
+  for (next = 1; next < done; next += 1) scene.actions[scene.steps[next].action](scene.steps[next], scene.steps[next].at);
+  elapsed = seconds;
+  scene.tick?.(seconds);
+  showProgress();
+  if (!isScrubbing) {
+    card.offsetWidth;   // apply the moment before letting the animations go again
+    card.classList.remove('is-scrubbing');
+  }
 }
 
 function update() {
@@ -143,6 +185,49 @@ if (playsScenes) {
     update();
   }, { threshold: 0.6 });
   scenes.forEach((scene) => onScreen.observe(scene.mac));
+
+  // The timeline: the current dot, dragged. It grows to be held (cards.css); the scene
+  // follows the drag and plays on from where it is let go (or stays, if paused).
+  const placeOnDot = (event) => {
+    const box = dots[current].getBoundingClientRect();
+    return secondAt((event.clientX - box.left) / box.width, scenes[current].total);
+  };
+  dots.forEach((dot, index) => {
+    dot.addEventListener('pointerdown', (event) => {
+      if (index !== current) return;
+      event.preventDefault();
+      dot.setPointerCapture(event.pointerId);
+      isScrubbing = true;
+      nav.classList.add('is-scrubbing');
+      update();
+      // With a mouse the bar is already wide (hover); a touch waits for the first move,
+      // as the bar grows under the finger.
+      if (event.pointerType === 'mouse') seek(placeOnDot(event));
+    });
+    dot.addEventListener('pointermove', (event) => {
+      if (isScrubbing && index === current) seek(placeOnDot(event));
+    });
+    const letGo = () => {
+      if (!isScrubbing) return;
+      isScrubbing = false;
+      nav.classList.remove('is-scrubbing');
+      cards[current].offsetWidth;
+      cards[current].classList.remove('is-scrubbing');
+      update();
+    };
+    dot.addEventListener('pointerup', letGo);
+    dot.addEventListener('pointercancel', letGo);
+    // The arrow keys move a second; Home and End go to the start and the last moment.
+    dot.addEventListener('keydown', (event) => {
+      if (index !== current) return;
+      const total = scenes[current].total;
+      const to = { ArrowRight: elapsed + 1, ArrowUp: elapsed + 1, ArrowLeft: elapsed - 1, ArrowDown: elapsed - 1,
+        Home: 0, End: total }[event.key];
+      if (to === undefined) return;
+      event.preventDefault();
+      seek(Math.min(Math.max(to, 0), total - LAST_MOMENT));
+    });
+  });
 
   pauseButton.addEventListener('click', () => {
     isPausedByVisitor = !isPausedByVisitor;

@@ -1641,3 +1641,12 @@ release. Reproduced by restarting BetterDisplay after Ember; the tap list
   the zoom keeps the notch big, the pan keeps the menu in the story.
 - **Decision:** "Make it yours" drops its glow example. **Why:** the user's choice; the Glow
   card shows it.
+
+## 2026-12-04 — Website: a draggable timeline for the cards
+- **Decision:** the current card's bar is a timeline the visitor can drag (it grows to be
+  held), with the arrow keys too. **Why:** the user's idea; a visitor who missed a moment
+  can go back to it instead of waiting for the row to come round.
+- **Decision:** seeking replays the scene's steps up to the second at once, with the
+  screen's animations held, rather than working out every in-between frame. **Why:** the
+  scenes are lists of timed steps, so this costs little; the trade-off is that a step's own
+  half-second animation shows from before or after it while dragging, which is hard to see.
