@@ -168,6 +168,10 @@ Ember's own. In Settings → Music, **Buttons** replaces Show shuffle and Show r
   10 seconds (#46, built 2026-11-23) joined Spare: ⟲10 and 10⟳ jump back or forward 10
   seconds from where the song is, never past its start or end (`NowPlayingLook.jumpTarget`),
   through the same seek as the bar. The favourite star (#40) joins when it is built.
+- **Default row (changed 2026-12-04, the user's choice):** ⟲10, previous, play/pause, next,
+  10⟳, with an empty place at each end; Shuffle and Repeat spare
+  (`MusicButtonRow.standard`). Until then the 10-second jumps started in Spare. A row
+  someone already arranged and saved stays as it is.
 - Reset to Defaults on the Music page brings back the default row.
 - **Agreed 2026-11-23:** two places on each side of play/pause: the inner ones next to it,
   the outer ones at the panel's edges (where shuffle and repeat sat). An empty place stays

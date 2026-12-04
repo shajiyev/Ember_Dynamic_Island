@@ -39,9 +39,9 @@ nonisolated enum MusicButton: String, CaseIterable {
 /// buttons in no place are spare.
 nonisolated struct MusicButtonRow: Equatable {
     static let placeCount = 6
-    /// Today's row: previous and next by play/pause; shuffle, repeat and the 10-second jumps
-    /// spare.
-    static let standard = MusicButtonRow(places: [nil, nil, .previous, .next, nil, nil])
+    /// The row on a fresh install: previous and next by play/pause, the 10-second jumps just
+    /// outside them (on by default since 2026-12-04); shuffle and repeat spare.
+    static let standard = MusicButtonRow(places: [nil, .back10, .previous, .next, .forward10, nil])
 
     private(set) var places: [MusicButton?]
 

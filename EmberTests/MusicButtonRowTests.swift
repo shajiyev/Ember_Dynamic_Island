@@ -9,15 +9,15 @@ struct MusicButtonRowTests {
         #expect(all.spare.isEmpty)
     }
 
-    @Test func theStandardRowIsTodaysWithTheRestSpare() {
-        #expect(MusicButtonRow.standard.places == [nil, nil, .previous, .next, nil, nil])
-        #expect(MusicButtonRow.standard.spare == [.shuffle, .repeatMode, .back10, .forward10])
+    @Test func theStandardRowHasTheTenSecondJumpsOutsidePreviousAndNext() {
+        #expect(MusicButtonRow.standard.places == [nil, .back10, .previous, .next, .forward10, nil])
+        #expect(MusicButtonRow.standard.spare == [.shuffle, .repeatMode])
     }
 
     @Test func aSpareButtonDroppedOnAnEmptyPlaceTakesIt() {
         let row = MusicButtonRow.standard.placing(.shuffle, at: 0)
-        #expect(row.places == [.shuffle, nil, .previous, .next, nil, nil])
-        #expect(row.spare == [.repeatMode, .back10, .forward10])
+        #expect(row.places == [.shuffle, .back10, .previous, .next, .forward10, nil])
+        #expect(row.spare == [.repeatMode])
     }
 
     @Test func aButtonDroppedOnAnotherInTheRowSwapsWithIt() {
@@ -27,19 +27,19 @@ struct MusicButtonRowTests {
 
     @Test func aButtonMovedToAnEmptyPlaceLeavesItsOwnEmpty() {
         let row = MusicButtonRow.standard.placing(.next, at: 5)
-        #expect(row.places == [nil, nil, .previous, nil, nil, .next])
+        #expect(row.places == [nil, .back10, .previous, nil, .forward10, .next])
     }
 
     @Test func aSpareButtonDroppedOnAFilledPlaceSendsTheOtherToSpare() {
         let row = MusicButtonRow.standard.placing(.repeatMode, at: 3)
-        #expect(row.places == [nil, nil, .previous, .repeatMode, nil, nil])
-        #expect(row.spare == [.shuffle, .next, .back10, .forward10])
+        #expect(row.places == [nil, .back10, .previous, .repeatMode, .forward10, nil])
+        #expect(row.spare == [.shuffle, .next])
     }
 
     @Test func droppingOnSpareTakesTheButtonOut() {
         let row = MusicButtonRow.standard.removing(.previous)
-        #expect(row.places == [nil, nil, nil, .next, nil, nil])
-        #expect(row.spare == [.shuffle, .previous, .repeatMode, .back10, .forward10])
+        #expect(row.places == [nil, .back10, nil, .next, .forward10, nil])
+        #expect(row.spare == [.shuffle, .previous, .repeatMode])
     }
 
     @Test func aSavedRowIsReadBackAndABrokenOneGivesTheStandardRow() {

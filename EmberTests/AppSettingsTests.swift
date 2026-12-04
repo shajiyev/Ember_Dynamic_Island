@@ -159,6 +159,7 @@ struct AppSettingsTests {
     @Test func shuffleAndRepeatAreSpareByDefault() {
         let settings = AppSettings(defaults: freshDefaults())
         #expect(settings.musicButtons == .standard)
+        #expect(settings.musicButtons.places == [nil, .back10, .previous, .next, .forward10, nil])
     }
 
     @Test func playerButtonsSurviveARelaunchAndReset() {
@@ -166,7 +167,7 @@ struct AppSettingsTests {
         let settings = AppSettings(defaults: defaults)
         settings.musicButtons = MusicButtonRow.standard.placing(.shuffle, at: 0)
         let relaunched = AppSettings(defaults: defaults)
-        #expect(relaunched.musicButtons.places == [.shuffle, nil, .previous, .next, nil, nil])
+        #expect(relaunched.musicButtons.places == [.shuffle, .back10, .previous, .next, .forward10, nil])
         relaunched.reset(.music)
         #expect(relaunched.musicButtons == .standard)
     }
