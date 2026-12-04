@@ -404,6 +404,11 @@
 
 /* Mail: a new message; Slides.key attaches below the line. */
 .mail { top: 214px; left: 752px; width: 304px; height: 232px; }
+/* With the whole screen in view (not zoomed in on a phone), the windows are drawn 1.4×
+   bigger and 72 apart, centred under the notch (the user's request): x 307-1205. */
+.mac:not(.is-zoomed) :is(.finder, .mail) { top: 236px; scale: 1.4; transform-origin: top left; }
+.mac:not(.is-zoomed) .finder { left: 307px; }
+.mac:not(.is-zoomed) .mail { left: 779px; height: 252px; }   /* room under the attachment */
 .mail-send { position: absolute; top: 50%; right: 14px; translate: 0 -50%; color: rgb(255 255 255 / 0.55); }
 .mail-field { margin: 0 16px; padding: 7px 0; border-bottom: 1px solid rgb(255 255 255 / 0.1); font-size: 12px; color: rgb(255 255 255 / 0.85); }
 .mail-field span { color: rgb(255 255 255 / 0.45); }

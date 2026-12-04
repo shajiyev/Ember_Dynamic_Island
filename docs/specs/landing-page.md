@@ -603,7 +603,9 @@ then the next card), at the app's defaults, read from the code:
   from the top right; under the pointer, 16 round buttons (white 35%) on the corners. The
   open panel glows Ember rose (80% / 10).
 - **The windows:** Finder and Mail drawn in macOS's dark style (traffic lights, a 38 bar),
-  where the phones' zoom still shows them (stage x 452-1056, y 214-446). The previews are
+  where the phones' zoom still shows them (stage x 452-1056, y 214-446). With the whole
+  screen in view they are 1.4× bigger and 72 apart (x 307-1205; the user's request,
+  2026-12-04), Mail a little taller for the attachment. The previews are
   drawn: a page of text, a slide, a bar chart. No app icons.
 - **Reduce Motion / no JavaScript:** the panel open on Shelf with the three files.
 
