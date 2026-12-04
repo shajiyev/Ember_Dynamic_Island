@@ -24,6 +24,8 @@ export function macStage(card) {
   function fit() {
     const scale = screenScale(mac.clientWidth, MAC_WIDTH);
     mac.style.setProperty('--mac-scale', scale);
+    // How many screen points the box shows across, for drawings that fit themselves to it.
+    mac.style.setProperty('--shown', mac.clientWidth / scale);
     // Zoomed in, the menus and the clock would be cut at the sides: cards.css hides them.
     mac.classList.toggle('is-zoomed', scale * MAC_WIDTH > mac.clientWidth + 0.5);
   }

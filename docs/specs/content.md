@@ -77,7 +77,7 @@ The cards are skippable, in the style of getcanopy.pro's highlights (layout and 
 for the landing page spec), each with its own demo of the real pill.
 
 0. **Glow** (first, asked by the user 2026-12-04: the glow is what makes Ember Ember):
-   "Light it your way." Rose, mint, white or any colour you like, as bright or soft as you
+   "Light it your way." Rose, blue, white or any colour you like, as bright or soft as you
    want. Rather not have it? One click and the notch stays plain black.
 1. **Music:** "See what's playing at a glance." The song sits by the notch in its cover's
    colour, and the next one's name drops down as it starts. Open it to jump to any second.

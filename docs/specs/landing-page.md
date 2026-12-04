@@ -494,8 +494,8 @@ your way." The scene (14.7 s, then the next card), at the app's defaults:
 | s | What happens | From the app |
 |---|---|---|
 | 0 | The pill rests with its Ember rose glow. Ember's Settings is open on **Glow**: Glow on, Ember rose ringed, the resting glow's Strength 75%. The menu bar shows Ember's menus. | `PillStyle.glowColor`, `GlowSettings` (75%); `GlowPage`; Ember is a regular app while Settings is open (`showInFront`) |
-| 1.2 → 2.3 | The pointer clicks **Mint**: the ring moves, the glow turns mint. | `GlowColors.presets` (`#5CCFA0`); the glow's colour animates with the pill (`PillView`) |
-| 3.4 → 4.3 | It clicks **White** (`#F2F2F2`). | (The user chose Mint, then White.) |
+| 1.2 → 2.3 | The pointer clicks **Blue**: the ring moves, the glow turns blue. | `GlowColors.presets` (`#5AA9F0`); the glow's colour animates with the pill (`PillView`) |
+| 3.4 → 4.3 | It clicks **White** (`#F2F2F2`). | (The user chose Blue, then White; Mint at first, changed 2026-12-04.) |
 | 5.4 → 7.3 | It drags Strength from 75% to 100%: the knob and number move in 5% steps, the glow brightens with them. | `StrengthRow`: 10-100%, step 0.05 |
 | 8.3 → 9.5 | It clicks **Ember's icon** in the menu bar; Ember's menu opens. On phones the view first pans to the menu bar's right end. | `PillMenu`; the icon is `MenuBarIcon` |
 | 10.0 → 10.9 | It unchecks **Glow** in the menu's Glow section: the menu closes, the glow fades out, the notch is plain black; in Settings the switch turns off and the rest greys out. On phones the view pans back. | `settings.glowOn`; Glow's switches in the menu since 2026-12-03 |
@@ -512,15 +512,17 @@ your way." The scene (14.7 s, then the next card), at the app's defaults:
   glow (75%, 6 pt, 55%), Live activity glow (70%, 6 pt, 55%), Open panel glow (80%, 10 pt,
   60%), then Reset to Defaults; 160-wide sliders, the value after. The page goes on past the
   window's bottom, where it would scroll (the whole page asked for by the user, 2026-12-04;
-  at first it stopped after the resting glow). Drawn in the dark look at x 396-1096, y 60-560, so
-  on phones the colours and Strength show (the sidebar's edge is cut there).
+  at first it stopped after the resting glow). Drawn in the dark look at x 396-1096, y 60-560.
+  Zoomed in on a phone, it is scaled to fill the view across with 16 of room each side
+  (`--shown`, the points the box shows, set by `mac-stage.js`), so the whole window shows
+  (the user's request, 2026-12-04; at first it was cut at the sides).
 - **Ember's menu** (`PillMenu`): Features (Music, Timer, Calendar, Shelf, Battery alerts,
   Volume, Brightness), Glow (Glow, Resting glow, Live activity glow, Open panel glow), Keep
   awake ›, Settings… ⌘, Check for Updates…, Share Feedback…, Quit Ember; everything ticked
   (every switch is on by default).
 - **Phones:** the screen is zoomed on the notch; for the menu the view pans to the menu bar's
   right end (0.8 s) and back (`mac-stage.js`, `pan`); while panned the menu bar shows.
-- **Reduce Motion / no JavaScript:** the glow mint, with Mint chosen in Settings.
+- **Reduce Motion / no JavaScript:** the glow blue, with Blue chosen in Settings.
 
 ### The Music card
 

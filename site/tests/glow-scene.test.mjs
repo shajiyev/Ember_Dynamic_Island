@@ -16,11 +16,11 @@ test("the glow starts at the app's defaults: Ember rose, the resting glow at 75%
   near(APP.strengthStep, 0.05);                    // StrengthRow: 5% steps
 });
 
-test("Mint, then White, from Settings' own colours, the glow following each click", () => {
-  assert.equal(APP.colors.mint, '#5CCFA0');        // GlowColors.presets
+test("Blue, then White, from Settings' own colours, the glow following each click", () => {
+  assert.equal(APP.colors.blue, '#5AA9F0');        // GlowColors.presets
   assert.equal(APP.colors.white, '#F2F2F2');
   const picks = all({ action: 'pick' });
-  assert.deepEqual(picks.map((s) => s.color), ['mint', 'white']);
+  assert.deepEqual(picks.map((s) => s.color), ['blue', 'white']);
   picks.forEach((pick) => near(find({ action: 'move', to: `color-${pick.color}` }).at + find({ action: 'move', to: `color-${pick.color}` }).seconds + 0.3, pick.at));
 });
 

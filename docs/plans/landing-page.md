@@ -3515,3 +3515,10 @@ it off; built before Timer; "Make it yours" leaves the glow to the card.
   100% (its label widened from 36 to 40), the menu, the black notch and greyed page; on
   phones the pan there and back; Glow hands over to Music; Reduce Motion shows mint. No
   console errors.
+- [x] **Step 6: Changes the user asked for after seeing it.** The colour circles' faint
+  side lines (a transparent border and a gradient, seamed when scaled): each dot is its own
+  circle, the ring an inner shadow. The whole Glow page drawn (every glow's section and
+  footer, Reset), going on past the window's bottom. On phones the window scaled to fill
+  the view (`--shown` from `mac-stage.js`). Blue instead of Mint as the first colour (test
+  changed first: 1 failed, then 32 pass). The shelf demo's windows 1.4× and 72 apart on
+  the full screen.

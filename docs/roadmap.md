@@ -327,7 +327,7 @@
   three files dragged from Finder onto the notch and Slides.key from the shelf into a Mail
   draft (16.5 s), and the cards now switch: a row that scrolls sideways, the next card
   peeking, the dots as buttons, the next card at a scene's end. Then the **Glow** card,
-  now first (plan part 24): "Light it your way.", Settings → Glow turns the glow mint, white
+  now first (plan part 24): "Light it your way.", Settings → Glow turns the glow blue, white
   and brighter, then Ember's menu turns it off (14.7 s; on phones the view pans to the
   menu). Next: the Timer card.
 - **Done (2026-12-04, app):** back and forward 10 seconds are on by default in the Music

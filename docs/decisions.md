@@ -1632,8 +1632,8 @@ release. Reproduced by restarting BetterDisplay after Ember; the tap list
 - **Decision:** the first card will be about the glow: a demo of choosing its look and of
   turning it off; Music moves to second once it is built. **Why:** the user's choice; the
   glow is Ember's own idea, and many visitors never get past the first card.
-- **Decision:** the Glow card's scene: in Settings → Glow, Mint then White (the user's
-  picks) and Strength to 100%, then Glow unchecked in Ember's menu bar menu. Words "Light
+- **Decision:** the Glow card's scene: in Settings → Glow, Blue then White (the user's
+  picks; Mint first, changed to Blue the same day) and Strength to 100%, then Glow unchecked in Ember's menu bar menu. Words "Light
   it your way." **Why:** chosen by the user; it shows both halves of the promise, making it
   yours and turning it off, and that the menu does it without Settings.
 - **Decision:** on phones the Glow card's view pans to the menu bar's right end for the
