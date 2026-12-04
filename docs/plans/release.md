@@ -90,7 +90,8 @@ page's rework (docs/specs/landing-page.md, "Redesign after v1").
   deploys the appcast with the site), then the release is made from the tag.
 
   Then, the same day: the README's link became a download button (Ember's own, drawn in
-  `assets/download-button.svg`: the black pill with the rose glow and the E; chosen over a
+  `assets/download-button.svg`: a black pill with the pill's resting glow at its defaults,
+  Strength 75% and Spread 6 with the bright edge, no fade and no logo; chosen over a
   shields.io badge, a row of small badges and an App Store–style badge) that downloads the
   DMG at once from `releases/latest/download/Ember.dmg`. So the DMG is `Ember.dmg` in every
   release from now on (the zip keeps its version); on v1.0, `Ember-1.0.dmg` was replaced

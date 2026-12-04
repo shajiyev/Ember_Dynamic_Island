@@ -11,7 +11,7 @@ activities and quick tools.
 </p>
 
 <p>
-<a href="https://github.com/shajiyev/Ember_Dynamic_Island/releases/latest/download/Ember.dmg"><img src="assets/download-button.svg" width="300" alt="Download Ember for Mac: free, macOS 15 or later"></a>
+<a href="https://github.com/shajiyev/Ember_Dynamic_Island/releases/latest/download/Ember.dmg"><img src="assets/download-button.svg" width="244" alt="Download Ember for Mac: free, macOS 15 or later"></a>
 </p>
 
 <p>
