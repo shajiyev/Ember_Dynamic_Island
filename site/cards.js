@@ -157,11 +157,17 @@ function update() {
 }
 
 if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
-  // Plays while at least half the card is on screen, so the scene is seen from its start.
+  // Until it plays, the card shows the scene's first moment, not the still in index.html
+  // (the scene's end), so the scene doesn't jump back to rest as it starts.
+  ACTIONS.reset(STEPS[0], 0);
+  showPlayed(0);
+
+  // Plays while most of its Mac screen is on screen (on phones the words come first), so
+  // the scene is seen from its start.
   new IntersectionObserver((entries) => {
     isOnScreen = entries.at(-1).isIntersecting;
     update();
-  }, { threshold: 0.5 }).observe(card);
+  }, { threshold: 0.6 }).observe(mac);
 
   pauseButton.addEventListener('click', () => {
     isPausedByVisitor = !isPausedByVisitor;

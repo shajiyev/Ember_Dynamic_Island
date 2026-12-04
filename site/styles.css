@@ -932,20 +932,28 @@ html { scroll-padding-top: 76px; }   /* section links land below the bar */
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  /* 1. Elements fade up as they scroll into view, one after another; cards warm with a
-     brief ember glow as they settle. */
+  /* 1. Elements rise into place once the visitor reaches them (motion.js): 32 px over
+     0.8 s, slowing gently to a stop; ones that arrive together come 100 ms apart. Cards
+     warm with a brief ember glow as they settle. */
   .js [data-reveal] {
     opacity: 0;
-    translate: 0 24px;
-    transition: opacity 0.5s ease-out, translate 0.5s ease-out;
-    transition-delay: calc(var(--reveal-order, 0) * 80ms);
+    translate: 0 32px;
+    transition: opacity 0.6s ease-out, translate 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+    transition-delay: calc(var(--reveal-order, 0) * 100ms);
   }
   .js [data-reveal].is-visible { opacity: 1; translate: 0 0; }
 
   .js .card.is-visible {
     animation: ignite 1.4s ease-out both;
-    animation-delay: calc(var(--reveal-order, 0) * 80ms + 0.15s);
+    animation-delay: calc(var(--reveal-order, 0) * 100ms + 0.15s);
   }
+
+  /* Loops run only while their part of the page is on screen (motion.js marks it
+     .is-in-view): they wait at their start until the visitor gets there, pause when they
+     leave and carry on when they come back. !important, so it wins over each loop's own,
+     more specific rule. */
+  .js [data-loops]:not(.is-in-view),
+  .js [data-loops]:not(.is-in-view) * { animation-play-state: paused !important; }
   @keyframes ignite {
     0%   { box-shadow: 0 0 0 0 transparent; }
     35%  { box-shadow: 0 12px 40px -8px color-mix(in srgb, var(--rose-glow), transparent 45%); }
@@ -1031,7 +1039,7 @@ html { scroll-padding-top: 76px; }   /* section links land below the bar */
     100% { opacity: 0; translate: var(--dx) var(--dy); }
   }
 
-  /* 8. Light the fuse, on a loop of 6 s once Get started appears: a spark starts at step 1
+  /* 8. Light the fuse, on a loop of 6 s once the steps are reached: a spark starts at step 1
      and stops there, runs to step 2 (which lights) and stops, runs to step 3, which flares
      bright rose (0-3.6 s); everything stays lit (to 5.4 s), then fades back to unlit and the
      spark starts again. Each stop swells the spark slightly. */
@@ -1048,12 +1056,12 @@ html { scroll-padding-top: 76px; }   /* section links land below the bar */
     box-shadow: 0 0 6px 2px var(--rose-edge), 0 0 16px 4px color-mix(in srgb, var(--rose-glow), transparent 40%);
     opacity: 0;
   }
-  .js .cta.is-visible .fuse-spark { animation: fuse-spark 6s ease-in-out 0.6s infinite both; }
-  .js .cta.is-visible .fuse-burnt { animation: fuse-burn 6s ease-in-out 0.6s infinite both; }
-  .js .cta.is-visible .step:nth-child(1) .step-node { animation: node-1 6s linear 0.6s infinite both; }
-  .js .cta.is-visible .step:nth-child(2) .step-node { animation: node-2 6s linear 0.6s infinite both; }
-  .js .cta.is-visible .step:nth-child(3) .step-node { animation: node-3 6s linear 0.6s infinite both; }
-  .js .cta.is-visible .step:nth-child(3) h3 { animation: node-3-title 6s linear 0.6s infinite both; }
+  .js .cta .fuse-spark { animation: fuse-spark 6s ease-in-out 0.6s infinite both; }
+  .js .cta .fuse-burnt { animation: fuse-burn 6s ease-in-out 0.6s infinite both; }
+  .js .cta .step:nth-child(1) .step-node { animation: node-1 6s linear 0.6s infinite both; }
+  .js .cta .step:nth-child(2) .step-node { animation: node-2 6s linear 0.6s infinite both; }
+  .js .cta .step:nth-child(3) .step-node { animation: node-3 6s linear 0.6s infinite both; }
+  .js .cta .step:nth-child(3) h3 { animation: node-3-title 6s linear 0.6s infinite both; }
 
   @keyframes fuse-spark {
     0%        { left: 0;    opacity: 1; scale: 1.5; }
@@ -1123,7 +1131,7 @@ html { scroll-padding-top: 76px; }   /* section links land below the bar */
     50%      { box-shadow: 0 0 12px 2px color-mix(in srgb, var(--rose-glow), transparent 40%); }
   }
 
-  /* "Light up your notch." on fire (spec: Motion item 10), once Get started appears, like
+  /* "Light up your notch." on fire (spec: Motion item 10), once the heading is reached, like
      the fuse: the glow breathes, embers keep rising from all of the heading, swaying,
      fading and fanning out, and where each one lifts off the letters under it flash
      brighter for a moment. */
@@ -1152,9 +1160,9 @@ html { scroll-padding-top: 76px; }   /* section links land below the bar */
     background-clip: text;
     opacity: 0;
   }
-  .js .cta.is-visible .fire { animation: fire-warm 5s ease-in-out infinite; }
-  .js .cta.is-visible .embers i { animation: ember-rise var(--t) ease-out var(--d) infinite; }
-  .js .cta.is-visible .hot-spots > span { animation: hot-spot var(--t) ease-out var(--d) infinite; }
+  .js .cta .fire { animation: fire-warm 5s ease-in-out infinite; }
+  .js .cta .embers i { animation: ember-rise var(--t) ease-out var(--d) infinite; }
+  .js .cta .hot-spots > span { animation: hot-spot var(--t) ease-out var(--d) infinite; }
 
   /* Each ember and its hot spot: where it starts (--x, --y), how long it rises, when it
      starts, which way it sways and how far it leans out to its side. Four in each third of

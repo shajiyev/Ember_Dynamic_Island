@@ -1593,3 +1593,28 @@ release. Reproduced by restarting BetterDisplay after Ember; the tap list
   saved stay. The Music scene ends by opening the panel and jumping 10 s forward. **Why:**
   the user's own setup; jumping is part of what the Music card promises ("Open it to jump
   to any second").
+
+## 2026-12-04 — Website: things happen when the visitor gets there
+- **Decision:** something appears, and its loops start, once its top is above the
+  window's bottom fifth (was: 15% of it on screen). **Why:** the user saw sections
+  animating before they got there; a heading's first pixels at the bottom edge counted
+  as seen, so it had finished appearing before the eye arrived.
+- **Decision:** loops pause when their part leaves the screen and carry on from there
+  when the visitor comes back, rather than starting over. **Why:** the user's choice; no
+  restart flicker on a quick scroll past. The hello finishes its round and waits, then
+  starts fresh.
+- **Decision:** a softer rise: 32 px over 0.8 s, slowing gently to a stop, 100 ms apart
+  (was 24 px, 0.5 s, 80 ms). Chosen over adding a blur that sharpens. **Why:** the user
+  asked for smoother; a blur costs more on older phones.
+
+## 2026-12-04 — 1.0 ships before the macOS 27 check
+- **Decision:** 1.0 is released as tested on macOS 26 and 15; the check on macOS 27 comes
+  after, when the user updates the Mac (or on someone else's MacBook with a notch), and
+  what it finds ships as 1.0.1. Replaces the 2026-12-03 plan of updating the Mac first.
+  **Why:** the user cannot spare the backup and the hour of updating now. A fix reaches
+  every copy through the updater, and that 1.0.1 is also the first real update. A macOS 27
+  virtual machine is no way round it: this Mac runs 26.6, and a VM has no notch.
+- **Decision:** each release's notes live in `docs/releases/<version>.md` and go to the
+  GitHub Release with `gh release create … --notes-file`. **Why:** Sparkle's update window
+  links to the GitHub Release page, so the notes are what an updater reads; kept in the
+  repository, they are reviewed like the rest and ready for the next release.

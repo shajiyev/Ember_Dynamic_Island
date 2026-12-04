@@ -187,9 +187,24 @@ section, and then the address drops it too, once the page has loaded.
 user after the address fix alone didn't stop Safari on their iPhone from going back to
 "Light up your notch".
 
-1. **Sections ignite as they appear:** headings and cards fade up about 24 px as they
-   scroll into view (0.5 s), cards one after another (80 ms apart), and each card warms
-   with a brief ember glow as it settles.
+**Things happen when the visitor gets there** (2026-12-04, the user's request: sections
+were animating before they were reached). Something is *reached* once its top is above
+the window's bottom fifth: far enough up to be looked at, not just peeking in at the
+bottom edge (it used to be 15% of it on screen, which for a heading was its first few
+pixels, so it had finished appearing before the eye got there). Reveals happen then, and
+**loops start then**: the hero's glow, sparks, "spark" and its badge; the fire on "Light
+up your notch."; Get started's badge; the fuse (each part marked `data-loops`). A loop
+waits at its start until reached, pauses when its part leaves the screen, and carries on
+from there when the visitor comes back (the user's choice over starting again). The nav's
+Download blink is always on screen and always runs. The hero's hello finishes its round
+off screen, then waits and says hello again from the start when the screen is back in
+view; the moment card's scene plays only while most (60%) of its Mac screen is in view.
+
+1. **Sections ignite as they appear:** headings and cards rise about 32 px into place once
+   reached (0.8 s, slowing gently to a stop; the fade 0.6 s; was 24 px over 0.5 s, made
+   smoother at the user's request). Ones that arrive together (the hero on opening, a row
+   of cards) come one after another, 100 ms apart, in page order; each card warms with a
+   brief ember glow as it settles.
 2. **Cards catch the light:** on hover (mouse or trackpad only), a soft rose glow, 39 px
    across (made smaller twice at the user's request: 260 → 130 → 39 px), follows the pointer inside the card.
 3. **The hero breathes:** the glow behind the screen slowly brightens and dims (about 6 s
@@ -203,7 +218,7 @@ user after the address fix alone didn't stop Safari on their iPhone from going b
    it read as a white outline on the cream page).
 7. **FAQ answers open smoothly** when clicked (instantly where the browser can't animate
    it).
-8. **Light the fuse:** when Get started scrolls into view, a spark appears at step 1 and
+8. **Light the fuse:** when the steps are reached, a spark appears at step 1 and
    stops there, runs to step 2 (which lights up) and stops again, then runs to step 3,
    which flares bright rose; the line burns from clay rose to pale rose behind it. Each stop swells the
    spark a little. It loops every 6 s: the run takes 3.6 s, everything stays lit until
@@ -217,7 +232,7 @@ user after the address fix alone didn't stop Safari on their iPhone from going b
 10. **"Light up your notch." is on fire** (chosen 2026-11-14 from several rounds in the
     visual companion: reveals and calm, steady glows were turned down; the user wanted
     something as lively as "spark" but not the same). The heading always has a soft rose
-    glow. Once Get started scrolls into view, the glow breathes (5 s) and 12 small embers
+    glow. Once the heading is reached, the glow breathes (5 s) and 12 small embers
     keep rising from all of the heading, fading (3.4–4.6 s each, at staggered times): 4 px,
     with a rose glow (Ember rose in light mode, pale rose in dark). They fan out like a
     real fire (the user's request): each leans towards its own side as it rises, the
@@ -334,7 +349,9 @@ The times after opening are the app's (`HelloView.play()`); the hold before clos
 after "Welcome to Ember") and the rest before opening are the site's, so it can be read.
 
 **Starts when seen:** the loop starts once half of the screen is in view, so on phones,
-where the screen begins below the first screenful, it is seen from the start.
+where the screen begins below the first screenful, it is seen from the start. Off screen
+it finishes its round and waits; it says hello again once half the screen is back in view
+(2026-12-04).
 
 ### The screen
 
@@ -441,7 +458,12 @@ yet, so an unfinished section costs nothing).
 - Heading "What your notch can do." One big card at a time: the words on the left (the
   feature's name small, the moment as a bold lead-in, one sentence), a whole Mac screen on
   the right. Under the card, dots (the current one a bar that fills as its scene plays) and
-  a pause button. The next card peeks in from the right.
+  a pause button. The next card peeks in from the right. A scene plays only while 60% of
+  its Mac screen is on screen (on phones the words come first), and pauses otherwise. Until
+  it first plays, the card shows the scene's first moment (the pill at rest); the still
+  drawn in `index.html` (the scene's end) is only for Reduce Motion and no JavaScript.
+  (Showing the still until then made the scene start with the new song's name, then jump
+  back to rest: found by the user 2026-12-04.)
 - **The screen:** a 14" MacBook Pro's, 1512 × 982 points, drawn at that size and scaled to
   the card; the menu bar as in the hero (32 tall, Finder's menus, Wi-Fi, battery, the
   visitor's time). Wallpaper **B, Soft waves** (chosen 2026-12-04 over plain graphite,

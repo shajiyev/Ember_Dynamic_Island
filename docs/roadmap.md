@@ -320,13 +320,16 @@
   playing at a glance."; a 17 s scene at the app's defaults (the panel opens, play, the
   wings in white, the F9 key skips to a red song whose name drops down below the pill).
   Then the panel opens again and 10⟳ jumps the song 10 s (22.1 s in all, plan part 21).
-  Each card goes live on `main` as it is built (the site is not shared yet). Also: the hero's open panel is now the app's width (464 body, flares
-  inside the 502). Next: the File shelf card's scene.
+  Each card goes live on `main` as it is built (the site is not shared yet). Also: the
+  hero's open panel is now the app's width (464 body, flares inside the 502). Then (plan
+  part 22): everything appears and starts only once the visitor gets there, loops pause
+  off screen, and the rise is smoother. Next: the File shelf card's scene.
 - **Done (2026-12-04, app):** back and forward 10 seconds are on by default in the Music
   tab (⟲10, previous, play/pause, next, 10⟳); saved rows stay. 604 tests pass; to check by
   hand on macOS 26 with a fresh settings domain.
-- **Next:** "Ship it" (milestone 3): the macOS 27 check on the real Mac (release plan, task
-  5b: Time Machine backup, update, full checklist), then release 1.0 (task 6).
+- **Next:** "Ship it" (milestone 3): release 1.0 (release plan, task 6; the notes are drafted
+  in docs/releases/1.0.md). Then the macOS 27 check on the real Mac once it is updated
+  (task 7, moved after 1.0 on 2026-12-04); fixes go out as 1.0.1.
   Website: until the redesign ships, the rest of the page is out of date: Calendar and the
   file shelf still say "Planned", volume and brightness has no card, and the permissions
   card leaves out Accessibility.

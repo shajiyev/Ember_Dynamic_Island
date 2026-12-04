@@ -3422,3 +3422,38 @@ opening the panel again and jumping the song 10 s forward.
 - [x] **Step 4: Check.** Headless Chrome at 1440 and 390: the panel opens again at 14.6 s,
   the time goes 0:06 → 0:17 at the click, the wings at 18.7 s; no console errors, no
   sideways scrolling.
+
+## Part 22: Things happen when the visitor gets there (2026-12-04)
+
+Spec: "Motion". The user: sections animated before they were reached; make everything
+appear and start as the visitor scrolls to it, and make the appearing smoother.
+
+- [x] **Step 1: Measure.** A slow scroll in headless Chrome (1440 × 900, 390 × 844)
+  logging where each element was when it revealed: headings and FAQ rows at 1-5% of the
+  window (the bottom edge); the fire and fuse started before the steps were on screen;
+  the hero's loops kept running after leaving.
+- [x] **Step 2: Reached.** `motion.js`: reveal once the top is above the window's bottom
+  fifth (`rootMargin: 0 0 -20% 0`); ones that arrive in the same callback get
+  `--reveal-order` by page order (replaces the fixed order for the hero and the grid).
+  A first try also revealed anything wholly on screen, as a safety net for the page's
+  end; it revealed small headings at the bottom edge again, so it was dropped (the last
+  reveal, Get started, reaches the line on any window: checked at 1920 × 1200 and
+  1440 × 2000).
+- [x] **Step 3: Loops.** `data-loops` on the hero, the fire's heading, Get started's
+  actions and the fuse; `motion.js` toggles `.is-in-view` with the same rule; CSS pauses
+  every animation inside a part that isn't (`!important` over each loop's own rule). The
+  fire and fuse lost their `.cta.is-visible` gate: paused at the start does the same.
+  `demo.js`: the hello waits after a round off screen. `cards.js`: the scene watches the
+  Mac screen at 60%.
+- [x] **Step 4: Smoother.** 32 px, 0.8 s `cubic-bezier(0.22, 1, 0.36, 1)`, fade 0.6 s,
+  100 ms apart.
+- [x] **Step 5: Check.** The same scroll: every reveal at 76-80% of the window; the fuse
+  and embers `paused @0ms` until the steps are reached, running there, paused again at
+  the top; the hero glow paused away and running back; the hello stayed at rest after
+  17 s away and started again on return; nothing hidden on screen at the bottom of any
+  window; no console errors. 19 site tests pass.
+- [x] **Step 6: The card's first moment.** Found by the user: the card showed its still
+  (the scene's end, "Empire State Of Mind" dropping down) until the scene started, then
+  jumped back to rest; the later start made it easy to see. `cards.js` applies the
+  scene's `reset` at load when it will play. Checked at 1440 and 390: rest and
+  Ultraviolence before the start; with Reduce Motion, the still.

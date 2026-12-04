@@ -24,7 +24,15 @@ function play() {
   });
   at(LOOP.open + LOOP.welcome, () => hello.classList.add('is-welcome'));
   at(LOOP.close, () => { pill.dataset.state = 'rest'; });
-  at(LOOP.total, play);
+  at(LOOP.total, playAgain);
+}
+
+// Off screen it finishes its hello, then waits for the visitor to come back to say it again.
+let isOnScreen = false;
+let isWaiting = true;
+function playAgain() {
+  if (isOnScreen) play();
+  else isWaiting = true;
 }
 
 if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
@@ -33,10 +41,11 @@ if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
 } else {
   // Starts once half the screen is in view (on phones it begins below the first
   // screenful), so the hello is seen from its start.
-  const start = new IntersectionObserver((entries) => {
-    if (!entries.some((entry) => entry.isIntersecting)) return;
-    start.disconnect();
-    play();
-  }, { threshold: 0.5 });
-  start.observe(document.querySelector('.screen'));
+  new IntersectionObserver((entries) => {
+    isOnScreen = entries.at(-1).isIntersecting;
+    if (isOnScreen && isWaiting) {
+      isWaiting = false;
+      play();
+    }
+  }, { threshold: 0.5 }).observe(document.querySelector('.screen'));
 }

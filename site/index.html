@@ -98,7 +98,7 @@
     </div>
   </nav>
 
-  <header class="hero">
+  <header class="hero" data-loops>
     <div class="container">
       <h1 class="hero-title" data-reveal>Every notch needs a <span class="sheen">spark<span class="word-sparks" aria-hidden="true"><i></i><i></i><i></i></span></span>.</h1>
       <p class="lede" data-reveal>A free, open-source Dynamic Island for your MacBook.</p>
@@ -128,7 +128,7 @@
          --reveal-order keeps it appearing after the text (motion.js numbers only the
          text container's children). -->
     <div class="container-wide">
-      <div class="hero-visual" data-reveal style="--reveal-order: 4">
+      <div class="hero-visual" data-reveal>
         <div class="hero-glow" aria-hidden="true"></div>
         <div class="sparks" aria-hidden="true">
           <span></span><span></span><span></span><span></span><span></span><span></span>
@@ -333,9 +333,9 @@
           <!-- On fire (motion item 10): embers rise from the heading, and the letters each one
                lifts off from flash brighter (motion.js fills .hot-spots with copies of the
                text). All decoration, hidden from screen readers. -->
-          <h2 id="download-title"><span class="fire">Light up your notch.<span class="hot-spots" aria-hidden="true"></span><span class="embers" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></span></h2>
+          <h2 id="download-title" data-loops><span class="fire">Light up your notch.<span class="hot-spots" aria-hidden="true"></span><span class="embers" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></span></h2>
           <p class="section-intro">Ember is almost ready. Star it on GitHub to follow along, and download it here the day it ships.</p>
-          <div class="actions">
+          <div class="actions" data-loops>
             <a class="button button-github" href="https://github.com/shajiyev/Ember_Dynamic_Island" target="_blank" rel="noopener">
               <svg class="button-icon" width="18" height="18" aria-hidden="true"><use href="#icon-github"/></svg>
               GitHub
@@ -348,7 +348,7 @@
           </div>
           <!-- Three steps on a fuse. With motion, a spark runs along it, stopping at each step,
                and lights the last one (the motion rules in styles.css). -->
-          <div class="fuse-steps">
+          <div class="fuse-steps" data-loops>
             <div class="fuse" aria-hidden="true"><span class="fuse-burnt"></span><span class="fuse-spark"></span></div>
             <ol class="steps">
               <li class="step"><span class="step-node">1</span><h3>Download</h3><p>Get Ember from this page.</p></li>

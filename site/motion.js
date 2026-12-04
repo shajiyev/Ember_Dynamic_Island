@@ -1,23 +1,35 @@
-// Page motion: elements appear as they scroll into view, cards catch the light under the
-// pointer, and (in Safari) FAQ answers slide. The look is in styles.css; with Reduce Motion
-// on, CSS shows everything in place, so this file mostly adds classes and positions. The html.js mark that lets CSS hide
-// what will be revealed is set in index.html, before the page is drawn.
+// Page motion: elements appear as they scroll into view, loops run only while their part
+// of the page is on screen, cards catch the light under the pointer, and (in Safari) FAQ
+// answers slide. The look is in styles.css; with Reduce Motion on, CSS shows everything in
+// place, so this file mostly adds classes and positions. The html.js mark that lets CSS
+// hide what will be revealed is set in index.html, before the page is drawn.
 
-// Elements in the hero and in each grid appear one after another.
-for (const group of document.querySelectorAll('.hero .container, .grid')) {
-  [...group.querySelectorAll(':scope > [data-reveal]')]
-    .forEach((element, index) => element.style.setProperty('--reveal-order', index));
+/** The visitor has reached something once its top is above the window's bottom fifth: far
+    enough up to be looked at, not just peeking in at the bottom edge. */
+const REACHED = { rootMargin: '0px 0px -20% 0px' };
+
+// Each element appears once reached. Ones that arrive together (the hero on opening, a row
+// of cards) come one after another, in page order.
+function reveal(entries) {
+  entries.filter((entry) => entry.isIntersecting).map((entry) => entry.target)
+    .sort((a, b) => (a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1))
+    .forEach((element, index) => {
+      element.style.setProperty('--reveal-order', index);
+      element.classList.add('is-visible');
+      reached.unobserve(element);
+    });
 }
+// (The last one, Get started, sits far enough above the page's end to get there on any
+// window.)
+const reached = new IntersectionObserver(reveal, REACHED);
+document.querySelectorAll('[data-reveal]').forEach((element) => reached.observe(element));
 
-// Reveal each element once 15% of it is on screen.
-const observer = new IntersectionObserver((entries) => {
-  for (const entry of entries) {
-    if (!entry.isIntersecting) continue;
-    entry.target.classList.add('is-visible');
-    observer.unobserve(entry.target);
-  }
-}, { threshold: 0.15 });
-document.querySelectorAll('[data-reveal]').forEach((element) => observer.observe(element));
+// Loops (the hero's sparks, the fire, the fuse…) start once their part of the page is
+// reached and pause when it leaves the screen, then carry on from there (styles.css).
+const inView = new IntersectionObserver((entries) => {
+  for (const entry of entries) entry.target.classList.toggle('is-in-view', entry.isIntersecting);
+}, REACHED);
+document.querySelectorAll('[data-loops]').forEach((element) => inView.observe(element));
 
 // The glow inside a card follows the pointer.
 for (const card of document.querySelectorAll('.card')) {
