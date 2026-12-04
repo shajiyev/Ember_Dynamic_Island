@@ -1,7 +1,7 @@
-/* The moment cards (docs/specs/landing-page.md, "The moment cards"): one card at a time, the
-   words beside a Mac screen where the scene plays (cards.js). The pill is the hero's
-   (styles.css: shape, flares, light, rest and open); this file adds the wings, the song's
-   strip, the Music panel and what the scenes need. Every size here is the app's default,
+/* The moment cards (docs/specs/landing-page.md, "The moment cards"): one card at a time in
+   a row that scrolls sideways, the words beside a Mac screen where the scene plays
+   (cards.js). The pill is the hero's (styles.css: shape, flares, light, rest and open); this
+   file adds the wings, the song's strip, the Music and Shelf tabs and what the scenes need. Every size here is the app's default,
    1 px = 1 point on the screen; change them only with the app's defaults. */
 
 /* Registered so they animate: the glow changes colour and strength with the state. */
@@ -9,9 +9,22 @@
 @property --glow-strength { syntax: '<percentage>'; inherits: true; initial-value: 75%; }
 @property --glow-spread { syntax: '<length>'; inherits: true; initial-value: 6px; }
 
-.moments { margin-top: 36px; }
+/* The row: one card at a time, the next peeking in at the right; it scrolls sideways (a
+   swipe, the trackpad, the dots), each card snapping into place. */
+.moments {
+  display: flex;
+  gap: 24px;
+  margin-top: 36px;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+.moments::-webkit-scrollbar { display: none; }
 
 .moment {
+  flex: 0 0 calc(100% - 64px);
+  scroll-snap-align: start;
   display: grid;
   grid-template-columns: minmax(0, 0.75fr) minmax(0, 1.6fr);
   align-items: center;
@@ -21,6 +34,7 @@
   border-radius: 30px;
   background: var(--surface);
 }
+.moment:not(.is-current) { cursor: pointer; }
 .moment-name {
   margin: 0 0 10px;
   font-size: 12px;
@@ -41,7 +55,8 @@
 
 /* Narrower windows: the words above the screen. */
 @media (max-width: 900px) {
-  .moment { grid-template-columns: minmax(0, 1fr); gap: 24px; padding: 28px 20px 20px; border-radius: 24px; }
+  .moments { gap: 12px; }
+  .moment { flex-basis: calc(100% - 28px); grid-template-columns: minmax(0, 1fr); gap: 24px; padding: 28px 20px 20px; border-radius: 24px; }
   .moment-words p:last-child { font-size: 21px; }
 }
 
@@ -100,8 +115,10 @@
   width: 269px;
 }
 .mac .pill[data-state="active"].with-strip { height: 76px; }
+/* Open, the panel glows in its tab's colour: the song's on Music, Ember rose on Shelf
+   (Settings → Shelf → Colour starts empty: the pill's own glow). */
 .mac .pill[data-state="open"] {
-  --glow: var(--song);
+  --glow: var(--song, var(--app-glow));
   transition-timing-function: cubic-bezier(0.3, 1.2, 0.5, 1), cubic-bezier(0.3, 1.2, 0.5, 1), ease, ease, ease, ease, ease;
 }
 
@@ -121,7 +138,8 @@
 }
 .mac .pill[data-state="active"] .wings,
 .mac .pill[data-state="active"].with-strip .song-strip,
-.mac .pill[data-state="open"] .music-panel {
+.mac .pill[data-state="open"] .music-panel,
+.mac .pill[data-state="open"] .shelf-panel {
   opacity: 1;
   filter: none;
   transition: opacity 0.3s 0.1s, filter 0.3s 0.1s;
@@ -184,8 +202,8 @@
 .song-strip .song-artist { font-size: 11px; line-height: 13px; color: rgb(255 255 255 / 0.55); }
 
 /* ---- The open panel (PanelView with the sidebar, the default), 502 × 187 ---- */
-.music-panel { width: 502px; height: 187px; }
-.music-panel p { margin: 0; }
+.music-panel, .shelf-panel { width: 502px; height: 187px; }
+:is(.music-panel, .shelf-panel) p { margin: 0; }
 /* The rail: 24 from the left, 36 wide, 6 from the top and 8 from the bottom, white at 7%,
    with the five tabs, large (22, 13 pt icons), 4 apart; Music chosen. */
 .panel-rail {
@@ -293,7 +311,7 @@
   z-index: 9;
   translate: 700px 330px;
   opacity: 0;
-  transition: translate var(--move, 0.8s) cubic-bezier(0.45, 0, 0.25, 1);
+  transition: translate var(--move, 0.8s) var(--move-curve, cubic-bezier(0.45, 0, 0.25, 1));
 }
 .moment.is-playing .mac-pointer { opacity: 1; }
 
@@ -328,6 +346,181 @@
   transition: translate 0.08s, box-shadow 0.08s;
 }
 
+/* ---- The File shelf card ---- */
+
+/* macOS windows, dark like the screen, drawn on the stage: where the phones' zoom still
+   shows them (about x 441-1071, y 0-471 at 390 px wide), below the open panel. */
+.window {
+  position: absolute;
+  overflow: hidden;
+  border-radius: 12px;
+  background: #1f1f21;
+  box-shadow: 0 0 0 1px rgb(0 0 0 / 0.6), inset 0 0 0 1px rgb(255 255 255 / 0.1), 0 22px 50px rgb(0 0 0 / 0.45);
+  color: #fff;
+  font-family: var(--font);
+}
+.window-bar {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 38px;
+  border-bottom: 1px solid #000;
+  background: #2a2a2c;
+  font-size: 13px;
+}
+.window-bar b { font-weight: 600; color: rgb(255 255 255 / 0.85); }
+.window-lights { position: absolute; top: 50%; left: 14px; display: flex; gap: 8px; translate: 0 -50%; }
+.window-lights i { width: 12px; height: 12px; border-radius: 50%; background: #ff5f57; }
+.window-lights i:nth-child(2) { background: #febc2e; }
+.window-lights i:nth-child(3) { background: #28c840; }
+
+/* Finder: the three files, selected with a box drawn over them. */
+.finder { top: 214px; left: 452px; width: 282px; height: 206px; }
+.finder-files { display: flex; padding: 26px 9px 0; }
+.finder-file { display: flex; flex-direction: column; align-items: center; gap: 6px; width: 88px; }
+.finder-thumb { display: flex; padding: 4px; border-radius: 7px; }
+.finder-name { padding: 1px 5px; border-radius: 4px; font-size: 11px; line-height: 14px; color: rgb(255 255 255 / 0.85); }
+.finder-file.is-selected .finder-thumb { background: rgb(255 255 255 / 0.12); }
+.finder-file.is-selected .finder-name { background: #0a5fd8; color: #fff; }
+.place-mark { position: absolute; width: 0; height: 0; }
+[data-place="band-start"] { top: 50px; left: 6px; }
+[data-place="band-end"] { top: 172px; left: 276px; }
+.finder-band {
+  position: absolute;
+  top: 50px;
+  left: 6px;
+  width: 0;
+  height: 0;
+  border: 1px solid rgb(255 255 255 / 0.45);
+  background: rgb(255 255 255 / 0.12);
+  opacity: 0;
+}
+.finder-band.is-shown { opacity: 1; }
+.finder-band.is-drawing { width: 270px; height: 122px; transition: width var(--draw) linear, height var(--draw) linear; }
+
+/* Mail: a new message; Slides.key attaches below the line. */
+.mail { top: 214px; left: 752px; width: 304px; height: 232px; }
+.mail-send { position: absolute; top: 50%; right: 14px; translate: 0 -50%; color: rgb(255 255 255 / 0.55); }
+.mail-field { margin: 0 16px; padding: 7px 0; border-bottom: 1px solid rgb(255 255 255 / 0.1); font-size: 12px; color: rgb(255 255 255 / 0.85); }
+.mail-field span { color: rgb(255 255 255 / 0.45); }
+.mail-body { padding: 14px 16px; font-size: 13px; line-height: 18px; color: rgb(255 255 255 / 0.9); }
+.mail-body p { margin: 0; }
+.mail-attachment {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  margin-top: 14px;
+  font-size: 11px;
+  color: rgb(255 255 255 / 0.7);
+  opacity: 0;
+  scale: 0.9;
+  transform-origin: left top;
+  transition: opacity 0.2s, scale 0.25s;
+}
+.mail-attachment svg { border-radius: 3px; }
+.mail.has-attachment .mail-attachment { opacity: 1; scale: 1; }
+
+/* The Shelf tab (ShelfPanelView, ShelfDropFrame): below the top row, 74 in (the rail's
+   room) to 32 from the right, 12 from top and bottom; AirDrop on a fifth of the width
+   (after the 12 gap), the shelf on the rest. Each a dashed frame (corners 14, 1.5 wide):
+   AirDrop's blue at 60%, the shelf's white at 35%. Files over the shelf light it: a solid
+   line and a 12% fill in the shelf's colour, Ember rose (0.15 s). */
+.shelf { position: absolute; top: 32px; right: 32px; bottom: 0; left: 74px; display: flex; gap: 12px; padding: 12px 0; }
+.shelf-area {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  overflow: hidden;
+  border: 1.5px dashed;
+  border-radius: 14px;
+  font-size: 12px;
+  font-weight: 500;
+  transition: border-color 0.15s, background-color 0.15s;
+}
+.shelf-airdrop { flex: none; width: 76.8px; border-color: rgb(10 132 255 / 0.6); color: #0a84ff; }
+.shelf-airdrop span { color: rgb(255 255 255 / 0.7); }
+.shelf-keep { flex: 1; border-color: rgb(255 255 255 / 0.35); }
+.shelf.is-lit .shelf-keep {
+  border-style: solid;
+  border-color: var(--app-glow);
+  background: color-mix(in srgb, var(--app-glow) 12%, transparent);
+}
+.shelf-empty { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 0 8px; text-align: center; color: rgb(255 255 255 / 0.7); }
+.shelf.has-files .shelf-empty { display: none; }
+/* The files in a row from the left, 10 apart: each a 44 preview over its name (10 pt,
+   white at 85%), 60 wide; under the pointer, Show in Finder and × on its corners. */
+.shelf-items { display: none; align-items: center; align-self: stretch; gap: 10px; padding: 0 10px; }
+.shelf.has-files .shelf-items { display: flex; animation: shelf-arrive 0.25s ease-out; }
+@keyframes shelf-arrive { from { opacity: 0; } }
+.shelf-item { position: relative; display: flex; flex-direction: column; align-items: center; gap: 2px; width: 64px; padding: 6px 2px; border-radius: 10px; }
+.shelf-item svg { margin-bottom: 2px; }
+.shelf-item span { max-width: 60px; overflow: hidden; font-size: 10px; line-height: 12px; white-space: nowrap; text-overflow: ellipsis; color: rgb(255 255 255 / 0.85); }
+.shelf-item-button {
+  position: absolute;
+  top: 0;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #595959;
+  color: #fff;
+}
+.shelf-show { left: 0; }
+.shelf-remove { right: 0; }
+.shelf-item.is-hovered .shelf-item-button { display: flex; }
+.shelf-clear {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  display: none;
+  align-items: center;
+  height: 20px;
+  padding: 0 8px;
+  border-radius: 10px;
+  background: rgb(255 255 255 / 0.1);
+  font-size: 10px;
+  font-weight: 500;
+  color: rgb(255 255 255 / 0.7);
+}
+.shelf.has-files .shelf-clear { display: flex; }
+
+/* What the pointer drags, moved with it (mac-stage.js), under its tip: the three files
+   stacked with macOS's red count, or Slides.key alone. */
+.mac-carried {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 8;
+  pointer-events: none;
+  translate: 700px 330px;
+  transition: translate var(--move, 0.8s) var(--move-curve, cubic-bezier(0.45, 0, 0.25, 1));
+}
+.mac-carried > span { position: absolute; display: none; width: 68px; height: 64px; translate: -28px -28px; opacity: 0.75; }
+.mac-carried[data-carrying="three"] .carried-three,
+.mac-carried[data-carrying="slides"] .carried-slides { display: block; }
+.carried-three svg { position: absolute; }
+.carried-three svg:nth-child(2) { top: 4px; left: 6px; }
+.carried-three svg:nth-child(3) { top: 8px; left: 12px; }
+.carried-three b {
+  position: absolute;
+  top: -6px;
+  left: 50px;
+  min-width: 20px;
+  height: 20px;
+  border-radius: 10px;
+  background: #ff3b30;
+  font: 700 12px/20px var(--font);
+  text-align: center;
+  color: #fff;
+}
+
 /* A short fade to black between one play of the scene and the next. */
 .mac-curtain { position: absolute; inset: 0; z-index: 20; background: #000; opacity: 0; pointer-events: none; transition: opacity 0.5s; }
 .mac-curtain.is-shown { opacity: 1; }
@@ -344,7 +537,17 @@
   border-radius: 999px;
   background: var(--surface);
 }
-.moments-dots i { width: 8px; height: 8px; border-radius: 4px; background: color-mix(in srgb, var(--text-secondary), transparent 50%); }
+.moments-dots button {
+  width: 8px;
+  height: 8px;
+  padding: 0;
+  border: 0;
+  border-radius: 4px;
+  background: color-mix(in srgb, var(--text-secondary), transparent 50%);
+  cursor: pointer;
+  transition: width 0.3s;
+}
+.moments-dots button:focus-visible { outline: 2px solid var(--link); outline-offset: 3px; }
 .moments-dots .is-current { position: relative; width: 52px; overflow: hidden; }
 .moments-dots .is-current::after {
   content: "";

@@ -3462,4 +3462,32 @@ appear and start as the visitor scrolls to it, and make the appearing smoother.
   Chrome the colour turns in 0.45 s, as the app animates it (`PillView`). The cards also
   kept the hero's fades on the light's shadow and glow, on top of the custom properties'
   own; `cards.css` turns those off for the cards. Chrome unchanged (sampled every 100 ms);
-  Safari: to check by the user on the phone.
+  Safari: checked by the user on an iPhone, the mix is gone.
+
+## Part 23: The File shelf card, and switching cards (2026-12-04)
+
+Spec: "The File shelf card" and "Switching cards". Agreed with the user as a table first.
+
+- [x] **Step 1: The app's values.** `ShelfPanelView`, `ShelfDropFrame` (`ShelfLook`),
+  `PanelView` (the shelf's insets), `PanelSelection` (Shelf during a drag and 5 s after a
+  drop; the tab otherwise stays Music), `PillState` (a file drag opens at once; leaving
+  starts the close delay), `AppSettings` (Shelf's colour empty: Ember rose; hold 5 s).
+- [x] **Step 2: The scene, test first.** `shelf-scene.test.mjs`: the drag opens the panel
+  at once with the shelf lit; the drop's order; each close 0.2 after leaving; the second
+  opening within the 5 s hold; the drag out closes before the attach. Run: fails (no
+  module). `shelf-scene.js`: 16.5 s. Run: 7 pass (26 in all).
+- [x] **Step 3: One player for every card.** `cards.js` split: `mac-stage.js` (a screen:
+  size, clock, pointer and what it carries, places by `data-place`, state),
+  `music-card.js` (Music's actions, its buttons now `data-place`), `shelf-card.js`;
+  `cards.js` keeps the row, the dots, pause and the clock. Two bugs caught before running:
+  a second frame loop after a manual swipe (double speed), and a slide interrupted by the
+  visitor leaving nothing current (a 1.5 s fallback settles on the card in view).
+- [x] **Step 4: The markup and look.** The second card (Finder, Mail, the Shelf tab, what
+  the pointer drags), the wallpaper moved into one `<symbol>` for both cards, the dots as
+  buttons; `cards.css`: the row (snap, peek 64 / 28 px), the Shelf tab, the windows.
+- [x] **Step 5: Check.** Headless Chrome at 1440 and 390: the box, the drag with "3", the
+  panel open on Shelf and lit, the files, the drag out, the attachment; Music hands over
+  to File shelf at its end; Music unchanged. Found and fixed: on phones the windows were
+  cut at the sides (the peek narrows the screen box), moved into x 452-1056, y 214-446;
+  with Reduce Motion the screens weren't sized (the sizing lived in the scene setup, now
+  run always). No console errors.

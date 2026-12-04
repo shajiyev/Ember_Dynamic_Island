@@ -464,6 +464,17 @@ yet, so an unfinished section costs nothing).
   drawn in `index.html` (the scene's end) is only for Reduce Motion and no JavaScript.
   (Showing the still until then made the scene start with the new song's name, then jump
   back to rest: found by the user 2026-12-04.)
+- **Switching cards (built 2026-12-04 with the second card):** the cards sit in a row that
+  scrolls sideways and snaps to each card: a swipe on phones, the trackpad, or the dots.
+  Each card is 64 px narrower than the row (28 on phones), so the next one peeks in at the
+  right; clicking it goes there. A scene plays from its start once its card is current
+  (60% of it in the row's view); at its end the row slides to the next card, after the
+  last back to the first. A slide sent by a dot, a click or a scene's end passes the cards
+  between without playing them. The dots are buttons, one per card, the current one a bar
+  that fills; pause holds the scene and the switching. A card out of view goes back to
+  its first moment. With the last card in view, a sliver of the one before shows at the
+  left. Reduce Motion: no scene plays and no row slides by itself, but the row still
+  scrolls (and the peek still jumps there); without JavaScript, the same, with no dots.
 - **The screen:** a 14" MacBook Pro's, 1512 × 982 points, drawn at that size and scaled to
   the card; the menu bar as in the hero (32 tall, Finder's menus, Wi-Fi, battery, the
   visitor's time). Wallpaper **B, Soft waves** (chosen 2026-12-04 over plain graphite,
@@ -524,6 +535,41 @@ The scene (22.1 s, then again):
   key.
 - **Reduce Motion / no JavaScript:** the scene's key moment, still: the wings in red with
   the new song's name below.
+
+### The File shelf card
+
+Words (docs/specs/content.md): "Group project files, one drop away." The scene (16.5 s,
+then the next card), at the app's defaults, read from the code:
+
+| s | What happens | From the app |
+|---|---|---|
+| 0 | The pill at rest. A Finder window, "Group project", holds Essay.pdf, Slides.key and Chart.png; a Mail draft beside it: to Group project, subject "Our slides", "Here are our slides for Friday." | Rest glow, Ember rose |
+| 1.2 → 2.9 | The pointer draws a selection box over the three files; each highlights as the box reaches it. | (macOS) |
+| 3.2 → 4.9 | It takes Slides.key and drags the three to the notch: the files stacked under it with macOS's red "3". | (macOS) |
+| 4.9 | The panel opens **at once** on **Shelf**, the shelf lit. | A file drag opens it whatever the hover delay (`PillState.fileDragEntered`) and shows Shelf (`PanelSelection.holdShelfForDrag`); the area under the files lights (`ShelfDropTarget`: the pointer is right of AirDrop's fifth) |
+| 5.9 | Dropped: the three files in a row, in the order dragged; Clear all appears. | `ShelfList.add` keeps a drop's order in front |
+| 7.1 → 7.55 | The pointer goes to the draft; 0.2 after it leaves the panel, it closes. | Close delay 0.2 (`PillTiming`) |
+| 8.6 → 9.6 | Back to the notch: the panel opens 0.1 later, on Shelf again. | Open delay 0.1; Shelf held 5 s after a drop (`shelfCooldown`, default 5): 9.6 < 5.9 + 5 |
+| 11.0 | On Slides.key: Show in Finder and × on its corners. | `ShelfItemView` under the pointer |
+| 11.6 → 12.15 | It drags Slides.key down to the draft; 0.2 after the file leaves the panel, it closes. | The drag leaving starts the close delay (`PillState.fileDragExited`) |
+| 12.9 | Let go in the draft: it attaches. The files stay selected in Finder. | (Mail) |
+| 15.9 → 16.5 | The pointer away; fade to black; the next card. | |
+
+- **The Shelf tab** (`ShelfPanelView`, `ShelfDropFrame`): the sidebar panel with Shelf
+  chosen and "SHELF"; below the top row, 74 in (the rail's room, `RailLayout`) to 32 from
+  the right (`PanelLayout.contentInset`), 12 from top and bottom: AirDrop on a fifth of
+  the width after the 12 gap (`ShelfLook.airDropShare`), then the shelf. Dashed frames,
+  corners 14, 1.5 wide: AirDrop's blue `#0A84FF` at 60% (its symbol 22 and "AirDrop" 12
+  medium at 70%), the shelf's white at 35% (empty: the tray 22 and "Drop files here to keep
+  them handy"). Lit: a solid line and a 12% fill in the shelf's colour, Ember rose (the
+  Shelf's Colour starts empty: the pill's own). Files: 44 previews over their names (10 pt,
+  85%), 60 wide, 10 apart from the left; Clear all (10 pt on white 10%, 20 tall) 6 in
+  from the top right; under the pointer, 16 round buttons (white 35%) on the corners. The
+  open panel glows Ember rose (80% / 10).
+- **The windows:** Finder and Mail drawn in macOS's dark style (traffic lights, a 38 bar),
+  where the phones' zoom still shows them (stage x 452-1056, y 214-446). The previews are
+  drawn: a page of text, a slide, a bar chart. No app icons.
+- **Reduce Motion / no JavaScript:** the panel open on Shelf with the three files.
 
 ## Look (light mode)
 
@@ -613,8 +659,11 @@ replaced: the site moved to Ember rose with the new logo.)
 - `site/demo.js`: plays the hello loop in the hero and respects Reduce Motion.
 - `site/screen.js`: sizes the mock screen and the open panel; runs the menu bar clock.
 - `site/screen-scale.js`: a mock screen's scale for a width; pure, tested.
-- `site/cards.css`, `site/cards.js`: the moment cards' look and their scenes' player.
-- `site/music-scene.js`: the Music card's songs and timed steps; pure, tested.
+- `site/cards.css`, `site/cards.js`: the moment cards' look, and the row: which card is
+  current, the switching, the clock that plays the current scene.
+- `site/mac-stage.js`: one card's screen (size, clock, pointer, pill), shared by the scenes.
+- `site/music-card.js`, `site/shelf-card.js`: each card's scene applied to its screen.
+- `site/music-scene.js`, `site/shelf-scene.js`: each card's timed steps; pure, tested.
 - `site/assets/covers/`: the two blurred covers the Music card shows.
 - `site/clock.js`: the clock's text in the visitor's own format; pure, tested in
   `site/tests/`.

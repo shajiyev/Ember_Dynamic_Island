@@ -1618,3 +1618,14 @@ release. Reproduced by restarting BetterDisplay after Ember; the tap list
   GitHub Release with `gh release create … --notes-file`. **Why:** Sparkle's update window
   links to the GitHub Release page, so the notes are what an updater reads; kept in the
   repository, they are reviewed like the rest and ready for the next release.
+
+## 2026-12-04 — Website: the File shelf card, and switching cards
+- **Decision:** the File shelf scene drags three project files from Finder onto the notch,
+  then drags Slides.key from the shelf into a Mail draft. Chosen over a screenshot landing
+  on the shelf and over AirDrop. **Why:** the user's choice; it shows the shelf's main job
+  from start to finish.
+- **Decision:** the cards switch as a row that scrolls sideways and snaps, not as slides
+  moved by script. **Why:** a swipe on phones and the trackpad work for free, and with
+  Reduce Motion or without JavaScript the cards can still be reached by scrolling.
+- **Decision:** a scene's end slides to the next card; after the last, back to the first.
+  **Why:** like Canopy's highlights; a visitor who only watches still sees every card.

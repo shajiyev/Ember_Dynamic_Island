@@ -1,0 +1,82 @@
+// One moment card's Mac screen (docs/specs/landing-page.md, "The moment cards"): its size,
+// menu bar clock, pointer and pill, shared by every card's scene (music-card.js,
+// shelf-card.js). The look is in cards.css.
+import { screenScale } from './screen-scale.js';
+import { clockText } from './clock.js';
+
+/** The cards' screen is a 14" MacBook Pro's, 1512 points wide (cards.css). */
+const MAC_WIDTH = 1512;
+/** Places every scene's pointer can go, in screen points: the notch, and a resting place
+    on the wallpaper that stays in view when phones zoom in. A scene's other places are
+    elements marked `data-place`, found where they are on the screen. */
+const PLACES = { notch: [756, 14], away: [700, 330] };
+
+export function macStage(card) {
+  const mac = card.querySelector('.mac');
+  const stage = mac.querySelector('.mac-stage');
+  const pill = stage.querySelector('.pill');
+  const pointer = stage.querySelector('.mac-pointer');
+  const curtain = mac.querySelector('.mac-curtain');
+  /** What the pointer carries in a drag (a file's picture), moved with it. */
+  const carried = stage.querySelector('.mac-carried');
+
+  // The screen's size, and its menu bar clock in the visitor's own format.
+  function fit() {
+    const scale = screenScale(mac.clientWidth, MAC_WIDTH);
+    mac.style.setProperty('--mac-scale', scale);
+    // Zoomed in, the menus and the clock would be cut at the sides: cards.css hides them.
+    mac.classList.toggle('is-zoomed', scale * MAC_WIDTH > mac.clientWidth + 0.5);
+  }
+  fit();
+  addEventListener('resize', fit);
+  const clock = stage.querySelector('.menu-clock');
+  const showTime = () => { clock.textContent = clockText(new Date()); };
+  showTime();
+  setInterval(showTime, 10 * 1000);
+
+  const find = (name) => stage.querySelector(`[data-place="${name}"]`);
+
+  /** The middle of an element on the stage, in screen points. */
+  function placeOf(element) {
+    const box = stage.getBoundingClientRect();
+    const scale = box.width / MAC_WIDTH;
+    const rect = element.getBoundingClientRect();
+    return [(rect.left + rect.width / 2 - box.left) / scale, (rect.top + rect.height / 2 - box.top) / scale];
+  }
+
+  /** Moves the pointer (and what it carries) to a place over `seconds`; `linear` for a
+      steady drag, like drawing a selection box. */
+  function move(to, seconds, linear = false) {
+    const [x, y] = PLACES[to] ?? placeOf(find(to));
+    for (const element of [pointer, carried]) {
+      if (!element) continue;
+      element.style.setProperty('--move', `${seconds}s`);
+      element.style.setProperty('--move-curve', linear ? 'linear' : '');
+      element.style.translate = `${x}px ${y}px`;
+    }
+  }
+
+  function setState(state) {
+    // Closing onto the wings, they come in from the open panel's edges.
+    if (pill.dataset.state === 'open' && state === 'active') {
+      pill.classList.add('wings-from-panel');
+      pill.offsetWidth;   // apply the start before letting go
+      pill.classList.remove('wings-from-panel');
+    }
+    pill.dataset.state = state;
+  }
+
+  /** The steps every scene shares. */
+  const actions = {
+    move(step) { move(step.to, step.seconds, step.linear); },
+    state(step) { setState(step.state); },
+    curtain(step) { curtain.classList.toggle('is-shown', step.on); },
+  };
+
+  return { mac, stage, pill, find, move, setState, actions,
+    /** Back to the scene's first moment's shared parts: no curtain, the pointer away. */
+    reset() {
+      curtain.classList.remove('is-shown');
+      move('away', 0);
+    } };
+}
