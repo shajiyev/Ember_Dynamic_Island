@@ -398,9 +398,10 @@ of the app, and `.gitattributes` keeps it out of GitHub's language statistics.
 | `site/screen-scale.js` | A mock screen's scale for a width (the hero's 1280 px, the cards' 1512): the whole strip on computers, zoomed in on phones so the open panel is at least 230 px wide. Pure, tested in `site/tests/` |
 | `site/cards.css` | The moment cards: the row that scrolls sideways (one card at a time, the next peeking), the 1512-point Mac screen and its zoom on phones, the pill's wings and song strip, the Music and Shelf tabs, Finder and Mail, the pointer and what it drags, the F9 key, the dots and pause |
 | `site/cards.js` | Plays the cards: which card is current (the row's scroll), sliding to the next at a scene's end, the dots and pause, and a clock that plays the current scene's steps while its screen is on screen. With Reduce Motion nothing plays and the stills drawn in the markup stay |
-| `site/mac-stage.js` | One card's screen, shared by every scene: sizes it, runs its menu bar clock, moves the pointer (and what it drags) to a named place, sets the pill's state |
-| `site/music-card.js`, `site/shelf-card.js` | Each card's scene applied to its screen: the steps of `music-scene.js` / `shelf-scene.js` as changes to the page |
+| `site/mac-stage.js` | One card's screen, shared by every scene: sizes it, runs its menu bar clock, moves the pointer (and what it drags) to a named place, sets the pill's state, pans the view on phones |
+| `site/glow-card.js`, `site/music-card.js`, `site/shelf-card.js` | Each card's scene applied to its screen: the steps of `glow-scene.js` / `music-scene.js` / `shelf-scene.js` as changes to the page |
 | `site/music-scene.js` | The Music card's scene: the songs (with `CoverColor`'s glows) and its timed steps, built from the app's delays. Pure, tested in `site/tests/`; the scene's table is in `docs/specs/landing-page.md` ("The Music card") |
+| `site/glow-scene.js` | The Glow card's scene: the glow's defaults, the colours it picks, its timed steps. Pure, tested in `site/tests/`; the table is in `docs/specs/landing-page.md` ("The Glow card") |
 | `site/shelf-scene.js` | The File shelf card's scene: the three files and its timed steps, built from the app's delays and the Shelf hold. Pure, tested in `site/tests/`; the table is in `docs/specs/landing-page.md` ("The File shelf card") |
 | `site/assets/covers/` | The two blurred album covers the Music card shows (not covered by the licence; see README) |
 | `site/clock.js` | The menu bar clock's text in the visitor's own format. Pure, tested in `site/tests/` |

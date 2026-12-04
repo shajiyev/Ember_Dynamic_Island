@@ -326,7 +326,10 @@
   off screen, and the rise is smoother. Then the second card, **File shelf** (plan part 23):
   three files dragged from Finder onto the notch and Slides.key from the shelf into a Mail
   draft (16.5 s), and the cards now switch: a row that scrolls sideways, the next card
-  peeking, the dots as buttons, the next card at a scene's end. Next: the Timer card.
+  peeking, the dots as buttons, the next card at a scene's end. Then the **Glow** card,
+  now first (plan part 24): "Light it your way.", Settings → Glow turns the glow mint, white
+  and brighter, then Ember's menu turns it off (14.7 s; on phones the view pans to the
+  menu). Next: the Timer card.
 - **Done (2026-12-04, app):** back and forward 10 seconds are on by default in the Music
   tab (⟲10, previous, play/pause, next, 10⟳); saved rows stay. 604 tests pass; to check by
   hand on macOS 26 with a fresh settings domain.

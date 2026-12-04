@@ -486,6 +486,42 @@ yet, so an unfinished section costs nothing).
   sizes, glows, timing and layout are read from the code, as below. A pointer, drawn 1.4×
   its real 17 × 25 so it can be followed, does what a person would.
 
+### The Glow card
+
+First of the cards (the user's choice, 2026-12-04). Words (docs/specs/content.md): "Light it
+your way." The scene (14.7 s, then the next card), at the app's defaults:
+
+| s | What happens | From the app |
+|---|---|---|
+| 0 | The pill rests with its Ember rose glow. Ember's Settings is open on **Glow**: Glow on, Ember rose ringed, the resting glow's Strength 75%. The menu bar shows Ember's menus. | `PillStyle.glowColor`, `GlowSettings` (75%); `GlowPage`; Ember is a regular app while Settings is open (`showInFront`) |
+| 1.2 → 2.3 | The pointer clicks **Mint**: the ring moves, the glow turns mint. | `GlowColors.presets` (`#5CCFA0`); the glow's colour animates with the pill (`PillView`) |
+| 3.4 → 4.3 | It clicks **White** (`#F2F2F2`). | (The user chose Mint, then White.) |
+| 5.4 → 7.3 | It drags Strength from 75% to 100%: the knob and number move in 5% steps, the glow brightens with them. | `StrengthRow`: 10-100%, step 0.05 |
+| 8.3 → 9.5 | It clicks **Ember's icon** in the menu bar; Ember's menu opens. On phones the view first pans to the menu bar's right end. | `PillMenu`; the icon is `MenuBarIcon` |
+| 10.0 → 10.9 | It unchecks **Glow** in the menu's Glow section: the menu closes, the glow fades out, the notch is plain black; in Settings the switch turns off and the rest greys out. On phones the view pans back. | `settings.glowOn`; Glow's switches in the menu since 2026-12-03 |
+| 14.1 → 14.7 | Fade to black; the next card. | |
+
+- **Agreed, then changed while building:** the scene first closed Settings before the menu.
+  On phones the window's close button sits just outside the zoomed view, and the menu
+  works with Settings open, so the window stays, and its page shows Glow going off too.
+- **Settings** (`SettingsView`, `GlowPage`, `GlowColorRow`, `StrengthRow`): 700 × 500, a
+  210 sidebar (Search; General, Glow; Tabs: Music, Timer, Calendar, Shelf, Keep Awake;
+  System: Battery, Volume & Brightness, Permissions, each with its coloured icon square),
+  the page as a grouped form: Glow and Glow colour (six 18 circles 8 apart, the chosen one
+  ringed, then Custom), then each glow's section with its footer, as in the app: Resting
+  glow (75%, 6 pt, 55%), Live activity glow (70%, 6 pt, 55%), Open panel glow (80%, 10 pt,
+  60%), then Reset to Defaults; 160-wide sliders, the value after. The page goes on past the
+  window's bottom, where it would scroll (the whole page asked for by the user, 2026-12-04;
+  at first it stopped after the resting glow). Drawn in the dark look at x 396-1096, y 60-560, so
+  on phones the colours and Strength show (the sidebar's edge is cut there).
+- **Ember's menu** (`PillMenu`): Features (Music, Timer, Calendar, Shelf, Battery alerts,
+  Volume, Brightness), Glow (Glow, Resting glow, Live activity glow, Open panel glow), Keep
+  awake ›, Settings… ⌘, Check for Updates…, Share Feedback…, Quit Ember; everything ticked
+  (every switch is on by default).
+- **Phones:** the screen is zoomed on the notch; for the menu the view pans to the menu bar's
+  right end (0.8 s) and back (`mac-stage.js`, `pan`); while panned the menu bar shows.
+- **Reduce Motion / no JavaScript:** the glow mint, with Mint chosen in Settings.
+
 ### The Music card
 
 Words: **Music** · "See what's playing at a glance." The song sits by the notch in its
@@ -662,8 +698,10 @@ replaced: the site moved to Ember rose with the new logo.)
 - `site/cards.css`, `site/cards.js`: the moment cards' look, and the row: which card is
   current, the switching, the clock that plays the current scene.
 - `site/mac-stage.js`: one card's screen (size, clock, pointer, pill), shared by the scenes.
-- `site/music-card.js`, `site/shelf-card.js`: each card's scene applied to its screen.
-- `site/music-scene.js`, `site/shelf-scene.js`: each card's timed steps; pure, tested.
+- `site/glow-card.js`, `site/music-card.js`, `site/shelf-card.js`: each card's scene applied
+  to its screen.
+- `site/glow-scene.js`, `site/music-scene.js`, `site/shelf-scene.js`: each card's timed
+  steps; pure, tested.
 - `site/assets/covers/`: the two blurred covers the Music card shows.
 - `site/clock.js`: the clock's text in the visitor's own format; pure, tested in
   `site/tests/`.

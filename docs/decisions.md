@@ -1629,3 +1629,15 @@ release. Reproduced by restarting BetterDisplay after Ember; the tap list
   Reduce Motion or without JavaScript the cards can still be reached by scrolling.
 - **Decision:** a scene's end slides to the next card; after the last, back to the first.
   **Why:** like Canopy's highlights; a visitor who only watches still sees every card.
+- **Decision:** the first card will be about the glow: a demo of choosing its look and of
+  turning it off; Music moves to second once it is built. **Why:** the user's choice; the
+  glow is Ember's own idea, and many visitors never get past the first card.
+- **Decision:** the Glow card's scene: in Settings → Glow, Mint then White (the user's
+  picks) and Strength to 100%, then Glow unchecked in Ember's menu bar menu. Words "Light
+  it your way." **Why:** chosen by the user; it shows both halves of the promise, making it
+  yours and turning it off, and that the menu does it without Settings.
+- **Decision:** on phones the Glow card's view pans to the menu bar's right end for the
+  menu, and back. **Why:** the user's choice over turning it off in Settings or not zooming;
+  the zoom keeps the notch big, the pan keeps the menu in the story.
+- **Decision:** "Make it yours" drops its glow example. **Why:** the user's choice; the Glow
+  card shows it.

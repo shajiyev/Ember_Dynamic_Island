@@ -76,6 +76,9 @@ The most widely recognised moment comes first, because many visitors never swipe
 The cards are skippable, in the style of getcanopy.pro's highlights (layout and motion are
 for the landing page spec), each with its own demo of the real pill.
 
+0. **Glow** (first, asked by the user 2026-12-04: the glow is what makes Ember Ember):
+   "Light it your way." Rose, mint, white or any colour you like, as bright or soft as you
+   want. Rather not have it? One click and the notch stays plain black.
 1. **Music:** "See what's playing at a glance." The song sits by the notch in its cover's
    colour, and the next one's name drops down as it starts. Open it to jump to any second.
    (Changed 2026-12-04 from "Pause the song without leaving your work.": the keyboard
@@ -107,13 +110,14 @@ Straight after the cards.
 - "Ember does as much or as little as you like. Every feature has its own switch, so keep
   only the shelf if that's all you need. Love the glow? Pick its colour. Rather not? Turn
   it off, and the notch stays plain black."
-- Six examples, each built: glow on or off, and its colour · each feature on or off · open
+- Examples, each built (the glow left out on 2026-12-04: the Glow card shows it): each
+  feature on or off · open
   on hover, or only on a click or the shortcut · the panel's width, and a look for Music
   and Timer · tabs down the side or along the top · hide Ember in screenshots and
   full-screen apps. (Left out as too small for newcomers: which tab opens first, arranging
   the Music buttons.)
-- Demo idea, for the design: the same pill with glow, then plain black; features switching
-  off one by one until only the shelf is left.
+- Demo idea, for the design: features switching off one by one until only the shelf is
+  left.
 
 ### Privacy (agreed)
 

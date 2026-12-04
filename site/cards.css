@@ -81,16 +81,19 @@
   left: 50%;
   width: 1512px;
   height: 982px;
-  translate: -50% 0;
+  /* Centred; panned on phones by --pan screen points (mac-stage.js). */
+  translate: calc(-50% - var(--pan, 0) * var(--mac-scale) * 1px) 0;
   transform-origin: top center;
   scale: var(--mac-scale);
+  transition: translate 0.8s cubic-bezier(0.45, 0, 0.25, 1);
 }
 .mac-waves { position: absolute; inset: 0; width: 100%; height: 100%; }
 .mac .menubar { position: relative; }
 /* Zoomed in on phones (cards.js), only the top of the screen shows: the menus and clock
    would be cut at the sides, and the waves would be below the view, so they reach 260
-   higher (stretched, so nothing shows under them). */
-.mac.is-zoomed .menu-items { visibility: hidden; }
+   higher (stretched, so nothing shows under them). Panned to the right end (the Glow
+   card's menu), the menu bar shows there. */
+.mac.is-zoomed:not(.is-panned) .menu-items { visibility: hidden; }
 .mac.is-zoomed .mac-waves { top: -260px; height: calc(100% + 260px); }
 
 /* ---- The pill's wings and strip (not in the hero) ----
@@ -520,6 +523,145 @@
   text-align: center;
   color: #fff;
 }
+
+/* ---- The Glow card ---- */
+
+/* Ember's menu bar icon, its menu open: a soft highlight behind it. */
+.menu-ember { display: flex; align-items: center; justify-content: center; width: 28px; height: 22px; border-radius: 6px; }
+.menu-ember.is-open { background: rgb(255 255 255 / 0.2); }
+
+/* Ember's Settings (SettingsView): 700 × 500, a 210 sidebar with the pages in groups, the
+   Glow page as a grouped form (GlowPage). Drawn where the phones' zoom shows the colours and
+   Strength; its sidebar's edge may be cut there. Glow off greys the rest out. */
+.settings { top: 60px; left: 396px; display: flex; width: 700px; height: 500px; background: #1e1e20; }
+.settings-sidebar { position: relative; flex: none; width: 210px; padding: 52px 10px 0; background: #29292c; border-right: 1px solid #000; }
+.settings-sidebar .window-lights { top: 26px; left: 20px; }
+.settings-search {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 28px;
+  margin: 0 0 8px;
+  padding: 0 9px;
+  border-radius: 8px;
+  background: rgb(255 255 255 / 0.08);
+  font-size: 13px;
+  color: rgb(255 255 255 / 0.45);
+}
+.settings-pages { margin: 0; padding: 0; list-style: none; }
+.settings-pages li { display: flex; align-items: center; gap: 10px; height: 36px; padding: 0 8px; border-radius: 8px; font-size: 13px; color: rgb(255 255 255 / 0.9); }
+.settings-pages .is-chosen { background: rgb(255 255 255 / 0.12); }
+.settings-pages .settings-group { height: 26px; padding-top: 8px; font-size: 11px; font-weight: 600; color: rgb(255 255 255 / 0.45); }
+.settings-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 8px;
+  background: linear-gradient(135deg, var(--page), color-mix(in srgb, var(--page) 70%, transparent));
+  box-shadow: inset 0 0 0 0.7px rgb(255 255 255 / 0.2);
+  color: #fff;
+}
+.settings-page { flex: 1; padding: 16px 20px 0; overflow: hidden; }
+.settings-title { margin: 0 0 18px; font-size: 15px; font-weight: 700; color: rgb(255 255 255 / 0.9); }
+.settings-section { border-radius: 10px; background: rgb(255 255 255 / 0.05); }
+.settings-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 38px;
+  margin: 0 12px;
+  font-size: 13px;
+  color: rgb(255 255 255 / 0.9);
+}
+.settings-row + .settings-row { border-top: 1px solid rgb(255 255 255 / 0.07); }
+.settings-footer { margin: 6px 12px 18px; font-size: 11px; line-height: 14px; color: rgb(255 255 255 / 0.45); }
+.settings-reset { justify-content: flex-end; }
+.settings-button { padding: 3px 10px; border-radius: 6px; background: rgb(255 255 255 / 0.14); font-size: 13px; }
+/* A switch, on (the accent blue) unless Glow is off. */
+.settings-switch { position: relative; width: 34px; height: 20px; border-radius: 10px; background: #0a84ff; transition: background 0.2s; }
+.settings-switch::after {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 16px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.3);
+  transition: left 0.2s;
+}
+.settings.is-glow-off [data-switch="glow"] { background: rgb(255 255 255 / 0.18); }
+.settings.is-glow-off [data-switch="glow"]::after { left: 2px; }
+.settings-dims { transition: opacity 0.2s; }
+.settings.is-glow-off .settings-dims { opacity: 0.45; }
+/* The colours (GlowColorRow): 18 circles 8 apart, each with 3 of room for the ring (1.5,
+   white) around the chosen one; then Custom. */
+.settings-colors { display: flex; align-items: center; gap: 8px; }
+/* The dot is its own circle and the ring an inner shadow: a transparent border and a
+   gradient left faint seams at the sides when the screen is scaled (seen by the user). */
+.settings-color, .settings-custom i { position: relative; width: 24px; height: 24px; border-radius: 50%; }
+.settings-color::before, .settings-custom i::before { content: ""; position: absolute; inset: 3px; border-radius: 50%; background: var(--color); }
+.settings-color.is-chosen { box-shadow: inset 0 0 0 1.5px #fff; }
+.settings-custom { display: flex; align-items: center; gap: 4px; margin-left: 4px; color: rgb(255 255 255 / 0.9); }
+.settings-custom i { --color: rgb(255 255 255 / 0.25); }
+/* A slider (StrengthRow and its kin): 160 wide, its value after it. --value is 0-1. */
+.settings-slider { position: relative; display: flex; align-items: center; gap: 8px; }
+.slider-track { position: relative; display: block; width: 160px; height: 4px; border-radius: 2px; background: rgb(255 255 255 / 0.15); }
+.slider-fill { position: absolute; inset: 0 auto 0 0; width: calc(var(--value) * 100%); border-radius: 2px; background: #0a84ff; }
+.slider-knob {
+  position: absolute;
+  top: 50%;
+  left: calc(var(--value) * 100%);
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 1px 3px rgb(0 0 0 / 0.4);
+  translate: -50% -50%;
+}
+[data-place="strength-end"] { left: 160px; top: 50%; }
+.settings-slider b { width: 40px; font-weight: 400; font-variant-numeric: tabular-nums; text-align: right; color: rgb(255 255 255 / 0.5); }
+
+/* Ember's menu (PillMenu), dropped from its icon: Features, Glow (four ticks), Keep awake,
+   then Settings…, Check for Updates…, Share Feedback…, Quit Ember. */
+.ember-menu {
+  position: absolute;
+  top: 34px;
+  left: 1262px;
+  z-index: 7;
+  width: 214px;
+  margin: 0;
+  padding: 5px;
+  border-radius: 10px;
+  background: rgb(38 38 41 / 0.96);
+  box-shadow: 0 0 0 1px rgb(0 0 0 / 0.6), inset 0 0 0 1px rgb(255 255 255 / 0.12), 0 14px 34px rgb(0 0 0 / 0.5);
+  font-family: var(--font);
+  list-style: none;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.12s, visibility 0s 0.12s;
+}
+.ember-menu.is-open { opacity: 1; visibility: visible; transition: opacity 0.05s; }
+.ember-menu li {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 22px;
+  padding: 0 10px 0 24px;
+  border-radius: 5px;
+  font-size: 13px;
+  color: rgb(255 255 255 / 0.9);
+}
+.ember-menu .menu-check { position: relative; }
+.ember-menu .menu-check svg { position: absolute; left: 7px; }
+.ember-menu .menu-header { height: 20px; padding-left: 10px; font-size: 11px; font-weight: 600; color: rgb(255 255 255 / 0.45); }
+.ember-menu .menu-line { height: 1px; margin: 5px 10px; padding: 0; background: rgb(255 255 255 / 0.12); }
+.ember-menu .menu-more { margin-left: auto; color: rgb(255 255 255 / 0.6); }
+.ember-menu kbd { margin-left: auto; font: inherit; color: rgb(255 255 255 / 0.45); }
+.ember-menu .is-hovered { background: #0a64d8; color: #fff; }
 
 /* A short fade to black between one play of the scene and the next. */
 .mac-curtain { position: absolute; inset: 0; z-index: 20; background: #000; opacity: 0; pointer-events: none; transition: opacity 0.5s; }

@@ -74,6 +74,15 @@
     <symbol id="icon-back10" viewBox="0 0 20 20"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M10 3.5A7.5 7.5 0 1 1 4.4 6"/></g><path fill="currentColor" d="M7.4 3.5 11 1v5z"/><text x="10" y="14" fill="currentColor" font-family="-apple-system, Helvetica, Arial, sans-serif" font-size="6.8" font-weight="700" text-anchor="middle">10</text></symbol>
     <symbol id="icon-forward10" viewBox="0 0 20 20"><g transform="matrix(-1 0 0 1 20 0)"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" d="M10 3.5A7.5 7.5 0 1 1 4.4 6"/><path fill="currentColor" d="M7.4 3.5 11 1v5z"/></g><text x="10" y="14" fill="currentColor" font-family="-apple-system, Helvetica, Arial, sans-serif" font-size="6.8" font-weight="700" text-anchor="middle">10</text></symbol>
     <symbol id="icon-fast-forward" viewBox="0 0 46 26"><path fill="currentColor" d="M1 2.2v21.6c0 1 1.1 1.6 2 1L20 14.2c.8-.5.8-1.6 0-2.1L3 1.2c-.9-.6-2 0-2 1zM24 2.2v21.6c0 1 1.1 1.6 2 1L43 14.2c.8-.5.8-1.6 0-2.1L26 1.2c-.9-.6-2 0-2 1z"/></symbol>
+    <!-- The Glow card: Ember's menu bar icon (its asset, MenuBarIcon), the Settings sidebar's
+         icons not drawn above (sparkles, battery, speaker, hand), a menu's tick and arrow. -->
+    <symbol id="icon-ember-mark" viewBox="0 0 18 18"><g fill="currentColor"><rect x="4.5" y="2" width="4" height="14" rx=".75"/><rect x="9.5" y="2" width="4" height="4" rx=".75"/><rect x="9.5" y="7" width="4" height="4" rx=".75"/><rect x="9.5" y="12" width="4" height="4" rx=".75"/></g></symbol>
+    <symbol id="icon-sparkles" viewBox="0 0 16 16"><path fill="currentColor" d="M6.5 1.5 7.7 5.3 11.5 6.5 7.7 7.7 6.5 11.5 5.3 7.7 1.5 6.5 5.3 5.3zM12 9.5l.7 2 2 .7-2 .7-.7 2-.7-2-2-.7 2-.7zM12.5 1l.5 1.5 1.5.5-1.5.5-.5 1.5-.5-1.5L10.5 3 12 2.5z"/></symbol>
+    <symbol id="icon-battery-bolt" viewBox="0 0 16 16"><g fill="none" stroke="currentColor" stroke-width="1.3"><rect x="1" y="4.5" width="12" height="7" rx="1.8"/><path d="M14.6 6.6v2.8" stroke-linecap="round"/></g><path fill="currentColor" d="M7.6 5.2 4.8 8.6h2.1l-.8 2.4 2.9-3.5H6.9z"/></symbol>
+    <symbol id="icon-speaker" viewBox="0 0 16 16"><path fill="currentColor" d="M2 6h2.6L8 3v10L4.6 10H2z"/><path d="M10.2 5.6a3.2 3.2 0 0 1 0 4.8M12 3.8a5.8 5.8 0 0 1 0 8.4" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></symbol>
+    <symbol id="icon-hand" viewBox="0 0 16 16"><path fill="currentColor" d="M5 7.5V3.2a.9.9 0 0 1 1.8 0V7h.4V2.2a.9.9 0 0 1 1.8 0V7h.4V2.9a.9.9 0 0 1 1.8 0V7.6h.4V4.6a.9.9 0 0 1 1.8 0v5.2c0 2.9-2 5.2-4.8 5.2-1.8 0-3-.9-4-2.4L2.6 9.6a.95.95 0 0 1 1.5-1.1z"/></symbol>
+    <symbol id="icon-tick" viewBox="0 0 12 12"><path d="m2.2 6.4 2.5 2.5 5-5.6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="icon-chevron" viewBox="0 0 8 12"><path d="m2.5 2 4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
     <!-- The moment cards' wallpaper, B, Soft waves: three graphite curves with faint light
          edges (1512 × 982, stretched to the screen). -->
     <symbol id="mac-waves" viewBox="0 0 1512 982" preserveAspectRatio="none">
@@ -211,6 +220,106 @@
            its scene's key moment, still, as drawn here. -->
       <div class="container-wide">
         <div class="moments" data-reveal>
+          <article class="moment" data-scene="glow" aria-labelledby="moment-glow">
+            <div class="moment-words">
+              <p class="moment-name">Glow</p>
+              <p id="moment-glow"><b>Light it your way.</b> Rose, mint, white or any colour you like, as bright or soft as you want. Rather not have it? One click and the notch stays plain black.</p>
+            </div>
+            <div class="mac" role="img" aria-label="A MacBook screen: in Ember's Settings the glow around the notch turns mint, then white, and brighter; then Glow is turned off from Ember's menu bar menu and the notch is plain black">
+              <div class="mac-stage">
+                <svg class="mac-waves" aria-hidden="true"><use href="#mac-waves"/></svg>
+                <div class="menubar">
+                  <span class="menu-items"><b>Ember</b><span>Edit</span><span>View</span><span>Window</span><span>Help</span></span>
+                  <span class="menu-items"><span class="menu-ember" data-place="ember-icon"><svg width="18" height="18"><use href="#icon-ember-mark"/></svg></span><svg width="16" height="12"><use href="#icon-wifi"/></svg><svg class="battery" width="22" height="11"><use href="#icon-battery"/></svg><span class="menu-clock"></span></span>
+                </div>
+                <!-- Ember's Settings on the Glow page (SettingsView, GlowPage), drawn. -->
+                <div class="window settings">
+                  <div class="settings-sidebar">
+                    <span class="window-lights"><i></i><i></i><i></i></span>
+                    <p class="settings-search"><svg width="10" height="10"><use href="#icon-magnifier"/></svg>Search</p>
+                    <ul class="settings-pages">
+                      <li><i class="settings-icon" style="--page: #0A84FF"><svg width="13" height="13"><use href="#icon-gear"/></svg></i>General</li>
+                      <li class="is-chosen"><i class="settings-icon" style="--page: #D9776B"><svg width="13" height="13"><use href="#icon-sparkles"/></svg></i>Glow</li>
+                      <li class="settings-group">Tabs</li>
+                      <li><i class="settings-icon" style="--page: #30D158"><svg width="13" height="13"><use href="#icon-tab-music"/></svg></i>Music</li>
+                      <li><i class="settings-icon" style="--page: #FF7A1E"><svg width="13" height="13"><use href="#icon-tab-timer"/></svg></i>Timer</li>
+                      <li><i class="settings-icon" style="--page: #64D2FF"><svg width="13" height="13"><use href="#icon-tab-calendar"/></svg></i>Calendar</li>
+                      <li><i class="settings-icon" style="--page: #AC8E68"><svg width="13" height="13"><use href="#icon-tab-shelf"/></svg></i>Shelf</li>
+                      <li><i class="settings-icon" style="--page: #40C8E0"><svg width="13" height="13"><use href="#icon-tab-awake"/></svg></i>Keep Awake</li>
+                      <li class="settings-group">System</li>
+                      <li><i class="settings-icon" style="--page: #34C759"><svg width="13" height="13"><use href="#icon-battery-bolt"/></svg></i>Battery</li>
+                      <li><i class="settings-icon" style="--page: #5E5CE6"><svg width="13" height="13"><use href="#icon-speaker"/></svg></i>Volume &amp; Brightness</li>
+                      <li><i class="settings-icon" style="--page: #BF5AF2"><svg width="13" height="13"><use href="#icon-hand"/></svg></i>Permissions</li>
+                    </ul>
+                  </div>
+                  <div class="settings-page">
+                    <p class="settings-title">Glow</p>
+                    <div class="settings-section">
+                      <div class="settings-row"><span>Glow</span><i class="settings-switch" data-switch="glow"></i></div>
+                      <div class="settings-row settings-dims"><span>Glow colour</span><span class="settings-colors"><i class="settings-color" data-color="emberRose" style="--color: #D9776B" title="Ember rose"></i><i class="settings-color" data-color="amber" style="--color: #E8A33D" title="Amber"></i><i class="settings-color is-chosen" data-color="mint" data-place="color-mint" style="--color: #5CCFA0" title="Mint"></i><i class="settings-color" data-color="blue" style="--color: #5AA9F0" title="Blue"></i><i class="settings-color" data-color="lilac" style="--color: #A58BF0" title="Lilac"></i><i class="settings-color" data-color="white" data-place="color-white" style="--color: #F2F2F2" title="White"></i><span class="settings-custom"><i></i>Custom</span></span></div>
+                    </div>
+                    <p class="settings-footer">Off, nothing glows: not at rest, not around live activities, not around the open panel. The colour is for the resting glow, the open panel and songs without a cover; timer, battery and calendar alerts, and songs with a cover, keep their own colours.</p>
+                    <!-- Every glow's own settings, greyed out while Glow is off; the page goes on below
+                         the window's edge, where it would scroll. -->
+                    <div class="settings-dims">
+                    <div class="settings-section">
+                      <div class="settings-row"><span>Resting glow</span><i class="settings-switch"></i></div>
+                      <div class="settings-row"><span>Strength</span><span class="settings-slider" data-slider="strength" style="--value: 0.7222"><i class="slider-track"><i class="slider-fill"></i><i class="slider-knob" data-place="strength-knob"></i></i><i class="place-mark" data-place="strength-end"></i><b class="strength-value">75%</b></span></div>
+                      <div class="settings-row"><span>Spread</span><span class="settings-slider" style="--value: 0.0769"><i class="slider-track"><i class="slider-fill"></i><i class="slider-knob"></i></i><b class="slider-value">6 pt</b></span></div>
+                      <div class="settings-row"><span>Fade</span><span class="settings-slider" style="--value: 0.55"><i class="slider-track"><i class="slider-fill"></i><i class="slider-knob"></i></i><b class="slider-value">55%</b></span></div>
+                    </div>
+                    <p class="settings-footer">A soft glow around the notch even when nothing is happening. Off, the notch lights up only for activity. Strength is how bright a glow is, Spread how far it reaches, and Fade how far down the sides it takes to reach full strength (at 0% the sides are lit right up to the top).</p>
+                    <div class="settings-section">
+                      <div class="settings-row"><span>Live activity glow</span><i class="settings-switch"></i></div>
+                      <div class="settings-row"><span>Strength</span><span class="settings-slider" style="--value: 0.6667"><i class="slider-track"><i class="slider-fill"></i><i class="slider-knob"></i></i><b class="slider-value">70%</b></span></div>
+                      <div class="settings-row"><span>Spread</span><span class="settings-slider" style="--value: 0.0769"><i class="slider-track"><i class="slider-fill"></i><i class="slider-knob"></i></i><b class="slider-value">6 pt</b></span></div>
+                      <div class="settings-row"><span>Fade</span><span class="settings-slider" style="--value: 0.55"><i class="slider-track"><i class="slider-fill"></i><i class="slider-knob"></i></i><b class="slider-value">55%</b></span></div>
+                    </div>
+                    <p class="settings-footer">The glow around the wings while something happens: a song, a timer, a battery alert or a calendar heads-up. Music, Timer, Battery and Calendar each choose on their own page: these values (Shared), their own (Custom), or no glow.</p>
+                    <div class="settings-section">
+                      <div class="settings-row"><span>Open panel glow</span><i class="settings-switch"></i></div>
+                      <div class="settings-row"><span>Strength</span><span class="settings-slider" style="--value: 0.7778"><i class="slider-track"><i class="slider-fill"></i><i class="slider-knob"></i></i><b class="slider-value">80%</b></span></div>
+                      <div class="settings-row"><span>Spread</span><span class="settings-slider" style="--value: 0.2308"><i class="slider-track"><i class="slider-fill"></i><i class="slider-knob"></i></i><b class="slider-value">10 pt</b></span></div>
+                      <div class="settings-row"><span>Fade</span><span class="settings-slider" style="--value: 0.6"><i class="slider-track"><i class="slider-fill"></i><i class="slider-knob"></i></i><b class="slider-value">60%</b></span></div>
+                    </div>
+                    <p class="settings-footer">The glow around the open panel: the glow colour, or the song's colour in the Music tab.</p>
+                    <div class="settings-section"><div class="settings-row settings-reset"><span class="settings-button">Reset to Defaults</span></div></div>
+                    </div>
+                  </div>
+                </div>
+                  <ul class="ember-menu" aria-hidden="true">
+                    <li class="menu-header">Features</li>
+                    <li class="menu-check"><svg width="12" height="12"><use href="#icon-tick"/></svg>Music</li>
+                    <li class="menu-check"><svg width="12" height="12"><use href="#icon-tick"/></svg>Timer</li>
+                    <li class="menu-check"><svg width="12" height="12"><use href="#icon-tick"/></svg>Calendar</li>
+                    <li class="menu-check"><svg width="12" height="12"><use href="#icon-tick"/></svg>Shelf</li>
+                    <li class="menu-check"><svg width="12" height="12"><use href="#icon-tick"/></svg>Battery alerts</li>
+                    <li class="menu-check"><svg width="12" height="12"><use href="#icon-tick"/></svg>Volume</li>
+                    <li class="menu-check"><svg width="12" height="12"><use href="#icon-tick"/></svg>Brightness</li>
+                    <li class="menu-header">Glow</li>
+                    <li class="menu-check" data-place="menu-glow"><svg width="12" height="12"><use href="#icon-tick"/></svg>Glow</li>
+                    <li class="menu-check"><svg width="12" height="12"><use href="#icon-tick"/></svg>Resting glow</li>
+                    <li class="menu-check"><svg width="12" height="12"><use href="#icon-tick"/></svg>Live activity glow</li>
+                    <li class="menu-check"><svg width="12" height="12"><use href="#icon-tick"/></svg>Open panel glow</li>
+                    <li>Keep awake<svg class="menu-more" width="8" height="12"><use href="#icon-chevron"/></svg></li>
+                    <li class="menu-line"></li>
+                    <li>Settings…<kbd>⌘,</kbd></li>
+                    <li>Check for Updates…</li>
+                    <li>Share Feedback…</li>
+                    <li class="menu-line"></li>
+                    <li>Quit Ember</li>
+                  </ul>
+                <div class="pill" data-state="rest" style="--glow: #5CCFA0">
+                  <span class="flare flare-left"></span>
+                  <span class="flare flare-right"></span>
+                  <span class="light"></span>
+                  <div class="pill-body"></div>
+                </div>
+                <svg class="mac-pointer" width="24" height="35" viewBox="0 0 17 25" aria-hidden="true"><path d="M1.5 1.5v19l4.6-4.4 3 7 3-1.3-3-6.8h6.4z" fill="#000" stroke="#fff" stroke-width="1.3" stroke-linejoin="round"/></svg>
+              </div>
+              <span class="mac-curtain" aria-hidden="true"></span>
+            </div>
+          </article>
           <article class="moment" data-scene="music" aria-labelledby="moment-music">
             <div class="moment-words">
               <p class="moment-name">Music</p>
@@ -371,6 +480,7 @@
         </div>
         <div class="moments-nav">
           <div class="moments-dots">
+            <button type="button" aria-label="Glow"></button>
             <button type="button" aria-label="Music"></button>
             <button type="button" aria-label="File shelf"></button>
           </div>

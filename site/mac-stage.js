@@ -56,6 +56,16 @@ export function macStage(card) {
     }
   }
 
+  /** On phones the view is zoomed in on the notch: a scene can pan it to the menu bar's
+      right end (`menu`) and back (`notch`). Elsewhere the whole screen shows: no pan. */
+  function pan(to) {
+    const scale = parseFloat(mac.style.getPropertyValue('--mac-scale')) || 1;
+    const shown = mac.clientWidth / scale;
+    const shift = to === 'menu' ? Math.max(0, (MAC_WIDTH - shown) / 2) : 0;
+    mac.style.setProperty('--pan', shift);
+    mac.classList.toggle('is-panned', shift > 0);
+  }
+
   function setState(state) {
     // Closing onto the wings, they come in from the open panel's edges.
     if (pill.dataset.state === 'open' && state === 'active') {
@@ -70,6 +80,7 @@ export function macStage(card) {
   const actions = {
     move(step) { move(step.to, step.seconds, step.linear); },
     state(step) { setState(step.state); },
+    pan(step) { pan(step.to); },
     curtain(step) { curtain.classList.toggle('is-shown', step.on); },
   };
 
@@ -78,5 +89,6 @@ export function macStage(card) {
     reset() {
       curtain.classList.remove('is-shown');
       move('away', 0);
+      pan('notch');
     } };
 }

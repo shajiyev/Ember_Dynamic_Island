@@ -3491,3 +3491,27 @@ Spec: "The File shelf card" and "Switching cards". Agreed with the user as a tab
   cut at the sides (the peek narrows the screen box), moved into x 452-1056, y 214-446;
   with Reduce Motion the screens weren't sized (the sizing lived in the scene setup, now
   run always). No console errors.
+
+## Part 24: The Glow card, first (2026-12-04)
+
+Spec: "The Glow card". The user: the first card is the glow, its customising and turning
+it off; built before Timer; "Make it yours" leaves the glow to the card.
+
+- [x] **Step 1: Agreed.** Scene: Settings → Glow (Mint, White, Strength), then Ember's menu
+  unchecks Glow; phones pan to the menu; words "Light it your way."
+- [x] **Step 2: The app's values.** `GlowPage`, `GlowColorRow`, `GlowColors.presets`,
+  `StrengthRow`, `SettingsView` (700 × 500, sidebar 210), `SettingsPage` (groups, icons,
+  colours), `PillMenu`, `MenuBarIcon`, `AppSettings` (every switch on), `showInFront` (a
+  regular app with menus while Settings is open).
+- [x] **Step 3: The scene, test first.** `glow-scene.test.mjs`: the defaults; Mint then
+  White; Strength 75% to 100%; the menu opens, Glow off, the black stays; phones pan there
+  before the icon and back after. Run: fails (no module). `glow-scene.js`: 14.7 s. Run: 6
+  pass (32 in all).
+- [x] **Step 4: Built.** `glow-card.js`; `mac-stage.js` pans (`--pan`, the stage's
+  translate); the card first in `index.html` with its dot, Settings, the menu and Ember's
+  icon in the menu bar; `cards.css`. Dropped the agreed "Settings closes": on phones its
+  close button is outside the view.
+- [x] **Step 5: Check.** Headless Chrome at 1440 and 390: the ring and glow on each click,
+  100% (its label widened from 36 to 40), the menu, the black notch and greyed page; on
+  phones the pan there and back; Glow hands over to Music; Reduce Motion shows mint. No
+  console errors.
