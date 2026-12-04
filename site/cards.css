@@ -88,6 +88,10 @@
   transition: width 0.45s cubic-bezier(0.25, 1, 0.5, 1), height 0.45s cubic-bezier(0.25, 1, 0.5, 1),
     border-radius 0.45s ease, --flare 0.45s ease, --glow 0.45s ease, --glow-strength 0.45s ease, --glow-spread 0.45s ease;
 }
+/* Here the glow's colour, strength and spread already fade on the pill (above), so the
+   light's own fades of its shadow and glow (styles.css, for the hero) would only chase
+   them: in Safari that could leave the rest glow's rose mixed into the panel's for longer. */
+.mac .pill .light, .mac .pill .light::before { transition: border-radius 0.45s ease; }
 .mac .pill[data-state="active"] {
   --glow: var(--song);
   --flare: 6px;

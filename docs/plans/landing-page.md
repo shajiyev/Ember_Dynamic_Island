@@ -3457,3 +3457,9 @@ appear and start as the visitor scrolls to it, and make the appearing smoother.
   jumped back to rest; the later start made it easy to see. `cards.js` applies the
   scene's `reset` at load when it will play. Checked at 1440 and 390: rest and
   Ultraviolence before the start; with Reduce Motion, the still.
+- [x] **Step 7: The first opening's glow.** Seen by the user on an iPhone: on the Music
+  card's first opening the rest's rose and the panel's white mixed for a moment. In
+  Chrome the colour turns in 0.45 s, as the app animates it (`PillView`). The cards also
+  kept the hero's fades on the light's shadow and glow, on top of the custom properties'
+  own; `cards.css` turns those off for the cards. Chrome unchanged (sampled every 100 ms);
+  Safari: to check by the user on the phone.

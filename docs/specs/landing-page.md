@@ -481,13 +481,19 @@ Words: **Music** · "See what's playing at a glance." The song sits by the notch
 cover's colour, and the next one's name drops down as it starts. Open it to jump to any
 second.
 
+**Gotcha, the glow's fade:** in the cards the glow's colour, strength and spread fade as
+registered custom properties (`@property` in `cards.css`), so the light's own fades of its
+shadow and glow (styles.css, for the hero) are turned off there; both at once could chase
+each other and, in Safari, keep the rest's rose mixed into the panel's glow for longer
+(seen by the user on an iPhone, 2026-12-04).
+
 The scene (22.1 s, then again):
 
 | s | What happens | From the app |
 |---|---|---|
 | 0 | At rest, Ember rose. "Ultraviolence" is paused in the player, so no wings. | Wings only while a song plays (`NowPlayingModel`) |
 | 1.4 → 2.3 | The pointer goes to the notch. | |
-| 2.4 | The panel opens on Music, glowing soft white. | Open delay 0.1 (`PillTiming`); Music at launch (`PanelSelection`); a cover with no colour glows white 0.9 (`CoverColor`) |
+| 2.4 | The panel opens on Music, glowing soft white. | Open delay 0.1 (`PillTiming`); Music at launch (`PanelSelection`); a cover with no colour glows white 0.9 (`CoverColor`); the glow turns from the rest's rose to white with the opening spring (`PillView`, its `.animation` on the glow), 0.45 s here |
 | 3.6 → 4.75 | The pointer clicks play: the button turns to pause, the time counts. | |
 | 5.75 → 6.25 | The pointer leaves; the panel closes onto the wings, which come in from its edges. | Close delay 0.2; `PillStyle.wingsFromPanel` |
 | 9.25 → 10.0 | The F9 key (▶▶) rises at the bottom of the screen and is pressed. | Drawn, not the app's: a key press can't be seen |
