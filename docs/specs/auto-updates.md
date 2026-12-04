@@ -46,6 +46,9 @@ GPL-3.0). It is Ember's first outside dependency, added as a Swift package.
 
 ## Releasing a version
 
+First write the notes in `docs/releases/<version>.md` (the script stops without them):
+for an update, what changed comes first, since that is what the update window shows.
+
 `scripts/release.sh <version>` on the release Mac:
 1. sets the version (marketing version, and the build number one higher), builds Release
    signed with Ember Code Signing;
@@ -54,7 +57,10 @@ GPL-3.0). It is Ember's first outside dependency, added as a Swift package.
    README's download button (`releases/latest/download/Ember.dmg`) always gets the newest;
 3. signs the zip with Sparkle's `sign_update` (the key from the keychain);
 4. adds the version to `site/appcast.xml` with its signature, size, the download address
-   and a link to its release notes.
+   and a link to its notes file on `main` (raw.githubusercontent.com). A link ending in
+   `.md` is drawn as Markdown in Sparkle's window; the GitHub Release page showed only
+   GitHub's header there (seen 2026-12-04). From `main`, a fix to the notes reaches the
+   window too.
 
 Then, by hand: commit the version change and the appcast, tag it `v<version>` and push
 (the site deploys the appcast), then create the GitHub Release from the tag with the zip,

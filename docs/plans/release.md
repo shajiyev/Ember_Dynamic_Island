@@ -106,3 +106,14 @@ page's rework (docs/specs/landing-page.md, "Redesign after v1").
   Spotify, Timer, Calendar, Shelf with drops and screenshots, Keep awake); the volume and
   brightness keys; battery alerts; each permission question; Settings; Check for Updates.
   What 27 changed is fixed in 1.0.1 (or 1.1), which is also the first real update.
+
+## Part 2: the next release (1.0.1)
+
+### Task 1: The release notes in the update window
+- [ ] Sparkle's window showed the top of the GitHub Release page (GitHub's header, the notes
+  below it, out of sight), seen in the VM on 2026-12-04. Now each appcast entry links to its
+  notes file on `main` (`raw.githubusercontent.com/…/main/docs/releases/<version>.md`),
+  which Sparkle 2.10.1 draws as Markdown; the 1.0 entry was changed the same way. The
+  release script stops if `docs/releases/<version>.md` is missing (checked: `release.sh
+  9.9` stopped and changed nothing). To check once the feed is deployed: on the author's
+  Mac (1.0 build 1 in Applications), Check for Updates shows the 1.0 notes as text.

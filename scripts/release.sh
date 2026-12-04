@@ -24,6 +24,16 @@ APPCAST="$ROOT/site/appcast.xml"
 REPO="https://github.com/shajiyev/Ember_Dynamic_Island"
 DRY_RUN="${DRY_RUN:-0}"
 
+# The release notes: the GitHub Release's text, and what Sparkle's update window shows. The
+# window gets the file itself from main (a link ending in .md is drawn as Markdown; the
+# Release page would show GitHub's header instead), so a fix to the notes reaches it too.
+NOTES="docs/releases/$VERSION.md"
+NOTES_URL="https://raw.githubusercontent.com/shajiyev/Ember_Dynamic_Island/main/$NOTES"
+if [ "$DRY_RUN" != 1 ] && [ ! -f "$ROOT/$NOTES" ]; then
+    echo "Write the release notes in $NOTES first." >&2
+    exit 1
+fi
+
 # 1. The version.
 BUILD=$(sed -n 's/.*"CURRENT_PROJECT_VERSION": "\([0-9]*\)".*/\1/p' "$PROJECT" | head -n 1)
 if [ "$DRY_RUN" = 1 ]; then
@@ -73,7 +83,7 @@ ITEM="    <item>
       <sparkle:version>$BUILD</sparkle:version>
       <sparkle:shortVersionString>$VERSION</sparkle:shortVersionString>
       <sparkle:minimumSystemVersion>15.0</sparkle:minimumSystemVersion>
-      <sparkle:releaseNotesLink>$REPO/releases/tag/v$VERSION</sparkle:releaseNotesLink>
+      <sparkle:releaseNotesLink>$NOTES_URL</sparkle:releaseNotesLink>
       <enclosure url=\"$REPO/releases/download/v$VERSION/Ember-$VERSION.zip\" type=\"application/octet-stream\" $SIGNATURE />
     </item>"
 if [ "$DRY_RUN" = 1 ]; then
@@ -85,5 +95,5 @@ else
 fi
 
 echo "Made $ZIP and $DMG."
-echo "Next: gh release create v$VERSION \"$DMG\" \"$ZIP\" --title \"Ember $VERSION\" --notes-file docs/releases/$VERSION.md"
+echo "Next: gh release create v$VERSION \"$DMG\" \"$ZIP\" --title \"Ember $VERSION\" --notes-file $NOTES"
 echo "(after committing and pushing the project and the appcast, with the tag v$VERSION)."
