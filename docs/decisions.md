@@ -1682,3 +1682,11 @@ release. Reproduced by restarting BetterDisplay after Ember; the tap list
 - **Decision:** the site says Ember checks getember.online for updates (the appcast) and
   downloads them from GitHub, not that it "checks GitHub". **Why:** that is what the app
   does since the update feed moved to the site.
+
+## 2026-12-05 — Website: the whole screen on computers
+- **Decision:** a moment card zooms in on the notch only when its words are above the
+  screen (up to 900 px); beside the words it always shows the whole screen, however small.
+  **Why:** the user's choice over stacking the words earlier or keeping the zoom; from 1024
+  to 1300 px windows the cards looked like phones, with the menu bar cut off.
+- **Decision:** the Timer card's words are "Work in sprints." **Why:** the user's change,
+  made before committing the card.

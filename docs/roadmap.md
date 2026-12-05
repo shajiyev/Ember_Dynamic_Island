@@ -340,8 +340,9 @@
   button's link, for when it goes live, written down where the button is made and in the
   spec: GitHub's `releases/latest/download/Ember.dmg`, never a DMG on the site; the privacy
   card and the FAQ say the app has no analytics, and that it checks getember.online for
-  updates and downloads them from GitHub. Also noticed: at a 1280 px window every card shows the
-  phone zoom (its screen is 3 points short of fitting); not fixed yet.
+  updates and downloads them from GitHub. Then (plan part 27): with the words beside it a card
+  always shows the whole screen; from 1024 to 1300 px windows it used to zoom like a
+  phone. Next: the Calendar card.
 - **Done (2026-12-04, app):** back and forward 10 seconds are on by default in the Music
   tab (⟲10, previous, play/pause, next, 10⟳); saved rows stay. 604 tests pass; to check by
   hand on macOS 26 with a fresh settings domain.

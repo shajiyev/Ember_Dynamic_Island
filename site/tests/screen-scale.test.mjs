@@ -26,3 +26,10 @@ test('the zoom takes over smoothly, with no jump', () => {
   near(screenScale(at - 1), screenScale(at));
   near(screenScale(at + 1), (at + 1) / 1280);
 });
+
+test("with the words beside it, a card's screen shows whole however narrow (no zoom from 901 to 1300 px windows)", () => {
+  near(screenScale(690, 1512, { zooms: false }), 690 / 1512);   // a 1280 px window
+  near(screenScale(516, 1512, { zooms: false }), 516 / 1512);   // a 1024 px window
+  near(screenScale(2000, 1512, { zooms: false }), 1);
+  near(screenScale(358, 1512, { zooms: true }) * 502, 230);     // stacked on a phone: zoomed
+});

@@ -86,7 +86,8 @@ for the landing page spec), each with its own demo of the real pill.
 2. **File shelf:** "Group project files, one drop away." Drop files on the notch to keep
    them handy, drag them where they go, or AirDrop them to your phone. New screenshots
    land there too.
-3. **Timer:** "Study in 25-minute sprints." Start a countdown from the notch and watch it
+3. **Timer:** "Work in sprints." (changed by the user 2026-12-05 from "Study in 25-minute
+   sprints.") Start a countdown from the notch and watch it
    tick beside it, with a chime when time's up.
 4. **Calendar:** "Five minutes before your next class." A gentle heads-up by the notch
    with a soft sound; today's events and reminders are one hover away.

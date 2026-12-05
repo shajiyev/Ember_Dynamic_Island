@@ -20,9 +20,13 @@ export function macStage(card) {
   /** What the pointer carries in a drag (a file's picture), moved with it. */
   const carried = stage.querySelector('.mac-carried');
 
+  /** The card's words above the screen (cards.css's 900 px breakpoint): only then, on
+      tablets and phones, may the screen zoom in on the notch. */
+  const stacked = matchMedia('(max-width: 900px)');
+
   // The screen's size, and its menu bar clock in the visitor's own format.
   function fit() {
-    const scale = screenScale(mac.clientWidth, MAC_WIDTH);
+    const scale = screenScale(mac.clientWidth, MAC_WIDTH, { zooms: stacked.matches });
     mac.style.setProperty('--mac-scale', scale);
     // How many screen points the box shows across, for drawings that fit themselves to it.
     mac.style.setProperty('--shown', mac.clientWidth / scale);

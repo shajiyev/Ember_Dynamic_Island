@@ -3598,3 +3598,23 @@ the still.
   that moment, so no starting point). Now the unused wings are only faded out; measured
   again: they come in from −110.5 px and fade in with the shrinking panel. The close to
   rest at the end was measured too: it shrinks and fades as before. 44 site tests pass.
+
+## Part 27: The whole screen on computers (2026-12-05)
+
+**Goal:** with the words beside it, a card shows the whole Mac screen at every width;
+only the stacked layout (up to 900 px) zooms in on the notch. Spec: docs/specs/landing-page.md,
+"The moment cards", Layout.
+
+- [x] **Step 1: Measured.** Headless Chrome at 1600 to 430 px: from 1024 to 1300 px the
+  screen box is 516 to 704 px wide, under the 693 px where the whole screen's panel is
+  230 px, so every card zoomed like a phone. The user chose the whole screen, smaller.
+- [x] **Step 2: Test first.** `screenScale(width, screenWidth, { zooms })`: with `zooms`
+  false, 690 → 690/1512, 516 → 516/1512, never above 1:1; zoomed as before on phones.
+  Failed (1), then passed.
+- [x] **Step 3: Built.** `site/screen-scale.js` gains `zooms` (default true: the hero is
+  unchanged); `site/mac-stage.js` passes `matchMedia('(max-width: 900px)')`, the
+  breakpoint where cards.css puts the words above the screen. The Glow card's pan works
+  itself out from the width shown, so it stays still with the whole screen.
+- [x] **Step 4: Checked.** Measured again: no zoom from 1600 down to 800; zoomed at 700 and
+  430 as before. Screenshots of all four cards mid-scene at 1280 and 1024: the menus, the
+  clock, the windows and the open panels in place; no errors. 45 site tests pass.

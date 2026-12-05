@@ -53,7 +53,8 @@
 }
 .moment-words b { font-weight: 700; color: var(--text); }
 
-/* Narrower windows: the words above the screen. */
+/* Narrower windows: the words above the screen. Only then may the screen zoom in on the
+   notch (mac-stage.js reads the same 900 px). */
 @media (max-width: 900px) {
   .moments { gap: 12px; }
   .moment { flex-basis: calc(100% - 28px); grid-template-columns: minmax(0, 1fr); gap: 24px; padding: 28px 20px 20px; border-radius: 24px; }

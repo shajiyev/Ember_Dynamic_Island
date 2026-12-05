@@ -505,6 +505,13 @@ yet, so an unfinished section costs nothing).
   edges, so the glow stays the only colour.
 - **Phones (up to 700 px):** the words above the screen; the screen box is 4:3 and zooms in
   on the notch as in the hero, so the open panel is at least 230 px wide.
+- **Only with the words above it (up to 900 px) may the screen zoom** (`screenScale`'s
+  `zooms`, read from the same breakpoint in mac-stage.js). With the words beside it the
+  whole screen always shows, however small: from 1024 to about 1300 px windows it used to
+  zoom like a phone (the screen box under 693 px), the menu bar cut off. Chosen by the user
+  2026-12-05 over stacking the words earlier or keeping the zoom. At 1280 it looks almost
+  as at 1440; at 901 px, just before the words stack, the screen is at 0.29 (the panel
+  about 145 px).
 - Every scene is a person using the real app at **its defaults** (memory rule, 2026-12-03):
   sizes, glows, timing and layout are read from the code, as below. A pointer, drawn 1.4×
   its real 17 × 25 so it can be followed, does what a person would.
@@ -636,7 +643,8 @@ then the next card), at the app's defaults, read from the code:
 
 ### The Timer card
 
-Words (docs/specs/content.md): "Study in 25-minute sprints." Agreed with the user on
+Words (docs/specs/content.md): "Work in sprints." (the user's change before committing
+the card, 2026-12-05; first "Study in 25-minute sprints."). Agreed with the user on
 2026-12-05: 25 minutes are skipped with "25 minutes later" (the timer never runs faster
 than it does), an essay is the person's work, and a song plays throughout (snowfall,
 Øneheart, chosen by the user after seeing the first version). Time's up is as in the app,

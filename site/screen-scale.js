@@ -11,7 +11,9 @@ const PANEL_WIDTH = 502;
 const MIN_PANEL = 230;
 
 /** The whole screen fitted to the box (never above 1:1), or, on narrow boxes, zoomed in
-    so the panel is at least MIN_PANEL wide. */
-export function screenScale(width, screenWidth = SCREEN_WIDTH) {
-  return Math.min(1, Math.max(width / screenWidth, MIN_PANEL / PANEL_WIDTH));
+    so the panel is at least MIN_PANEL wide. With `zooms` false it always shows whole: a
+    moment card whose words sit beside the screen (cards.css), on computers. */
+export function screenScale(width, screenWidth = SCREEN_WIDTH, { zooms = true } = {}) {
+  const whole = width / screenWidth;
+  return Math.min(1, zooms ? Math.max(whole, MIN_PANEL / PANEL_WIDTH) : whole);
 }
