@@ -696,6 +696,44 @@ only silent: drawn sound rings were tried and taken out at the user's request. T
   middle, so it shows 0:04 as the dim lifts and reaches 0:00 exactly at Time's up.
 - **Reduce Motion / no JavaScript:** the orange wings at `24:57` beside the essay.
 
+### The Calendar card
+
+Words (docs/specs/content.md): "Five minutes before your next class." Agreed with the user on
+2026-12-06: nothing open on the screen (only the wallpaper and the menu bar, so the eye
+stays on the notch); the panel opened during the heads-up and a reminder ticked. At the
+app's defaults, with Show Calendar Events and Show Reminders on (the words promise both;
+they are off until the user allows access).
+
+| s | What happens |
+|---|---|
+| 0 | The pill at rest; Finder's menus; the clock at 9:54 (today's date, the visitor's format). |
+| 1.5 | The clock turns 9:55 and the heads-up comes (CalendarLook.headsUp): the `calendar` symbol in the class's calendar colour, purple `#CC73E1` (University), and `5 min`; the glow in that purple. Silent, no drawn rings (as the Timer card). |
+| 3.0-3.9 | The pointer goes to the notch; 0.1 s later the panel opens on Calendar (hovering during a heads-up opens that tab, today selected), glowing Ember rose (the tab asks for no colour). |
+| 5.4-6.1 | The pointer goes to "Print notes"' circle; at 6.3 it ticks it: the circle fills in rose with the check cut out. |
+| 7.3 | 1 s later (CalendarLook.completedReminderDelay) it moves to the end, struck through at 40%. |
+| 8.6 | The pointer leaves; 0.2 s after it is off the panel, the pill rests (the heads-up's 6 s ended while it was open). |
+| 10.4 | Curtain; the scene is 11 s. |
+
+- **The tab, as CalendarPanelView with both lists:** in the content's box 8 below the top
+  row; the month (176 wide at the default panel width) 22 from the lists, which stand 18
+  apart (90 each). Month and year (12 semibold, year at 45%) with ‹ ›, weekday letters (9
+  medium, 40%), six weeks of 18-point days 1 apart (11; today a filled rose circle, bold
+  black; weekends 55%; other months 25%). Headings "TODAY" and "REMINDERS" (10 medium,
+  0.6 tracking, 45%). Events: a 3 × 24 bar in the calendar's colour, the title (11.5) over
+  the time (10, 50%), 7 apart. Reminders: a 12 circle, 7 from the title, 8 apart.
+- **Today's month and date are the visitor's:** calendar-card.js draws the grid for today,
+  starting on the visitor's first weekday (`Intl.Locale` week info; Monday where the
+  browser cannot tell), as the app follows the Mac's. The times are in the visitor's
+  format; in 12-hour formats they are cut short ("10:00 AM – 11:…"), as the app's
+  90-point column cuts them.
+- **The classes:** Biology 10:00-11:30 and Maths 14:00-15:00, both in University. The
+  reminders: "Print notes" and "Read ch. 4", short enough for the column ("Print lab
+  sheet" and "Read chapter 4", first proposed, would be cut).
+- **The still (Reduce Motion, no JavaScript):** the heads-up in the wings, at 9:55 (the
+  card sets its clock when it is made; playing, the scene starts from 9:54).
+- **The clock** is set by `macStage().setClockAt([h, m])`, today at that time (null goes
+  back to the visitor's own time).
+
 ## Look (light mode)
 
 Colours come from the palette the user chose; the text colours come from the dark-mode
@@ -787,10 +825,12 @@ replaced: the site moved to Ember rose with the new logo.)
 - `site/cards.css`, `site/cards.js`: the moment cards' look, and the row: which card is
   current, the switching, the clock that plays the current scene.
 - `site/mac-stage.js`: one card's screen (size, clock, pointer, pill), shared by the scenes.
-- `site/glow-card.js`, `site/music-card.js`, `site/shelf-card.js`: each card's scene applied
-  to its screen.
-- `site/glow-scene.js`, `site/music-scene.js`, `site/shelf-scene.js`: each card's timed
-  steps; pure, tested.
+- `site/glow-card.js`, `site/music-card.js`, `site/shelf-card.js`, `site/timer-card.js`,
+  `site/calendar-card.js`: each card's scene applied to its screen (the Calendar card also
+  draws today's month).
+- `site/glow-scene.js`, `site/music-scene.js`, `site/shelf-scene.js`, `site/timer-scene.js`,
+  `site/calendar-scene.js`: each card's timed steps (and the Calendar card's month grid);
+  pure, tested.
 - `site/scene-time.js`: the timeline's sums (steps done by a second, the second a drag
   points at); pure, tested.
 - `site/assets/covers/`: the blurred covers: the Music card's two, and the Timer card's snowfall.

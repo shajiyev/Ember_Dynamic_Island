@@ -342,7 +342,10 @@
   card and the FAQ say the app has no analytics, and that it checks getember.online for
   updates and downloads them from GitHub. Then (plan part 27): with the words beside it a card
   always shows the whole screen; from 1024 to 1300 px windows it used to zoom like a
-  phone. Next: the Calendar card.
+  phone. Then the **Calendar** card (plan part 28, 2026-12-06): "Five minutes before your
+  next class."; at 9:55 the heads-up shows a purple calendar and `5 min`, the pointer opens
+  the panel on Calendar (today's month, Biology and Maths, two reminders) and ticks a
+  reminder; 11 s. Next: the Keep awake card.
 - **Done (2026-12-04, app):** back and forward 10 seconds are on by default in the Music
   tab (⟲10, previous, play/pause, next, 10⟳); saved rows stay. 604 tests pass; to check by
   hand on macOS 26 with a fresh settings domain.

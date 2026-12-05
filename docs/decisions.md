@@ -1724,3 +1724,14 @@ release. Reproduced by restarting BetterDisplay after Ember; the tap list
 - **Decision:** the magnifying glass (Show in Finder) in an item's top-left corner is
   removed, in the app and the website's File shelf card; Show in Finder stays in the
   right-click menu and for VoiceOver. **Why:** the user's choice.
+
+## 2026-12-06 — Website: the Calendar card
+- **Decision:** the Calendar card's screen has nothing open, only the wallpaper and the
+  menu bar. **Why:** the user's choice; the eye stays on the notch.
+- **Decision:** the scene opens the panel during the heads-up and ticks a reminder.
+  **Why:** the user's choice; it shows the words' "today's events and reminders are one
+  hover away", and the app opens the Calendar tab when the pill is hovered during a
+  heads-up.
+- **Decision:** the card's clock reads 9:55 (9:54 before the heads-up), not the visitor's
+  time, with a 10:00 class in a purple calendar. **Why:** a class on the hour is
+  believable; purple is a colour no other card uses.

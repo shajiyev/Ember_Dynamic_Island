@@ -3618,3 +3618,27 @@ only the stacked layout (up to 900 px) zooms in on the notch. Spec: docs/specs/l
 - [x] **Step 4: Checked.** Measured again: no zoom from 1600 down to 800; zoomed at 700 and
   430 as before. Screenshots of all four cards mid-scene at 1280 and 1024: the menus, the
   clock, the windows and the open panels in place; no errors. 45 site tests pass.
+
+## Part 28: The Calendar card (2026-12-06)
+
+**Goal:** the fifth card, "Five minutes before your next class.": the heads-up 5 minutes
+before a 10:00 class, the panel opened during it, a reminder ticked. Spec:
+docs/specs/landing-page.md, "The Calendar card".
+
+- [x] **Step 1: Agreed with the user.** Nothing open on the screen; open the panel and
+  tick a reminder. The design (9:55, a purple University calendar, Biology and Maths, two
+  reminders, the heads-up still) approved as shown.
+- [x] **Step 2: Tests first.** `site/tests/calendar-scene.test.mjs`, 9 tests: the app's
+  values (5 min, 6 s, 0.1/0.2, 1 s, rose); the clock 9:54 then 9:55, 5 minutes before
+  10:00; the purple glow; the panel opening before the heads-up ends; the tick and the
+  move 1 s later; the close 0.2 s after leaving; time order; the month grid (Monday and
+  Sunday starts, today, weekends, other months); an event's time in en-GB and en-US.
+  Failed (no module), then passed.
+- [x] **Step 3: Built.** `site/calendar-scene.js`, `site/calendar-card.js` (draws today's
+  month in the visitor's first weekday and the times in their format),
+  `macStage().setClockAt`, the card and its dot in `index.html`, its look in `cards.css`,
+  `cards.js` plays it.
+- [x] **Step 4: Checked** in headless Chrome at 1440 (the heads-up, the open tab, the tick,
+  the move, the curtain) and 390 px (zoomed); the hand-offs Timer → Calendar → Glow (dots
+  3 → 4 → 0); Reduce Motion: the heads-up at 9:55 (it first showed the real time: the card
+  now sets 9:55 when made). No errors; 54 site tests pass.
