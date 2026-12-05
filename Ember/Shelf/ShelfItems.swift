@@ -55,10 +55,10 @@ nonisolated struct ShelfList: Equatable {
         items.filter { selection.contains($0.id) }
     }
 
-    /// A click selects only the clicked item; a ⌘-click adds it to, or removes it from, the
-    /// selection.
+    /// A click selects only the clicked item, or unselects it when it was the only one
+    /// selected; a ⌘-click adds it to, or removes it from, the selection.
     static func selection(afterClicking id: UUID, extending: Bool, current: Set<UUID>) -> Set<UUID> {
-        guard extending else { return [id] }
+        guard extending else { return current == [id] ? [] : [id] }
         return current.symmetricDifference([id])
     }
 }

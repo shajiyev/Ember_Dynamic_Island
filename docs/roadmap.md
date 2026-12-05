@@ -357,6 +357,10 @@
 - **Done (2026-12-06, app):** fixed Settings → Calendar showing one heads-up's time in all
   three heads-up rows (they shared one search id). 606 tests pass; checked by hand on
   macOS 26.
+- **Done (2026-12-06, app and website):** in the Shelf, clicking the only selected file again
+  unselects it, and the magnifying glass (Show in Finder) on each item is gone, in the app
+  and in the website's File shelf card. 607 app and 45 site tests pass; app checked by hand
+  on macOS 26.
 - **Next:** "Ship it" (milestone 3): release 1.0 (release plan, task 6; the notes are drafted
   in docs/releases/1.0.md). Then the macOS 27 check on the real Mac once it is updated
   (task 7, moved after 1.0 on 2026-12-04); fixes go out as 1.0.1.

@@ -618,7 +618,7 @@ then the next card), at the app's defaults, read from the code:
 | 5.9 | Dropped: the three files in a row, in the order dragged; Clear all appears. | `ShelfList.add` keeps a drop's order in front |
 | 7.1 → 7.55 | The pointer goes to the draft; 0.2 after it leaves the panel, it closes. | Close delay 0.2 (`PillTiming`) |
 | 8.6 → 9.6 | Back to the notch: the panel opens 0.1 later, on Shelf again. | Open delay 0.1; Shelf held 5 s after a drop (`shelfCooldown`, default 5): 9.6 < 5.9 + 5 |
-| 11.0 | On Slides.key: Show in Finder and × on its corners. | `ShelfItemView` under the pointer |
+| 11.0 | On Slides.key: × in its top-right corner. | `ShelfItemView` under the pointer |
 | 11.6 → 12.15 | It drags Slides.key down to the draft; 0.2 after the file leaves the panel, it closes. | The drag leaving starts the close delay (`PillState.fileDragExited`) |
 | 12.9 | Let go in the draft: it attaches. The files stay selected in Finder. | (Mail) |
 | 15.9 → 16.5 | The pointer away; fade to black; the next card. | |

@@ -482,7 +482,6 @@
   background: #595959;
   color: #fff;
 }
-.shelf-show { left: 0; }
 .shelf-remove { right: 0; }
 .shelf-item.is-hovered .shelf-item-button { display: flex; }
 .shelf-clear {

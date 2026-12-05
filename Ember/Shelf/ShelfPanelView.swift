@@ -90,7 +90,7 @@ struct ShelfPanelView: View {
 }
 
 /// One shelved file: its thumbnail and name (or "Missing"), highlighted while selected. Under
-/// the pointer it shows Show in Finder in its top-left corner and × (remove) in its top-right.
+/// the pointer it shows × (remove) in its top-right corner.
 private struct ShelfItemView: View {
     let item: ShelfItem
     let model: ShelfModel
@@ -145,14 +145,6 @@ private struct ShelfItemView: View {
                     if !backOnShelf { closePanel() }
                 },
                 menu: { menu(isMissing: isMissing) })
-        }
-        .overlay(alignment: .topLeading) {
-            if isHovered && !isMissing {
-                ShelfCornerButton(symbol: "magnifyingglass", help: "Show in Finder") {
-                    model.showInFinder([item.id])
-                    closePanel()
-                }
-            }
         }
         .overlay(alignment: .topTrailing) {
             if isHovered {

@@ -54,14 +54,16 @@ Mocked up while designing (`.superpowers/brainstorm/`, not committed).
 
 ### Working with items
 
-- **Click** selects an item (a soft highlight); **⌘-click** adds or removes an item from the
-  selection; clicking empty space clears it.
+- **Click** selects an item (a soft highlight); clicking it again while it is the only one
+  selected unselects it (since 2026-12-06); with several selected, a click keeps only the
+  clicked one. **⌘-click** adds or removes an item from the selection; clicking empty space
+  clears it.
 - **Double-click** opens the file in its app; the panel closes.
 - **Right-click:** Open, Show in Finder, Remove (for the clicked item, or the selection if it
   is part of it).
-- **Under the pointer**, an item shows a small × in its top-right corner that removes it,
-  and a magnifying glass in its top-left corner that shows the file in Finder (not on a
-  missing item).
+- **Under the pointer**, an item shows a small × in its top-right corner that removes it.
+  (Its top-left magnifying glass for Show in Finder was removed 2026-12-06, the user's
+  choice; Show in Finder stays in the right-click menu and for VoiceOver.)
 - **Dragging an item out** drags the selection if the item is in it, otherwise the item
   alone. Finder decides what happens, as with any file drag: into a folder on the same disk
   it moves, onto another disk it copies, ⌥ copies; into apps (Mail, Messages, chats) it
@@ -236,7 +238,7 @@ Changed:
 Unit tests, written first:
 - `ShelfItemsTests`: adding puts items first, in the dropped order; a file already there moves
   to the front without a duplicate; removing one or several; clearing; click and ⌘-click
-  selection; dragging an unselected item takes it alone, a selected one takes the
+  selection, and a second click on the only selected item unselecting it; dragging an unselected item takes it alone, a selected one takes the
   selection; which area a drop position falls in, and that the shelf's own items only go
   to AirDrop.
 - `ShelfBookmarksTests`: a dropped file is found again; a moved file is followed; a deleted

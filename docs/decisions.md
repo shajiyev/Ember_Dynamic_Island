@@ -1716,3 +1716,11 @@ release. Reproduced by restarting BetterDisplay after Ember; the tap list
   starts with the two changes made since 1.0. **Why:** the user's request; small fixes are
   easy to forget by release time, and the same notes feed the update window and, later,
   the site's "What's new" page.
+
+## 2026-12-06 — Shelf: click again to unselect; no Show in Finder button on items
+- **Decision:** a plain click on the only selected item unselects it; with several
+  selected, a click keeps only the clicked one, as before. **Why:** the user's choice over
+  unselecting the clicked one from a larger selection, which ⌘-click already does.
+- **Decision:** the magnifying glass (Show in Finder) in an item's top-left corner is
+  removed, in the app and the website's File shelf card; Show in Finder stays in the
+  right-click menu and for VoiceOver. **Why:** the user's choice.

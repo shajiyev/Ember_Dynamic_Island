@@ -67,6 +67,13 @@ struct ShelfItemsTests {
     @Test func aClickSelectsOnlyThatItem() {
         let a = UUID(), b = UUID()
         #expect(ShelfList.selection(afterClicking: b, extending: false, current: [a]) == [b])
+        // One of several selected: only it stays selected.
+        #expect(ShelfList.selection(afterClicking: b, extending: false, current: [a, b]) == [b])
+    }
+
+    @Test func clickingTheOnlySelectedItemAgainUnselectsIt() {
+        let a = UUID()
+        #expect(ShelfList.selection(afterClicking: a, extending: false, current: [a]) == [])
     }
 
     @Test func aCommandClickAddsOrRemovesTheItem() {
