@@ -346,6 +346,11 @@
 - **Done (2026-12-04, app):** back and forward 10 seconds are on by default in the Music
   tab (⟲10, previous, play/pause, next, 10⟳); saved rows stay. 604 tests pass; to check by
   hand on macOS 26 with a fresh settings domain.
+- **Done (2026-12-05, app):** fixed Keep awake leaving the Mac awake all night with the lid
+  closed: when a lid-closed session ends under the closed lid, the watcher now puts the
+  Mac to sleep (`pmset sleepnow`). 605 tests pass; checked by hand on macOS 26 (lid
+  closed 30 min on battery with the screen held on: "Software Sleep" at the end, 3 h
+  asleep for 2%).
 - **Next:** "Ship it" (milestone 3): release 1.0 (release plan, task 6; the notes are drafted
   in docs/releases/1.0.md). Then the macOS 27 check on the real Mac once it is updated
   (task 7, moved after 1.0 on 2026-12-04); fixes go out as 1.0.1.

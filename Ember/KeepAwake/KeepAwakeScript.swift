@@ -4,7 +4,7 @@ import Foundation
 /// stops macOS sleeping on lid close, and it needs admin rights, so it runs through macOS's
 /// own password dialog. Starting also leaves a watcher, run by root, that turns sleep back
 /// on by itself: at the deadline, at 10% on battery, or once Ember is no longer running,
-/// so sleep never stays off by mistake.
+/// so sleep never stays off by mistake. If the lid is still closed then, it sleeps the Mac.
 nonisolated enum KeepAwakeScript {
     /// Where the root watcher keeps its process number, so Stop can end it. Cleared at restart.
     static let pidFile = "/var/run/ember-keep-awake.pid"
@@ -24,9 +24,16 @@ nonisolated enum KeepAwakeScript {
             + "case \"$b\" in *\"Battery Power\"*) p=$(echo \"$b\" | grep -Eo \"[0-9]+%\" | head -n 1 | tr -d %); "
             + "if [ -n \"$p\" ] && [ $p -le 10 ]; then break; fi;; esac; "
             + "sleep 20; done; "
-            + "\(pmset) -a disablesleep 0; rm -f \(pidFile)"
+            + "\(pmset) -a disablesleep 0; rm -f \(pidFile); \(sleepIfLidClosed)"
         return "\(pmset) -a disablesleep 1 || exit 1; /bin/sh -c '\(watcher)' > /dev/null 2>&1 &"
     }
+
+    /// macOS sleeps only at the moment the lid closes, so sleep switched back on under a
+    /// closed lid would leave the Mac awake all night: this puts it to sleep. Not when closing
+    /// the lid would not sleep it anyway (a display and power attached). Needs no admin rights.
+    static let sleepIfLidClosed = "c=$(/usr/sbin/ioreg -r -k AppleClamshellState -d 1); "
+        + "echo \"$c\" | grep -q \"ClamshellState. = Yes\" && "
+        + "echo \"$c\" | grep -q \"ClamshellCausesSleep. = Yes\" && /usr/bin/pmset sleepnow"
 
     /// Ends the watcher, if any, and turns sleep back on.
     static func stop(pmset: String = rootPmset, pidFile: String = pidFile) -> String {

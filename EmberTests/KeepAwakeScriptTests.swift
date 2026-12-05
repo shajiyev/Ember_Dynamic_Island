@@ -15,6 +15,19 @@ struct KeepAwakeScriptTests {
         #expect(script.filter { $0 == "'" }.count == 2)   // the watcher is one single-quoted text
     }
 
+    /// macOS sleeps only when the lid closes: sleep switched back on under a closed lid
+    /// changes nothing, so the watcher puts the Mac to sleep itself.
+    @Test func theWatcherPutsTheMacToSleepWhenItEndsWithTheLidClosed() {
+        let check = KeepAwakeScript.sleepIfLidClosed
+        #expect(check.contains("ioreg -r -k AppleClamshellState"))
+        #expect(check.contains("ClamshellState. = Yes"))         // the lid is closed
+        #expect(check.contains("ClamshellCausesSleep. = Yes"))   // not a closed lid with a display and power
+        #expect(check.hasSuffix("pmset sleepnow"))
+        #expect(!check.contains("'"))                             // fits in the single-quoted watcher
+        let script = KeepAwakeScript.start(deadline: 1, emberPID: 1)
+        #expect(script.contains("pmset -a disablesleep 0; rm -f \(KeepAwakeScript.pidFile); \(check)'"))
+    }
+
     @Test func untilStoppedHasNoDeadline() {
         #expect(KeepAwakeScript.start(deadline: nil, emberPID: 1).contains("end=0"))
     }

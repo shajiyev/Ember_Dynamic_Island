@@ -101,6 +101,13 @@ is filled, and the menu bar icon has a small dot. Nothing shows on the pill.
     before it runs flat;
   - Ember is no longer running (quit or crashed).
 
+  macOS sleeps only at the moment the lid closes, so sleep switched back on under a closed
+  lid changes nothing by itself: if another app keeps the screen on, idle sleep never comes
+  and the Mac stays awake all night (seen 2026-12-04: 83% to 10% on battery). So after
+  switching sleep back on, the watcher reads `ioreg`: if the lid is closed and closing it
+  would sleep the Mac (`AppleClamshellCausesSleep`, not with a display and power attached),
+  it runs `pmset sleepnow`, which needs no admin rights.
+
   Cancelling the password starts nothing. **Stop** asks for the password again (the user is
   at the Mac then) and switches sleep back on at once; cancelling it leaves everything on.
   When the watcher has switched sleep back on (battery), the session goes on with the lid
@@ -175,6 +182,8 @@ with its dot is drawn once into a template image.
   `PanelTabRow(activeTabs:)`; `TopRowLayout` has no room of its own for the cup.
 - `Ember/Panel/PanelView.swift` — `activeTabs` and the `.keepAwake` case.
 - `Ember/KeepAwake/KeepAwakeMenu.swift` — the menu bar menu's items and icon only.
+- `Ember/KeepAwake/KeepAwakeScript.swift` — the watcher; `sleepIfLidClosed` sleeps the Mac
+  when the watcher ends with the lid closed.
 
 ## Gotchas
 
@@ -188,6 +197,12 @@ with its dot is drawn once into a template image.
   the selection.
 - A user who had arranged the top row gets the new tab at the end of the side with more
   room; check that it does not push the row past the width rule unexpectedly.
+- Switching sleep back on under a closed lid does not sleep the Mac: macOS acts only on the
+  lid closing. The watcher must sleep it itself (`sleepIfLidClosed`). When the screen has
+  already turned off, idle sleep may get there a moment first and the log says "Idle Sleep";
+  to see the watcher's own "Software Sleep", hold the screen on (`caffeinate -d`).
+- `sleepIfLidClosed` runs inside the single-quoted watcher: no single quotes in it. Its
+  patterns use `.` for the quote after the key (`ClamshellState. = Yes`).
 
 ## Tests
 
@@ -198,6 +213,16 @@ For the tab, written first:
 - `PanelTabsTests`: Keep awake is a tab, shown only while Keep awake is on.
 - `TopRowLayoutTests`: the cup no longer takes room on the right.
 - `AppSettingsTests`: an arrangement saved before the tab existed gets Keep awake at the end.
+
+For the lid-closed end (2026-12-05), written first:
+- `KeepAwakeScriptTests.theWatcherPutsTheMacToSleepWhenItEndsWithTheLidClosed`: the check
+  reads both lid flags, ends in `pmset sleepnow`, has no single quote, and runs after sleep
+  is switched back on.
+
+Checked by hand on macOS 26 (2026-12-05): 30 min lid closed on battery with the screen held
+on by `caffeinate -d`; at the end the log showed "Software Sleep" 7 s after sleep came back
+on, and the Mac slept 3 h for 2% of battery. With the lid open the watcher does not sleep
+the Mac.
 
 Manual checklist (in the plan), on macOS 26: start each time and ∞ from the tab, restart
 with another time, Stop; a lid-closed start and stop from the tab ask for the password (or

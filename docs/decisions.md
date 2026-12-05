@@ -1690,3 +1690,14 @@ release. Reproduced by restarting BetterDisplay after Ember; the tap list
   to 1300 px windows the cards looked like phones, with the menu bar cut off.
 - **Decision:** the Timer card's words are "Work in sprints." **Why:** the user's change,
   made before committing the card.
+
+## 2026-12-05 — Keep awake: sleep the Mac when a lid-closed session ends
+- **Decision:** when the watcher switches sleep back on and the lid is still closed, it
+  also runs `pmset sleepnow`, unless closing the lid would not sleep the Mac
+  (`AppleClamshellCausesSleep` off: a display and power attached). **Why:** macOS sleeps
+  only at the moment the lid closes; sleep switched back on under a closed lid changed
+  nothing, and with an app keeping the screen on (WhatsApp) the Mac stayed awake 8 hours,
+  83% to 10% on battery. `sleepnow` needs no admin rights, so it works through the
+  password-free rule too.
+- **Decision:** only the watcher does it, not Stop. **Why:** Stop is pressed by someone at
+  the Mac, who may be using it with the lid closed.
