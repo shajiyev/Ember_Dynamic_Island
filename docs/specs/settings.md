@@ -754,6 +754,10 @@ In `Ember/Panel/`: `PanelSettingsButton.swift` (the gear) and `AllFeaturesOffVie
 - **Steppers** are tiny on macOS 15; `PresetField` uses `PresetArrows` there.
 - **Search order:** `SettingsItem` must follow the pages top to bottom, or a search
   scrolls to a match lower than the first.
+- **One `settingsItem` per row:** it sets the row's `.id`, so rows repeated by a `ForEach`
+  must not all carry the same item. The three heads-up rows did (until 2026-12-06), and
+  SwiftUI drew one row's contents in all three, changing which one on every redraw. Only
+  the first heads-up row carries `.headsUps`.
 
 ---
 

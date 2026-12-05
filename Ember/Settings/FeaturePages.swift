@@ -433,31 +433,40 @@ private struct HeadsUpRows: View {
 
     var body: some View {
         ForEach(Array(minutes.enumerated()), id: \.offset) { row, current in
-            LabeledContent(row == 0 ? SettingsItem.headsUps.title : "") {
-                HStack(spacing: 8) {
-                    Picker("Heads-up \(row + 1)", selection: Binding(
-                        get: { current },
-                        set: { if row < minutes.count { minutes[row] = $0 } })) {
-                        ForEach(HeadsUpTimes.choices(forRow: row, of: minutes), id: \.self) {
-                            Text(HeadsUpTimes.title(minutes: $0)).tag($0)
-                        }
-                    }
-                    .labelsHidden()
-                    .fixedSize()
-                    if minutes.count > 1 {
-                        Button { minutes.remove(at: row) } label: {
-                            Image(systemName: "minus.circle")
-                        }
-                        .buttonStyle(.borderless)
-                        .accessibilityLabel("Remove this heads-up")
-                    }
-                }
+            // The search's id goes on the first row only: one shared id made SwiftUI draw one
+            // row's contents in every row.
+            if row == 0 {
+                rowView(row, current).settingsItem(.headsUps)
+            } else {
+                rowView(row, current)
             }
-            .settingsItem(.headsUps)
         }
         if minutes.count < HeadsUpTimes.most {
             Button("+ Add a heads-up") { minutes = HeadsUpTimes.adding(to: minutes) }
                 .buttonStyle(.borderless)
+        }
+    }
+
+    private func rowView(_ row: Int, _ current: Int) -> some View {
+        LabeledContent(row == 0 ? SettingsItem.headsUps.title : "") {
+            HStack(spacing: 8) {
+                Picker("Heads-up \(row + 1)", selection: Binding(
+                    get: { current },
+                    set: { if row < minutes.count { minutes[row] = $0 } })) {
+                    ForEach(HeadsUpTimes.choices(forRow: row, of: minutes), id: \.self) {
+                        Text(HeadsUpTimes.title(minutes: $0)).tag($0)
+                    }
+                }
+                .labelsHidden()
+                .fixedSize()
+                if minutes.count > 1 {
+                    Button { minutes.remove(at: row) } label: {
+                        Image(systemName: "minus.circle")
+                    }
+                    .buttonStyle(.borderless)
+                    .accessibilityLabel("Remove this heads-up")
+                }
+            }
         }
     }
 }
