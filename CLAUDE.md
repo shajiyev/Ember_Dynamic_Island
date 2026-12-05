@@ -53,3 +53,6 @@ live activities and quick tools. It is intended for public, open-source release.
 - If a new permission (Accessibility, Calendar, Camera…) was added, document it in README.
 - Note the macOS version the change was tested on.
 - If the app's look changed, check every website demo that shows that part (see Hard rules).
+- If a user would notice the change (a fix, an improvement, something new), add one line in
+  plain words to the next release's notes, `docs/releases/<next version>.md`, under Fixed,
+  Improved or New. Start the file if it does not exist yet.

@@ -1708,3 +1708,11 @@ release. Reproduced by restarting BetterDisplay after Ember; the tap list
   time cut it to a few letters in the narrow column and wrapped itself in two. One-line
   titles match the events list and keep rows even; the full title is one click away in
   Reminders.
+
+## 2026-12-06 — Release notes are written as changes land
+- **Decision:** every change a user would notice adds one plain-words line to the next
+  release's notes (`docs/releases/<next version>.md`, under Fixed, Improved or New) at its
+  checkpoint (CLAUDE.md, project checkpoint items). The next release is 1.0.1; its file
+  starts with the two changes made since 1.0. **Why:** the user's request; small fixes are
+  easy to forget by release time, and the same notes feed the update window and, later,
+  the site's "What's new" page.
