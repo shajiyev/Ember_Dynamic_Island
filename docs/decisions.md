@@ -1701,3 +1701,10 @@ release. Reproduced by restarting BetterDisplay after Ember; the tap list
   password-free rule too.
 - **Decision:** only the watcher does it, not Stop. **Why:** Stop is pressed by someone at
   the Mac, who may be using it with the lid closed.
+
+## 2026-12-06 — Calendar: a reminder's time under its title
+- **Decision:** a reminder's time or overdue date goes on a second line under its title;
+  titles stay on one line, cut with "…". **Why:** the user's choice; beside the title the
+  time cut it to a few letters in the narrow column and wrapped itself in two. One-line
+  titles match the events list and keep rows even; the full title is one click away in
+  Reminders.

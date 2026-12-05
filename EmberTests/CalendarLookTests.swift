@@ -58,6 +58,12 @@ struct CalendarLookTests {
         #expect(CalendarLook.reminderNote(due, today: now, calendar: calendar) == nil)
     }
 
+    @Test func aReminderDueTodayWithATimeShowsItsTime() {
+        let due = DueReminder(id: "1", title: "Call Sam", due: TestDates.date(2026, 11, 13, 13), hasTime: true)
+        #expect(CalendarLook.reminderNote(due, today: now, calendar: calendar)
+                == due.due.formatted(date: .omitted, time: .shortened))
+    }
+
     @Test func todaysEventsAreHeadedToday() {
         #expect(CalendarLook.eventsHeading(for: now, today: now, calendar: calendar) == "Today")
     }

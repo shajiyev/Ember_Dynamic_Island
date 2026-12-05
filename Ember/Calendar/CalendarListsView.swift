@@ -67,7 +67,7 @@ struct ReminderListView: View {
     private func row(_ reminder: DueReminder) -> some View {
         let done = model.completing.contains(reminder.id)
         let overdue = reminder.isOverdue(today: model.today, calendar: model.calendar)
-        return HStack(spacing: 7) {
+        return HStack(alignment: .firstTextBaseline, spacing: 7) {
             Button { model.complete(reminder) } label: {
                 Image(systemName: done ? "checkmark.circle.fill" : "circle")
                     .font(.system(size: 12))
@@ -76,14 +76,16 @@ struct ReminderListView: View {
             .buttonStyle(.plain)
             .disabled(done)
             .accessibilityLabel("Complete \(reminder.title)")
-            Text(reminder.title)
-                .font(.system(size: 11.5))
-                .lineLimit(1)
-            Spacer(minLength: 4)
-            if let note = CalendarLook.reminderNote(reminder, today: model.today, calendar: model.calendar) {
-                Text(note)
-                    .font(.system(size: 10))
-                    .foregroundStyle(overdue ? CalendarLook.rose : Color.white.opacity(0.5))
+            // The time or overdue date under the title, as an event's time, so it never cuts the title.
+            VStack(alignment: .leading, spacing: 1) {
+                Text(reminder.title)
+                    .font(.system(size: 11.5))
+                    .lineLimit(1)
+                if let note = CalendarLook.reminderNote(reminder, today: model.today, calendar: model.calendar) {
+                    Text(note)
+                        .font(.system(size: 10))
+                        .foregroundStyle(overdue ? CalendarLook.rose : Color.white.opacity(0.5))
+                }
             }
         }
     }

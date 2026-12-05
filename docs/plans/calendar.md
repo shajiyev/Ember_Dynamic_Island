@@ -1933,3 +1933,67 @@ git add docs/roadmap.md docs/features.md docs/decisions.md docs/specs/calendar.m
 ```
 
 Add any files fixed in Step 2 to the `git add` list, and fill the `<…>` before giving the command.
+
+---
+
+# Part 2: A reminder's time under its title (2026-12-06)
+
+**Goal:** a reminder's time (or overdue date) stands on a second line under its title, as an
+event's time does, so the title is no longer cut to a few letters (spec
+docs/specs/calendar.md → Reminders, changed 2026-12-06).
+
+**Architecture:** only `ReminderListView.row(_:)` in `Ember/Calendar/CalendarListsView.swift`
+changes: the title and `CalendarLook.reminderNote` go into a `VStack`, like
+`EventListView.row(_:)`. The text itself (`reminderNote`) does not change. Done rows do not
+change.
+
+**Global constraints:** title 11.5 pt, one line; second line 10 pt, `.white.opacity(0.5)`, or
+`CalendarLook.rose` when overdue (the current values). macOS 15+. Test on macOS 26.
+
+### Task 1: Pin the second line's text, then stack it
+
+**Files:**
+- Test: `EmberTests/CalendarLookTests.swift`
+- Modify: `Ember/Calendar/CalendarListsView.swift` (`ReminderListView.row(_:)`)
+
+- [x] **Step 1: Add the missing case to the note's tests** (time and "no time" are covered;
+  a timed reminder due today is not). This pins existing behaviour, so it passes at once:
+
+```swift
+    @Test func aReminderDueTodayWithATimeShowsItsTime() {
+        let due = DueReminder(id: "1", title: "Call Sam", due: TestDates.date(2026, 11, 13, 13), hasTime: true)
+        #expect(CalendarLook.reminderNote(due, today: now, calendar: calendar)
+                == due.due.formatted(date: .omitted, time: .shortened))
+    }
+```
+
+- [x] **Step 2: Stack the note under the title** in `ReminderListView.row(_:)`: replace the
+  `Text(reminder.title)…`, `Spacer(minLength: 4)` and `if let note …` part of the `HStack`
+  with one `VStack`, and align the circle with the title:
+
+```swift
+        return HStack(alignment: .firstTextBaseline, spacing: 7) {
+            Button { … unchanged … }
+            VStack(alignment: .leading, spacing: 1) {
+                Text(reminder.title)
+                    .font(.system(size: 11.5))
+                    .lineLimit(1)
+                if let note = CalendarLook.reminderNote(reminder, today: model.today, calendar: model.calendar) {
+                    Text(note)
+                        .font(.system(size: 10))
+                        .foregroundStyle(overdue ? CalendarLook.rose : Color.white.opacity(0.5))
+                }
+            }
+        }
+```
+
+- [x] **Step 3: Run the tests** (TEST command above). Expected: all pass, the new test listed.
+
+- [x] **Step 4: Check by hand** on macOS 26, with Show Reminders on: a reminder with a time
+  shows the time under its title, grey, and the title is not cut short by it; an overdue
+  one shows "Yesterday" or the date under it in rose; one without a time is a single line;
+  the circle is level with the title; ticking and unticking still work; with Events on too,
+  both lists still fit side by side.
+
+- [x] **Step 5: Checkpoint and prepare the commit** (roadmap, features.md #14 note, spec
+  already updated). The website has no Calendar demo yet: nothing to update there.

@@ -63,6 +63,10 @@ glow colour of its own).
 - **Reminders** (with "Show Reminders" on): reminders due on the selected day, by due
   time. When today is selected, uncompleted overdue reminders come first, with their due
   date in rose (`Yesterday`, `11 Nov`). Reminders without a due date are not shown.
+  The time (`01:00`, small and grey) or the overdue date (rose) stands on a second line
+  under the title, as an event's time does; a reminder with neither is one line. Titles
+  stay on one line, cut with "…" when long. (Changed 2026-12-06: the time stood at the
+  right of the title, cutting the title to a few letters and wrapping the time in two.)
   Clicking a reminder's circle completes it: the circle fills, and after about a second
   the reminder moves to the end of the list.
 - **Done reminders stay:** the list ends with the reminders completed on the selected day,
@@ -190,6 +194,8 @@ recalculates the heads-up.
   in a leap year and in a common year; always 42 days; today and weekend marks.
 - `CalendarItems`: all-day events before timed ones, timed events by start; overdue
   reminders first, then by due time; overdue means due before today and not completed.
+- `CalendarLook.reminderNote`: the second line under a reminder: its time, "Yesterday" or
+  the date when overdue, nothing for an all-day reminder.
 - `HeadsUpSchedule`: the next event in 10 minutes gives a heads-up in 5; an event in 3
   minutes (inside the lead time, not yet started) gives a heads-up now, with `3 min`;
   all-day events and started events give none; two events at the same start give one;
@@ -202,7 +208,8 @@ recalculates the heads-up.
 3. Show Calendar Events on → prompt → Allow: today's events appear with colours and times.
 4. Show Reminders on → prompt → Allow: due and overdue reminders appear; ticking one off in
    Ember shows it completed in Reminders.app and moves it to the end of the list, dimmed
-   and struck through; clicking it again undoes it.
+   and struck through; clicking it again undoes it. A reminder with a time shows the time
+   under its title, and the title is not cut short by it.
 5. An event created 6 minutes ahead gives the heads-up 5 minutes before; hovering opens
    the Calendar tab.
 6. Refusing a permission leaves the switch off and shows the alert; Open System Settings
