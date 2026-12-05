@@ -1670,3 +1670,15 @@ release. Reproduced by restarting BetterDisplay after Ember; the tap list
 - **Decision:** whenever the app's look changes, in any part, the website demos that show
   that part are updated in the same work (CLAUDE.md, Hard rules). **Why:** the user's rule;
   the demos are the app's promise and must look like it.
+
+## 2026-12-05 — Website: visitor analytics, the download link, the privacy wording
+- **Decision:** the site counts its visits with Vercel Web Analytics; the privacy card now
+  says "The Ember app has no account, no analytics and no tracking". **Why:** the user's
+  choice; the promise is about the app, and it must stay true now that the site counts
+  visits.
+- **Decision:** the Download button, once live, links to GitHub's
+  `releases/latest/download/Ember.dmg`, the README's file; the DMG is never hosted on the
+  site. **Why:** GitHub then counts every download in one number.
+- **Decision:** the site says Ember checks getember.online for updates (the appcast) and
+  downloads them from GitHub, not that it "checks GitHub". **Why:** that is what the app
+  does since the update feed moved to the site.

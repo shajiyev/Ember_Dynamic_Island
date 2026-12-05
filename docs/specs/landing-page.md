@@ -27,6 +27,11 @@ and deploys on its own.
   https://www.getember.online (project `ember`; getember.online forwards to www, and
   https://ember-sigma-two.vercel.app still works).
 - **Built with:** plain HTML, CSS and a little JavaScript. No build step, no dependencies.
+- **Visitor analytics (2026-12-05):** Vercel Web Analytics, switched on in the Vercel
+  dashboard; every page loads `<script defer src="/_vercel/insights/script.js"></script>`
+  in its `<head>` (without it nothing is collected). Vercel serves the script, so it is
+  missing (a 404) when the site is served locally. The privacy text speaks of the app,
+  which has no analytics.
 - **GitHub language bar:** `.gitattributes` marks `site/` so its HTML/CSS/JS is not counted;
   the repo keeps showing as a Swift project.
 
@@ -152,8 +157,9 @@ Not on the page: changelog, screenshots, and any mention of other notch projects
 > **Will it slow down my Mac or drain the battery?** It's built to stay light: it only
 > redraws when something changes. We'll measure it on real Macs before the first release.
 >
-> **How does it update?** Ember checks GitHub for new versions and asks before installing
-> one. That check, and fetching Spotify's song covers, are the only times it goes online.
+> **How does it update?** Ember checks getember.online for new versions and asks before
+> installing one, which it then downloads from GitHub. Apart from fetching Spotify's song
+> covers, that is the only time it goes online.
 
 ## Get started text
 
@@ -270,10 +276,13 @@ Text, as agreed:
 > later in Settings. Say no, and only that feature stays off. You can change your mind any
 > time in System Settings → Privacy & Security.
 >
-> **What stays on your Mac: everything.** No account, no analytics, no tracking, no
-> servers. Your music, calendar and files are read on your Mac, shown in the
-> notch, and never sent anywhere. Ember only goes online to check GitHub for updates and
-> to fetch the cover of the song Spotify is playing.
+> **What stays on your Mac: everything.** The Ember app has no account, no analytics and
+> no tracking. Your music, calendar and files are read on your Mac, shown in the notch,
+> and never sent anywhere. The app only goes online to check getember.online for updates,
+> to download them from GitHub, and to fetch the cover of the song Spotify is playing.
+
+(2026-12-05: "The Ember app" and "the app", because the site now counts its visits; the
+update check reads the appcast on getember.online and the update comes from GitHub.)
 
 - **Every claim must be true of the app.** "Not supported by Apple" is avoided on purpose:
   the warning comes from not being notarized, and permissions are a separate matter. The
@@ -440,7 +449,10 @@ animations were judged not true enough to it.
   `PillStyle` and `NotchGeometry` (no flare at rest, 32 px tall, no overshoot when it
   settles, the edge line wholly outside the black).
 - **Last step of the rework (agreed 2026-11-23): the download.** The Download button links
-  to the latest DMG on GitHub Releases (`…/releases/latest/download/…`), the page says
+  to the latest DMG on GitHub Releases,
+  https://github.com/shajiyev/Ember_Dynamic_Island/releases/latest/download/Ember.dmg (the
+  README's button links to the same file, so GitHub counts every download in one number;
+  the DMG is never hosted on the site), the page says
   which version it is, and the out-of-date bits listed in the
   roadmap are gone (Calendar and the shelf "Planned", no Volume & Brightness card, the
   permissions card without Accessibility). Ember 1.0 itself is released before the

@@ -135,10 +135,12 @@ Heading "Safe to open. Private by design." with three cards:
 
   "Say no, and only that feature stays off. You can change your mind any time in System
   Settings → Privacy & Security."
-- **What stays on your Mac: everything:** "No account, no analytics, no tracking. Your
-  music, calendar and files are read on your Mac, shown in the notch, and never sent
-  anywhere. Ember only goes online for a daily update check from getember.online, which
-  sends nothing about your Mac, and to fetch the cover of the song Spotify is playing."
+- **What stays on your Mac: everything:** "The Ember app has no account, no analytics and
+  no tracking. Your music, calendar and files are read on your Mac, shown in the notch,
+  and never sent anywhere. The app only goes online for a daily update check from
+  getember.online, which sends nothing about your Mac, to download updates from GitHub,
+  and to fetch the cover of the song Spotify is playing." ("The app", 2026-12-05: the site
+  counts its visits.)
 
 ### FAQ (agreed)
 
@@ -157,7 +159,8 @@ In this order; unchanged answers stay as on today's page.
   while a song plays in the notch, Ember uses almost none of your Mac's power (0.0% of the
   processor). It only does real work while you have the panel open."
 - **How does it update?** "Once a day Ember checks getember.online for a new version and
-  asks before installing it. The check sends nothing about your Mac."
+  asks before installing it, then downloads it from GitHub. The check sends nothing about
+  your Mac."
 
 ### What's new (agreed)
 

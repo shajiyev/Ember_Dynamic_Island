@@ -28,6 +28,9 @@
   <script>document.documentElement.classList.add('js');</script>
   <script src="motion.js" defer onerror="document.documentElement.classList.remove('js')"></script>
   <script type="module" src="demo.js"></script>
+  <!-- Vercel Web Analytics: counts visits to this site (Vercel serves the script; it is
+       missing when the page is served locally). The app itself has no analytics. -->
+  <script defer src="/_vercel/insights/script.js"></script>
   <script type="module" src="screen.js"></script>
   <script type="module" src="cards.js"></script>
 </head>
@@ -148,8 +151,10 @@
           <svg class="button-icon" width="18" height="18" aria-hidden="true"><use href="#icon-github"/></svg>
           GitHub
         </a>
-        <!-- Not a link and not focusable until v1 ships. Then: make it an <a> to the
-             release, give it a solid style, and remove the badge. Same in Get started. -->
+        <!-- Not a link and not focusable until the button goes live. Then: make it an <a> to
+             https://github.com/shajiyev/Ember_Dynamic_Island/releases/latest/download/Ember.dmg
+             (the README's file, so GitHub counts every download in one number; never a DMG
+             on this site), give it a solid style, and remove the badge. Same in Get started. -->
         <span class="button button-disabled" aria-disabled="true">
           <svg class="button-icon" width="18" height="18" aria-hidden="true"><use href="#icon-download"/></svg>
           <span>Download for macOS</span>
@@ -621,7 +626,7 @@
           </article>
           <article class="card" data-reveal>
             <h3>What stays on your Mac: everything</h3>
-            <p>No account, no analytics, no tracking, no servers. Your music, calendar and files are read on your Mac, shown in the notch, and never sent anywhere. Ember only goes online to check GitHub for updates and to fetch the cover of the song Spotify is playing.</p>
+            <p>The Ember app has no account, no analytics and no tracking. Your music, calendar and files are read on your Mac, shown in the notch, and never sent anywhere. The app only goes online to check getember.online for updates, to download them from GitHub, and to fetch the cover of the song Spotify is playing.</p>
           </article>
         </div>
       </div>
@@ -655,7 +660,7 @@
           </details>
           <details class="faq-item" name="faq" data-reveal>
             <summary>How does it update?</summary>
-            <p>Ember checks GitHub for new versions and asks before installing one. That check, and fetching Spotify's song covers, are the only times it goes online.</p>
+            <p>Ember checks getember.online for new versions and asks before installing one, which it then downloads from GitHub. Apart from fetching Spotify's song covers, that is the only time it goes online.</p>
           </details>
         </div>
       </div>
