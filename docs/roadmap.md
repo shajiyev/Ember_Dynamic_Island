@@ -330,7 +330,20 @@
   now first (plan part 24): "Light it your way.", Settings → Glow turns the glow blue, white
   and brighter, then Ember's menu turns it off (14.7 s; on phones the view pans to the
   menu). Then the timeline (plan part 25): the current card's bar grows and can be dragged
-  to any second of its scene. Next: the Timer card.
+  to any second of its scene. Then the **Timer** card (plan part 26, 2026-12-05): "Study in
+  25-minute sprints."; snowfall plays, the panel opens on Music, the Timer tab (Style A)
+  sets 25m and starts; the wings show the countdown over an essay in TextEdit, "25 minutes
+  later" dims the screen, Time's up in amber, the panel opens again and the pill rests
+  (23 s). 44 site tests pass; checked in headless Chrome at 1440 and 390 px, with Reduce
+  Motion; checked by the user. Next, three website changes: (1) Vercel Web Analytics
+  (`<script defer src="/_vercel/insights/script.js"></script>` in every page's `<head>`;
+  enabled in the dashboard, collects nothing without it); (2) when the Download button goes
+  live, link it to GitHub's
+  https://github.com/shajiyev/Ember_Dynamic_Island/releases/latest/download/Ember.dmg (as
+  the README's button), never a DMG on the site; (3) the privacy paragraph says it is about
+  the app, and that Ember checks for updates on getember.online (the update feed) and
+  downloads them from GitHub. Also noticed: at a 1280 px window every card shows the
+  phone zoom (its screen is 3 points short of fitting); not fixed yet.
 - **Done (2026-12-04, app):** back and forward 10 seconds are on by default in the Music
   tab (⟲10, previous, play/pause, next, 10⟳); saved rows stay. 604 tests pass; to check by
   hand on macOS 26 with a fresh settings domain.

@@ -1,6 +1,6 @@
 // Plays the moment cards (docs/specs/landing-page.md, "The moment cards"): one card at a
 // time in a row that scrolls sideways, each with its scene (glow-card.js, music-card.js,
-// shelf-card.js). A scene plays from its start while its card is the current one and its
+// shelf-card.js, timer-card.js). A scene plays from its start while its card is the current one and its
 // Mac screen is on screen; at its end the next card slides in, and after the last, the
 // first. The dots go to a card and the current one fills as its scene plays: drag it (it
 // grows to be held) or use the arrow keys to move through the scene. Pause holds it all. The look is in cards.css. With Reduce Motion nothing plays and each card keeps
@@ -8,9 +8,10 @@
 import { glowCard } from './glow-card.js';
 import { musicCard } from './music-card.js';
 import { shelfCard } from './shelf-card.js';
+import { timerCard } from './timer-card.js';
 import { stepsDone, secondAt, LAST_MOMENT } from './scene-time.js';
 
-const SCENES = { glow: glowCard, music: musicCard, shelf: shelfCard };
+const SCENES = { glow: glowCard, music: musicCard, shelf: shelfCard, timer: timerCard };
 
 const track = document.querySelector('.moments');
 const cards = [...track.querySelectorAll('.moment')];

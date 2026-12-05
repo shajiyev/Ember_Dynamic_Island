@@ -1,7 +1,7 @@
 /* The moment cards (docs/specs/landing-page.md, "The moment cards"): one card at a time in
    a row that scrolls sideways, the words beside a Mac screen where the scene plays
    (cards.js). The pill is the hero's (styles.css: shape, flares, light, rest and open); this
-   file adds the wings, the song's strip, the Music and Shelf tabs and what the scenes need. Every size here is the app's default,
+   file adds the wings, the song's strip, the Music, Shelf and Timer tabs and what the scenes need. Every size here is the app's default,
    1 px = 1 point on the screen; change them only with the app's defaults. */
 
 /* Registered so they animate: the glow changes colour and strength with the state. */
@@ -142,7 +142,8 @@
 .mac .pill[data-state="active"] .wings,
 .mac .pill[data-state="active"].with-strip .song-strip,
 .mac .pill[data-state="open"] .music-panel,
-.mac .pill[data-state="open"] .shelf-panel {
+.mac .pill[data-state="open"] .shelf-panel,
+.mac .pill[data-state="open"] .timer-panel {
   opacity: 1;
   filter: none;
   transition: opacity 0.3s 0.1s, filter 0.3s 0.1s;
@@ -205,8 +206,8 @@
 .song-strip .song-artist { font-size: 11px; line-height: 13px; color: rgb(255 255 255 / 0.55); }
 
 /* ---- The open panel (PanelView with the sidebar, the default), 502 × 187 ---- */
-.music-panel, .shelf-panel { width: 502px; height: 187px; }
-:is(.music-panel, .shelf-panel) p { margin: 0; }
+.music-panel, .shelf-panel, .timer-panel { width: 502px; height: 187px; }
+:is(.music-panel, .shelf-panel, .timer-panel) p { margin: 0; }
 /* The rail: 24 from the left, 36 wide, 6 from the top and 8 from the bottom, white at 7%,
    with the five tabs, large (22, 13 pt icons), 4 apart; Music chosen. */
 .panel-rail {
@@ -675,6 +676,111 @@
 .ember-menu .menu-more { margin-left: auto; color: rgb(255 255 255 / 0.6); }
 .ember-menu kbd { margin-left: auto; font: inherit; color: rgb(255 255 255 / 0.45); }
 .ember-menu .is-hovered { background: #0a64d8; color: #fff; }
+
+/* ---- The Timer card ---- */
+
+/* The essay, in a window like Finder's and Mail's: where the phones' zoom still shows it,
+   y 200-468; with the whole screen in view 1.4× and centred under the notch. 25 minutes
+   later it has grown by three paragraphs. */
+.essay { top: 200px; left: 506px; width: 500px; height: 268px; }
+.mac:not(.is-zoomed) .essay { top: 236px; left: 406px; scale: 1.4; transform-origin: top left; }
+.essay-text { padding: 16px 22px; }
+.essay-text h4 { margin: 0 0 8px; font-size: 15px; font-weight: 700; line-height: 18px; color: rgb(255 255 255 / 0.92); }
+.essay-text p { margin: 0 0 8px; font-size: 12.5px; line-height: 18px; color: rgb(255 255 255 / 0.82); }
+.essay-more { display: none; }
+.essay.has-more .essay-more { display: block; }
+.essay.has-more .essay-text > p .essay-caret { display: none; }
+.essay-caret { display: inline-block; width: 1.5px; height: 14px; margin-left: 1px; vertical-align: -2px; background: #fff; animation: caret 1.05s steps(1) infinite; }
+@keyframes caret { 50% { opacity: 0; } }
+
+/* The wings show the song or the timer (LastingChoice): one at a time. The other is only
+   faded out, never taken away (display: none), so the one closing onto it still comes in
+   from the panel's edges as it sharpens (taken away, it popped in; seen by the user). The
+   timer's (ActivityWings): the symbol (13 semibold) in the timer's colour, or Time's up's
+   bell in amber; the time left (12 semibold, white) on the right. */
+.mac .pill[data-wings="song"] .timer-wings,
+.mac .pill[data-wings="timer"] .song-wings { opacity: 0; filter: blur(4px); transition: opacity 0.15s, filter 0.15s; }
+.wing-symbol { color: var(--song); }
+.wing-bell, .pill[data-alert="timesUp"] .wing-timer { display: none; }
+.pill[data-alert="timesUp"] .wing-bell { display: block; }
+.wing-text { font-size: 12px; font-weight: 600; font-variant-numeric: tabular-nums; }
+
+/* "25 minutes later": over the screen, not on the stage, so it reads the same at every zoom. */
+.mac-skip {
+  position: absolute;
+  inset: 0;
+  z-index: 15;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  background: rgb(0 0 0 / 0.8);
+  font: 600 clamp(18px, 3.6cqw, 40px)/1.2 var(--font);
+  color: #fff;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.45s;
+}
+.mac-skip.is-shown { opacity: 1; }
+
+/* The panel shows the Music tab (as on the Music card) or the Timer tab. */
+.timer-panel[data-tab="music"] .timer-tab, .timer-panel[data-tab="timer"] .now-playing { display: none; }
+
+/* The Timer tab, Style A (CompactTimerView), in the content's box: the controls 16 above
+   the bottom; above them, 107 tall, the ring (96, corners 12, white 8%, a 6 pt track) on
+   the left while stopped and in the middle while running (0.4 s), the setter in the middle,
+   the presets centred in a 96 column on the right. */
+.timer-tab { position: absolute; top: 32px; right: 32px; bottom: 0; left: 74px; }
+.timer-ring {
+  position: absolute;
+  top: 5.5px;
+  left: 0;
+  width: 96px;
+  height: 96px;
+  border-radius: 12px;
+  background: rgb(255 255 255 / 0.08);
+  transition: left 0.4s ease, translate 0.4s ease;
+}
+.timer-ring > svg:first-child { position: absolute; inset: 0; }
+.timer-ring-track { fill: none; stroke: #4D4D4D; stroke-width: 6; }
+.timer-ring-symbol, .timer-ring-text { position: absolute; top: 50%; left: 50%; translate: -50% -50%; transition: opacity 0.4s; }
+.timer-ring-symbol { color: #FF7A1E; }
+.timer-ring-text { font-size: 17px; font-weight: 600; font-variant-numeric: tabular-nums; opacity: 0; }
+.timer-tab[data-phase="running"] .timer-ring { left: 50%; translate: -50% 0; }
+.timer-tab[data-phase="running"] .timer-ring-symbol { opacity: 0; }
+.timer-tab[data-phase="running"] .timer-ring-text { opacity: 1; }
+/* The time: 30 pt medium digits, each unit 40 wide between its arrows (16 tall, 70%), the
+   colons at 50%. */
+.timer-setter, .timer-presets, .timer-side { position: absolute; top: 53.5px; translate: 0 -50%; transition: opacity 0.4s; }
+.timer-setter { left: 50%; display: flex; align-items: center; gap: 2px; translate: -50% -50%; }
+.timer-unit { display: flex; flex-direction: column; align-items: center; width: 40px; color: rgb(255 255 255 / 0.7); }
+.timer-unit svg { margin: 4px 0; }
+.timer-unit svg.is-down { rotate: 180deg; }
+.timer-unit b, .timer-colon { font-size: 30px; font-weight: 500; line-height: 36px; font-variant-numeric: tabular-nums; color: #fff; }
+.timer-colon { color: rgb(255 255 255 / 0.5); }
+/* The presets: 48 × 24 chips, 6 apart (white 10%, 12 medium at 85%; brighter when pressed). */
+.timer-presets { right: 0; display: flex; flex-direction: column; align-items: center; gap: 6px; width: 96px; }
+.timer-chip { display: flex; align-items: center; justify-content: center; width: 48px; height: 24px; border-radius: 12px; background: rgb(255 255 255 / 0.1); font-size: 12px; font-weight: 500; color: rgb(255 255 255 / 0.85); transition: background 0.1s; }
+.timer-chip.is-pressed { background: rgb(255 255 255 / 0.2); color: #fff; }
+/* Running, beside the ring: "Set" over the run's length, "Ends at" over its end, each a
+   12 grey title (55%) over a 15 medium value, centred in its side. */
+.timer-side { left: 0; display: flex; flex-direction: column; align-items: center; gap: 2px; width: 150px; font-size: 15px; font-weight: 500; opacity: 0; }
+.timer-side small { font-size: 12px; font-weight: 400; color: rgb(255 255 255 / 0.55); }
+.timer-side-end { right: 0; left: auto; }
+.timer-tab[data-phase="running"] :is(.timer-setter, .timer-presets) { opacity: 0; }
+.timer-tab[data-phase="running"] .timer-side { opacity: 1; }
+/* The controls, 26 apart: Reset (stopped) or ✕ (running), the stopwatch (the white 32
+   circle drawn 0.8×, its crown and side button above), +1. At 0:00:00 Reset and Start are
+   dimmed (30%). */
+.timer-controls { position: absolute; right: 0; bottom: 16px; left: 0; display: flex; align-items: center; justify-content: center; gap: 26px; height: 32px; }
+.timer-button { display: flex; align-items: center; justify-content: center; width: 24px; font-size: 14px; font-weight: 600; color: rgb(255 255 255 / 0.7); transition: opacity 0.1s; }
+.timer-start { display: flex; align-items: center; justify-content: center; width: 32px; height: 32px; color: #000; transition: opacity 0.1s; }
+.timer-start svg { flex: none; }
+.timer-cancel, .timer-start-pause, .timer-tab[data-phase="running"] :is(.timer-reset, .timer-start-play) { display: none; }
+.timer-tab[data-phase="running"] :is(.timer-cancel, .timer-start-pause) { display: flex; }
+.timer-tab[data-phase="running"] .timer-start-pause { display: inline; }
+.timer-tab[data-phase="zero"] :is(.timer-reset, .timer-start) { opacity: 0.3; }
+.timer-controls .is-pressed { opacity: 0.55; }
 
 /* A short fade to black between one play of the scene and the next. */
 .mac-curtain { position: absolute; inset: 0; z-index: 20; background: #000; opacity: 0; pointer-events: none; transition: opacity 0.5s; }

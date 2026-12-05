@@ -34,6 +34,9 @@ live activities and quick tools. It is intended for public, open-source release.
   signing credentials. No absolute `/Users/...` paths in code or docs.
 - Code and docs must be readable by strangers: clear names, short files, no dead code.
 - The user makes every commit. Claude prepares file list + message only.
+- **Website demos follow the app's look.** Whenever the app's look changes, in any part and
+  however small, and that part is shown in a demo on the website (`site/`: the hero, the
+  moment cards), update the demo and its spec (docs/specs/landing-page.md) in the same work.
 
 ## Docs index (read on demand)
 - `docs/vision.md` — what & why, users, goals, non-goals
@@ -49,3 +52,4 @@ live activities and quick tools. It is intended for public, open-source release.
 - Confirm no secrets / personal paths in the diff (`git diff --cached | grep -i -E "users/|api[_-]?key|token|secret"`).
 - If a new permission (Accessibility, Calendar, Camera…) was added, document it in README.
 - Note the macOS version the change was tested on.
+- If the app's look changed, check every website demo that shows that part (see Hard rules).

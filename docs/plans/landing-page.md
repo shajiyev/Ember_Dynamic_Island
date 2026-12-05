@@ -3553,3 +3553,48 @@ be held, to see the demo from any moment.
   start it covered the gap to the dot before: 12 now at both ends); the fill is painted
   inside the bar (a gradient on it), so it starts in the bar's own rounded end instead of
   as a separate small pill. Checked in headless Chrome close up.
+
+## Part 26: The Timer card (2026-12-05)
+
+Spec: "The Timer card". Agreed with the user as a table: skip ahead with "25 minutes
+later", an essay in progress, the chime as sound rings; no typing; the running wings as
+the still.
+
+- [x] **Step 1: The app's values.** `CompactTimerView` (Style A, the default),
+  `TimerRing`, `TimerParts` (setter, chips, controls), `StopwatchButton`, `TimerLook`
+  (presets, colours, sound every 2 s), `ActivityWings`, `PanelTabs` (Timer's glow,
+  `alertTab`), `NowPlayingPanelView` ("Nothing playing"), `AppSettings` (Style A, the
+  countdown in the wings, Glass).
+- [x] **Step 2: The scene, test first.** `timer-scene.test.mjs`: the app's delays; the tab,
+  25m and Start clicks in order; the close 0.2 after leaving; the time left from 25:00,
+  0:04 as the dim lifts, 0:00 at Time's up; rings 2 s apart, the pointer on the pill before
+  a third; the panel opens 0.1 after on Timer. Run: fails (no module). `timer-scene.js`:
+  23 s. Run: 7 pass (42 in all).
+- [x] **Step 3: Built.** `timer-card.js`; `mac-stage.js` keeps the clock ahead by the
+  skip (`setClockAhead`); the card after File shelf in `index.html` with its dot (the Timer
+  tab in Style A, the app's default: found while building, the agreed table had described
+  Style B); `cards.css`.
+- [x] **Step 4: Check.** Headless Chrome at 1440 and 390, the timeline dragged with a real
+  mouse to each moment: Music's "Nothing playing", the Timer tab at 0:00:00, 0:25:00,
+  running with "Ends at", the wings ticking, the skip, 0:03, Time's up with its rings, the
+  panel back on Timer at 0:25:00; File shelf hands over to Timer and Timer to Glow; Reduce
+  Motion shows the wings at 24:57. Found and fixed: the skip's words fought the essay's
+  lines (dim 55% to 80%); the rings were too faint (three arcs, wider); a ring left over
+  when dragged past the panel opening (cleared on opening). No console errors. Seen, not
+  changed: at a 1280 px window every card's screen is 3 points short of fitting, so it
+  shows the phones' zoom (menus hidden, windows at phone size).
+- [x] **Step 5: Changes the user asked for after seeing it.** The sound rings taken out
+  (Time's up as in the app, only silent). A song plays throughout: snowfall by Øneheart (the
+  user's screenshots; first Empire State Of Mind, then changed): its blue wings first, the
+  Music tab playing it, the timer taking the wings after Start (`LastingChoice`, last tab
+  used) and, at the end, rest: the 2:04 song is long over (the song's wings came back
+  at first; changed by the user). Its cover cropped from the screenshot and
+  blurred as the others (Core Image, radius 6, JPEG 85%); its colour `#58B5F9` read from
+  the wings' bars. Tests changed first (2 failed), then 44 pass. Also: the rule that
+  website demos follow the app's look, in CLAUDE.md (Hard rules, checkpoint items).
+- [x] **Step 6: The close onto the timer's wings was not smooth (found by the user).**
+  Measured in headless Chrome, sampling every 40 ms through the close: the timer's wings
+  went from hidden to fully shown in one frame and never slid in (`display: none` until
+  that moment, so no starting point). Now the unused wings are only faded out; measured
+  again: they come in from −110.5 px and fade in with the shrinking panel. The close to
+  rest at the end was measured too: it shrinks and fades as before. 44 site tests pass.

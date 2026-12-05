@@ -1,6 +1,6 @@
 // One moment card's Mac screen (docs/specs/landing-page.md, "The moment cards"): its size,
-// menu bar clock, pointer and pill, shared by every card's scene (music-card.js,
-// shelf-card.js). The look is in cards.css.
+// menu bar clock, pointer and pill, shared by every card's scene (glow-card.js,
+// music-card.js, shelf-card.js, timer-card.js). The look is in cards.css.
 import { screenScale } from './screen-scale.js';
 import { clockText } from './clock.js';
 
@@ -32,7 +32,9 @@ export function macStage(card) {
   fit();
   addEventListener('resize', fit);
   const clock = stage.querySelector('.menu-clock');
-  const showTime = () => { clock.textContent = clockText(new Date()); };
+  /** How far ahead of the visitor's time the clock is, in seconds: a scene can skip ahead. */
+  let ahead = 0;
+  const showTime = () => { clock.textContent = clockText(new Date(Date.now() + ahead * 1000)); };
   showTime();
   setInterval(showTime, 10 * 1000);
 
@@ -86,7 +88,13 @@ export function macStage(card) {
     curtain(step) { curtain.classList.toggle('is-shown', step.on); },
   };
 
-  return { mac, stage, pill, find, move, setState, actions,
+  /** The clock moved on by a scene's skip ("25 minutes later"), or back with 0. */
+  function setClockAhead(seconds) {
+    ahead = seconds;
+    showTime();
+  }
+
+  return { mac, stage, pill, find, move, setState, setClockAhead, actions,
     /** Back to the scene's first moment's shared parts: no curtain, the pointer away. */
     reset() {
       curtain.classList.remove('is-shown');

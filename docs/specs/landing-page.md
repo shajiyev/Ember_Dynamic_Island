@@ -622,6 +622,60 @@ then the next card), at the app's defaults, read from the code:
   drawn: a page of text, a slide, a bar chart. No app icons.
 - **Reduce Motion / no JavaScript:** the panel open on Shelf with the three files.
 
+### The Timer card
+
+Words (docs/specs/content.md): "Study in 25-minute sprints." Agreed with the user on
+2026-12-05: 25 minutes are skipped with "25 minutes later" (the timer never runs faster
+than it does), an essay is the person's work, and a song plays throughout (snowfall,
+Øneheart, chosen by the user after seeing the first version). Time's up is as in the app,
+only silent: drawn sound rings were tried and taken out at the user's request. The scene
+(23 s, then the next card), at the app's defaults:
+
+| s | What happens | From the app |
+|---|---|---|
+| 0 | snowfall plays: its wings (the cover, the bars) in blue `#58B5F9`. A TextEdit window, "Essay": "The Industrial Revolution" and two lines. | The song's colour, read from the app's wings in the user's screenshot |
+| 1.2 → 2.2 | The pointer goes to the notch; the panel opens on **Music**: snowfall playing from 0:16 of 2:04, glowing blue. | Open delay 0.1; the tab of what the wings show (`openingTab`) |
+| 3.0 → 3.8 | It clicks the **Timer** tab (the rail's third): `0:00:00`, Reset and Start dimmed; the glow turns orange. | Timer always glows the timer's orange `#FF7A1E` |
+| 4.6 → 5.4 | It clicks **25m**: `0:25:00`, Reset and Start lit. | `TimerLook.presetMinutes` 5, 25, 45 |
+| 6.0 → 6.8 | It clicks **Start**: the ring moves to the middle with `25:00` in it, "Set 25 min" on its left, "Ends at" (the visitor's time + 25 minutes) on its right; ✕, pause, +1. | Style A, the default (`CompactTimerView`) |
+| 7.8 → 8.3 | The pointer goes to the essay; the panel closes onto the orange wings: the timer symbol, the time left ticking. | Close delay 0.2; `TimerLook.running`; with a song too, the last tab used comes first (`LastingChoice`, default `lastTab`): Timer |
+| 11.0 → 12.4 | The screen dims with **"25 minutes later"**: behind it the essay grows to a page and the menu bar's clock moves on as far as the timer does. | Drawn, not the app's |
+| 12.4 → 15.6 | `0:04` … `0:01`. | |
+| 15.6 | **Time's up**: the amber bell and `0:00`, the amber glow. No sound on the site. | `TimerLook.timesUp` `#FFA826`; Time's up always wins the wings (`endsWhenSeen`) |
+| 18.2 → 19.2 | The pointer goes to the pill; the panel opens from the wings on **Timer**, back at `0:25:00`. | Hovering counts as seen; the panel opens on the alert's tab (`alertTab`); setup keeps the last time set |
+| 20.6 → 21.1 | The pointer leaves; the panel closes to rest, rose: the song ended during the 25 minutes and the timer is done. | Nothing lasting to show (`LastingChoice`) |
+| 22.4 → 23.0 | Fade to black; the next card. | |
+
+- **Style A** (`CompactTimerView`, the default since the layouts went, 2026-11-27): first
+  described to the user as the ring beside (Style B), changed while building to the app's
+  default. In the 74-in, 32-from-right box below the top row: stopped, the 96 ring tile on
+  the left (white 8%, corners 12, a 6 pt ring `#4D4D4D`, the timer symbol 24 in orange),
+  the time in the middle (30 pt medium digits, each unit 40 wide between 16-tall chevrons
+  at 70%, the colons at 50%), the presets on the right (48 × 24 chips, 6 apart, white 10%,
+  12 medium at 85%, centred in a 96 column). Running: the ring in the middle with the time
+  left (17 semibold), "Set" over "25 min" and "Ends at" over the time (12 at 55% over 15
+  medium) centred in each side. The controls 16 above the bottom, 26 apart: Reset or ✕
+  (17, 70%; 30% dimmed), the stopwatch (the white 32 circle with crown and side button,
+  drawn 0.8×; 30% dimmed), +1 (14 semibold).
+- **The wings** (`ActivityWings`): the symbol 13 semibold in the timer's colour in the left
+  wing, the text 12 semibold white in the right; glow the activity's colour at 70% / 6.
+- **The essay:** a TextEdit window drawn like Finder and Mail (no app icon), x 506-1006, y
+  200-468 where the phones' zoom shows it (tall enough for the grown essay); with the whole
+  screen in view 1.4× and centred. The menu bar reads TextEdit's menus.
+- **The song:** snowfall's cover is cropped from the user's screenshot and blurred like the
+  others (`site/assets/covers/snowfall.jpg`). Its played time is only seen before the skip;
+  2:04 long, it is over by the end, so the scene ends at rest (at first the song's wings
+  came back; changed by the user, 2026-12-05). The player's icon is left out, as on the
+  Music card.
+- **Gotcha, two sets of wings:** the song's and the timer's are both drawn, the one not
+  shown only faded out (`data-wings` on the pill). Hidden with `display: none`, the
+  timer's wings had no starting point when the panel closed onto them, so they popped in
+  instead of coming in from the panel's edges (seen by the user, 2026-12-05).
+- **"25 minutes later":** over the screen (not on the stage, so it reads the same at every
+  zoom), the screen dimmed to 80% black behind it (55% left the essay's lines fighting the words). The timer jumps 1491.2 s at the dim's
+  middle, so it shows 0:04 as the dim lifts and reaches 0:00 exactly at Time's up.
+- **Reduce Motion / no JavaScript:** the orange wings at `24:57` beside the essay.
+
 ## Look (light mode)
 
 Colours come from the palette the user chose; the text colours come from the dark-mode
@@ -719,7 +773,7 @@ replaced: the site moved to Ember rose with the new logo.)
   steps; pure, tested.
 - `site/scene-time.js`: the timeline's sums (steps done by a second, the second a drag
   points at); pure, tested.
-- `site/assets/covers/`: the two blurred covers the Music card shows.
+- `site/assets/covers/`: the blurred covers: the Music card's two, and the Timer card's snowfall.
 - `site/clock.js`: the clock's text in the visitor's own format; pure, tested in
   `site/tests/`.
 - `site/motion.js`: scroll reveals and the cards' light; respects Reduce Motion.

@@ -1650,3 +1650,23 @@ release. Reproduced by restarting BetterDisplay after Ember; the tap list
   screen's animations held, rather than working out every in-between frame. **Why:** the
   scenes are lists of timed steps, so this costs little; the trade-off is that a step's own
   half-second animation shows from before or after it while dragging, which is hard to see.
+
+## 2026-12-05 — Website: the Timer card
+- **Decision:** the Timer card's 25 minutes are skipped: the screen dims with "25 minutes
+  later" and the timer and the clock jump on behind it. **Why:** the user's choice; a real
+  25 minutes cannot be shown, and a timer that ran fast would look like a different app.
+- **Decision:** the person's work is an essay in TextEdit, which has grown after the skip;
+  no typing is shown. **Why:** the user's choice; it fits "Study in 25-minute sprints." and
+  keeps the eye on the notch.
+- **Decision:** the Timer tab is shown in Style A, with the presets 5m, 25m and 45m.
+  **Why:** it is the app's default (memory rule: demos use the app's defaults).
+- **Decision:** a song (snowfall by Øneheart, from the user's screenshots) plays from the
+  start, so the panel opens on Music and the Timer tab is chosen; at the end the pill rests.
+  **Why:** the user's choice; it shows that the timer takes the wings over the song once
+  the panel closes on Timer (LastingChoice's default), and after 25 minutes the 2:04 song
+  has long ended, so nothing is left to show.
+- **Decision:** no drawn sound rings at Time's up. **Why:** the user's choice: as in the
+  app, only without the sound.
+- **Decision:** whenever the app's look changes, in any part, the website demos that show
+  that part are updated in the same work (CLAUDE.md, Hard rules). **Why:** the user's rule;
+  the demos are the app's promise and must look like it.
