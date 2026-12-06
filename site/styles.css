@@ -515,6 +515,10 @@ html { scroll-padding-top: 76px; }   /* section links land below the bar */
 }
 
 .card p { margin: 8px 0 0; font-size: 15.5px; color: var(--text-secondary); }
+/* A link to another section inside the text: the section's name in the link colour,
+   semibold, underlined only on hover. */
+.section-link { font-weight: 600; text-decoration: none; }
+.section-link:hover { text-decoration: underline; text-underline-offset: 3px; }
 
 /* FAQ: native <details>; opening one closes the others. */
 

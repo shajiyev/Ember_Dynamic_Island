@@ -3783,3 +3783,8 @@ choice, though 1.0 is on GitHub since 2026-12-04).
   permission. Ember asks only when you turn on the feature that needs it…"), so it cannot
   fall behind again. The FAQ's battery answer gives the measured numbers instead of "We'll
   measure it". The specs follow.
+- [x] **Step 3: The Privacy card's pointer to the steps:** it said "under Get started",
+  the last section's old name; now "the steps to open it are under Light up your notch.",
+  the section's name a link (semibold, no quotes, underlined only on hover: in quotes and
+  underlined it looked clumsy to the user). (Renaming the nav's Download to
+  Get started and labelling the section was tried and rolled back at the user's word.)

@@ -270,7 +270,10 @@ Text, as agreed:
 
 > **Why macOS warns you the first time.** Ember is free and made independently, so it
 > isn't notarized by Apple (that needs a paid developer account). macOS will say it can't
-> verify the developer. That's expected, and the steps to open it are under Get started.
+> verify the developer. That's expected, and the steps to open it are under Light up your
+> notch. (2026-12-07: it said "under Get started", the section's old name. "Light up your
+> notch" links to the section: semibold in the link colour, no quotes, underlined only on
+> hover, `.section-link`.)
 > Ember's code is public, so anyone can check exactly what it does.
 >
 > **Why it asks for permissions.** Some features need macOS's permission. Ember asks
