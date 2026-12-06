@@ -77,7 +77,7 @@ final class SettingsWindow: NSObject, NSWindowDelegate {
         sender.orderOut(nil)
         navigation.page = .general
         navigation.searchText = ""
-        NSApp.setActivationPolicy(.accessory)
+        NSApp.stepBack()
         return false
     }
 }

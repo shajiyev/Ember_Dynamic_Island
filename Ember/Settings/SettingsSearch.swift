@@ -123,7 +123,7 @@ nonisolated enum SettingsItem: CaseIterable, Hashable {
         case .launchAtLogin: return "Launch at login"
         case .showsMenuBarIcon: return "Show the menu bar icon"
         case .tapsTrackpadOnOpen: return "Tap the trackpad when the panel opens"
-        case .opensOnHover: return "Open the panel on hover"
+        case .opensOnHover: return "Open the panel with"
         case .openDelay: return "Open delay"
         case .closeDelay: return "Close delay"
         case .openSpeed: return "Open speed"

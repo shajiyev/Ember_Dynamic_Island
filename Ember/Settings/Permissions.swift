@@ -9,7 +9,8 @@ nonisolated enum PermissionStatus: Equatable {
     case notAllowed
     /// Automation can be checked only while the player is open.
     case unknown
-    /// macOS cannot be asked about a folder without asking the user, so the status is not read.
+    /// macOS cannot be asked about a folder without asking the user, so while its feature is
+    /// off the status is not read.
     case askedWhenTurnedOn
 
     var title: String {
@@ -96,14 +97,22 @@ nonisolated enum AppPermission: CaseIterable {
         }
     }
 
-    /// The status now, read from macOS without asking the user anything.
-    var currentStatus: PermissionStatus {
+    /// The screenshots folder is read only while screenshots go to the shelf: macOS asked
+    /// when that was turned on, so reading it then brings no question.
+    static func status(screenshotsOn: Bool, folderReadable: () -> Bool) -> PermissionStatus {
+        guard screenshotsOn else { return .askedWhenTurnedOn }
+        return folderReadable() ? .allowed : .notAllowed
+    }
+
+    /// The status now, read from macOS without asking the user anything. `screenshotsOn`:
+    /// screenshots go to the shelf (Shelf and Add screenshots to the shelf both on).
+    func currentStatus(screenshotsOn: Bool) -> PermissionStatus {
         switch self {
         case .calendar: return Self.status(calendar: EKEventStore.authorizationStatus(for: .event))
         case .reminders: return Self.status(calendar: EKEventStore.authorizationStatus(for: .reminder))
         case .accessibility: return AXIsProcessTrusted() ? .allowed : .notAllowed
         case .music, .spotify: return Self.status(automation: Self.automationAnswer(player?.bundleID ?? ""))
-        case .screenshotFolder: return .askedWhenTurnedOn
+        case .screenshotFolder: return Self.status(screenshotsOn: screenshotsOn, folderReadable: { ScreenshotFolder.isReadable })
         }
     }
 

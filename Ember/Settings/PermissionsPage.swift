@@ -5,6 +5,7 @@ import SwiftUI
 /// allowed, and a button to its page in System Settings. Read again whenever the page
 /// appears or Ember comes back to the front (after a visit to System Settings).
 struct PermissionsPage: View {
+    let settings: AppSettings
     @State private var statuses: [AppPermission: PermissionStatus] = [:]
 
     /// The Automation rows only for the players on this Mac.
@@ -44,7 +45,10 @@ struct PermissionsPage: View {
         }
     }
 
+    /// As the app decides it (`applySettings`): the shelf and its screenshots both on.
+    private var screenshotsOn: Bool { settings.shelfOn && settings.screenshotsToShelf }
+
     private func refresh() {
-        statuses = Dictionary(uniqueKeysWithValues: shown.map { ($0, $0.currentStatus) })
+        statuses = Dictionary(uniqueKeysWithValues: shown.map { ($0, $0.currentStatus(screenshotsOn: screenshotsOn)) })
     }
 }

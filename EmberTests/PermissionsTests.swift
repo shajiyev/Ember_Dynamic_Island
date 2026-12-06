@@ -34,10 +34,20 @@ struct PermissionsTests {
         #expect(PermissionStatus.askedWhenTurnedOn.title == "macOS asks when you turn it on")
     }
 
-    @Test func theScreenshotsFolderIsListedButCannotBeReadWithoutAsking() {
+    @Test func theScreenshotsFolderIsListedAndOpensFilesAndFolders() {
         #expect(AppPermission.screenshotFolder.usedBy == "Add screenshots to the shelf")
-        #expect(AppPermission.screenshotFolder.currentStatus == .askedWhenTurnedOn)
         #expect(AppPermission.screenshotFolder.settingsURL.absoluteString
                 == "x-apple.systempreferences:com.apple.preference.security?Privacy_FilesAndFolders")
+    }
+
+    /// Off, the folder is never read (reading it could bring macOS's question); on, macOS has
+    /// asked already, so reading it tells the answer.
+    @Test func theScreenshotsFolderIsReadOnlyWhileScreenshotsGoToTheShelf() {
+        var read = false
+        #expect(AppPermission.status(screenshotsOn: false, folderReadable: { read = true; return true })
+                == .askedWhenTurnedOn)
+        #expect(!read)
+        #expect(AppPermission.status(screenshotsOn: true, folderReadable: { true }) == .allowed)
+        #expect(AppPermission.status(screenshotsOn: true, folderReadable: { false }) == .notAllowed)
     }
 }

@@ -47,11 +47,9 @@ struct OnboardingView: View {
         case .glow:
             Lines("A soft glow around the notch shows when something is happening. Watch the notch as you choose.")
             Form {
-                Picker("Glow", selection: $settings.glowOn) {
-                    Text("Yes").tag(true)
-                    Text("No").tag(false)
+                LabeledContent("Glow") {
+                    SlidingPicker(title: "Glow", selection: $settings.glowOn, options: [(true, "Yes"), (false, "No")])
                 }
-                .pickerStyle(.segmented)
                 if settings.glowOn {
                     GlowColorRow(color: $settings.glowColor)
                 }

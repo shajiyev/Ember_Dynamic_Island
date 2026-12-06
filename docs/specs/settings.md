@@ -50,8 +50,16 @@ observers, no timers, no Apple Events.
 - There is only ever one: choosing Settings… again brings it to the front. ⌘W closes it.
 - While it is open, Ember shows its icon in the Dock and in ⌘-Tab, so the window can be
   found again behind another app. Closing it removes the icon.
-- It opens in front, ready to use, from the gear and from the menu; over a full-screen app
-  macOS takes the user to the desktop it is on. For that it is built once just after
+- It opens in front, ready to use, from the gear and from the menu, on the desktop the
+  user is on (since 2026-12-06; before, macOS took the user to the desktop where it was
+  first placed). Over a full-screen app it does not open over the app: macOS takes the
+  user to the desktop the window was last on (`NSWindow.spaceBehavior`, with
+  `FullScreenCheck` on the pointer's screen). Onboarding's window opens the same way.
+- Closing it stays on the desktop the user is on: Ember first hands the front to the app
+  whose window is frontmost there (`NSApp.stepBack()`). On a desktop with no app's window,
+  Ember keeps the front (and its Dock icon) until the user clicks elsewhere. Until
+  2026-12-06 macOS picked the next app itself and could switch to another desktop.
+- To open over a full-screen app it is built once just after
   launch and only hidden when closed (about 37 MB; decisions 2026-11-24); each opening
   starts on General with an empty search.
 
@@ -167,8 +175,8 @@ changes on the user's Mac without their choice.
 
 | Setting | Default | What it does |
 |---|---|---|
-| Open the panel on hover | on | Off: hovering does nothing; a click opens the panel. Leaving the open panel still closes it after the close delay. |
-| Open delay | 0.1 s | How long the pointer rests on the pill before the panel opens. A 0–1 s slider in 0.1 s steps, its value shown. Greyed out while hover is off. Applies from the next hover. |
+| Open the panel with | Hover | A two-part button, **Hover \| Click** (a switch, "Open the panel on hover", until 2026-12-06; the saved value is the same). Click: hovering does nothing; a click opens the panel. Leaving the open panel still closes it after the close delay. |
+| Open delay | 0.1 s | How long the pointer rests on the pill before the panel opens. A 0–1 s slider in 0.1 s steps, its value shown. Greyed out with Click. Applies from the next hover. |
 | Close delay | 0.2 s | How long after the pointer leaves the panel it closes. 0–1 s in 0.1 s steps. |
 | Open speed | the middle | How fast the panel grows out of the notch, its content appearing with it. A Slow–Fast slider with no numbers: the middle is the first speed (a 0.38 s spring), Fast twice as quick, Slow half as quick, in 9 steps. Applies from the next opening. |
 | Close speed | the middle | How fast the panel shrinks back to the notch or the wings, its content leaving with it. As above. Growing into the wings and glow changes keep their own speed. |
@@ -207,8 +215,8 @@ backwards (smaller is faster), so the slider shows only Slow and Fast.
 - **Hidden, not gone (2026-11-21):** hiding draws the pill as the bare notch: resting, no
   glow, no wings, no volume or brightness strip. On the black strip around the notch in
   full screen it cannot be seen, and the window stays. So, as the user asked, resting the
-  pointer on the notch still opens the panel (after the usual delay; a click with Open on
-  hover off), the panel grows out of the notch and shrinks back into it as usual, and an
+  pointer on the notch still opens the panel (after the usual delay; a click with Open the
+  panel with: Click), the panel grows out of the notch and shrinks back into it as usual, and an
   alert's wings come out of it. The first version took the window off the screen: a
   window off the screen gets no pointer events (it needed a global pointer monitor) and
   does not draw, so it came back showing the resting pill and then grew, and making it
@@ -662,7 +670,7 @@ time the page appears:
 | Reminders | Show Reminders | as above | (→ Reminders) |
 | Accessibility | Volume & Brightness | Allowed · Not allowed | (→ Accessibility) |
 | Automation | The Music tab (a row per installed player) | Allowed · Not asked yet · Not allowed · Open the player to check | (→ Automation) |
-| Files: Screenshots folder (added 2026-11-23) | Add screenshots to the shelf | "macOS asks when you turn it on" (macOS cannot be asked about a folder without asking the user) | (→ Files & Folders) |
+| Files: Screenshots folder (added 2026-11-23) | Add screenshots to the shelf | While screenshots go to the shelf (Shelf and Add screenshots to the shelf on), Ember reads the folder: Allowed · Not allowed (since 2026-12-06; before, it always said the line below, even with Full Disk Access). Otherwise "macOS asks when you turn it on": reading the folder then could bring macOS's question. | (→ Files & Folders) |
 
 A footer says Ember asks for each only when its feature is turned on. Onboarding (#0) will
 use the same checks (`Permissions`, one small type that reads each status and knows each
@@ -734,6 +742,7 @@ with their permission flows; the pages bind to those models.
 | `SettingsSearch.swift` | The search index (`SettingsItem`) and the pure matching rule. |
 | `SettingsView.swift` | The sidebar (search field, grouped pages, the icon square) and the selected page. |
 | `SettingsRow.swift` | What the pages share: the search tint and scroll target (`settingsItem`), the footer's alignment (`settingsFooter`), the slider rows. |
+| `SlidingPicker.swift` | The two- and three-part buttons (Open the panel with, a feature's Live activity glow, onboarding's Glow): drawn like macOS's segmented control, but the blue part slides to the choice (macOS's jumps). VoiceOver reads it as a plain picker. Since 2026-12-06. |
 | `GeneralPage.swift` | General and Glow. |
 | `StyleCards.swift` | The Style cards on Music and Timer (`ChoiceCard`, shared with the tab position cards). |
 | `FeaturePages.swift` | Music, Timer, Calendar, Shelf, Battery, Volume & Brightness. |
@@ -757,7 +766,9 @@ In `Ember/Panel/`: `PanelSettingsButton.swift` (the gear) and `AllFeaturesOffVie
 - **One `settingsItem` per row:** it sets the row's `.id`, so rows repeated by a `ForEach`
   must not all carry the same item. The three heads-up rows did (until 2026-12-06), and
   SwiftUI drew one row's contents in all three, changing which one on every redraw. Only
-  the first heads-up row carries `.headsUps`.
+  the first heads-up row carries `.headsUps`. Likewise a feature's glow sliders shared
+  their Live activity glow row's item, so its page showed four Live activity glow rows
+  (until 2026-12-06): the slider rows take `item: nil` there.
 
 ---
 

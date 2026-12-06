@@ -13,19 +13,16 @@ struct FeatureGlowSection: View {
     var body: some View {
         let glowsOn = settings.glowOn && settings.activityGlowOn
         Section {
-            Picker(item.title, selection: Binding(get: { current.mode },
-                                                  set: { settings.chooseGlow($0, for: feature) })) {
-                ForEach(FeatureGlowMode.allCases, id: \.self) { mode in
-                    Text(mode.title).tag(mode)
-                }
+            LabeledContent(item.title) {
+                SlidingPicker(title: item.title,
+                              selection: Binding(get: { current.mode }, set: { settings.chooseGlow($0, for: feature) }),
+                              options: FeatureGlowMode.allCases.map { ($0, $0.title) })
             }
-            .pickerStyle(.segmented)
-            .fixedSize()
             .settingsItem(item)
             if current.mode == .custom {
-                StrengthRow(item: item, strength: value(\.strength), title: "Strength")
-                SpreadRow(item: item, spread: value(\.spread), title: "Spread")
-                FadeRow(item: item, fade: value(\.fade), title: "Fade")
+                StrengthRow(item: nil, strength: value(\.strength), title: "Strength")
+                SpreadRow(item: nil, spread: value(\.spread), title: "Spread")
+                FadeRow(item: nil, fade: value(\.fade), title: "Fade")
                 LabeledContent("See this glow on the pill in the notch.") {
                     Button("Preview") { showExample(feature.exampleActivity(now: Date(), color: chosenColor)) }
                 }

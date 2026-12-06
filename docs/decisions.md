@@ -1800,3 +1800,35 @@ release. Reproduced by restarting BetterDisplay after Ember; the tap list
 - **Decision:** the end card says "Coming soon", then the film ends on black. **Why:**
   Ember is not released yet.
 
+## 2026-12-06 — Settings: two-part buttons, the Screenshots folder, where the window opens
+- **Decision:** Open the panel on hover became Open the panel with: **Hover | Click**; the
+  saved value is the same. **Why:** the user's request; both choices are named, so Click
+  no longer reads as "hover off".
+- **Decision:** Ember draws its own two-part button (`SlidingPicker`) instead of macOS's
+  segmented control, everywhere one was used. **Why:** the user asked for the selection to
+  slide, as other toggles do; macOS's control cannot animate. VoiceOver and the keyboard
+  still get a plain picker.
+- **Decision:** the Permissions page reads the Screenshots folder only while screenshots go
+  to the shelf. **Why:** it said "macOS asks when you turn it on" even with Full Disk
+  Access; reading the folder while the feature is off could bring macOS's question, while
+  on, macOS has asked already.
+- **Decision:** Settings and onboarding come to the desktop the user is on, except over a
+  full-screen app, where macOS takes the user to the window's desktop; on closing, Ember
+  hands the front to the frontmost app on this desktop, or keeps it until the user clicks
+  elsewhere when the desktop is empty. **Why:** the user found the window opening on
+  another desktop and closing it switching to Desktop 1. Ember's own log showed the
+  full-screen check worked for Xcode and VS Code; the switch came from giving up the front
+  with nothing to hand it to.
+
+## 2026-12-07 — The landing page: a full list instead of a last card
+- **Decision:** the sixth card, "And the little things", is dropped; under the cards'
+  dots, **Explore everything Ember does** opens the full list in place, as Canopy does.
+  **Why:** the user's choice; a card with words only would have no scene to play beside
+  six live ones, and the list says more.
+- **Decision:** the list marks Soon only what the next update brings (Clipboard history,
+  Color picker). **Why:** the user wanted the coming features shown; ones "later" without
+  a date would turn Soon into a promise.
+- **Decision:** the list ends with an invitation to send ideas, and the footer's Report a
+  bug opens a new email; both go to Ember's feedback address, as the app's Share Feedback.
+  **Why:** the user wants ideas and suggestions; most visitors have no GitHub account,
+  and one inbox gathers it all.

@@ -353,7 +353,11 @@
   without a glow), Keep awake moved before Calendar (plan part 32), and the File shelf card shows one window
   at a time, Finder closed before Mail opens (plan part 33),
   and the Calendar card's words became "Alerts before your next event."
-  Next: the last card, "And the little things".
+  Then, in place of a last card, **Explore everything Ember does** under the dots (plan
+  part 34, 2026-12-07): the full list in four groups, Clipboard history and Color picker
+  marked Soon, and an invitation to send ideas by email; the footer's Report a bug now
+  opens the same email.
+  Next: the last step, the Download button live with the GitHub `Ember.dmg` link.
 - **Done (2026-12-04, app):** back and forward 10 seconds are on by default in the Music
   tab (⟲10, previous, play/pause, next, 10⟳); saved rows stay. 604 tests pass; to check by
   hand on macOS 26 with a fresh settings domain.
@@ -372,6 +376,13 @@
   unselects it, and the magnifying glass (Show in Finder) on each item is gone, in the app
   and in the website's File shelf card. 607 app and 45 site tests pass; app checked by hand
   on macOS 26.
+- **Done (2026-12-06, app):** Settings: Open the panel with **Hover | Click** (was a
+  switch); the two-part buttons (that one, Live activity glow's Off | Shared | Custom,
+  onboarding's Glow Yes | No) slide to the part chosen; fixed four Live activity glow rows
+  on the Music, Timer, Calendar and Battery pages; Permissions reads the Screenshots folder
+  while screenshots go to the shelf; Settings and onboarding open on the desktop the user
+  is on (over a full-screen app, on their own desktop) and closing them no longer switches
+  desktops. 613 tests pass; checked by hand on macOS 26.
 - **Done (2026-12-06, marketing):** the launch film for Ember's LinkedIn page: a 21.5 s,
   4K, 60 fps Apple-style film (a MacBook opens, the glow lights the notch, hello, end card,
   "Coming soon"), with the user's Pixabay track. Source in `marketing/launch-video/`, spec

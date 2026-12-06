@@ -37,7 +37,7 @@ Mocked up while designing (`.superpowers/brainstorm/`, not committed).
 - Dragging one or more **files or folders** over the closed pill opens the panel at once on
   the Shelf tab. The area under the pointer lights up: a solid outline and a soft fill, blue
   for AirDrop, Ember rose for the shelf.
-- This works even with "Open the panel on hover" off: dragging something to the notch is
+- This works even with "Open the panel with: Click": dragging something to the notch is
   intent enough.
 - **On the shelf:** the items go to the front. A file already on the shelf is not added
   twice: it moves to the front.

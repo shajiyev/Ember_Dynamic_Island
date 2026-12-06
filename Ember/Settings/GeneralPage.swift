@@ -32,8 +32,11 @@ struct GeneralPage: View {
                 }
             }
             Section {
-                Toggle(SettingsItem.opensOnHover.title, isOn: $settings.opensOnHover)
-                    .settingsItem(.opensOnHover)
+                LabeledContent(SettingsItem.opensOnHover.title) {
+                    SlidingPicker(title: SettingsItem.opensOnHover.title, selection: $settings.opensOnHover,
+                                  options: [(true, "Hover"), (false, "Click")])
+                }
+                .settingsItem(.opensOnHover)
                 DelayRow(item: .openDelay, seconds: $settings.openDelay)
                     .disabled(!settings.opensOnHover)
                 DelayRow(item: .closeDelay, seconds: $settings.closeDelay)
@@ -56,7 +59,7 @@ struct GeneralPage: View {
             } header: {
                 Text("Opening the panel")
             } footer: {
-                Text("With hover off, click the pill to open it. The open delay is how long the pointer rests on the pill first; the close delay, how long after it leaves the panel. The speeds are how fast the panel grows and shrinks. The keyboard shortcut opens and closes it from anywhere; Esc or a click elsewhere also closes it. On the last tab, the panel opens on the tab of what the wings show, such as Music while a song plays, but reopened within the time above it comes back to the tab it was on. A chosen tab always opens. Alerts (Time's up, a calendar heads-up) and files dropped on the shelf open their own tab either way.")
+                Text("With Click, click the pill to open it. The open delay is how long the pointer rests on the pill first; the close delay, how long after it leaves the panel. The speeds are how fast the panel grows and shrinks. The keyboard shortcut opens and closes it from anywhere; Esc or a click elsewhere also closes it. On the last tab, the panel opens on the tab of what the wings show, such as Music while a song plays, but reopened within the time above it comes back to the tab it was on. A chosen tab always opens. Alerts (Time's up, a calendar heads-up) and files dropped on the shelf open their own tab either way.")
                     .settingsFooter()
             }
             Section {

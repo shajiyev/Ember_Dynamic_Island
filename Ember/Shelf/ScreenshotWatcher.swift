@@ -18,10 +18,13 @@ nonisolated enum ScreenshotFolder {
     /// Opens the folder once, which makes macOS ask the user the first time when it is a
     /// protected one (the Desktop, Documents, Downloads). False when Ember may not see it.
     static func requestAccess() async -> Bool {
-        let folder = current
-        return await Task.detached {
-            (try? FileManager.default.contentsOfDirectory(at: folder, includingPropertiesForKeys: nil)) != nil
-        }.value
+        await Task.detached { isReadable }.value
+    }
+
+    /// Whether Ember may see the folder. Asks the user if macOS has not asked yet, so only
+    /// call it once screenshots are on (see `requestAccess`).
+    static var isReadable: Bool {
+        (try? FileManager.default.contentsOfDirectory(at: current, includingPropertiesForKeys: nil)) != nil
     }
 }
 

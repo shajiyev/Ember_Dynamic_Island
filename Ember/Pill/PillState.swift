@@ -44,7 +44,7 @@ nonisolated struct PillModel {
     private var isOpen = false
     private var hasActivity = false
     private var isPointerInside = false
-    /// With hover off (Settings → General), only a click opens the panel.
+    /// With Open the panel with: Click (Settings → General), only a click opens the panel.
     var opensOnHover = true
     private var isFileDragInside = false
     private var isHeld = false

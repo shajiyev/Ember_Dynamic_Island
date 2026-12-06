@@ -89,6 +89,12 @@ struct SettingsSearchTests {
         #expect(SettingsSearch.matches("cooldown") == [.tabCooldown, .shelfCooldown])
     }
 
+    @Test func hoverOrClickIsOneRowFoundByEither() {
+        #expect(SettingsItem.opensOnHover.title == "Open the panel with")
+        #expect(SettingsSearch.firstMatch(on: .general, for: "hover") == .opensOnHover)
+        #expect(SettingsSearch.firstMatch(on: .general, for: "click") == .opensOnHover)
+    }
+
     @Test func theDefaultTabIsFound() {
         #expect(SettingsSearch.matches("default tab") == [.opensOnTab])
     }

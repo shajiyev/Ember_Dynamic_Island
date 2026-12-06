@@ -91,7 +91,7 @@ struct SettingsView: View {
         case .battery: BatteryPage(settings: settings, showExample: showExample)
         case .levels: LevelsPage(levels: levels)
         case .keepAwake: KeepAwakePage(settings: settings, keepAwake: keepAwake)
-        case .permissions: PermissionsPage()
+        case .permissions: PermissionsPage(settings: settings)
         case .feedback: FeedbackPage()
         case .about: AboutPage(updater: updater, showWelcome: showWelcome)
         }

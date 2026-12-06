@@ -44,7 +44,7 @@ the left.
 
 | Page | What it shows | Buttons |
 |---|---|---|
-| **Glow** | "A soft glow around the notch shows when something is happening." Glow: Yes / No (the **Glow** switch), and the colour circles with Custom (**Glow colour**) while Yes. The real notch glows above the window as they change. | Continue |
+| **Glow** | "A soft glow around the notch shows when something is happening." Glow: Yes / No (the **Glow** switch, a sliding two-part button since 2026-12-06), and the colour circles with Custom (**Glow colour**) while Yes. The real notch glows above the window as they change. | Continue |
 | **Music** | "Show what's playing in Apple Music or Spotify, with its controls in the panel. macOS asks once to let Ember talk to each player." | Not now · **Turn on** |
 | **Calendar** | "Your day's events and reminders beside the month." Show Calendar Events and Show Reminders as switches, each asking for its own permission when switched on (as in Settings). The month needs none. | Continue |
 | **Shelf** (added 2026-11-23) | "Drag files onto the notch to keep them at hand. Ember can also put every new screenshot there; for that, macOS asks once to let Ember see the folder your screenshots go to." Turn on switches on Add screenshots to the shelf, which opens that folder once so macOS asks. Below, the **macOS screenshot thumbnail** switch, explaining that the thumbnail delays the screenshot by about 5 seconds. | Not now · **Turn on** |
