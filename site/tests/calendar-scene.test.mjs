@@ -41,7 +41,7 @@ test('hovering during the heads-up opens the panel on Calendar, before its 6 s a
   const open = find({ action: 'state', state: 'open' });
   near(open.at, arrival(toPill) + APP.openDelay);
   assert.ok(open.at < headsUp.at + APP.headsUpSeconds, 'still showing');
-  assert.ok(toPill.at > headsUp.at + 1, 'the heads-up is seen first');
+  assert.ok(toPill.at > headsUp.at + 0.5, 'the heads-up is seen first');
 });
 
 test('a reminder is ticked once the pointer is on it, and moves to the end 1 s later', () => {
@@ -50,14 +50,17 @@ test('a reminder is ticked once the pointer is on it, and moves to the end 1 s l
   const moved = find({ action: 'reminder', done: 'moved' });
   assert.ok(tick.at > arrival(move) - 1e-9);
   near(moved.at, tick.at + APP.doneDelay);
-  assert.ok(move.at > find({ action: 'state', state: 'open' }).at + 1, 'the panel is seen first');
+  assert.ok(move.at > find({ action: 'state', state: 'open' }).at + 0.5, 'the panel is seen first');
   assert.equal(REMINDERS.length, 2);
 });
 
 test('it closes 0.2 s after the pointer leaves, and the pill rests', () => {
-  const leave = find({ action: 'move', to: 'away' });
+  const leave = STEPS.find((s) => s.action === 'move' && s.leavesPillAfter !== undefined);
   const rest = find({ action: 'state', state: 'rest', at: leave.at + leave.leavesPillAfter + APP.closeDelay });
   assert.ok(leave.at > find({ action: 'reminder', done: 'moved' }).at + 0.5, 'the moved reminder is seen');
+  // A heads-up runs its 6 s even when seen (only Time's up ends when seen, EmberApp): closed
+  // sooner, the wings would show it again for a moment.
+  assert.ok(rest.at >= find({ action: 'state', state: 'active' }).at + APP.headsUpSeconds - 1e-9, 'the heads-up is over');
   assert.equal(STEPS.filter((s) => s.action === 'state').at(-1), rest);
 });
 
@@ -65,7 +68,7 @@ test('the steps are in time order and end before the scene does', () => {
   STEPS.forEach((step, i) => i && assert.ok(step.at >= STEPS[i - 1].at, `step ${i} out of order`));
   assert.equal(STEPS[0].at, 0);
   assert.equal(find({ action: 'state', state: 'rest', at: 0 }).at, 0);
-  assert.ok(find({ action: 'curtain', on: true }).at > STEPS.filter((s) => s.action === 'state').at(-1).at + 1);
+  assert.ok(find({ action: 'curtain', on: true }).at > STEPS.filter((s) => s.action === 'state').at(-1).at + 0.5);
   assert.ok(STEPS.at(-1).at < TOTAL);
 });
 

@@ -21,7 +21,7 @@ test("Blue, then White, from Settings' own colours, the glow following each clic
   assert.equal(APP.colors.white, '#F2F2F2');
   const picks = all({ action: 'pick' });
   assert.deepEqual(picks.map((s) => s.color), ['blue', 'white']);
-  picks.forEach((pick) => near(find({ action: 'move', to: `color-${pick.color}` }).at + find({ action: 'move', to: `color-${pick.color}` }).seconds + 0.3, pick.at));
+  picks.forEach((pick) => near(find({ action: 'move', to: `color-${pick.color}` }).at + find({ action: 'move', to: `color-${pick.color}` }).seconds + 0.15, pick.at));
 });
 
 test('Strength is dragged from 75% to 100%, the most it goes', () => {
@@ -37,7 +37,7 @@ test("Glow is unchecked in Ember's menu: the menu opens on the icon's click, the
   assert.ok(menu.at > find({ action: 'strength' }).at + find({ action: 'strength' }).seconds);
   assert.ok(off.at > menu.at + 0.5);
   near(find({ action: 'menu', open: false }).at, off.at);
-  assert.ok(find({ action: 'curtain', on: true }).at > off.at + 2, 'the plain black notch stays a while');
+  assert.ok(find({ action: 'curtain', on: true }).at > off.at + 1, 'the plain black notch stays a while');
 });
 
 test("on phones the view pans to the menu bar's right first, and back to the notch after", () => {
@@ -52,4 +52,18 @@ test('the steps are in time order and end before the scene does', () => {
   STEPS.forEach((step, i) => i && assert.ok(step.at >= STEPS[i - 1].at, `step ${i} out of order`));
   assert.equal(STEPS[0].at, 0);
   assert.ok(STEPS.at(-1).at < TOTAL);
+});
+
+test('with Glow off the panel opens once more, without a glow, then closes to rest', () => {
+  const off = find({ action: 'glow', on: false });
+  const toNotch = find({ action: 'move', to: 'notch' });
+  const open = find({ action: 'state', state: 'open' });
+  const leave = STEPS.filter((s) => s.action === 'move').at(-1);
+  const rest = find({ action: 'state', state: 'rest' });
+  assert.ok(toNotch.at > off.at, 'after the glow went off');
+  near(open.at, toNotch.at + toNotch.seconds + APP.openDelay);
+  assert.ok(leave.at > open.at + 0.6, 'the open panel is seen');
+  near(rest.at, leave.at + leave.leavesPillAfter + APP.closeDelay);
+  assert.equal(all({ action: 'glow', on: true }).length, 0, 'the glow stays off');
+  assert.ok(find({ action: 'curtain', on: true }).at > rest.at + 0.5);
 });

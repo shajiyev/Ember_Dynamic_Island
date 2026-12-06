@@ -27,7 +27,7 @@ test('the panel opens twice, each time 0.1 s after the pointer reaches the notch
 });
 
 test('each time it closes onto the wings 0.2 s after the pointer leaves the panel', () => {
-  const aways = all({ action: 'move', to: 'away' });
+  const aways = STEPS.filter((s) => s.action === 'move' && s.leavesPillAfter !== undefined);
   const closes = all({ action: 'state', state: 'active' });
   assert.equal(aways.length, 2);
   assert.equal(closes.length, 2);
@@ -44,13 +44,13 @@ test('after the new song, the panel opens again and jumps it 10 s forward, then 
   assert.ok(secondOpen.at > stripGone, 'opens once the name has gone back up');
   assert.ok(jump.at > secondOpen.at + 0.5 && jump.at < secondClose.at);
   assert.ok(find({ action: 'press', button: 'forward10' }).at < jump.at);
-  assert.ok(find({ action: 'curtain', on: true }).at > secondClose.at + 2, 'the wings stay a while before the end');
+  assert.ok(find({ action: 'curtain', on: true }).at > secondClose.at + 1, 'the wings stay a while before the end');
 });
 
 test('play is pressed with the panel open, before the pointer leaves', () => {
   const open = find({ action: 'state', state: 'open' }).at;
   const play = find({ action: 'play' }).at;
-  assert.ok(play > open + 0.5 && play < find({ action: 'move', to: 'away' }).at);
+  assert.ok(play > open + 0.5 && play < STEPS.find((s) => s.action === 'move' && s.leavesPillAfter !== undefined).at);
 });
 
 test('the next song plays once its notices settle after the key, and its name shows 2.5 s', () => {

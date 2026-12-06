@@ -14,24 +14,29 @@ export const APP = {
 };
 
 // Moments the steps are built from.
-const toNotch = { at: 1.2, seconds: 0.9 };
+// The pointer's waits were halved on 2026-12-06 (the user's request); its moves, the app's
+// times and the dim keep their pace.
+const CLICK = 0.1;   // from the pointer's arrival to its click
+const toNotch = { at: 0.6, seconds: 0.9 };
 const open = toNotch.at + toNotch.seconds + APP.openDelay;
-const toTab = { at: 3, seconds: 0.6 };
-const toPreset = { at: 4.6, seconds: 0.6 };
-const toStart = { at: 6, seconds: 0.6 };
-const CLICK = 0.2;   // from the pointer's arrival to its click
+const toTab = { at: open + 0.4, seconds: 0.6 };
+const tabClick = toTab.at + toTab.seconds + CLICK;
+const toPreset = { at: tabClick + 0.4, seconds: 0.6 };
+const presetClick = toPreset.at + toPreset.seconds + CLICK;
+const toStart = { at: presetClick + 0.3, seconds: 0.6 };
 const start = toStart.at + toStart.seconds + CLICK;
-const away = { at: start + 1, seconds: 0.8, leavesPillAfter: 0.3 };
+const away = { at: start + 0.5, seconds: 0.8, leavesPillAfter: 0.3 };
 const wings = away.at + away.leavesPillAfter + APP.closeDelay;
-const dim = { at: 11, seconds: 1.4 };
-const timesUp = 15.6;
-const toPill = { at: timesUp + 2.6, seconds: 0.9 };
+const dim = { at: wings + 1.35, seconds: 1.4 };
+// The last seconds count down after the dim: 0:02, 0:01, Time's up.
+const timesUp = dim.at + dim.seconds + 2;
+const toPill = { at: timesUp + 1.3, seconds: 0.9 };
 const openAgain = toPill.at + toPill.seconds + APP.openDelay;
-const awayAgain = { at: openAgain + 1.4, seconds: 0.8, leavesPillAfter: 0.3 };
+const awayAgain = { at: openAgain + 0.7, seconds: 0.8, leavesPillAfter: 0.3 };
 const rest = awayAgain.at + awayAgain.leavesPillAfter + APP.closeDelay;
 
 /** "25 minutes later": while the screen is dimmed the timer (and the menu bar's clock)
-    jump on by `seconds`, so it shows 0:04 as the dim lifts and reaches 0:00 exactly at
+    jump on by `seconds`, so it shows 0:02 as the dim lifts and reaches 0:00 exactly at
     Time's up. */
 export const SKIP = { jumpAt: dim.at + dim.seconds / 2, seconds: APP.preset - (timesUp - start) };
 
@@ -70,11 +75,11 @@ export const STEPS = [
   { at: toNotch.at, action: 'move', to: 'notch', seconds: toNotch.seconds },
   { at: open, action: 'state', state: 'open' },
   { at: toTab.at, action: 'move', to: 'tab-timer', seconds: toTab.seconds },
-  { at: toTab.at + toTab.seconds + CLICK, action: 'press', button: 'tab-timer' },
-  { at: toTab.at + toTab.seconds + CLICK, action: 'tab', tab: 'timer' },
+  { at: tabClick, action: 'press', button: 'tab-timer' },
+  { at: tabClick, action: 'tab', tab: 'timer' },
   { at: toPreset.at, action: 'move', to: 'preset-25', seconds: toPreset.seconds },
-  { at: toPreset.at + toPreset.seconds + CLICK, action: 'press', button: 'preset-25' },
-  { at: toPreset.at + toPreset.seconds + CLICK, action: 'timer', phase: 'set' },
+  { at: presetClick, action: 'press', button: 'preset-25' },
+  { at: presetClick, action: 'timer', phase: 'set' },
   { at: toStart.at, action: 'move', to: 'start', seconds: toStart.seconds },
   { at: start, action: 'press', button: 'start' },
   { at: start, action: 'timer', phase: 'running' },
@@ -93,8 +98,8 @@ export const STEPS = [
   { at: awayAgain.at, action: 'move', to: 'essay', seconds: awayAgain.seconds, leavesPillAfter: awayAgain.leavesPillAfter },
   // The song ended long ago and the timer is done: nothing to show, the pill rests.
   { at: rest, action: 'state', state: 'rest' },
-  { at: rest + 1.3, action: 'curtain', on: true },
+  { at: rest + 0.65, action: 'curtain', on: true },
 ];
 
 /** The scene's length; then the next card. */
-export const TOTAL = rest + 1.9;
+export const TOTAL = rest + 1.25;

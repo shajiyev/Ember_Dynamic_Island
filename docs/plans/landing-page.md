@@ -3675,3 +3675,78 @@ it, as at first, and once grown stays grown until the mouse leaves the dots' box
 - [x] **Step 2: Checked** with a real mouse in headless Chrome: outside, over another dot
   and on the box's padding the bar stays 52; onto the bar 160; then over another dot and
   the gap below a dot, still 160; out of the box 52; back onto another dot, still 52.
+
+## Part 31: Shorter waits in the cards (2026-12-06)
+
+**Goal (the user's request):** halve every time the pointer waits or stands still in the
+six cards. The moves, the app's own times and the drawn effects keep their pace.
+
+- [x] **Step 1: Halved** in each `*-scene.js`: the start before the first move, the pauses
+  between steps, arriving-to-click (0.2 → 0.1), the hold on a result, the still before the
+  curtain. The steps that were fixed seconds (Timer's tab, preset and dim; Calendar's
+  pointer; Keep awake's click) are now built from the step before, so later changes move
+  together. Timer's last seconds after the dim: 0:02, 0:01 (was 0:04 … 0:01).
+- [x] **Step 2: Tests.** The limits that held the old waits were halved with them (a
+  heads-up seen for over 0.5 s, not 1; the end held over 1 s, not 2; Timer's 0:02 as the
+  dim lifts). One new check, seen failing first: the Calendar panel closes no sooner than
+  the heads-up's 6 s end, as a heads-up runs its time even when seen (closed sooner, the
+  wings would show it again); so its last wait is 0.6 s longer than half. 62 tests pass.
+- [x] **Step 3: Checked** in headless Chrome at the tightest moments of each card (right
+  after the clicks, the key, the drop, the ring's sweep): the states as expected, nothing
+  cut off, no errors. The cards: Glow 14.7 → 9.75 s, Music 22.1 → 15.2, File shelf 16.5 →
+  11.85, Timer 23 → 15.3, Calendar 11 → 8, Keep awake 16.4 → 11.6.
+- [x] **Step 4: No move back where it isn't needed** (the user's request). Glow and File
+  shelf no longer send the pointer back to its corner at the end: it stays by the menu bar
+  and in the draft. The cards that end on the panel still leave it, so it closes. Tests
+  first, seen failing: no move after the glow goes off, none after Slides.key attaches.
+  Checked at 1440 and (Glow) 390 px. 64 tests pass.
+- [x] **Step 5: Ends of their own, and Glow's panel without a glow** (the user's
+  requests). Each card's pointer ends somewhere else: the stage's `move` takes a point
+  [x, y] as well as a place's name, and Music, Calendar and Keep awake leave the panel to an
+  `END` of their own; Glow ends on the Resting glow's note (`data-place`, as a fixed point
+  fell on a switch on phones). After Glow is turned off, the pointer opens the panel once
+  more: Music with "Nothing playing" (chosen by the user over a paused song), no glow, no
+  edge line; then leaves and it closes. Tests first, seen failing: the ends all differ and
+  sit inside what a phone shows (`pointer-ends.test.mjs`); Glow's second opening (after the
+  glow goes off, 0.1 after arrival, seen over 0.6 s, closing 0.2 after the pointer leaves,
+  the glow staying off). The tests that found the leave by the name `away` now find the
+  move that leaves the panel. Checked at 1440 and 390 px. 66 tests pass.
+- [x] **Step 6: Keep awake's first leave too** (the user's request): after the 1 h click
+  the pointer goes beside the export window's left side (480, 300), not back to its
+  starting corner. Test first, seen failing: its two leaves go to different places, neither
+  the corner. Checked at 1440 and 390 px. 67 tests pass.
+
+## Part 32: Keep awake before Calendar (2026-12-06)
+
+**Goal (the user's request):** the cards in the order Glow, Music, File shelf, Timer, Keep
+awake, Calendar.
+
+- [x] **Step 1: Moved.** The order is the page's: the Keep awake card and its dot now come
+  before Calendar's in `index.html` (`cards.js` lists its scenes in the same order, for
+  reading). The content and landing-page specs follow.
+- [x] **Step 2: Checked** in headless Chrome: the cards and dots read Glow, Music, File
+  shelf, Timer, Keep awake, Calendar; from Timer the cards hand over to Keep awake, then
+  Calendar, then back to Glow. No errors.
+
+## Part 33: The File shelf card, one window at a time (2026-12-06)
+
+**Goal (the user's request):** with Finder and the Mail draft side by side the files could
+go straight into the email, so the shelf did nothing. Now only Finder shows; its files go
+to the shelf; Finder is closed; a new message opens; Slides.key comes from the shelf.
+
+- [x] **Step 1: Agreed with the user:** Finder closed from its red button, then Mail opens
+  (over a swipe to another desktop, or Mail opening on top of Finder).
+- [x] **Step 2: Test first, seen failing** (`shelf-scene.test.mjs`): after the drop the
+  pointer goes to Finder's close button, Finder closes once it is clicked, Mail opens after,
+  and the new message is seen before the shelf opens again (still within the 5 s Shelf
+  hold: 8.1 < 9.7).
+- [x] **Step 3: Built.** `shelf-scene.js`: `finder-close` and two `window` steps (12.5 s).
+  `shelf-card.js`: the windows' `is-closed`, the menu bar's front app. `index.html`: the
+  close button as a place, Mail's menus beside Finder's, the still with Finder closed.
+  `cards.css`: both windows centred, the 0.2 s fade, the front app's menus.
+- [x] **Step 4: Checked** in headless Chrome at 1440 and 390 px (only Finder; the click
+  on its close button; the message under the open shelf; attached), and the Reduce Motion
+  still. No errors; 68 tests pass.
+- [x] **Step 5: Bigger windows** (the user's request): 1.12× on phones (was 1×; Mail's
+  bottom just fits under the open panel), 1.8× with the whole screen in view (was 1.4×),
+  still centred under the notch. Checked at 1440 and 390 px.

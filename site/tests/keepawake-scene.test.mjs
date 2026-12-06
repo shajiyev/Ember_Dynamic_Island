@@ -75,6 +75,12 @@ test("the ring's text in the Timer's format", () => {
 test('the steps are in time order and end before the scene does', () => {
   STEPS.forEach((step, i) => i && assert.ok(step.at >= STEPS[i - 1].at, `step ${i} out of order`));
   assert.equal(STEPS[0].at, 0);
-  assert.ok(find({ action: 'curtain', on: true }).at > STEPS.filter((s) => s.action === 'state').at(-1).at + 1);
+  assert.ok(find({ action: 'curtain', on: true }).at > STEPS.filter((s) => s.action === 'state').at(-1).at + 0.5);
   assert.ok(STEPS.at(-1).at < TOTAL);
+});
+
+test("the pointer leaves the panel each time to a place of its own, never its starting corner", () => {
+  const leaves = STEPS.filter((s) => s.action === 'move' && s.leavesPillAfter !== undefined).map((s) => JSON.stringify(s.to));
+  assert.equal(new Set(leaves).size, leaves.length, leaves.join(' '));
+  assert.ok(!leaves.includes('"away"'), leaves.join(' '));
 });

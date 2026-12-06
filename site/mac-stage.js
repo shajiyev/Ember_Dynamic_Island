@@ -9,7 +9,8 @@ import { clockText } from './clock.js';
 const MAC_WIDTH = 1512;
 /** Places every scene's pointer can go, in screen points: the notch, and a resting place
     on the wallpaper that stays in view when phones zoom in. A scene's other places are
-    elements marked `data-place`, found where they are on the screen. */
+    elements marked `data-place`, found where they are on the screen, or a point of its own
+    given as [x, y] (where its pointer ends). */
 const PLACES = { notch: [756, 14], away: [700, 330] };
 
 export function macStage(card) {
@@ -58,7 +59,7 @@ export function macStage(card) {
   /** Moves the pointer (and what it carries) to a place over `seconds`; `linear` for a
       steady drag, like drawing a selection box. */
   function move(to, seconds, linear = false) {
-    const [x, y] = PLACES[to] ?? placeOf(find(to));
+    const [x, y] = Array.isArray(to) ? to : PLACES[to] ?? placeOf(find(to));
     for (const element of [pointer, carried]) {
       if (!element) continue;
       element.style.setProperty('--move', `${seconds}s`);

@@ -73,7 +73,7 @@ test('the time left: 25:00 at Start, a few seconds gone, then 25 minutes skipped
   assert.equal(secondsLeftAt(start + 1), APP.preset - 1);
   assert.ok(secondsLeftAt(skip.at) >= APP.preset - 5, 'only seconds gone before the skip');
   assert.ok(SKIP.jumpAt > skip.at && SKIP.jumpAt < find({ action: 'skip', on: false }).at, 'the jump is hidden by the dim');
-  assert.equal(secondsLeftAt(find({ action: 'skip', on: false }).at), 4);
+  assert.equal(secondsLeftAt(find({ action: 'skip', on: false }).at), 2);
   assert.equal(secondsLeftAt(timesUp.at - 0.01), 1);
   assert.equal(secondsLeftAt(timesUp.at), 0);
   assert.ok(SKIP.seconds > 24 * 60 && SKIP.seconds < 25 * 60, '"25 minutes later", near enough');
@@ -89,7 +89,7 @@ test("the wings' text as the app writes it under an hour", () => {
 test("Time's up stays in the wings until the pointer is on the pill, then it opens on Timer, back at 25:00", () => {
   const timesUp = find({ action: 'state', alert: 'timesUp' });
   const toPill = all({ action: 'move', to: 'notch' })[1];
-  assert.ok(toPill.at > timesUp.at + 2, 'Time\'s up is seen for a while first');
+  assert.ok(toPill.at > timesUp.at + 1, 'Time\'s up is seen for a while first');
   const [, openAgain] = all({ action: 'state', state: 'open' });
   near(openAgain.at, arrival(toPill) + APP.openDelay);
   const back = find({ action: 'timer', phase: 'set', after: 'timesUp' });
@@ -100,5 +100,5 @@ test('the steps are in time order and end before the scene does', () => {
   STEPS.forEach((step, i) => i && assert.ok(step.at >= STEPS[i - 1].at, `step ${i} out of order`));
   assert.equal(STEPS[0].at, 0);
   assert.ok(STEPS.at(-1).at < TOTAL);
-  assert.ok(find({ action: 'curtain', on: true }).at > STEPS.filter((s) => s.action === 'state').at(-1).at + 1);
+  assert.ok(find({ action: 'curtain', on: true }).at > STEPS.filter((s) => s.action === 'state').at(-1).at + 0.5);
 });

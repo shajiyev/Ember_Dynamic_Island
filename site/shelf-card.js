@@ -11,6 +11,7 @@ export function shelfCard(card) {
   const carried = stage.querySelector('.mac-carried');
   const shelf = pill.querySelector('.shelf');
   const draft = stage.querySelector('.mail');
+  const menubar = stage.querySelector('.menubar');
 
   const actions = {
     ...screen.actions,
@@ -23,6 +24,15 @@ export function shelfCard(card) {
       shelf.classList.remove('has-files', 'is-lit');
       shelf.querySelectorAll('.is-hovered').forEach((item) => item.classList.remove('is-hovered'));
       draft.classList.remove('has-attachment');
+      finder.classList.remove('is-closed');
+      draft.classList.add('is-closed');
+      menubar.dataset.front = 'finder';
+    },
+    // Finder closed from its red button; then a new Mail message opens.
+    // Mail's menus come with its message.
+    window(step) {
+      (step.window === 'finder' ? finder : draft).classList.toggle('is-closed', !step.open);
+      if (step.window === 'mail' && step.open) menubar.dataset.front = 'mail';
     },
     // A selection box from where the pointer is, growing with it as it moves.
     band(step) {

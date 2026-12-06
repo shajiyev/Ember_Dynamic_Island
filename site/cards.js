@@ -15,7 +15,7 @@ import { calendarCard } from './calendar-card.js';
 import { keepAwakeCard } from './keepawake-card.js';
 import { stepsDone, secondAt, LAST_MOMENT } from './scene-time.js';
 
-const SCENES = { glow: glowCard, music: musicCard, shelf: shelfCard, timer: timerCard, calendar: calendarCard, keepawake: keepAwakeCard };
+const SCENES = { glow: glowCard, music: musicCard, shelf: shelfCard, timer: timerCard, keepawake: keepAwakeCard, calendar: calendarCard };
 
 const track = document.querySelector('.moments');
 const cards = [...track.querySelectorAll('.moment')];

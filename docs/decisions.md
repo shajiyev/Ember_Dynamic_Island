@@ -1752,3 +1752,30 @@ release. Reproduced by restarting BetterDisplay after Ember; the tap list
   and stays grown until the mouse leaves the dots' box. **Why:** the user's request;
   growing on any dot surprised them, while shrinking under the pointer when moving off the
   bar (the reason for the whole-box hover) must still not happen.
+
+## 2026-12-06 — Website: the cards' pointer waits halved
+- **Decision:** every wait or still moment of the pointer in the six cards is half what it
+  was; its moves, the app's own times and the drawn effects are unchanged. **Why:** the
+  user's request: the cards took too long (about 104 s for all six, now 75 with Glow's second opening and Finder's closing).
+- **Decision:** the pointer moves at a card's end only to leave the open panel, and each
+  card ends it in a place of its own, never back at its starting corner. **Why:** the
+  user's requests: the move back had no reason, and the same end every time looked
+  repetitive.
+- **Decision:** the Glow card opens the panel once more after Glow is turned off, on Music
+  with "Nothing playing". **Why:** the user asked to show the open panel without a glow;
+  "Nothing playing" is what the app shows there at launch (chosen over a paused song,
+  which nothing in the card set up).
+- **Decision:** the Calendar card keeps its panel open until the heads-up's 6 s are over.
+  **Why:** a heads-up runs its time even when seen; closing sooner, the demo would have to
+  show it come back in the wings for a moment, a flicker the app really does.
+
+## 2026-12-06 — Website: Keep awake before Calendar
+- **Decision:** the cards go Glow, Music, File shelf, Timer, Keep awake, Calendar. **Why:**
+  the user's choice.
+
+## 2026-12-06 — Website: the File shelf card, one window at a time
+- **Decision:** the File shelf card shows Finder alone; once its files are on the shelf it
+  is closed, and only then does a new Mail message open, which gets Slides.key from the
+  shelf. **Why:** the user's request: with both windows open the files could go straight
+  into the email, so the scene showed no reason for the shelf. Closing Finder (chosen over
+  swiping to another desktop or Mail covering Finder) is short and plain.

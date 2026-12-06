@@ -24,19 +24,27 @@ export const REMINDERS = ['Print notes', 'Read ch. 4'];
 export const CLOCK = { start: [9, 54], headsUp: [9, 55] };
 
 // Moments the steps are built from.
-const headsUp = 1.5;
-const toPill = { at: 3, seconds: 0.9 };
+// The pointer's waits were halved on 2026-12-06 (the user's request); its moves and the
+// app's times keep their pace.
+const headsUp = 0.75;
+const toPill = { at: headsUp + 0.75, seconds: 0.9 };
 const open = toPill.at + toPill.seconds + APP.openDelay;
-const toReminder = { at: 5.4, seconds: 0.7 };
-const CLICK = 0.2;   // from the pointer's arrival to its click
+const toReminder = { at: open + 0.7, seconds: 0.7 };
+const CLICK = 0.1;   // from the pointer's arrival to its click
 const tick = toReminder.at + toReminder.seconds + CLICK;
-const away = { at: tick + APP.doneDelay + 1.3, seconds: 0.8, leavesPillAfter: 0.3 };
+// It leaves once the moved reminder is seen, but closes no sooner than the heads-up's 6 s
+// end: a heads-up runs its time even when seen, so closed sooner the wings would show it again.
+const leaves = { seconds: 0.8, leavesPillAfter: 0.3 };
+/** Where the pointer ends, in screen points: each card's own, for variety. */
+export const END = [880, 410];
+const away = { ...leaves, at: Math.max(tick + APP.doneDelay + 0.65,
+  headsUp + APP.headsUpSeconds - leaves.leavesPillAfter - APP.closeDelay) };
 const rest = away.at + away.leavesPillAfter + APP.closeDelay;
 
 /** The scene, in time order. Each step is one change: the pointer's `move` to a place over
     `seconds` (`leavesPillAfter`, when it leaves the open panel); the pill's `state` (with
     the heads-up's `glow`); the menu bar's `clock`; the `reminder` ticked, then moved to the
-    end; the `curtain`. Places: notch, away, and the panel's reminder. */
+    end; the `curtain`. Places: notch, END, and the panel's reminder. */
 export const STEPS = [
   { at: 0, action: 'reset' },
   { at: 0, action: 'state', state: 'rest' },
@@ -48,14 +56,14 @@ export const STEPS = [
   { at: toReminder.at, action: 'move', to: 'reminder', seconds: toReminder.seconds },
   { at: tick, action: 'reminder', done: 'ticked' },
   { at: tick + APP.doneDelay, action: 'reminder', done: 'moved' },
-  { at: away.at, action: 'move', to: 'away', seconds: away.seconds, leavesPillAfter: away.leavesPillAfter },
+  { at: away.at, action: 'move', to: END, seconds: away.seconds, leavesPillAfter: away.leavesPillAfter },
   // The heads-up's 6 s ended while the panel was open: nothing left to show.
   { at: rest, action: 'state', state: 'rest' },
-  { at: rest + 1.3, action: 'curtain', on: true },
+  { at: rest + 0.65, action: 'curtain', on: true },
 ];
 
 /** The scene's length; then the next card. */
-export const TOTAL = rest + 1.9;
+export const TOTAL = rest + 1.25;
 
 /** The month grid (MonthGridView): six weeks starting on `firstDay` (1 Monday … 7 Sunday,
     as Intl's week info), each day with its number, whether it is in today's month, is

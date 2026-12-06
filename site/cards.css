@@ -146,7 +146,8 @@
 .mac .pill[data-state="open"] .shelf-panel,
 .mac .pill[data-state="open"] .timer-panel,
 .mac .pill[data-state="open"] .calendar-panel,
-.mac .pill[data-state="open"] .awake-panel {
+.mac .pill[data-state="open"] .awake-panel,
+.mac .pill[data-state="open"] .glow-panel {
   opacity: 1;
   filter: none;
   transition: opacity 0.3s 0.1s, filter 0.3s 0.1s;
@@ -209,8 +210,8 @@
 .song-strip .song-artist { font-size: 11px; line-height: 13px; color: rgb(255 255 255 / 0.55); }
 
 /* ---- The open panel (PanelView with the sidebar, the default), 502 × 187 ---- */
-.music-panel, .shelf-panel, .timer-panel, .calendar-panel, .awake-panel { width: 502px; height: 187px; }
-:is(.music-panel, .shelf-panel, .timer-panel, .calendar-panel, .awake-panel) p { margin: 0; }
+.music-panel, .shelf-panel, .timer-panel, .calendar-panel, .awake-panel, .glow-panel { width: 502px; height: 187px; }
+:is(.music-panel, .shelf-panel, .timer-panel, .calendar-panel, .awake-panel, .glow-panel) p { margin: 0; }
 /* The rail: 24 from the left, 36 wide, 6 from the top and 8 from the bottom, white at 7%,
    with the five tabs, large (22, 13 pt icons), 4 apart; Music chosen. */
 .panel-rail {
@@ -382,8 +383,21 @@
 .window-lights i:nth-child(2) { background: #febc2e; }
 .window-lights i:nth-child(3) { background: #28c840; }
 
+/* One window at a time (the user's request, 2026-12-06): Finder, closed once its files are
+   on the shelf, then a new Mail message; each fades (0.2 s), centred under the notch. */
+/* The menu bar shows the front app's menus: Finder's, then Mail's. */
+.menu-app { display: contents; }
+.menubar[data-front="mail"] .menu-app[data-app="finder"],
+.menubar[data-front="finder"] .menu-app[data-app="mail"] { display: none; }
+:is(.finder, .mail) { transition: opacity 0.2s; }
+:is(.finder, .mail).is-closed { opacity: 0; }
+
 /* Finder: the three files, selected with a box drawn over them. */
-.finder { top: 214px; left: 452px; width: 282px; height: 206px; }
+/* Bigger since they show one at a time (the user's request, 2026-12-06): 1.12× where a
+   phone zooms in (as big as Mail can be and still show whole under the open panel), 1.8×
+   with the whole screen in view; centred under the notch (x 756) by their left. */
+.finder, .mail { top: 206px; scale: 1.12; transform-origin: top left; }
+.finder { left: 598px; width: 282px; height: 206px; }
 .finder-files { display: flex; padding: 26px 9px 0; }
 .finder-file { display: flex; flex-direction: column; align-items: center; gap: 6px; width: 88px; }
 .finder-thumb { display: flex; padding: 4px; border-radius: 7px; }
@@ -407,12 +421,10 @@
 .finder-band.is-drawing { width: 270px; height: 122px; transition: width var(--draw) linear, height var(--draw) linear; }
 
 /* Mail: a new message; Slides.key attaches below the line. */
-.mail { top: 214px; left: 752px; width: 304px; height: 232px; }
-/* With the whole screen in view (not zoomed in on a phone), the windows are drawn 1.4×
-   bigger and 72 apart, centred under the notch (the user's request): x 307-1205. */
-.mac:not(.is-zoomed) :is(.finder, .mail) { top: 236px; scale: 1.4; transform-origin: top left; }
-.mac:not(.is-zoomed) .finder { left: 307px; }
-.mac:not(.is-zoomed) .mail { left: 779px; height: 252px; }   /* room under the attachment */
+.mail { left: 586px; width: 304px; height: 232px; }
+.mac:not(.is-zoomed) :is(.finder, .mail) { top: 236px; scale: 1.8; }
+.mac:not(.is-zoomed) .finder { left: 502px; }
+.mac:not(.is-zoomed) .mail { left: 482px; height: 252px; }   /* room under the attachment */
 .mail-send { position: absolute; top: 50%; right: 14px; translate: 0 -50%; color: rgb(255 255 255 / 0.55); }
 .mail-field { margin: 0 16px; padding: 7px 0; border-bottom: 1px solid rgb(255 255 255 / 0.1); font-size: 12px; color: rgb(255 255 255 / 0.85); }
 .mail-field span { color: rgb(255 255 255 / 0.45); }
@@ -1016,4 +1028,32 @@ html:not(.js) .moments-nav { display: none; }
   .equalizer i { animation: none; scale: 1 0.7; }
   .mac .pill, .pill-frame, .wing { transition: none; }
   .moments-nav { display: none; }
+}
+
+/* ---- The Glow card's panel ---- */
+
+/* With Glow off the panel opens once more on Music with nothing playing
+   (NowPlayingPanelView.nothingPlaying), in the middle of the content's box: "Nothing
+   playing" at 14 medium, 60%; 12 below, a bordered button for each player, 8 apart.
+   No glow and no edge line: both follow --glow-strength, 0% with Glow off (glow-card.js). */
+.nothing-playing {
+  position: absolute;
+  top: 32px;
+  right: 32px;
+  bottom: 14px;
+  left: 74px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+.nothing-playing p { font-size: 14px; font-weight: 500; color: rgb(255 255 255 / 0.6); }
+.nothing-playing div { display: flex; gap: 8px; }
+.nothing-playing span {
+  padding: 3px 10px;
+  border-radius: 6px;
+  background: rgb(255 255 255 / 0.14);
+  font-size: 13px;
+  line-height: 16px;
 }

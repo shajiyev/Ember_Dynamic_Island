@@ -51,11 +51,30 @@ test('Slides.key is dragged out: the panel closes, then it attaches in the draft
   const attach = find({ action: 'attach' });
   assert.ok(find({ action: 'hover', item: 'slides', on: true }).at < out.at);
   assert.ok(secondClose.at < attach.at && attach.at >= out.at + out.seconds);
-  assert.ok(find({ action: 'curtain', on: true }).at > attach.at + 2, 'the end stays a while');
+  assert.ok(find({ action: 'curtain', on: true }).at > attach.at + 1, 'the end stays a while');
 });
 
 test('the steps are in time order and end before the scene does', () => {
   STEPS.forEach((step, i) => i && assert.ok(step.at >= STEPS[i - 1].at, `step ${i} out of order`));
   assert.equal(STEPS[0].at, 0);
   assert.ok(STEPS.at(-1).at < TOTAL);
+});
+
+test('the pointer stays where it ends, in the draft: nothing to leave, so no move back', () => {
+  const attach = find({ action: 'attach' });
+  assert.equal(STEPS.filter((s) => s.action === 'move' && s.at > attach.at).length, 0);
+});
+
+test("Finder is closed after the drop and only then Mail opens: the files reach it through the shelf", () => {
+  const drop = find({ action: 'drop' });
+  const toClose = find({ action: 'move', to: 'finder-close' });
+  const closed = find({ action: 'window', window: 'finder', open: false });
+  const opened = find({ action: 'window', window: 'mail', open: true });
+  const [, secondOpen] = all({ action: 'state', state: 'open' });
+  assert.ok(toClose.at > drop.at, 'the panel left for Finder\'s close button');
+  assert.ok(closed.at >= toClose.at + toClose.seconds, 'clicked once the pointer is on it');
+  assert.ok(opened.at > closed.at + 0.2, 'Mail opens once Finder has gone');
+  assert.ok(secondOpen.at > opened.at + 0.5, 'the new message is seen before the shelf opens again');
+  // At the start only Finder shows: the reset closes Mail and opens Finder.
+  assert.equal(all({ action: 'window' }).length, 2);
 });

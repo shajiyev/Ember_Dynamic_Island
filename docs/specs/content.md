@@ -89,12 +89,12 @@ for the landing page spec), each with its own demo of the real pill.
 3. **Timer:** "Work in sprints." (changed by the user 2026-12-05 from "Study in 25-minute
    sprints.") Start a countdown from the notch and watch it
    tick beside it, with a chime when time's up.
-4. **Calendar:** "Five minutes before your next class." A gentle heads-up by the notch
-   with a soft sound; today's events and reminders are one hover away.
-5. **Keep awake:** "Close the lid, keep it working." Keep your Mac awake for half an
+4. **Keep awake:** "Close the lid, keep it working." Keep your Mac awake for half an
    hour, a few hours or until you stop it, right from the notch. Turn on "Also with the lid
    closed" in Settings, and it keeps working with the lid shut too (macOS asks for your
-   password).
+   password). (Moved before Calendar by the user, 2026-12-06.)
+5. **Calendar:** "Alerts before your next event." A gentle heads-up by the notch
+   with a soft sound; today's events and reminders are one hover away.
 6. **And the little things:** one line each, no story: a glance when you plug in and a
    nudge when the battery runs low; volume and brightness shown in the notch instead of
    over your work; the song's name when it changes; the panel opening where you left it;

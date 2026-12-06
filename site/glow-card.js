@@ -34,6 +34,7 @@ export function glowCard(card) {
     ...screen.actions,
     reset() {
       screen.reset();
+      screen.setState('rest');
       drag = null;
       isGlowOn = true;
       pick('emberRose');

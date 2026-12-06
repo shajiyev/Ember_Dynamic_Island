@@ -348,6 +348,11 @@
   reminder; 11 s. Then the **Keep awake** card (plan part 29): "Close the lid, keep it
   working."; while a video exports the pointer starts Keep awake for 1 h, the screen goes
   black ("Lid closed · 50 minutes later"), the export is done and Stop ends it; 16.4 s.
+  Then the pointer's waits in all six cards were halved (plan part 31; about 104 s → 75 s;
+  each card's pointer ends in a place of its own; the Glow card opens the panel once more
+  without a glow), Keep awake moved before Calendar (plan part 32), and the File shelf card shows one window
+  at a time, Finder closed before Mail opens (plan part 33),
+  and the Calendar card's words became "Alerts before your next event."
   Next: the last card, "And the little things".
 - **Done (2026-12-04, app):** back and forward 10 seconds are on by default in the Music
   tab (⟲10, previous, play/pause, next, 10⟳); saved rows stay. 604 tests pass; to check by

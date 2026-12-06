@@ -516,21 +516,40 @@ yet, so an unfinished section costs nothing).
 - Every scene is a person using the real app at **its defaults** (memory rule, 2026-12-03):
   sizes, glows, timing and layout are read from the code, as below. A pointer, drawn 1.4×
   its real 17 × 25 so it can be followed, does what a person would.
+- **The pointer's waits are short** (halved 2026-12-06, the user's request: the cards felt
+  slow): about 0.1 s from arriving to clicking, 0.3-0.75 s between one thing and the next,
+  0.6-1.5 s for a result to be seen (a heads-up, the wings, a black screen's after), and
+  0.65-0.9 s still before the curtain. Its moves, the app's own times (open and close
+  delays, a heads-up's 6 s, a reminder's 1 s) and the drawn effects (dims, the key, the
+  black screen, the curtain) keep their pace. The six cards went from about 104 s to 75 s (Glow's
+  second opening included).
+- **Each card's pointer ends in a place of its own** (2026-12-06, the user's requests): it
+  moves at the end only to leave the open panel, and never back to its starting corner,
+  for variety. Glow: on the Resting glow's note in Settings (found where it is, as the
+  window is laid out apart on phones; not on a control). Music: up and left of the middle
+  (560, 270). File shelf: in the draft. Timer: on the essay. Calendar: down and right
+  (880, 410). Keep awake: above and right of the export window (1030, 200); its
+  first leave, after the 1 h click, goes beside the window's left side (480, 300), not
+  to the starting corner either. Points are in
+  the screen's 1512 and inside what a phone shows (`site/tests/pointer-ends.test.mjs`).
+  The next scene starts its pointer from its corner behind the curtain.
 
 ### The Glow card
 
 First of the cards (the user's choice, 2026-12-04). Words (docs/specs/content.md): "Light it
-your way." The scene (14.7 s, then the next card), at the app's defaults:
+your way." The scene (12.1 s, then the next card), at the app's defaults:
 
 | s | What happens | From the app |
 |---|---|---|
 | 0 | The pill rests with its Ember rose glow. Ember's Settings is open on **Glow**: Glow on, Ember rose ringed, the resting glow's Strength 75%. The menu bar shows Ember's menus. | `PillStyle.glowColor`, `GlowSettings` (75%); `GlowPage`; Ember is a regular app while Settings is open (`showInFront`) |
-| 1.2 → 2.3 | The pointer clicks **Blue**: the ring moves, the glow turns blue. | `GlowColors.presets` (`#5AA9F0`); the glow's colour animates with the pill (`PillView`) |
-| 3.4 → 4.3 | It clicks **White** (`#F2F2F2`). | (The user chose Blue, then White; Mint at first, changed 2026-12-04.) |
-| 5.4 → 7.3 | It drags Strength from 75% to 100%: the knob and number move in 5% steps, the glow brightens with them. | `StrengthRow`: 10-100%, step 0.05 |
-| 8.3 → 9.5 | It clicks **Ember's icon** in the menu bar; Ember's menu opens. On phones the view first pans to the menu bar's right end. | `PillMenu`; the icon is `MenuBarIcon` |
-| 10.0 → 10.9 | It unchecks **Glow** in the menu's Glow section: the menu closes, the glow fades out, the notch is plain black; in Settings the switch turns off and the rest greys out. On phones the view pans back. | `settings.glowOn`; Glow's switches in the menu since 2026-12-03 |
-| 14.1 → 14.7 | Fade to black; the next card. | |
+| 0.6 → 1.55 | The pointer clicks **Blue**: the ring moves, the glow turns blue. | `GlowColors.presets` (`#5AA9F0`); the glow's colour animates with the pill (`PillView`) |
+| 2.1 → 2.85 | It clicks **White** (`#F2F2F2`). | (The user chose Blue, then White; Mint at first, changed 2026-12-04.) |
+| 3.4 → 5.15 | It drags Strength from 75% to 100%: the knob and number move in 5% steps, the glow brightens with them. | `StrengthRow`: 10-100%, step 0.05 |
+| 5.65 → 6.7 | It clicks **Ember's icon** in the menu bar; Ember's menu opens. On phones the view first pans to the menu bar's right end. | `PillMenu`; the icon is `MenuBarIcon` |
+| 6.95 → 7.65 | It unchecks **Glow** in the menu's Glow section: the menu closes, the glow fades out, the notch is plain black; in Settings the switch turns off and the rest greys out. On phones the view pans back. | `settings.glowOn`; Glow's switches in the menu since 2026-12-03 |
+| 8.15 → 9.15 | The pointer goes to the notch; the panel opens on **Music** with nothing played yet: "Nothing playing" (14 medium, 60%) over Open Music and Open Spotify, and no glow or edge line around it. Added 2026-12-06 at the user's request: the open panel without a glow. | Music is the tab at launch (`PanelSelection`); `NowPlayingPanelView.nothingPlaying`; Glow off, nothing glows, the edge line included (`PillView`: its opacity is the glow's) |
+| 10.35 → 10.85 | The pointer leaves to the Resting glow's note in Settings; the panel closes to rest. | Close delay 0.2 |
+| 11.5 → 12.1 | Fade to black; the next card. | |
 
 - **Agreed, then changed while building:** the scene first closed Settings before the menu.
   On phones the window's close button sits just outside the zoomed view, and the menu
@@ -567,22 +586,22 @@ shadow and glow (styles.css, for the hero) are turned off there; both at once co
 each other and, in Safari, keep the rest's rose mixed into the panel's glow for longer
 (seen by the user on an iPhone, 2026-12-04).
 
-The scene (22.1 s, then again):
+The scene (15.2 s, then again):
 
 | s | What happens | From the app |
 |---|---|---|
 | 0 | At rest, Ember rose. "Ultraviolence" is paused in the player, so no wings. | Wings only while a song plays (`NowPlayingModel`) |
-| 1.4 → 2.3 | The pointer goes to the notch. | |
-| 2.4 | The panel opens on Music, glowing soft white. | Open delay 0.1 (`PillTiming`); Music at launch (`PanelSelection`); a cover with no colour glows white 0.9 (`CoverColor`); the glow turns from the rest's rose to white with the opening spring (`PillView`, its `.animation` on the glow), 0.45 s here |
-| 3.6 → 4.75 | The pointer clicks play: the button turns to pause, the time counts. | |
-| 5.75 → 6.25 | The pointer leaves; the panel closes onto the wings, which come in from its edges. | Close delay 0.2; `PillStyle.wingsFromPanel` |
-| 9.25 → 10.0 | The F9 key (▶▶) rises at the bottom of the screen and is pressed. | Drawn, not the app's: a key press can't be seen |
-| 10.35 | "Empire State Of Mind" plays: cover, bars and glow red; the pill grows 44 to show its name and artist. | Read 0.3 after the player's notices settle (`NowPlayingModel.settleDelay`); `SongStrip`, on by default, 2.5 s; red `#FF4951` from `CoverColor` on the real cover |
-| 12.85 | The name goes back up. | |
-| 13.6 → 14.6 | The pointer goes to the notch again; the panel opens on Music, glowing red. | The tab of what the wings show (`PanelSelection.openingTab`) |
-| 15.8 → 16.95 | The pointer clicks forward 10, 10⟳ (white under the pointer): the time jumps 10 s. | On by default since 2026-12-04 (`MusicButtonRow.standard`); `NowPlayingLook.jumpTarget` |
-| 18.2 → 18.7 | The pointer leaves; the panel closes onto the red wings. | |
-| 21.5 → 22.1 | The live activity stays; a short fade to black, and again. | |
+| 0.7 → 1.6 | The pointer goes to the notch. | |
+| 1.7 | The panel opens on Music, glowing soft white. | Open delay 0.1 (`PillTiming`); Music at launch (`PanelSelection`); a cover with no colour glows white 0.9 (`CoverColor`); the glow turns from the rest's rose to white with the opening spring (`PillView`, its `.animation` on the glow), 0.45 s here |
+| 2.3 → 3.3 | The pointer clicks play: the button turns to pause, the time counts. | |
+| 3.8 → 4.3 | The pointer leaves; the panel closes onto the wings, which come in from its edges. | Close delay 0.2; `PillStyle.wingsFromPanel` |
+| 5.8 → 6.25 | The F9 key (▶▶) rises at the bottom of the screen and is pressed. | Drawn, not the app's: a key press can't be seen |
+| 6.6 | "Empire State Of Mind" plays: cover, bars and glow red; the pill grows 44 to show its name and artist. | Read 0.3 after the player's notices settle (`NowPlayingModel.settleDelay`); `SongStrip`, on by default, 2.5 s; red `#FF4951` from `CoverColor` on the real cover |
+| 9.1 | The name goes back up. | |
+| 9.48 → 10.48 | The pointer goes to the notch again; the panel opens on Music, glowing red. | The tab of what the wings show (`PanelSelection.openingTab`) |
+| 11.08 → 12.08 | The pointer clicks forward 10, 10⟳ (white under the pointer): the time jumps 10 s. | On by default since 2026-12-04 (`MusicButtonRow.standard`); `NowPlayingLook.jumpTarget` |
+| 12.7 → 13.2 | The pointer leaves; the panel closes onto the red wings. | |
+| 14.6 → 15.2 | The live activity stays; a short fade to black, and again. | |
 
 - **The pill** (`NotchGeometry`, `PillStyle`, `GlowSettings`): rest 185 × 32, no flare,
   bottom corners 14, a 2 pt line, Ember rose 75% / 6 / fade 55%. Wings 281 wide (48 a
@@ -607,22 +626,27 @@ The scene (22.1 s, then again):
 
 ### The File shelf card
 
-Words (docs/specs/content.md): "Group project files, one drop away." The scene (16.5 s,
-then the next card), at the app's defaults, read from the code:
+Words (docs/specs/content.md): "Group project files, one drop away." The scene (12.5 s,
+then the next card), at the app's defaults, read from the code. One window at a time
+(2026-12-06, the user's request): with Finder and the draft side by side the files could
+go straight into the email, and the shelf had no reason; so Finder is closed once its
+files are on the shelf, and only then does the email open.
 
 | s | What happens | From the app |
 |---|---|---|
-| 0 | The pill at rest. A Finder window, "Group project", holds Essay.pdf, Slides.key and Chart.png; a Mail draft beside it: to Group project, subject "Our slides", "Here are our slides for Friday." | Rest glow, Ember rose |
-| 1.2 → 2.9 | The pointer draws a selection box over the three files; each highlights as the box reaches it. | (macOS) |
-| 3.2 → 4.9 | It takes Slides.key and drags the three to the notch: the files stacked under it with macOS's red "3". | (macOS) |
-| 4.9 | The panel opens **at once** on **Shelf**, the shelf lit. | A file drag opens it whatever the hover delay (`PillState.fileDragEntered`) and shows Shelf (`PanelSelection.holdShelfForDrag`); the area under the files lights (`ShelfDropTarget`: the pointer is right of AirDrop's fifth) |
-| 5.9 | Dropped: the three files in a row, in the order dragged; Clear all appears. | `ShelfList.add` keeps a drop's order in front |
-| 7.1 → 7.55 | The pointer goes to the draft; 0.2 after it leaves the panel, it closes. | Close delay 0.2 (`PillTiming`) |
-| 8.6 → 9.6 | Back to the notch: the panel opens 0.1 later, on Shelf again. | Open delay 0.1; Shelf held 5 s after a drop (`shelfCooldown`, default 5): 9.6 < 5.9 + 5 |
-| 11.0 | On Slides.key: × in its top-right corner. | `ShelfItemView` under the pointer |
-| 11.6 → 12.15 | It drags Slides.key down to the draft; 0.2 after the file leaves the panel, it closes. | The drag leaving starts the close delay (`PillState.fileDragExited`) |
-| 12.9 | Let go in the draft: it attaches. The files stay selected in Finder. | (Mail) |
-| 15.9 → 16.5 | The pointer away; fade to black; the next card. | |
+| 0 | The pill at rest. Only a Finder window, "Group project", under the notch: Essay.pdf, Slides.key and Chart.png; Finder's menus. | Rest glow, Ember rose |
+| 0.6 → 2.2 | The pointer draws a selection box over the three files; each highlights as the box reaches it. | (macOS) |
+| 2.35 → 3.95 | It takes Slides.key and drags the three to the notch: the files stacked under it with macOS's red "3". | (macOS) |
+| 3.95 | The panel opens **at once** on **Shelf**, the shelf lit. | A file drag opens it whatever the hover delay (`PillState.fileDragEntered`) and shows Shelf (`PanelSelection.holdShelfForDrag`); the area under the files lights (`ShelfDropTarget`: the pointer is right of AirDrop's fifth) |
+| 4.7 | Dropped: the three files in a row, in the order dragged; Clear all appears. | `ShelfList.add` keeps a drop's order in front |
+| 5.2 → 5.75 | The pointer goes to Finder's red close button; 0.2 after it leaves the panel, it closes. | Close delay 0.2 (`PillTiming`) |
+| 6.0 | It clicks it: Finder fades away (0.2 s). The files are only on the shelf now. | (macOS) |
+| 6.5 | A new Mail message opens (fades in) in the middle: to Group project, subject "Our slides", "Here are our slides for Friday."; the menu bar shows Mail's menus. | (Mail) |
+| 7.1 → 8.1 | Back to the notch: the panel opens 0.1 later, on Shelf again. | Open delay 0.1; Shelf held 5 s after a drop (`shelfCooldown`, default 5): 8.1 < 4.7 + 5 |
+| 9.1 | On Slides.key: × in its top-right corner. | `ShelfItemView` under the pointer |
+| 9.4 → 9.95 | It drags Slides.key down to the message; 0.2 after the file leaves the panel, it closes. | The drag leaving starts the close delay (`PillState.fileDragExited`) |
+| 10.7 | Let go in the message: it attaches. | (Mail) |
+| 11.9 → 12.5 | The pointer stays in the message; fade to black; the next card. | |
 
 - **The Shelf tab** (`ShelfPanelView`, `ShelfDropFrame`): the sidebar panel with Shelf
   chosen and "SHELF"; below the top row, 74 in (the rail's room, `RailLayout`) to 32 from
@@ -636,11 +660,14 @@ then the next card), at the app's defaults, read from the code:
   from the top right; under the pointer, 16 round buttons (white 35%) on the corners. The
   open panel glows Ember rose (80% / 10).
 - **The windows:** Finder and Mail drawn in macOS's dark style (traffic lights, a 38 bar),
-  where the phones' zoom still shows them (stage x 452-1056, y 214-446). With the whole
-  screen in view they are 1.4× bigger and 72 apart (x 307-1205; the user's request,
-  2026-12-04), Mail a little taller for the attachment. The previews are
-  drawn: a page of text, a slide, a bar chart. No app icons.
-- **Reduce Motion / no JavaScript:** the panel open on Shelf with the three files.
+  one at a time, each centred under the notch. Made bigger once they showed one at a time
+  (2026-12-06, the user's request): 1.12× where a phone zooms in (from y 206; as big as
+  Mail can be and still show whole under the open panel) and 1.8× with the whole screen in
+  view (was 1.4×, 2026-12-04), Mail a little taller there for the attachment. The previews are drawn: a
+  page of text, a slide, a bar chart. No app icons. The menu bar shows the front app's
+  menus: Finder's, then Mail's once its message opens.
+- **Reduce Motion / no JavaScript:** the panel open on Shelf with the three files above
+  the waiting message (Finder already closed), Mail's menus.
 
 ### The Timer card
 
@@ -650,22 +677,22 @@ the card, 2026-12-05; first "Study in 25-minute sprints."). Agreed with the user
 than it does), an essay is the person's work, and a song plays throughout (snowfall,
 Øneheart, chosen by the user after seeing the first version). Time's up is as in the app,
 only silent: drawn sound rings were tried and taken out at the user's request. The scene
-(23 s, then the next card), at the app's defaults:
+(15.3 s, then the next card), at the app's defaults:
 
 | s | What happens | From the app |
 |---|---|---|
 | 0 | snowfall plays: its wings (the cover, the bars) in blue `#58B5F9`. A TextEdit window, "Essay": "The Industrial Revolution" and two lines. | The song's colour, read from the app's wings in the user's screenshot |
-| 1.2 → 2.2 | The pointer goes to the notch; the panel opens on **Music**: snowfall playing from 0:16 of 2:04, glowing blue. | Open delay 0.1; the tab of what the wings show (`openingTab`) |
-| 3.0 → 3.8 | It clicks the **Timer** tab (the rail's third): `0:00:00`, Reset and Start dimmed; the glow turns orange. | Timer always glows the timer's orange `#FF7A1E` |
-| 4.6 → 5.4 | It clicks **25m**: `0:25:00`, Reset and Start lit. | `TimerLook.presetMinutes` 5, 25, 45 |
-| 6.0 → 6.8 | It clicks **Start**: the ring moves to the middle with `25:00` in it, "Set 25 min" on its left, "Ends at" (the visitor's time + 25 minutes) on its right; ✕, pause, +1. | Style A, the default (`CompactTimerView`) |
-| 7.8 → 8.3 | The pointer goes to the essay; the panel closes onto the orange wings: the timer symbol, the time left ticking. | Close delay 0.2; `TimerLook.running`; with a song too, the last tab used comes first (`LastingChoice`, default `lastTab`): Timer |
-| 11.0 → 12.4 | The screen dims with **"25 minutes later"**: behind it the essay grows to a page and the menu bar's clock moves on as far as the timer does. | Drawn, not the app's |
-| 12.4 → 15.6 | `0:04` … `0:01`. | |
-| 15.6 | **Time's up**: the amber bell and `0:00`, the amber glow. No sound on the site. | `TimerLook.timesUp` `#FFA826`; Time's up always wins the wings (`endsWhenSeen`) |
-| 18.2 → 19.2 | The pointer goes to the pill; the panel opens from the wings on **Timer**, back at `0:25:00`. | Hovering counts as seen; the panel opens on the alert's tab (`alertTab`); setup keeps the last time set |
-| 20.6 → 21.1 | The pointer leaves; the panel closes to rest, rose: the song ended during the 25 minutes and the timer is done. | Nothing lasting to show (`LastingChoice`) |
-| 22.4 → 23.0 | Fade to black; the next card. | |
+| 0.6 → 1.6 | The pointer goes to the notch; the panel opens on **Music**: snowfall playing from 0:15 of 2:04, glowing blue. | Open delay 0.1; the tab of what the wings show (`openingTab`) |
+| 2.0 → 2.7 | It clicks the **Timer** tab (the rail's third): `0:00:00`, Reset and Start dimmed; the glow turns orange. | Timer always glows the timer's orange `#FF7A1E` |
+| 3.1 → 3.8 | It clicks **25m**: `0:25:00`, Reset and Start lit. | `TimerLook.presetMinutes` 5, 25, 45 |
+| 4.1 → 4.8 | It clicks **Start**: the ring moves to the middle with `25:00` in it, "Set 25 min" on its left, "Ends at" (the visitor's time + 25 minutes) on its right; ✕, pause, +1. | Style A, the default (`CompactTimerView`) |
+| 5.3 → 5.8 | The pointer goes to the essay; the panel closes onto the orange wings: the timer symbol, the time left ticking. | Close delay 0.2; `TimerLook.running`; with a song too, the last tab used comes first (`LastingChoice`, default `lastTab`): Timer |
+| 7.15 → 8.55 | The screen dims with **"25 minutes later"**: behind it the essay grows to a page and the menu bar's clock moves on as far as the timer does. | Drawn, not the app's |
+| 8.55 → 10.55 | `0:02`, `0:01`. | |
+| 10.55 | **Time's up**: the amber bell and `0:00`, the amber glow. No sound on the site. | `TimerLook.timesUp` `#FFA826`; Time's up always wins the wings (`endsWhenSeen`) |
+| 11.85 → 12.85 | The pointer goes to the pill; the panel opens from the wings on **Timer**, back at `0:25:00`. | Hovering counts as seen; the panel opens on the alert's tab (`alertTab`); setup keeps the last time set |
+| 13.55 → 14.05 | The pointer leaves; the panel closes to rest, rose: the song ended during the 25 minutes and the timer is done. | Nothing lasting to show (`LastingChoice`) |
+| 14.7 → 15.3 | Fade to black; the next card. | |
 
 - **Style A** (`CompactTimerView`, the default since the layouts went, 2026-11-27): first
   described to the user as the ring beside (Style B), changed while building to the app's
@@ -693,13 +720,48 @@ only silent: drawn sound rings were tried and taken out at the user's request. T
   timer's wings had no starting point when the panel closed onto them, so they popped in
   instead of coming in from the panel's edges (seen by the user, 2026-12-05).
 - **"25 minutes later":** over the screen (not on the stage, so it reads the same at every
-  zoom), the screen dimmed to 80% black behind it (55% left the essay's lines fighting the words). The timer jumps 1491.2 s at the dim's
-  middle, so it shows 0:04 as the dim lifts and reaches 0:00 exactly at Time's up.
+  zoom), the screen dimmed to 80% black behind it (55% left the essay's lines fighting the words). The timer jumps 1494.25 s at the dim's
+  middle, so it shows 0:02 as the dim lifts and reaches 0:00 exactly at Time's up.
 - **Reduce Motion / no JavaScript:** the orange wings at `24:57` beside the essay.
+
+### The Keep awake card
+
+Fifth of the cards, after Timer (the user's choice, 2026-12-06; it was last).
+Words (docs/specs/content.md): "Close the lid, keep it working." Agreed with the user on
+2026-12-06: a video exporting is the long job; the lid closing is the screen going black
+with "Lid closed · 50 minutes later"; Also with the lid closed is taken as already on (the
+tab's "Lid closed too" line; the words say where to turn it on). At the app's defaults:
+the times 30 min, 1 h, 2 h, 3 h and ∞; the ring in the glow colour, Ember rose; and
+nothing on the pill while keeping awake (only the rail's filled cup and the menu bar
+icon's dot).
+
+| s | What happens |
+|---|---|
+| 0 | An export window, "Exporting “Presentation.mp4”…", 12%, "About 50 minutes left"; the pill at rest; the visitor's clock; Ember's menu bar icon. |
+| 0.6-1.6 | The pointer goes to the notch; the panel opens on Keep awake (the last tab used: no tab click): the cup in the ring, "Keep awake" over "Pick a time". |
+| 2.1-2.8 | It clicks **1 h**: the arc sweeps full (0.5 s) around 1:00:00, "Awake · until …" (an hour from the visitor's now), "Lid closed too" and Stop fade in; 1 h is lit, the rail's cup filled, the menu bar icon gets its dot. |
+| 3.4-3.9 | The pointer leaves to the export window's left side; the panel closes 0.2 s after; the pill rests. |
+| 4.35-6.35 | The screen black, "Lid closed · 50 minutes later"; behind it the clock moves on 50 minutes and the export is done ("Presentation.mp4", a full bar, ✓ Done). 50, not 60: after the hour the session would end and the closed Mac sleep. |
+| 6.95-7.95 | The panel opens again: about 9:55 left, the arc nearly empty, counting down. |
+| 8.55-9.25 | It clicks **Stop**: the arc drains, the cup and "Pick a time" come back, the dot and the filled cup go. |
+| 9.85-10.35 | The pointer leaves; the pill rests. Curtain at 11.0; the scene is 11.6 s. |
+
+- **The tab, as KeepAwakePanelView:** down the middle of the content's box: the ring tile
+  (TimerRing: 96, corners 12, white 8%, a 6 pt track, the arc from the top, round caps,
+  hidden at zero once drained), the status (15 semibold; 12 at 55%; 11 at 40%; Stop a
+  white capsule 26 tall, 10 below), the times (64 × 22 capsules 4 apart in a 96 column,
+  the running one white). The ring's text: 13 pt for "1:00:00", 17 for "9:55".
+- **The menu bar icon's dot:** MenuBarIcon, 0.3 of the 18-point icon at its lower right.
+- **The export window** is placed where the phones' zoom shows it, and 1.4× centred under
+  the notch with the whole screen in view, as the other windows.
+- **The still (Reduce Motion, no JavaScript):** the open tab just started (1:00:00, "until"
+  an hour from the visitor's now, Lid closed too, Stop), the export at 12%.
 
 ### The Calendar card
 
-Words (docs/specs/content.md): "Five minutes before your next class." Agreed with the user on
+Last of the cards since 2026-12-06 (Keep awake moved before it, the user's choice).
+Words (docs/specs/content.md): "Alerts before your next event." (the user's words,
+2026-12-06; was "Five minutes before your next class.") Agreed with the user on
 2026-12-06: nothing open on the screen (only the wallpaper and the menu bar, so the eye
 stays on the notch); the panel opened during the heads-up and a reminder ticked. At the
 app's defaults, with Show Calendar Events and Show Reminders on (the words promise both;
@@ -708,12 +770,12 @@ they are off until the user allows access).
 | s | What happens |
 |---|---|
 | 0 | The pill at rest; Finder's menus; the clock at 9:54 (today's date, the visitor's format). |
-| 1.5 | The clock turns 9:55 and the heads-up comes (CalendarLook.headsUp): the `calendar` symbol in the class's calendar colour, purple `#CC73E1` (University), and `5 min`; the glow in that purple. Silent, no drawn rings (as the Timer card). |
-| 3.0-3.9 | The pointer goes to the notch; 0.1 s later the panel opens on Calendar (hovering during a heads-up opens that tab, today selected), glowing Ember rose (the tab asks for no colour). |
-| 5.4-6.1 | The pointer goes to "Print notes"' circle; at 6.3 it ticks it: the circle fills in rose with the check cut out. |
-| 7.3 | 1 s later (CalendarLook.completedReminderDelay) it moves to the end, struck through at 40%. |
-| 8.6 | The pointer leaves; 0.2 s after it is off the panel, the pill rests (the heads-up's 6 s ended while it was open). |
-| 10.4 | Curtain; the scene is 11 s. |
+| 0.75 | The clock turns 9:55 and the heads-up comes (CalendarLook.headsUp): the `calendar` symbol in the class's calendar colour, purple `#CC73E1` (University), and `5 min`; the glow in that purple. Silent, no drawn rings (as the Timer card). |
+| 1.5-2.4 | The pointer goes to the notch; 0.1 s later the panel opens on Calendar (hovering during a heads-up opens that tab, today selected), glowing Ember rose (the tab asks for no colour). |
+| 3.2-3.9 | The pointer goes to "Print notes"' circle; at 4.0 it ticks it: the circle fills in rose with the check cut out. |
+| 5.0 | 1 s later (CalendarLook.completedReminderDelay) it moves to the end, struck through at 40%. |
+| 6.25 | The pointer leaves; 0.2 s after it is off the panel, the pill rests at 6.75, as the heads-up's 6 s end (a heads-up runs its time even when seen: closed sooner, the wings would show it again). |
+| 7.4 | Curtain; the scene is 8 s. |
 
 - **The tab, as CalendarPanelView with both lists:** in the content's box 8 below the top
   row; the month (176 wide at the default panel width) 22 from the lists, which stand 18
@@ -734,38 +796,6 @@ they are off until the user allows access).
   card sets its clock when it is made; playing, the scene starts from 9:54).
 - **The clock** is set by `macStage().setClockAt([h, m])`, today at that time (null goes
   back to the visitor's own time).
-
-### The Keep awake card
-
-Words (docs/specs/content.md): "Close the lid, keep it working." Agreed with the user on
-2026-12-06: a video exporting is the long job; the lid closing is the screen going black
-with "Lid closed · 50 minutes later"; Also with the lid closed is taken as already on (the
-tab's "Lid closed too" line; the words say where to turn it on). At the app's defaults:
-the times 30 min, 1 h, 2 h, 3 h and ∞; the ring in the glow colour, Ember rose; and
-nothing on the pill while keeping awake (only the rail's filled cup and the menu bar
-icon's dot).
-
-| s | What happens |
-|---|---|
-| 0 | An export window, "Exporting “Presentation.mp4”…", 12%, "About 50 minutes left"; the pill at rest; the visitor's clock; Ember's menu bar icon. |
-| 1.2-2.2 | The pointer goes to the notch; the panel opens on Keep awake (the last tab used: no tab click): the cup in the ring, "Keep awake" over "Pick a time". |
-| 3.2-4.0 | It clicks **1 h**: the arc sweeps full (0.5 s) around 1:00:00, "Awake · until …" (an hour from the visitor's now), "Lid closed too" and Stop fade in; 1 h is lit, the rail's cup filled, the menu bar icon gets its dot. |
-| 5.2-5.7 | The pointer leaves; the panel closes 0.2 s after; the pill rests. |
-| 6.6-8.6 | The screen black, "Lid closed · 50 minutes later"; behind it the clock moves on 50 minutes and the export is done ("Presentation.mp4", a full bar, ✓ Done). 50, not 60: after the hour the session would end and the closed Mac sleep. |
-| 9.8-10.8 | The panel opens again: about 9:53 left, the arc nearly empty, counting down. |
-| 12.0-12.8 | It clicks **Stop**: the arc drains, the cup and "Pick a time" come back, the dot and the filled cup go. |
-| 14.0-14.5 | The pointer leaves; the pill rests. Curtain at 15.8; the scene is 16.4 s. |
-
-- **The tab, as KeepAwakePanelView:** down the middle of the content's box: the ring tile
-  (TimerRing: 96, corners 12, white 8%, a 6 pt track, the arc from the top, round caps,
-  hidden at zero once drained), the status (15 semibold; 12 at 55%; 11 at 40%; Stop a
-  white capsule 26 tall, 10 below), the times (64 × 22 capsules 4 apart in a 96 column,
-  the running one white). The ring's text: 13 pt for "1:00:00", 17 for "9:53".
-- **The menu bar icon's dot:** MenuBarIcon, 0.3 of the 18-point icon at its lower right.
-- **The export window** is placed where the phones' zoom shows it, and 1.4× centred under
-  the notch with the whole screen in view, as the other windows.
-- **The still (Reduce Motion, no JavaScript):** the open tab just started (1:00:00, "until"
-  an hour from the visitor's now, Lid closed too, Stop), the export at 12%.
 
 ## Look (light mode)
 
