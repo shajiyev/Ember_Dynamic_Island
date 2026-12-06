@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Ember launch film</title>
+<link rel="stylesheet" href="film.css">
+</head>
+<body>
+<!-- Ember's launch film (docs/specs/launch-video.md). ?t=8.5 shows one moment; without it
+     the film plays on a loop. render.mjs draws it frame by frame for the video. -->
+<!-- The film's own wallpaper, in the style of macOS 26's dark wallpapers (not a copy of
+     any): black above, two smooth glassy folds of grey below, their edges catching a
+     white light. The top is
+     black, so the rose glow is the only warm, bright thing near the notch. Used on the
+     screen and, blurred, as the studio behind the MacBook. -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#000"/><stop offset="0.4" stop-color="#060606"/><stop offset="1" stop-color="#141416"/>
+    </linearGradient>
+    <radialGradient id="haze" cx="0.72" cy="0.8" r="0.6">
+      <stop offset="0" stop-color="#5A5A60" stop-opacity="0.6"/><stop offset="1" stop-color="#5A5A60" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="fold-back" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0" stop-color="#0E0E10"/><stop offset="0.55" stop-color="#2C2C30"/><stop offset="1" stop-color="#55555B"/>
+    </linearGradient>
+    <linearGradient id="fold-front" x1="0" y1="1" x2="1" y2="0.2">
+      <stop offset="0" stop-color="#121214"/><stop offset="0.5" stop-color="#3A3A3F"/><stop offset="0.85" stop-color="#8A8A90"/><stop offset="1" stop-color="#C8C8CC"/>
+    </linearGradient>
+    <linearGradient id="fold-shade" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff" stop-opacity="0.12"/><stop offset="0.3" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity="0.55"/>
+    </linearGradient>
+    <linearGradient id="rim" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0"/>
+      <stop offset="0.5" stop-color="#FFFFFF" stop-opacity="0.8"/>
+      <stop offset="1" stop-color="#FFFFFF" stop-opacity="0.6"/>
+    </linearGradient>
+    <filter id="rim-soft" x="-10%" y="-50%" width="120%" height="200%"><feGaussianBlur stdDeviation="12"/></filter>
+    <path id="fold-back-edge" d="M-40 860C320 760 640 560 980 520S1400 380 1560 300"/>
+    <path id="fold-front-edge" d="M-40 960C380 900 700 720 1040 690S1420 600 1560 560"/>
+    <symbol id="wallpaper" viewBox="0 0 1512 982" preserveAspectRatio="xMidYMid slice">
+      <rect width="1512" height="982" fill="url(#sky)"/>
+      <rect width="1512" height="982" fill="url(#haze)"/>
+      <path d="M-40 860C320 760 640 560 980 520S1400 380 1560 300V560C1380 620 1150 660 940 710S380 900 -40 1000Z" fill="url(#fold-back)"/>
+      <use href="#fold-back-edge" fill="none" stroke="url(#rim)" stroke-width="12" filter="url(#rim-soft)" opacity="0.55"/>
+      <use href="#fold-back-edge" fill="none" stroke="url(#rim)" stroke-width="1.6" opacity="0.8"/>
+      <path d="M-40 960C380 900 700 720 1040 690S1420 600 1560 560V1000H-40Z" fill="url(#fold-front)"/>
+      <path d="M-40 960C380 900 700 720 1040 690S1420 600 1560 560V1000H-40Z" fill="url(#fold-shade)"/>
+      <use href="#fold-front-edge" fill="none" stroke="url(#rim)" stroke-width="14" filter="url(#rim-soft)" opacity="0.7"/>
+      <use href="#fold-front-edge" fill="none" stroke="url(#rim)" stroke-width="2"/>
+    </symbol>
+  </defs>
+</svg>
+<div class="frame">
+  <svg class="backdrop" aria-hidden="true"><use href="#wallpaper"/></svg>
+  <div class="camera">
+    <div class="stage">
+      <div class="mac">
+        <div class="floor"></div>
+        <div class="base"></div>
+        <div class="deck">
+          <div class="speaker speaker-left"></div>
+          <div class="keyboard"></div>
+          <div class="speaker speaker-right"></div>
+          <div class="trackpad"></div>
+        </div>
+        <div class="hinge"></div>
+        <div class="lid">
+          <div class="lid-edges"></div>
+          <!-- The lid's outside, as on a MacBook: the Apple logo is the system font's
+               own character (U+F8FF), drawn by macOS, as in its menu bar. -->
+          <div class="lid-back"><span class="apple">&#xF8FF;</span></div>
+          <div class="lid-front">
+            <div class="screen">
+              <svg class="wallpaper" aria-hidden="true"><use href="#wallpaper"/></svg>
+              <div class="menubar">
+                <span class="menu-items"><b>Finder</b><span>File</span><span>Edit</span><span>View</span><span>Go</span><span>Window</span><span>Help</span></span>
+                <span class="menu-items">
+                  <svg width="16" height="12" viewBox="0 0 16 12"><path d="M8 11.5 5.6 9a3.4 3.4 0 0 1 4.8 0zM3.5 7a6.4 6.4 0 0 1 9 0l-1.2 1.2a4.7 4.7 0 0 0-6.6 0zM1.2 4.7a9.6 9.6 0 0 1 13.6 0l-1.2 1.2a7.9 7.9 0 0 0-11.2 0z"/></svg>
+                  <svg width="22" height="11" viewBox="0 0 28 14"><rect x="1" y="1" width="23" height="12" rx="3.5" fill="none" stroke="currentColor" stroke-width="1.5" opacity=".5"/><rect x="3" y="3" width="15.6" height="8" rx="2"/><path d="M25.75 5v4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" opacity=".5"/></svg>
+                  <span>Sat 6 Dec&nbsp; 10:30</span>
+                </span>
+              </div>
+              <div class="pill">
+                <span class="flare flare-left"></span>
+                <span class="flare flare-right"></span>
+                <span class="light"></span>
+                <div class="pill-body">
+                  <!-- The app's first-launch greeting, as on the website's hero (site/index.html). -->
+                  <div class="hello">
+                    <svg class="hello-word" width="190" height="66" viewBox="2 1 84 32">
+                      <defs>
+                        <linearGradient id="hello-ink" gradientUnits="userSpaceOnUse" x1="-2.06" y1="0" x2="88.06" y2="0">
+                          <stop offset="0" stop-color="#D9786B"/>
+                          <stop offset="0.333" stop-color="#ED739E"/>
+                          <stop offset="0.667" stop-color="#A87AF2"/>
+                          <stop offset="1" stop-color="#6B9EFF"/>
+                        </linearGradient>
+                      </defs>
+                      <path class="hello-line" fill="none" stroke="url(#hello-ink)" stroke-width="2.42" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                    <p class="hello-welcome">Welcome to Ember</p>
+                  </div>
+                </div>
+              </div>
+              <span class="lens"></span>
+              <div class="screen-off"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="end-card">
+    <!-- The logo's E and its glow (assets/Ember_logo.svg), without its square. -->
+    <svg class="end-logo" width="200" height="272" viewBox="300 120 1000 1360" aria-hidden="true">
+      <defs>
+        <filter id="logo-wide" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="36"/></filter>
+        <filter id="logo-close" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="12.6"/></filter>
+        <g id="logo-e">
+          <rect x="452.5" y="266.6" width="323.3" height="1065.4" rx="37.7"/>
+          <rect x="824.2" y="266.6" width="323.3" height="321.9" rx="37.7"/>
+          <rect x="824.2" y="638.4" width="323.3" height="321.9" rx="37.7"/>
+          <rect x="824.2" y="1010.1" width="323.3" height="321.9" rx="37.7"/>
+        </g>
+      </defs>
+      <use href="#logo-e" fill="#D9776B" filter="url(#logo-wide)"/>
+      <use href="#logo-e" fill="#D9776B" opacity="0.6" filter="url(#logo-wide)"/>
+      <use href="#logo-e" fill="#F2A496" filter="url(#logo-close)"/>
+      <use href="#logo-e" fill="#F2A496" opacity="0.7" filter="url(#logo-close)"/>
+      <use href="#logo-e" fill="#FFF1E2"/>
+    </svg>
+    <h1 class="word">Ember</h1>
+    <div class="lines">
+      <p class="word tagline">A Dynamic Island for your MacBook</p>
+      <p class="word site">Free&nbsp; ·&nbsp; getember.online</p>
+      <!-- Ember is not out yet: after a beat, these lines give way to this. -->
+      <p class="soon">Coming soon</p>
+    </div>
+  </div>
+  <div class="dark"></div>
+</div>
+<script type="module" src="film.js"></script>
+</body>
+</html>

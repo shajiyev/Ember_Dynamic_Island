@@ -1,0 +1,206 @@
+/* The launch film's look (docs/specs/launch-video.md). The pill, its light and the
+   greeting are the app's defaults, drawn as on the website's hero (site/styles.css, "The
+   hero's pill"); here film.js sets their sizes for each moment instead of transitions.
+   World units are screen points: the screen is a 14" MacBook Pro's, 1512 × 982. */
+* { box-sizing: border-box; }
+html, body { margin: 0; background: #000; }
+body { font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", sans-serif; }
+
+/* The studio: the wallpaper, blurred and dimmed, as a wall far behind the MacBook.
+   film.js zooms it a little with the camera, so it reads as far away. */
+.frame {
+  position: relative; width: 1080px; height: 1080px; overflow: hidden;
+  /* A soft, neutral light on the wall behind the MacBook. */
+  background: radial-gradient(75% 60% at 50% 40%, #1E1E21 0%, #0F0F11 55%, #050506 100%);
+}
+.backdrop {
+  position: absolute; left: -10%; top: -10%; width: 120%; height: 120%;
+  filter: blur(36px) brightness(1.1); mix-blend-mode: screen;   /* adds its light only */
+}
+.dark { position: absolute; inset: 0; background: #000; }
+
+/* film.js moves the camera: the world point it looks at sits in the frame's middle. */
+.camera { position: absolute; left: 0; top: 0; transform-origin: 0 0; }
+
+/* The MacBook Pro, space black, seen from a little above and far away (a long lens,
+   little distortion). The lid is 1560 × 1046 (screen + bezel); the base, as wide and as
+   deep, lies flat in front of its hinge. macbook.js builds the edges and the keyboard;
+   film.js turns the whole MacBook for the opening shot. */
+.stage {
+  position: absolute; left: 0; top: 0; width: 1560px; height: 1046px;
+  perspective: 7000px; perspective-origin: 50% -110%;   /* the eye well above: the keyboard shows */
+}
+.mac {
+  --sweep: 0;
+  position: absolute; inset: 0; transform-style: preserve-3d;
+  transform-origin: 780px 1046px 523px;   /* the middle of the base */
+}
+.mac div, .mac span { transform-style: preserve-3d; }
+.edge { position: absolute; transform-origin: 0 0; backface-visibility: hidden; }
+
+/* The studio floor the MacBook stands on, dark and fading into the wall, with the
+   MacBook's soft shadow. It lies under the base, reaching far behind and in front. */
+.floor {
+  position: absolute; left: -2720px; top: 1094px; width: 7000px; height: 5000px;
+  transform-origin: top center; transform: translateZ(-2500px) rotateX(90deg);
+  background:
+    radial-gradient(14% 16% at 50% 60%, rgb(0 0 0 / 0.8), rgb(0 0 0 / 0.35) 60%, transparent),
+    radial-gradient(closest-side, #0D0D0E 40%, rgb(13 13 14 / 0.85) 70%, transparent);
+}
+.base { position: absolute; left: 0; top: 1046px; width: 1560px; height: 0; }
+/* The thumb scoop in the front edge, for opening the lid. */
+.scoop {
+  position: absolute; left: calc(50% - 110px); top: 0; width: 220px; height: 10px;
+  border-radius: 0 0 10px 10px; background: linear-gradient(#0B0B0D, #1C1D20);
+}
+.deck {
+  position: absolute; left: 0; top: 1046px; width: 1560px; height: 1046px;
+  transform-origin: top center; transform: rotateX(90deg);
+  border-radius: 40px; overflow: hidden;
+  background: linear-gradient(#26272A, #2E2F33 70%, #2A2B2E);
+}
+.speaker {
+  position: absolute; top: 56px; width: 62px; height: 520px; border-radius: 6px;
+  background: radial-gradient(circle, #0A0A0B 1.6px, transparent 2.2px) 0 0 / 9px 9px;
+}
+.speaker-left { left: 34px; }
+.speaker-right { right: 34px; }
+/* Black keys in a well; their legends in light grey, as on the real keyboard. */
+.keyboard {
+  position: absolute; left: 118px; top: 52px; width: 1324px; height: 530px;
+  display: flex; flex-direction: column; gap: 12px; padding: 10px; border-radius: 14px;
+  background: #17181A; box-shadow: inset 0 2px 4px rgb(0 0 0 / 0.6);
+}
+.key-row { display: flex; gap: 12px; flex: 1; }
+.key-row:first-child { flex: 0.62; }
+.key {
+  flex-basis: 0; border-radius: 9px; position: relative;
+  background: linear-gradient(#141416, #0C0C0D); box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.05);
+  display: flex; align-items: center; justify-content: center; white-space: pre; text-align: center;
+  color: #96969C; font: 500 21px/1.15 -apple-system, BlinkMacSystemFont, sans-serif;
+}
+.key.two { font-size: 17px; }
+.key.word { align-items: flex-end; justify-content: flex-start; padding: 0 10px 8px; font-size: 14px; }
+.key.word.right { justify-content: flex-end; }
+.key.touch-id { background: linear-gradient(#17181A, #111113); box-shadow: inset 0 0 0 2px #222326; }
+.key.arrows { background: none; box-shadow: none; gap: 6px; font-size: 13px; }
+.key.arrows > i, .key.arrows > span > i {
+  display: flex; align-items: center; justify-content: center; font-style: normal;
+  border-radius: 7px; background: linear-gradient(#141416, #0C0C0D);
+}
+.key.arrows > i { flex: 1; align-self: flex-end; height: 50%; }
+.key.arrows > span { flex: 1; display: flex; flex-direction: column; gap: 4px; height: 100%; }
+.key.arrows > span > i { flex: 1; }
+.trackpad {
+  position: absolute; left: 400px; top: 618px; width: 760px; height: 390px; border-radius: 16px;
+  background: linear-gradient(#2A2B2F, #303135); box-shadow: inset 0 0 0 1.5px rgb(255 255 255 / 0.07);
+}
+/* The dark hinge, seen under the open lid. */
+.hinge {
+  position: absolute; left: 150px; top: 1030px; width: 1260px; height: 16px;
+  border-radius: 8px; background: linear-gradient(#0E0E10, #050506);
+  transform: translateZ(-11px);   /* inside the lid's thickness: only its gap shows */
+}
+.lid {
+  position: absolute; inset: 0; transform-origin: bottom center;
+}
+.lid-edges { position: absolute; inset: 0; }
+.lid-edges .edge { background: linear-gradient(90deg, #3B3C40, #26272A 1.5px, #1E1F22); }
+.lid-back, .lid-front {
+  position: absolute; inset: 0; border-radius: 40px; backface-visibility: hidden;
+}
+/* The lid's outside, 22 behind its screen: the logo, and a band of light sliding across. */
+.lid-back {
+  transform: translateZ(-22px) rotateY(180deg); overflow: hidden;
+  display: flex; align-items: center; justify-content: center;
+  background: linear-gradient(#3A3B3F, #27282B 45%, #1A1B1D);
+}
+.apple {
+  font: 240px/1 -apple-system, BlinkMacSystemFont, sans-serif;
+  background: linear-gradient(160deg, #3C3D42, #0A0A0B 45%, #1B1B1E 70%, #0A0A0B);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.lid-back::after, .deck::after {
+  content: ""; position: absolute; top: 0; bottom: 0; width: 30%;
+  left: calc(-40% + var(--sweep) * 180%);
+  background: linear-gradient(100deg, transparent, rgb(255 255 255 / 0.09), transparent);
+}
+.lid-front { background: #050506; box-shadow: inset 0 0 0 3px #26272A, inset 0 0 0 4px #101012; }
+
+.screen {
+  position: absolute; left: 24px; top: 24px; width: 1512px; height: 982px; overflow: hidden;
+  border-radius: 10px 10px 0 0;
+  background: #06070E;
+}
+.wallpaper { position: absolute; inset: 0; width: 100%; height: 100%; }
+.screen-off { position: absolute; inset: 0; background: #000; }
+/* The camera, in the notch's middle: as on the real notch, a small lens barely seen on
+   the black, with a faint ring and one small glint. */
+.lens {
+  position: absolute; left: 752.5px; top: 12.5px; width: 7px; height: 7px; border-radius: 50%;
+  background:
+    radial-gradient(circle at 36% 34%, rgb(150 165 220 / 0.45) 0 0.5px, transparent 1.2px),
+    radial-gradient(circle, #050608 0 48%, #101217 62%, #08090C 78%, #000 100%);
+}
+
+.menubar {
+  display: flex; align-items: center; justify-content: space-between;
+  height: 32px; padding: 0 16px;   /* transparent, as on macOS 26 */
+  text-shadow: 0 0 6px rgb(0 0 0 / 0.5);
+  color: rgb(255 255 255 / 0.92); font: 500 13px/1 -apple-system, BlinkMacSystemFont, sans-serif;
+  white-space: nowrap;
+}
+.menu-items { display: flex; align-items: center; gap: 20px; fill: currentColor; }
+.menu-items b { font-weight: 700; }
+
+/* The pill (site/styles.css, "The hero's pill"). film.js sets its width, height, corners,
+   --flare and the glow's --glow-strength, --glow-spread, --glow-fade and --line. */
+.pill {
+  --glow: #D9776B;
+  --edge: color-mix(in oklab, var(--glow), white 45%);   /* PillStyle.edgeColor */
+  position: absolute; top: 0; left: 50%; translate: -50% 0; background: #000;
+}
+.flare { position: absolute; top: 0; width: var(--flare); height: var(--flare); }
+.flare-left {
+  left: calc(-1 * var(--flare));
+  background: radial-gradient(circle at 0 100%, transparent var(--flare), #000 calc(var(--flare) + 0.5px));
+}
+.flare-right {
+  right: calc(-1 * var(--flare));
+  background: radial-gradient(circle at 100% 100%, transparent var(--flare), #000 calc(var(--flare) + 0.5px));
+}
+.light {
+  position: absolute; inset: -40px; z-index: -1;
+  -webkit-mask-image: linear-gradient(to bottom, transparent 40px, #000 calc(40px + var(--glow-fade) * (100% - 80px)));
+  mask-image: linear-gradient(to bottom, transparent 40px, #000 calc(40px + var(--glow-fade) * (100% - 80px)));
+}
+.light::before {
+  content: ""; position: absolute; inset: 40px; border-radius: inherit; background: #000;
+  box-shadow: 0 0 0 var(--line) color-mix(in srgb, var(--edge) var(--glow-strength), transparent);
+  filter: drop-shadow(0 0 var(--glow-spread) color-mix(in srgb, var(--glow) var(--glow-strength), transparent));
+}
+.pill-body { position: absolute; inset: 0; overflow: hidden; border-radius: inherit; }
+.hello {
+  position: absolute; top: 32px; left: 50%; translate: -50% 0;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px;
+  width: 502px; height: 155px; padding-bottom: 40px; color: #fff;
+}
+.hello-word { flex: none; overflow: visible; }
+.hello-welcome { margin: 0; font-size: 14px; font-weight: 500; line-height: 17px; color: rgb(255 255 255 / 0.65); }
+
+/* The end card, on the logo's graphite. */
+.end-card {
+  position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  background: radial-gradient(60% 50% at 50% 40%, rgb(196 100 90 / 0.18), transparent), linear-gradient(#26262A, #111114);
+  color: #FFF1E2; text-align: center;
+}
+.end-logo { overflow: visible; margin-bottom: 26px; }
+.end-card h1 { margin: 0; font-size: 76px; font-weight: 700; letter-spacing: -1px; text-shadow: 0 0 26px rgb(217 119 107 / 0.45); }
+.tagline { margin: 14px 0 0; font-size: 28px; font-weight: 500; color: #BDB4AB; }
+.site { margin: 22px 0 0; font-size: 24px; font-weight: 600; color: #F2A496; }
+.lines { position: relative; display: flex; flex-direction: column; align-items: center; }
+.soon {
+  position: absolute; left: 50%; top: 50%; translate: -50% -50%; margin: 0; white-space: nowrap;
+  font-size: 30px; font-weight: 600; letter-spacing: 0.3px; color: #F2A496;
+  text-shadow: 0 0 22px rgb(217 119 107 / 0.4);
+}

@@ -20,6 +20,8 @@
 - Swift packages: Sparkle (auto-updates), pinned in
   `Ember.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved`.
 - `site/` — the website (see Website below). Not part of the app.
+- `marketing/launch-video/` — the launch film's source (see docs/specs/launch-video.md).
+  Not part of the app or the website.
 
 ## Modules
 - `Ember/Pill/` — the pill.

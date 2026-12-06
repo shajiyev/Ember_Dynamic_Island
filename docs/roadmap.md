@@ -372,6 +372,11 @@
   unselects it, and the magnifying glass (Show in Finder) on each item is gone, in the app
   and in the website's File shelf card. 607 app and 45 site tests pass; app checked by hand
   on macOS 26.
+- **Done (2026-12-06, marketing):** the launch film for Ember's LinkedIn page: a 21.5 s,
+  4K, 60 fps Apple-style film (a MacBook opens, the glow lights the notch, hello, end card,
+  "Coming soon"), with the user's Pixabay track. Source in `marketing/launch-video/`, spec
+  docs/specs/launch-video.md; the MP4 is kept in the user's Ember Assets folder, not the
+  repo. Approved by the user. Next for it: the launch post's text.
 - **Next:** "Ship it" (milestone 3): release 1.0 (release plan, task 6; the notes are drafted
   in docs/releases/1.0.md). Then the macOS 27 check on the real Mac once it is updated
   (task 7, moved after 1.0 on 2026-12-04); fixes go out as 1.0.1.

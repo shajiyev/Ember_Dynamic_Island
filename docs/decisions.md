@@ -1779,3 +1779,24 @@ release. Reproduced by restarting BetterDisplay after Ember; the tap list
   shelf. **Why:** the user's request: with both windows open the files could go straight
   into the email, so the scene showed no reason for the shelf. Closing Finder (chosen over
   swiping to another desktop or Mail covering Finder) is short and plain.
+
+## 2026-12-06 — Marketing: the launch film
+- **Decision:** an Apple-style film of one moment (a MacBook opens, the camera finds the
+  notch, the glow lights, Ember says hello), not a feature tour. **Why:** the user asked
+  for an "apple like video"; one moment, done well, reads in a muted LinkedIn feed.
+- **Decision:** drawn in a web page and rendered frame by frame in headless Chrome, then
+  joined with ffmpeg; not a 3D model or screen recordings. **Why:** every frame exact and
+  repeatable, the app's real sizes and timings, no new tools beyond ffmpeg.
+- **Decision:** the music is the user's Pixabay track (612872), started so its hit lands
+  on the glow. **Why:** the user's pick; Pixabay's licence allows promotional use with no
+  credit.
+- **Decision:** the MacBook shows the Apple logo on its lid, as the system font's own
+  character, not a drawing. **Why:** the user's choice, so viewers see at once it is for
+  Mac; made after being told that Apple's trademark rules restrict the logo in other
+  companies' adverts and that it may get a post reported.
+- **Decision:** our own wallpaper in the style of macOS 26's dark ones, black, grey and
+  white, not a copy of Apple's. **Why:** Apple's wallpapers are its artwork; neutral
+  colours keep Ember's rose glow the only warm colour on screen.
+- **Decision:** the end card says "Coming soon", then the film ends on black. **Why:**
+  Ember is not released yet.
+
