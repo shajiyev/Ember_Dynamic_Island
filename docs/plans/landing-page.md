@@ -3788,3 +3788,21 @@ choice, though 1.0 is on GitHub since 2026-12-04).
   the section's name a link (semibold, no quotes, underlined only on hover: in quotes and
   underlined it looked clumsy to the user). (Renaming the nav's Download to
   Get started and labelling the section was tried and rolled back at the user's word.)
+
+## Part 36: The Timer card's essay growing on iPhone (2026-12-07)
+
+**Goal (found by the user):** on a phone, near the end of the Timer card, the finished
+essay's text got bigger.
+
+- [x] **Step 1: Reproduced.** Not in headless Chrome (the text stays 12.5 px there). In
+  the iPhone Simulator (iPhone 17, Safari), on a scratch copy of the site with the Timer
+  card first: as the panel closes at the end, the essay's paragraphs jump bigger. Cause:
+  Safari's text enlarging, for a block wider than the phone (the essay is 500 px) with
+  enough text (four paragraphs once grown).
+- [x] **Step 2: Fixed** in `cards.css`: `.mac` sets `text-size-adjust: 100%`.
+- [x] **Step 3: Checked** in the Simulator: the essay keeps its size to the end; the Glow
+  card's Settings descriptions, enlarged before, now show at their true size. 68 tests
+  pass.
+
+Also on 2026-12-07: Good to know in the hero was tried and reverted at the user's word;
+the design is kept in the spec ("Redesign after v1", Hero) for later.

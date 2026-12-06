@@ -443,7 +443,16 @@ animations were judged not true enough to it.
   any scene shows a feature, and the cards below show each one. The headline and the
   "Dynamic Island for your MacBook" line stay, so the hero says what Ember is at once. Under the buttons, **Good to know**:
   three short facts with bold lead-ins (first draft: Free and open source · Made for the
-  notch · macOS 15 or later), replacing the fact chips.
+  notch · macOS 15 or later), replacing the fact chips. **Tried 2026-12-07 and kept for
+  later** (the user did not like it in the hero; the chips stay): four facts in a row
+  under the buttons, two by two on phones, each a small clay rose icon (code, a lock, the
+  notch, a low battery; 20 px) over a bold lead-in and one line in 14.5 px: "**Free and
+  open source.** No ads, no account, no catch." · "**Private.** Nothing leaves your Mac." ·
+  "**Made for the notch.** MacBooks with a notch, macOS 15 or later." · "**Light on
+  battery.** Almost no power at rest." What it cost: the screen moved down about 75 px on
+  a 1440 × 900 laptop (120 on phones), and "Free and open source" repeats the line above
+  it. Canopy shows its Good to know as a section of its own after the hero, with a heading;
+  that placement was not tried.
 - **Highlights:** the main features, each with a title, one sentence and its own live
   demo, replacing the features grid and the big screen demo.
 - **Words:** every word of the redesign comes from docs/specs/content.md (draft): who we
@@ -730,6 +739,12 @@ only silent: drawn sound rings were tried and taken out at the user's request. T
   zoom), the screen dimmed to 80% black behind it (55% left the essay's lines fighting the words). The timer jumps 1494.25 s at the dim's
   middle, so it shows 0:02 as the dim lifts and reaches 0:00 exactly at Time's up.
 - **Reduce Motion / no JavaScript:** the orange wings at `24:57` beside the essay.
+- **Gotcha, the iPhone's text enlarging:** Safari on iPhone enlarges a block of text it
+  finds wide and long; the essay is laid out 500 px wide, wider than a phone, so once it
+  had four paragraphs its text jumped bigger as the panel closed at the end (found by the
+  user, 2026-12-07). `.mac` sets `text-size-adjust: 100%`, so no screen's text is ever
+  enlarged (the Glow card's Settings descriptions had been enlarged too; they are now
+  their true size). Headless Chrome never enlarges text: check it in the iPhone Simulator.
 
 ### The Keep awake card
 
