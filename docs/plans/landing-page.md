@@ -3642,3 +3642,36 @@ docs/specs/landing-page.md, "The Calendar card".
   the move, the curtain) and 390 px (zoomed); the hand-offs Timer → Calendar → Glow (dots
   3 → 4 → 0); Reduce Motion: the heads-up at 9:55 (it first showed the real time: the card
   now sets 9:55 when made). No errors; 54 site tests pass.
+
+## Part 29: The Keep awake card (2026-12-06)
+
+**Goal:** the sixth card, "Close the lid, keep it working.": Keep awake started for an hour
+while a video exports, the lid closed for 50 minutes, the export done, Keep awake stopped.
+Spec: docs/specs/landing-page.md, "The Keep awake card".
+
+- [x] **Step 1: Agreed with the user.** A video exporting; the screen going black for the
+  lid; Also with the lid closed taken as on; then the design (1 h, 50 minutes, Stop at the
+  end, the tab opening without a tab click) approved as shown.
+- [x] **Step 2: Tests.** `site/tests/keepawake-scene.test.mjs`, 8 tests: the app's values
+  (the four times, 0.1/0.2, 1 h); the open and the 1 h click; 50 minutes in the dark (the
+  export done, the session still on); the time left (the hour, about 10 minutes, never
+  below 0); Stop; the two closes to rest; the ring's text; time order. Written with the
+  scene, not before it; they passed at once.
+- [x] **Step 3: Built.** `site/keepawake-scene.js`, `site/keepawake-card.js`, the card and
+  its dot in `index.html` (with a filled cup and a check symbol), its look in `cards.css`
+  (the lid's black is `.mac-skip.is-lid`), `cards.js` plays it.
+- [x] **Step 4: Checked** in headless Chrome at 1440 (all seven moments) and 390 px; the
+  hand-offs Calendar → Keep awake → Glow (dots 4 → 5 → 0); Reduce Motion: the tab just
+  started. No errors; 62 site tests pass.
+
+## Part 30: The timeline held from the bar only (2026-12-06)
+
+**Goal (the user's request):** the current card's bar grows only when the mouse comes onto
+it, as at first, and once grown stays grown until the mouse leaves the dots' box.
+
+- [x] **Step 1: Built.** The `:hover` rule on the whole box gave way to a mark:
+  `cards.js` adds `is-held` to `.moments-dots` when a mouse enters the current dot and takes
+  it off when the mouse leaves the box; `cards.css` grows the bar while it is there.
+- [x] **Step 2: Checked** with a real mouse in headless Chrome: outside, over another dot
+  and on the box's padding the bar stays 52; onto the bar 160; then over another dot and
+  the gap below a dot, still 160; out of the box 52; back onto another dot, still 52.

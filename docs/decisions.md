@@ -1735,3 +1735,20 @@ release. Reproduced by restarting BetterDisplay after Ember; the tap list
 - **Decision:** the card's clock reads 9:55 (9:54 before the heads-up), not the visitor's
   time, with a 10:00 class in a purple calendar. **Why:** a class on the hour is
   believable; purple is a colour no other card uses.
+
+## 2026-12-06 — Website: the Keep awake card
+- **Decision:** the long job is a video exporting, and the lid closing is the screen going
+  black with "Lid closed · 50 minutes later". **Why:** the user's choices; an export reads
+  at a glance for everyone, and the black screen matches the Timer card's skip.
+- **Decision:** "Also with the lid closed" is taken as already on. **Why:** the user's
+  choice; the words say where to turn it on, and showing Settings and the password would
+  double the scene.
+- **Decision:** 50 minutes, not an hour, and the person stops Keep awake at the end.
+  **Why:** after the hour the session would end and the closed Mac sleep, a muddier story;
+  stopping it shows the Stop button.
+
+## 2026-12-06 — Website: the timeline held from the bar only
+- **Decision:** the cards' timeline grows only when the mouse comes onto the current bar,
+  and stays grown until the mouse leaves the dots' box. **Why:** the user's request;
+  growing on any dot surprised them, while shrinking under the pointer when moving off the
+  bar (the reason for the whole-box hover) must still not happen.

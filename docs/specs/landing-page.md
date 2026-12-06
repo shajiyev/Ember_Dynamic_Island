@@ -488,9 +488,10 @@ yet, so an unfinished section costs nothing).
   left. Reduce Motion: no scene plays and no row slides by itself, but the row still
   scrolls (and the peek still jumps there); without JavaScript, the same, with no dots.
 - **The timeline (built 2026-12-04, asked by the user):** the current card's bar can be
-  dragged to any second of its scene. With a mouse anywhere on the dots (not only on the
-  bar: moving to another dot keeps it held), focused from the keyboard, or pressed
-  by a finger, it grows from 52 × 8 to 160 × 14 with a round handle where the scene is;
+  dragged to any second of its scene. Once a mouse comes onto the current bar, until it
+  leaves the dots' box (2026-12-06, the user's request: hovering another dot no longer
+  grows it, but once grown, moving to another dot or between them keeps it held), focused
+  from the keyboard, or pressed by a finger, it grows from 52 × 8 to 160 × 14 with a round handle where the scene is;
   each dot is a button 28 tall, so it is easy to press. Dragging shows that moment as it
   stands: the scene goes back to its start and every step up to then is applied at once,
   with the screen's animations held (`.is-scrubbing`); a step's own animation shows from
@@ -734,6 +735,38 @@ they are off until the user allows access).
 - **The clock** is set by `macStage().setClockAt([h, m])`, today at that time (null goes
   back to the visitor's own time).
 
+### The Keep awake card
+
+Words (docs/specs/content.md): "Close the lid, keep it working." Agreed with the user on
+2026-12-06: a video exporting is the long job; the lid closing is the screen going black
+with "Lid closed · 50 minutes later"; Also with the lid closed is taken as already on (the
+tab's "Lid closed too" line; the words say where to turn it on). At the app's defaults:
+the times 30 min, 1 h, 2 h, 3 h and ∞; the ring in the glow colour, Ember rose; and
+nothing on the pill while keeping awake (only the rail's filled cup and the menu bar
+icon's dot).
+
+| s | What happens |
+|---|---|
+| 0 | An export window, "Exporting “Presentation.mp4”…", 12%, "About 50 minutes left"; the pill at rest; the visitor's clock; Ember's menu bar icon. |
+| 1.2-2.2 | The pointer goes to the notch; the panel opens on Keep awake (the last tab used: no tab click): the cup in the ring, "Keep awake" over "Pick a time". |
+| 3.2-4.0 | It clicks **1 h**: the arc sweeps full (0.5 s) around 1:00:00, "Awake · until …" (an hour from the visitor's now), "Lid closed too" and Stop fade in; 1 h is lit, the rail's cup filled, the menu bar icon gets its dot. |
+| 5.2-5.7 | The pointer leaves; the panel closes 0.2 s after; the pill rests. |
+| 6.6-8.6 | The screen black, "Lid closed · 50 minutes later"; behind it the clock moves on 50 minutes and the export is done ("Presentation.mp4", a full bar, ✓ Done). 50, not 60: after the hour the session would end and the closed Mac sleep. |
+| 9.8-10.8 | The panel opens again: about 9:53 left, the arc nearly empty, counting down. |
+| 12.0-12.8 | It clicks **Stop**: the arc drains, the cup and "Pick a time" come back, the dot and the filled cup go. |
+| 14.0-14.5 | The pointer leaves; the pill rests. Curtain at 15.8; the scene is 16.4 s. |
+
+- **The tab, as KeepAwakePanelView:** down the middle of the content's box: the ring tile
+  (TimerRing: 96, corners 12, white 8%, a 6 pt track, the arc from the top, round caps,
+  hidden at zero once drained), the status (15 semibold; 12 at 55%; 11 at 40%; Stop a
+  white capsule 26 tall, 10 below), the times (64 × 22 capsules 4 apart in a 96 column,
+  the running one white). The ring's text: 13 pt for "1:00:00", 17 for "9:53".
+- **The menu bar icon's dot:** MenuBarIcon, 0.3 of the 18-point icon at its lower right.
+- **The export window** is placed where the phones' zoom shows it, and 1.4× centred under
+  the notch with the whole screen in view, as the other windows.
+- **The still (Reduce Motion, no JavaScript):** the open tab just started (1:00:00, "until"
+  an hour from the visitor's now, Lid closed too, Stop), the export at 12%.
+
 ## Look (light mode)
 
 Colours come from the palette the user chose; the text colours come from the dark-mode
@@ -826,11 +859,11 @@ replaced: the site moved to Ember rose with the new logo.)
   current, the switching, the clock that plays the current scene.
 - `site/mac-stage.js`: one card's screen (size, clock, pointer, pill), shared by the scenes.
 - `site/glow-card.js`, `site/music-card.js`, `site/shelf-card.js`, `site/timer-card.js`,
-  `site/calendar-card.js`: each card's scene applied to its screen (the Calendar card also
-  draws today's month).
+  `site/calendar-card.js`, `site/keepawake-card.js`: each card's scene applied to its
+  screen (the Calendar card also draws today's month).
 - `site/glow-scene.js`, `site/music-scene.js`, `site/shelf-scene.js`, `site/timer-scene.js`,
-  `site/calendar-scene.js`: each card's timed steps (and the Calendar card's month grid);
-  pure, tested.
+  `site/calendar-scene.js`, `site/keepawake-scene.js`: each card's timed steps (and the
+  Calendar card's month grid); pure, tested.
 - `site/scene-time.js`: the timeline's sums (steps done by a second, the second a drag
   points at); pure, tested.
 - `site/assets/covers/`: the blurred covers: the Music card's two, and the Timer card's snowfall.

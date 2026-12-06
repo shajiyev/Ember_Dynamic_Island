@@ -1,18 +1,21 @@
 // Plays the moment cards (docs/specs/landing-page.md, "The moment cards"): one card at a
 // time in a row that scrolls sideways, each with its scene (glow-card.js, music-card.js,
-// shelf-card.js, timer-card.js, calendar-card.js). A scene plays from its start while its
-// card is the current one and its Mac screen is on screen; at its end the next card slides in, and after the last, the
-// first. The dots go to a card and the current one fills as its scene plays: drag it (it
-// grows to be held) or use the arrow keys to move through the scene. Pause holds it all. The look is in cards.css. With Reduce Motion nothing plays and each card keeps
-// the still moment drawn in index.html; the row still scrolls.
+// shelf-card.js, timer-card.js, calendar-card.js, keepawake-card.js). A scene plays from its
+// start while its card is the current one and its Mac screen is on screen; at its end the
+// next card slides in, and after the last, the first. The dots go to a card and the
+// current one fills as its scene plays: drag it (it grows to be held) or use the arrow keys
+// to move through the scene. Pause holds it all. The look is in cards.css. With Reduce
+// Motion nothing plays and each card keeps the still moment drawn in index.html; the row
+// still scrolls.
 import { glowCard } from './glow-card.js';
 import { musicCard } from './music-card.js';
 import { shelfCard } from './shelf-card.js';
 import { timerCard } from './timer-card.js';
 import { calendarCard } from './calendar-card.js';
+import { keepAwakeCard } from './keepawake-card.js';
 import { stepsDone, secondAt, LAST_MOMENT } from './scene-time.js';
 
-const SCENES = { glow: glowCard, music: musicCard, shelf: shelfCard, timer: timerCard, calendar: calendarCard };
+const SCENES = { glow: glowCard, music: musicCard, shelf: shelfCard, timer: timerCard, calendar: calendarCard, keepawake: keepAwakeCard };
 
 const track = document.querySelector('.moments');
 const cards = [...track.querySelectorAll('.moment')];
@@ -194,7 +197,15 @@ if (playsScenes) {
     const box = dots[current].getBoundingClientRect();
     return secondAt((event.clientX - box.left) / box.width, scenes[current].total);
   };
+  // A mouse coming onto the current bar holds the timeline (it grows, cards.css); it stays
+  // held until the mouse leaves the dots' box, so moving along it or to another dot never
+  // shrinks it under the pointer (the user's request, 2026-12-06).
+  const dotsBox = nav.querySelector('.moments-dots');
+  dotsBox.addEventListener('pointerleave', () => dotsBox.classList.remove('is-held'));
   dots.forEach((dot, index) => {
+    dot.addEventListener('pointerenter', (event) => {
+      if (event.pointerType === 'mouse' && index === current) dotsBox.classList.add('is-held');
+    });
     dot.addEventListener('pointerdown', (event) => {
       if (index !== current) return;
       event.preventDefault();
@@ -202,7 +213,7 @@ if (playsScenes) {
       isScrubbing = true;
       nav.classList.add('is-scrubbing');
       update();
-      // With a mouse the bar is already wide (hover); a touch waits for the first move,
+      // With a mouse the bar is already wide (held); a touch waits for the first move,
       // as the bar grows under the finger.
       if (event.pointerType === 'mouse') seek(placeOnDot(event));
     });

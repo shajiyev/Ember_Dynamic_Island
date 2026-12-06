@@ -68,6 +68,8 @@
     <symbol id="icon-tab-shelf" viewBox="0 0 16 16"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M1.8 9 3.6 3.5h8.8L14.2 9v4.3H1.8z"/><path d="M1.8 9h3.6l1 1.6h3.2l1-1.6h3.6M5 5.6h6M5.4 7.2h5.2"/></g></symbol>
     <symbol id="icon-tab-timer" viewBox="0 0 16 16"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="8" cy="9" r="5.8"/><path d="M8 9 10.2 6.8M6.4 1.6h3.2M8 1.6v1.6"/></g></symbol>
     <symbol id="icon-tab-calendar" viewBox="0 0 16 16"><g fill="none" stroke="currentColor" stroke-width="1.5"><rect x="1.8" y="2.8" width="12.4" height="11.4" rx="2.4"/><path d="M1.8 6.4h12.4"/><path d="M5 9h1.2M7.4 9h1.2M9.8 9H11M5 11.4h1.2M7.4 11.4h1.2" stroke-linecap="round"/></g></symbol>
+    <symbol id="icon-check" viewBox="0 0 12 12"><path d="m2.5 6.3 2.4 2.4 4.6-5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="icon-tab-awake-fill" viewBox="0 0 16 16"><path d="M2.6 6h8.6v3.4a3.6 3.6 0 0 1-3.6 3.6H6.2a3.6 3.6 0 0 1-3.6-3.6z" fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M11.2 7h.9a1.7 1.7 0 0 1 0 3.4h-1.1M1.6 14.6h11" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></symbol>
     <symbol id="icon-tab-awake" viewBox="0 0 16 16"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M2.6 6h8.6v3.4a3.6 3.6 0 0 1-3.6 3.6H6.2a3.6 3.6 0 0 1-3.6-3.6z"/><path d="M11.2 7h.9a1.7 1.7 0 0 1 0 3.4h-1.1M1.6 14.6h11"/></g></symbol>
     <symbol id="icon-gear" viewBox="0 0 16 16"><path fill="currentColor" fill-rule="evenodd" d="M6.8 1h2.4l.4 1.9 1.3.6 1.7-1 1.7 1.7-1 1.7.6 1.3 1.9.4v2.4l-1.9.4-.6 1.3 1 1.7-1.7 1.7-1.7-1-1.3.6-.4 1.9H6.8l-.4-1.9-1.3-.6-1.7 1-1.7-1.7 1-1.7-.6-1.3L.2 9.2V6.8l1.9-.4.6-1.3-1-1.7 1.7-1.7 1.7 1 1.3-.6zM8 5.6a2.4 2.4 0 1 0 0 4.8 2.4 2.4 0 0 0 0-4.8z"/></symbol>
     <symbol id="icon-play" viewBox="0 0 14 14"><path fill="currentColor" d="M3 1.3v11.4c0 .6.6.9 1.1.6l9-5.7c.5-.3.5-.9 0-1.2l-9-5.7C3.6.4 3 .7 3 1.3z"/></symbol>
@@ -660,6 +662,76 @@
               <span class="mac-curtain" aria-hidden="true"></span>
             </div>
           </article>
+          <article class="moment" data-scene="keepawake" aria-labelledby="moment-awake">
+            <div class="moment-words">
+              <p class="moment-name">Keep awake</p>
+              <p id="moment-awake"><b>Close the lid, keep it working.</b> Keep your Mac awake for half an hour, a few hours or until you stop it, right from the notch. Turn on "Also with the lid closed" in Settings, and it keeps working with the lid shut too (macOS asks for your password).</p>
+            </div>
+            <div class="mac" role="img" aria-label="A MacBook screen: while a video exports, Keep awake is started for an hour from the notch; the lid is closed, and 50 minutes later the export is done and Keep awake is stopped">
+              <div class="mac-stage">
+                <svg class="mac-waves" aria-hidden="true"><use href="#mac-waves"/></svg>
+                <div class="menubar">
+                  <span class="menu-items"><b>Finder</b><span>File</span><span>Edit</span><span>View</span><span>Go</span><span>Window</span><span>Help</span></span>
+                  <span class="menu-items"><span class="menu-ember is-awake"><svg width="18" height="18"><use href="#icon-ember-mark"/></svg><i class="menu-dot"></i></span><svg width="16" height="12"><use href="#icon-wifi"/></svg><svg class="battery" width="22" height="11"><use href="#icon-battery"/></svg><span class="menu-clock"></span></span>
+                </div>
+                <!-- A video exporting, drawn in macOS's style; 50 minutes later it is done. -->
+                <div class="window export">
+                  <div class="window-bar"><span class="window-lights"><i></i><i></i><i></i></span><b>Export</b></div>
+                  <div class="export-body">
+                    <p class="export-title"><span class="export-running">Exporting “Presentation.mp4”…</span><span class="export-finished">Presentation.mp4</span></p>
+                    <span class="export-bar"><i></i></span>
+                    <p class="export-note"><span class="export-running">About 50 minutes left</span><span class="export-finished"><svg width="12" height="12"><use href="#icon-check"/></svg>Done</span></p>
+                  </div>
+                </div>
+                <div class="pill" data-state="open" data-awake="true">
+                  <span class="flare flare-left"></span>
+                  <span class="flare flare-right"></span>
+                  <span class="light"></span>
+                  <div class="pill-body">
+                    <div class="pill-frame awake-panel">
+                      <div class="panel-rail">
+                        <span><svg width="13" height="13"><use href="#icon-tab-music"/></svg></span>
+                        <span><svg width="13" height="13"><use href="#icon-tab-shelf"/></svg></span>
+                        <span><svg width="13" height="13"><use href="#icon-tab-timer"/></svg></span>
+                        <span><svg width="13" height="13"><use href="#icon-tab-calendar"/></svg></span>
+                        <span class="is-chosen"><svg class="awake-cup-off" width="13" height="13"><use href="#icon-tab-awake"/></svg><svg class="awake-cup-on" width="13" height="13"><use href="#icon-tab-awake-fill"/></svg></span>
+                      </div>
+                      <p class="panel-tab-name">Keep awake</p>
+                      <div class="panel-status">
+                        <span class="panel-battery"><span class="panel-battery-shell"><span class="panel-battery-level"></span><span class="panel-battery-number">82</span></span><span class="panel-battery-nub"></span></span>
+                        <span class="panel-gear"><svg width="13" height="13"><use href="#icon-gear"/></svg></span>
+                      </div>
+                      <!-- The Keep awake tab (KeepAwakePanelView): the ring (TimerRing) with the
+                           time left, the status and Stop, the times. -->
+                      <div class="awake-tab">
+                        <div class="timer-ring awake-ring">
+                          <svg width="96" height="96" viewBox="0 0 96 96"><circle class="timer-ring-track" cx="48" cy="48" r="35"/><circle class="awake-arc" cx="48" cy="48" r="35" transform="rotate(-90 48 48)"/></svg>
+                          <svg class="awake-ring-cup" width="24" height="24"><use href="#icon-tab-awake"/></svg>
+                          <span class="awake-time">1:00:00</span>
+                        </div>
+                        <div class="awake-status">
+                          <p class="awake-title"><span class="awake-off">Keep awake</span><span class="awake-on">Awake</span></p>
+                          <p class="awake-note"><span class="awake-off">Pick a time</span><span class="awake-on awake-until">until 10:55</span></p>
+                          <p class="awake-lid awake-on">Lid closed too</p>
+                          <span class="awake-stop awake-on" data-place="stop">Stop</span>
+                        </div>
+                        <div class="awake-times">
+                          <span>30 min</span>
+                          <span class="awake-chosen" data-place="time-60">1 h</span>
+                          <span>2 h</span>
+                          <span>3 h</span>
+                          <span>∞</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <svg class="mac-pointer" width="24" height="35" viewBox="0 0 17 25" aria-hidden="true"><path d="M1.5 1.5v19l4.6-4.4 3 7 3-1.3-3-6.8h6.4z" fill="#000" stroke="#fff" stroke-width="1.3" stroke-linejoin="round"/></svg>
+              </div>
+              <p class="mac-skip is-lid" aria-hidden="true">Lid closed · 50 minutes later</p>
+              <span class="mac-curtain" aria-hidden="true"></span>
+            </div>
+          </article>
         </div>
         <div class="moments-nav">
           <div class="moments-dots">
@@ -668,6 +740,7 @@
             <button type="button" aria-label="File shelf"><i></i></button>
             <button type="button" aria-label="Timer"><i></i></button>
             <button type="button" aria-label="Calendar"><i></i></button>
+            <button type="button" aria-label="Keep awake"><i></i></button>
           </div>
           <button class="moments-pause" type="button" aria-label="Pause">
             <svg width="14" height="14" aria-hidden="true"><use href="#icon-pause"/></svg>

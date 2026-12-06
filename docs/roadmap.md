@@ -345,7 +345,10 @@
   phone. Then the **Calendar** card (plan part 28, 2026-12-06): "Five minutes before your
   next class."; at 9:55 the heads-up shows a purple calendar and `5 min`, the pointer opens
   the panel on Calendar (today's month, Biology and Maths, two reminders) and ticks a
-  reminder; 11 s. Next: the Keep awake card.
+  reminder; 11 s. Then the **Keep awake** card (plan part 29): "Close the lid, keep it
+  working."; while a video exports the pointer starts Keep awake for 1 h, the screen goes
+  black ("Lid closed · 50 minutes later"), the export is done and Stop ends it; 16.4 s.
+  Next: the last card, "And the little things".
 - **Done (2026-12-04, app):** back and forward 10 seconds are on by default in the Music
   tab (⟲10, previous, play/pause, next, 10⟳); saved rows stay. 604 tests pass; to check by
   hand on macOS 26 with a fresh settings domain.

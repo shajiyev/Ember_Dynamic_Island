@@ -145,7 +145,8 @@
 .mac .pill[data-state="open"] .music-panel,
 .mac .pill[data-state="open"] .shelf-panel,
 .mac .pill[data-state="open"] .timer-panel,
-.mac .pill[data-state="open"] .calendar-panel {
+.mac .pill[data-state="open"] .calendar-panel,
+.mac .pill[data-state="open"] .awake-panel {
   opacity: 1;
   filter: none;
   transition: opacity 0.3s 0.1s, filter 0.3s 0.1s;
@@ -208,8 +209,8 @@
 .song-strip .song-artist { font-size: 11px; line-height: 13px; color: rgb(255 255 255 / 0.55); }
 
 /* ---- The open panel (PanelView with the sidebar, the default), 502 × 187 ---- */
-.music-panel, .shelf-panel, .timer-panel, .calendar-panel { width: 502px; height: 187px; }
-:is(.music-panel, .shelf-panel, .timer-panel, .calendar-panel) p { margin: 0; }
+.music-panel, .shelf-panel, .timer-panel, .calendar-panel, .awake-panel { width: 502px; height: 187px; }
+:is(.music-panel, .shelf-panel, .timer-panel, .calendar-panel, .awake-panel) p { margin: 0; }
 /* The rail: 24 from the left, 36 wide, 6 from the top and 8 from the bottom, white at 7%,
    with the five tabs, large (22, 13 pt icons), 4 apart; Music chosen. */
 .panel-rail {
@@ -894,10 +895,78 @@
 .reminder-row.is-done { order: 1; }
 .reminder-row.is-done p { text-decoration: line-through; color: rgb(255 255 255 / 0.4); }
 
-/* The timeline, held: with a mouse anywhere on the dots (so moving to another dot doesn't
-   shrink it under the pointer; the user's request), focused from the keyboard, or while
-   dragged, the current bar grows (160 × 14) and shows a handle where the scene is
-   (cards.js). */
+/* ---- The Keep awake card ---- */
+
+/* The export, in a window like the others: where the phones' zoom shows it, below the open
+   panel; with the whole screen in view 1.4× and centred under the notch. 50 minutes later
+   it is done. */
+.export { top: 236px; left: 576px; width: 360px; height: 132px; }
+.mac:not(.is-zoomed) .export { top: 250px; left: 504px; scale: 1.4; transform-origin: top left; }
+.export-body { display: flex; flex-direction: column; gap: 10px; padding: 18px 22px; }
+.export-body p { margin: 0; }
+.export-title { font-size: 13px; font-weight: 600; line-height: 16px; color: rgb(255 255 255 / 0.9); }
+.export-note { font-size: 11px; line-height: 14px; color: rgb(255 255 255 / 0.55); }
+/* macOS's progress bar: 6 tall, the accent blue on a dim track; 12% done, then all. */
+.export-bar { display: block; height: 6px; overflow: hidden; border-radius: 3px; background: rgb(255 255 255 / 0.12); }
+.export-bar i { display: block; width: 12%; height: 100%; border-radius: 3px; background: #0a84ff; }
+.export.is-done .export-bar i { width: 100%; }
+.export-finished, .export.is-done .export-running { display: none; }
+.export.is-done .export-finished { display: inline-flex; align-items: center; gap: 5px; }
+.export-finished svg { color: #30d158; }
+
+/* Ember's menu bar icon has a small dot at its lower right while keeping awake
+   (MenuBarIcon: 0.3 of the 18 icon, in the menu bar's colour). */
+.menu-ember { position: relative; }
+.menu-dot { position: absolute; right: 5px; bottom: 2px; display: none; width: 5.4px; height: 5.4px; border-radius: 50%; background: #fff; }
+.menu-ember.is-awake .menu-dot { display: block; }
+
+/* While on, the rail's cup is filled (PanelTab.keepAwake). */
+.awake-cup-on, .pill[data-awake="true"] .awake-cup-off { display: none; }
+.pill[data-awake="true"] .awake-cup-on { display: block; }
+
+/* The Keep awake tab (KeepAwakePanelView), down the middle of the content's box: the ring
+   tile (TimerRing, as the Timer's) on the left, the status in the middle, the times in a
+   96 column on the right. Starting, the arc sweeps full in 0.5 s and the cup fades into the
+   time left; Stop drains it and fades back. No glow of its own: the pill's Ember rose. */
+.awake-tab { position: absolute; top: 32px; right: 32px; bottom: 14px; left: 74px; display: flex; align-items: center; }
+.timer-ring.awake-ring { position: relative; top: 0; flex: none; }
+.awake-arc { fill: none; stroke: var(--app-glow); stroke-width: 6; stroke-linecap: round; transition: stroke-dashoffset 0.5s ease; }
+/* Hidden at zero, where the round cap would leave a dot: once the drain is over. */
+.pill:not([data-awake="true"]) .awake-arc { opacity: 0; transition: stroke-dashoffset 0.5s ease, opacity 0s 0.5s; }
+.awake-ring-cup, .awake-time { position: absolute; top: 50%; left: 50%; translate: -50% -50%; transition: opacity 0.5s; }
+.awake-ring-cup { color: var(--app-glow); }
+/* "24:13" at 17 pt; "1:24:13" at 13. */
+.awake-time { font-size: 17px; font-weight: 600; font-variant-numeric: tabular-nums; opacity: 0; }
+.awake-time.is-long { font-size: 13px; }
+.pill[data-awake="true"] .awake-ring-cup { opacity: 0; }
+.pill[data-awake="true"] .awake-time { opacity: 1; }
+/* "Keep awake" (15 semibold) over "Pick a time" (12, 55%); on, "Awake", "until 10:55",
+   "Lid closed too" (11, 40%) and Stop (a white capsule 26 tall, 12 semibold black), 10 below. */
+.awake-status { display: flex; flex: 1; flex-direction: column; align-items: center; gap: 2px; }
+.awake-title { font-size: 15px; font-weight: 600; line-height: 18px; }
+.awake-note { font-size: 12px; line-height: 15px; color: rgb(255 255 255 / 0.55); }
+.awake-lid { font-size: 11px; line-height: 14px; color: rgb(255 255 255 / 0.4); }
+.awake-stop { display: flex; align-items: center; height: 26px; margin-top: 10px; padding: 0 16px; border-radius: 13px; background: #fff; font-size: 12px; font-weight: 600; color: #000; }
+.awake-stop.is-pressed { opacity: 0.75; }
+.awake-on, .pill[data-awake="true"] .awake-off { display: none; }
+.pill[data-awake="true"] .awake-on { display: revert; animation: awake-in 0.5s; }
+.pill[data-awake="true"] .awake-stop { display: flex; }
+.pill:not([data-awake="true"]) .awake-off { animation: awake-in 0.5s; }
+@keyframes awake-in { from { opacity: 0; } }
+/* The times: 64 × 22 capsules 4 apart (12 medium at 85%, white 10%); the running one lit. */
+.awake-times { display: flex; flex: none; flex-direction: column; align-items: center; gap: 4px; width: 96px; }
+.awake-times span { display: flex; align-items: center; justify-content: center; width: 64px; height: 22px; border-radius: 11px; background: rgb(255 255 255 / 0.1); font-size: 12px; font-weight: 500; font-variant-numeric: tabular-nums; color: rgb(255 255 255 / 0.85); }
+.awake-times .is-pressed { background: rgb(255 255 255 / 0.2); }
+.pill[data-awake="true"] .awake-chosen { background: #fff; color: #000; }
+
+/* "Lid closed": the screen all black. */
+.mac-skip.is-lid { background: #000; }
+
+/* The timeline, held: once a mouse comes onto the current bar, until it leaves the dots'
+   box (cards.js marks it `is-held`; the user's request, 2026-12-06: only the bar starts it,
+   and moving along it or to another dot never shrinks it under the pointer), focused from
+   the keyboard, or while dragged, the current bar grows (160 × 14) and shows a handle
+   where the scene is (cards.js). */
 .moments-dots button > i {
   position: absolute;
   top: 50%;
@@ -912,12 +981,10 @@
   scale: 0;
   transition: scale 0.2s;
 }
-@media (hover: hover) {
-  .moments-dots:hover .is-current { width: 160px; --bar: 14px; }
-  .moments-dots:hover .is-current > i { scale: 1; }
-}
+.moments-dots.is-held .is-current,
 .moments-dots .is-current:focus-visible,
 .moments-nav.is-scrubbing .is-current { width: 160px; --bar: 14px; }
+.moments-dots.is-held .is-current > i,
 .moments-dots .is-current:focus-visible > i,
 .moments-nav.is-scrubbing .is-current > i { scale: 1; }
 .moments-nav.is-scrubbing .is-current { cursor: grabbing; }
