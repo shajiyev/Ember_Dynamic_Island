@@ -1839,3 +1839,22 @@ release. Reproduced by restarting BetterDisplay after Ember; the tap list
   the alert tells them nothing new. Plugged in stays, as it confirms that charging began.
   Anyone who switched an alert before keeps their choice; only unchanged settings follow
   the new default.
+
+## 2026-12-07 — Settings opens and closes like a normal app's window
+- **Found (review asked by the user):** the Settings desktop bugs did not come from how the
+  window is drawn but from Ember changing kind: a menu bar app that becomes a normal app
+  (with a Dock icon) while Settings is open, and back on close. Each fix of 2026-12-06 sat
+  at one of those two moments and read other apps' windows: a full-screen check on opening,
+  and choosing the next app on closing. Both depended on one Mac's screen layout.
+- **Decision:** on opening, the window always moves to the active desktop; Ember does not
+  check for full screen (macOS takes the user to a desktop over a full-screen app). On
+  closing, Ember changes nothing until the user clicks elsewhere, as any app does after
+  closing its last window, and only then gives up its Dock icon. Kept: the window built at
+  launch and the request to come forward during the click (decisions 2026-11-24).
+  **Why:** the user does not want fixes that may need redoing for other Macs; this leaves
+  only what macOS documents. Checked by the user: desktops, Xcode and VS Code in full
+  screen, the gear and the menu bar.
+- **Considered:** staying a menu bar app the whole time (no Dock icon even with Settings
+  open; a hidden window could not be found in ⌘-Tab, and Ember's menu bar would go); and
+  SwiftUI's own Settings window (for a menu bar app it needs the same steps, and would lose
+  the instant opening).

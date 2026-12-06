@@ -383,6 +383,13 @@
   while screenshots go to the shelf; Settings and onboarding open on the desktop the user
   is on (over a full-screen app, on their own desktop) and closing them no longer switches
   desktops. 613 tests pass; checked by hand on macOS 26.
+- **Done (2026-12-07, app):** Settings opens and closes more simply: the window always
+  comes to the current desktop, and on closing Ember stays in front until the user clicks
+  elsewhere; the full-screen check and the window-list reading on close are gone from it
+  (review of 2026-12-07). 609 tests pass; checked by hand on macOS 26 (desktops, Xcode and
+  VS Code in full screen, gear and menu bar).
+- **Next for Settings:** before 1.0.1, try opening and closing it in the macOS 15 VM, with
+  an external display, with Stage Manager and with the Dock hiding automatically.
 - **Done (2026-12-07, app):** the Unplugged battery alert is off by default (Plugged in,
   Low and Very low stay on). 613 tests pass.
 - **Done (2026-12-06, marketing):** the launch film for Ember's LinkedIn page: a 21.5 s,

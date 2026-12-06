@@ -304,9 +304,9 @@
   or AirDrop.
 - `Ember/NSWindow+Front.swift` — `showInFront()`: Ember becomes a regular app, shows the
   window and asks to become active, all during the user's click (since macOS 14 only a
-  request, granted then); the window comes to the user's desktop unless a full-screen app
-  is in front (`spaceBehavior`). `NSApp.stepBack()` on closing: the front goes to this
-  desktop's frontmost app, so macOS does not switch desktops.
+  request, granted then); the window always comes to the user's desktop.
+  `NSApp.stepBack()` on closing: Ember stays in front, as any app does after its last
+  window closes, and becomes a menu bar app again once the user clicks elsewhere.
 - `Ember/DistributedNotificationCenter+Immediate.swift` — `addImmediateObserver`: other
   apps' notices (the players', the screen lock) heard at once, even while macOS suspends
   them for Ember. Every distributed notice listener uses it.
