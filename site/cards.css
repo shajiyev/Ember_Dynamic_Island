@@ -1057,3 +1057,98 @@ html:not(.js) .moments-nav { display: none; }
   font-size: 13px;
   line-height: 16px;
 }
+
+/* ---- Everything Ember does: the full list under the cards ---- */
+
+/* A native <details>, like Canopy's "Explore everything": the summary is a pill button
+   under the dots; opening it slides the four groups down in place (styles.css's FAQ
+   recipe: CSS where the browser can animate to "auto", motion.js in Safari). */
+.everything { margin-top: 36px; }
+.everything summary {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: fit-content;
+  margin: 0 auto;
+  padding: 11px 22px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface);
+  cursor: pointer;
+  list-style: none;
+  font-size: 15px;
+  font-weight: 600;
+}
+.everything summary::-webkit-details-marker { display: none; }
+.everything summary:hover { border-color: color-mix(in srgb, var(--brown), transparent 60%); }
+.everything summary:focus-visible { outline: 3px solid var(--clay-rose); outline-offset: 4px; }
+/* The chevron, as the FAQ's: down when shut, up when open. */
+.everything summary::after {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-right: 2px solid var(--link);
+  border-bottom: 2px solid var(--link);
+  rotate: 45deg;
+  translate: 0 -2px;
+  transition: rotate 0.3s, translate 0.3s;
+}
+.everything[open]:not(.is-closing) summary::after { rotate: 225deg; translate: 0 2px; }
+
+.everything-list {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 28px 32px;
+  padding: 36px 0 8px;
+}
+.everything-group h3 {
+  margin: 0 0 14px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--clay-rose-text);
+}
+.everything-group ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 14px; }
+.everything-group li { font-size: 15px; line-height: 1.4; }
+.everything-group b { display: block; font-weight: 600; }
+.everything-group span { color: var(--text-secondary); }
+/* What comes in the next update: a small quiet tag by its name. */
+.everything .soon {
+  margin-left: 6px;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: var(--badge-bg);
+  color: var(--badge-text);
+  font-size: 11px;
+  font-style: normal;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  vertical-align: 1px;
+}
+/* The list's last word: an invitation to send ideas, across every column. */
+.everything-more {
+  grid-column: 1 / -1;
+  margin: 8px 0 0;
+  padding-top: 24px;
+  border-top: 1px solid var(--line);
+  text-align: center;
+  font-size: 15px;
+  color: var(--text-secondary);
+}
+.everything-more b { font-weight: 600; color: var(--text); }
+.everything-more a { color: var(--link); font-weight: 600; }
+@media (max-width: 900px) { .everything-list { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 560px) { .everything-list { grid-template-columns: 1fr; gap: 24px; } }
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (interpolate-size: allow-keywords) {
+    .everything { interpolate-size: allow-keywords; }
+    .everything::details-content {
+      block-size: 0;
+      overflow: hidden;
+      transition: block-size 0.35s cubic-bezier(0.3, 1.1, 0.5, 1), content-visibility 0.35s allow-discrete;
+    }
+    .everything[open]::details-content { block-size: auto; }
+  }
+}

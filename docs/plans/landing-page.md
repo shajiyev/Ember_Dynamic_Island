@@ -3750,3 +3750,22 @@ to the shelf; Finder is closed; a new message opens; Slides.key comes from the s
 - [x] **Step 5: Bigger windows** (the user's request): 1.12× on phones (was 1×; Mail's
   bottom just fits under the open panel), 1.8× with the whole screen in view (was 1.4×),
   still centred under the notch. Checked at 1440 and 390 px.
+
+## Part 34: Everything Ember does, the full list under the cards (2026-12-07)
+
+**Goal (the user's request):** instead of a sixth card, "And the little things", a button
+under the cards that opens the full list, as Canopy does; the planned features marked
+Soon; an invitation to send ideas; the footer's Report a bug fixed.
+
+- [x] **Step 1: Agreed with the user:** the list in place of the card (Canopy's button
+  opens its list in place: three groups of four, a bold name and one line); four groups
+  (Music, Your Mac, Tools, Extras); Soon only for what the next update brings (Clipboard
+  history, Color picker); a closing line rather than a words-only card.
+- [x] **Step 2: Built.** `index.html`: a `<details class="everything">` after the dots,
+  the four groups, the closing line with the feedback email; the footer's Report a bug as
+  the same email. `cards.css`: the button, the grid (4, 2, 1 columns), the Soon tag, the
+  slide. `motion.js`: the slide in Safari, as the FAQ's. Every line checked against
+  docs/features.md.
+- [x] **Step 3: Checked** in headless Chrome at 1440, 820 and 390 px, light and dark:
+  shut, then clicked open (sliding: 543 px mid-way, 589 when open at 1440). No errors; 68
+  tests pass. Safari's slide not checked here.

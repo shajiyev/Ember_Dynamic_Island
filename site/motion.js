@@ -1,8 +1,9 @@
 // Page motion: elements appear as they scroll into view, loops run only while their part
 // of the page is on screen, cards catch the light under the pointer, and (in Safari) FAQ
-// answers slide. The look is in styles.css; with Reduce Motion on, CSS shows everything in
-// place, so this file mostly adds classes and positions. The html.js mark that lets CSS
-// hide what will be revealed is set in index.html, before the page is drawn.
+// answers and the full feature list slide. The look is in styles.css; with Reduce Motion
+// on, CSS shows everything in place, so this file mostly adds classes and positions. The
+// html.js mark that lets CSS hide what will be revealed is set in index.html, before the
+// page is drawn.
 
 /** The visitor has reached something once its top is above the window's bottom fifth: far
     enough up to be looked at, not just peeking in at the bottom edge. */
@@ -60,6 +61,12 @@ if (!CSS.supports('interpolate-size', 'allow-keywords')
       slide(item, opening);
     });
   }
+  // "Explore everything Ember does" (cards.css) slides the same way, on its own.
+  const everything = document.querySelector('.everything');
+  everything?.querySelector('summary').addEventListener('click', (event) => {
+    event.preventDefault();
+    slide(everything, !everything.open || everything.classList.contains('is-closing'));
+  });
 }
 
 // Slides one FAQ item open or shut from wherever it is now, even mid-slide. While shutting

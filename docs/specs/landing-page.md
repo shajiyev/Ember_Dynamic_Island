@@ -119,8 +119,10 @@ sparks). No text, images, code or assets come from that site, and the site never
    notch." Ember asks for a permission only when a feature that needs one is turned on.
 6. **Footer**, one row like the reference site's (stacked and centred at 760 px and
    narrower): left, the app icon (44 px) and "Ember" (back to the top); middle, quiet links that
-   darken on hover: GitHub (with its mark, new tab), Report a bug (GitHub Issues, new
-   tab), Privacy, FAQ; right, "© 2026 Ember contributors. GPL-3.0 licence." and "Not
+   darken on hover: GitHub (with its mark, new tab), Report a bug (a new email to
+   ember.share.feedback@gmail.com, subject "Ember bug report"; it went to GitHub Issues
+   until 2026-12-07, when the user asked to fix it: most visitors have no GitHub account),
+   Privacy, FAQ; right, "© 2026 Ember contributors. GPL-3.0 licence." and "Not
    affiliated with Apple."
 
 Removed after the user saw them: a "Built in the open" section, and the logo, name and
@@ -442,8 +444,8 @@ animations were judged not true enough to it.
 - **Words:** every word of the redesign comes from docs/specs/content.md (draft): who we
   write for, the three beats, the moment cards and "Make it yours".
 - **Explore everything Ember does:** a button under the highlights that opens the full
-  list, the main features included, grouped (for example Music / Your Mac / Productivity),
-  with what is on the way marked.
+  list, the main features included, grouped, with what is on the way marked. Built
+  2026-12-07: see "Everything Ember does" under the moment cards.
 - Mockups from the discussion are kept locally in `.superpowers/mockups/hero/` (not
   committed). The useful lesson from them: the pill must follow the app's current
   `PillStyle` and `NotchGeometry` (no flare at rest, 32 px tall, no overshoot when it
@@ -797,6 +799,48 @@ they are off until the user allows access).
 - **The clock** is set by `macStage().setClockAt([h, m])`, today at that time (null goes
   back to the visitor's own time).
 
+### Everything Ember does (built 2026-12-07)
+
+Under the dots, as Canopy does: the button **Explore everything Ember does** opens the full
+list in place. It takes the place of the sixth card, "And the little things" (the user's
+choice, 2026-12-07: a card with words only would have no scene to play, and the list says
+more).
+
+- **The button:** a pill like the dots' box (the surface colour, a 1 px line), 15 px
+  semibold, with the FAQ's chevron, down when shut, up when open.
+- **Opening:** a native `<details>`: a click slides the list open under the button, a
+  second slides it shut (the FAQ's recipe: CSS where the browser can animate to "auto",
+  `motion.js` in Safari). With Reduce Motion it opens and shuts without the slide; without
+  JavaScript it still opens and shuts.
+- **The list:** four groups, a heading in small capitals in clay rose, then a bold name
+  over one line each. Four columns; two at 900 px and narrower; one at 560 px and narrower.
+  - **Music:** Now Playing (Apple Music and Spotify, picked up on their own) · Song
+    changes (the next song's name drops down as it starts) · Jump anywhere (to any second,
+    or 10 seconds back or forward) · Your buttons (shuffle and repeat too, arranged the
+    way you like).
+  - **Your Mac:** Battery (a glance when you plug in, a nudge at 20% and 10%) · Volume &
+    brightness (shown in the notch, not over your work) · Keep awake (for a while or until
+    you stop it, even with the lid closed) · Out of the way (hidden in screenshots and
+    screen sharing, and in full-screen apps if you like).
+  - **Tools:** File shelf (files one drop away; new screenshots land there too) · AirDrop
+    (drop files on the shelf's AirDrop area to send them) · Timer (a countdown by the
+    notch, with a chime when time's up) · Calendar (today's events and reminders, and a
+    heads-up before each event) · Clipboard history **Soon** (what you copied lately, one
+    click away) · Color picker **Soon** (pick any colour on your screen).
+  - **Extras:** Glow (rose, blue or any colour, as soft as you like; or none) · The
+    shortcut (⌃⌥N opens the panel from anywhere) · Where you left it (the panel opens on
+    the tab you last used) · Updates itself (checks for new versions daily; one click
+    installs them).
+- **Soon:** only what is planned for the next update (1.1, docs/features.md #16 and #17),
+  a small tag in the badge's colours by the name (the user wanted the planned items shown,
+  2026-12-07). Features "later" without a date are left out: "Soon" would promise them.
+  When 1.1 ships the tags come off.
+- **The last word:** under a line across all columns, "**Missing something?** Ideas and
+  suggestions are welcome. **Tell us** what you'd like Ember to do next." "Tell us" opens
+  a new email to ember.share.feedback@gmail.com, subject "Ember feedback": the address the
+  app's Share Feedback uses (docs/specs/settings.md, Feedback), so all ideas reach one
+  inbox. Unlike the app's, the email has no Ember or macOS version in it.
+
 ## Look (light mode)
 
 Colours come from the palette the user chose; the text colours come from the dark-mode
@@ -886,7 +930,8 @@ replaced: the site moved to Ember rose with the new logo.)
 - `site/screen.js`: sizes the mock screen and the open panel; runs the menu bar clock.
 - `site/screen-scale.js`: a mock screen's scale for a width; pure, tested.
 - `site/cards.css`, `site/cards.js`: the moment cards' look, and the row: which card is
-  current, the switching, the clock that plays the current scene.
+  current, the switching, the clock that plays the current scene. `cards.css` also styles
+  the full list under them ("Everything Ember does").
 - `site/mac-stage.js`: one card's screen (size, clock, pointer, pill), shared by the scenes.
 - `site/glow-card.js`, `site/music-card.js`, `site/shelf-card.js`, `site/timer-card.js`,
   `site/calendar-card.js`, `site/keepawake-card.js`: each card's scene applied to its
@@ -899,7 +944,8 @@ replaced: the site moved to Ember rose with the new logo.)
 - `site/assets/covers/`: the blurred covers: the Music card's two, and the Timer card's snowfall.
 - `site/clock.js`: the clock's text in the visitor's own format; pure, tested in
   `site/tests/`.
-- `site/motion.js`: scroll reveals and the cards' light; respects Reduce Motion.
+- `site/motion.js`: scroll reveals, the cards' light, and (in Safari) the FAQ's and the
+  full list's slide; respects Reduce Motion.
 - `site/theme.js`: the light/dark switch; remembers the choice.
 - `site/assets/`: the app icon in small sizes for the hero and the favicon, resized from
   the repo's `assets/` (Vercel only sees files inside `site/`). The link-preview image
@@ -928,4 +974,5 @@ carry no per-file header (see the 2026-11-10 credit decision).
 - Every text colour pair meets 4.5:1 (3:1 for large text), in both modes. The disabled button's faded
   text is the one exception (contrast rules exempt disabled controls), but it stays
   readable.
-- No personal paths, secrets or email addresses in any file.
+- No personal paths, secrets or email addresses in any file, apart from Ember's own
+  feedback address (ember.share.feedback@gmail.com, already public in the app).

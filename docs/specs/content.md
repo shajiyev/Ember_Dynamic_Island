@@ -71,7 +71,8 @@ comes back here first.
 
 Heading: "What your notch can do." Each **main feature** gets a card whose title is a
 moment from someone's day, with the feature's name small. Small features get no card of
-their own (the user's choice: they are bonuses, not stories) and share the last card.
+their own (the user's choice: they are bonuses, not stories); they are in the full list
+under the cards.
 The most widely recognised moment comes first, because many visitors never swipe far.
 The cards are skippable, in the style of getcanopy.pro's highlights (layout and motion are
 for the landing page spec), each with its own demo of the real pill.
@@ -95,13 +96,15 @@ for the landing page spec), each with its own demo of the real pill.
    password). (Moved before Calendar by the user, 2026-12-06.)
 5. **Calendar:** "Alerts before your next event." A gentle heads-up by the notch
    with a soft sound; today's events and reminders are one hover away.
-6. **And the little things:** one line each, no story: a glance when you plug in and a
-   nudge when the battery runs low; volume and brightness shown in the notch instead of
-   over your work; the song's name when it changes; the panel opening where you left it;
-   a keyboard shortcut (⌃⌥N) that opens it from anywhere.
+Dropped 2026-12-07 (the user's choice, like Canopy): a sixth card, "And the little
+things". Its lines (the battery, volume and brightness, the song's name, the panel opening
+where you left it, ⌃⌥N) are in the full list instead.
 
-Under the cards: **Explore everything Ember does**, which opens the full list
-(docs/specs/landing-page.md, "Redesign after v1").
+Under the cards: **Explore everything Ember does**, which opens the full list: Music, Your
+Mac, Tools and Extras, a bold name and one line each, Clipboard history and Color picker
+marked Soon, and last "**Missing something?** Ideas and suggestions are welcome. **Tell
+us** what you'd like Ember to do next." (the feedback email). The words are in
+docs/specs/landing-page.md, "Everything Ember does".
 
 ### Make it yours (agreed)
 
@@ -220,3 +223,4 @@ None yet.
 2026-11-30: resumed; checked against docs/features.md (Keep awake card, the shortcut in
 the little things, Make it yours brought up to date) and every remaining section agreed.
 2026-12-03: the hero has no scene (the pill at rest on the Mac screen).
+2026-12-07: the little things card dropped for the full list under the cards.
