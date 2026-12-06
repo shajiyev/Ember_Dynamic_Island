@@ -397,7 +397,7 @@ final class AppSettings {
         batteryAlertsOn = bool(Key.batteryAlertsOn)
         batteryInPanelOn = bool(Key.batteryInPanelOn)
         shownBatteryAlerts = (defaults.stringArray(forKey: Key.shownBatteryAlerts)?.compactMap(BatteryAlert.init(rawValue:)))
-            .map(Set.init) ?? Set(BatteryAlert.allCases)
+            .map(Set.init) ?? [.pluggedIn, .low, .veryLow]   // Unplugged off: the user has just unplugged
         lowBatterySound = defaults.string(forKey: Key.lowBatterySound).flatMap(AlertSound.init(rawValue:)) ?? .ping
         onboarded = defaults.object(forKey: Key.onboarded) as? Bool ?? false
         keepAwakeOn = bool(Key.keepAwakeOn)

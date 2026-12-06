@@ -496,19 +496,20 @@ struct AppSettingsTests {
         #expect(AppSettings(defaults: defaults).timesUpSound == .glass)
     }
 
-    @Test func everyBatteryAlertIsOnAndPingsWhenLowByDefaultAndBothAreSaved() {
+    /// Unplugged is off by default (2026-12-07): unplugging is something the user just did.
+    @Test func everyBatteryAlertButUnpluggedIsOnAndPingsWhenLowByDefaultAndBothAreSaved() {
         let defaults = freshDefaults()
         let settings = AppSettings(defaults: defaults)
-        #expect(settings.shownBatteryAlerts == Set(BatteryAlert.allCases) && settings.lowBatterySound == .ping)
-        settings.shownBatteryAlerts.remove(.unplugged)
+        #expect(settings.shownBatteryAlerts == [.pluggedIn, .low, .veryLow] && settings.lowBatterySound == .ping)
+        settings.shownBatteryAlerts.insert(.unplugged)
         settings.lowBatterySound = .none
         let relaunched = AppSettings(defaults: defaults)
-        #expect(relaunched.shownBatteryAlerts == [.pluggedIn, .low, .veryLow] && relaunched.lowBatterySound == .none)
+        #expect(relaunched.shownBatteryAlerts == Set(BatteryAlert.allCases) && relaunched.lowBatterySound == .none)
         relaunched.shownBatteryAlerts = []
         #expect(AppSettings(defaults: defaults).shownBatteryAlerts.isEmpty)   // all off is kept, not read as "never set"
         relaunched.reset(.battery)
-        #expect(relaunched.shownBatteryAlerts == Set(BatteryAlert.allCases) && relaunched.lowBatterySound == .ping)
-        #expect(AppSettings(defaults: defaults).shownBatteryAlerts == Set(BatteryAlert.allCases))
+        #expect(relaunched.shownBatteryAlerts == [.pluggedIn, .low, .veryLow] && relaunched.lowBatterySound == .ping)
+        #expect(AppSettings(defaults: defaults).shownBatteryAlerts == [.pluggedIn, .low, .veryLow])
     }
 
     @Test func theHeadsUpsListsAndSoundAreSavedWithTheirDefaultsAndResetWithCalendar() {

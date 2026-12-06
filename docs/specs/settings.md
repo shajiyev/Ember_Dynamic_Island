@@ -615,7 +615,7 @@ docs/specs/file-shelf.md.
 | Setting | Default | What it does |
 |---|---|---|
 | Battery alerts | on | Alerts in the wings when the charger is plugged in or out, and at 20% and 10%. |
-| Plugged in · Unplugged · Low (20%) · Very low (10%) | all on | (Built 2026-11-23.) A switch for each alert, under Battery alerts and greyed out while it is off. The two low alerts stay red and at 20% and 10%, as on Apple's own devices. With Very low off, a drop past both thresholds at once gives Low (if Low has not come yet). Saved under `shownBatteryAlerts` (the names of those on). |
+| Plugged in · Unplugged · Low (20%) · Very low (10%) | all on but Unplugged | (Built 2026-11-23.) Unplugged is off by default since 2026-12-07 (the user's choice: they have just unplugged, so the alert tells them nothing new). A switch for each alert, under Battery alerts and greyed out while it is off. The two low alerts stay red and at 20% and 10%, as on Apple's own devices. With Very low off, a drop past both thresholds at once gives Low (if Low has not come yet). Saved under `shownBatteryAlerts` (the names of those on). |
 | Low battery sound | Ping | (Built 2026-11-23.) Plays with the Low and Very low alerts, and with their examples; from the alert sounds (see Timer). None: silent, as before. Saved under `lowBatterySound`. |
 | Battery in the panel | on | The percentage at the top right of the open panel. In its own section below the alerts since 2026-11-23. |
 | Live activity glow | Shared | (2026-11-21.) Off, Shared or Custom for the battery alerts' glow: see Glow, "Each feature's own live activity glow". Greyed out while Battery alerts is off. |

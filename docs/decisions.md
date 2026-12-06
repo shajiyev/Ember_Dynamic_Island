@@ -1832,3 +1832,10 @@ release. Reproduced by restarting BetterDisplay after Ember; the tap list
   bug opens a new email; both go to Ember's feedback address, as the app's Share Feedback.
   **Why:** the user wants ideas and suggestions; most visitors have no GitHub account,
   and one inbox gathers it all.
+
+## 2026-12-07 — Battery: Unplugged off by default
+- **Decision:** the Unplugged alert starts off; Plugged in, Low and Very low stay on.
+  **Why:** the user's choice, and how they use Ember: they have just pulled the cable, so
+  the alert tells them nothing new. Plugged in stays, as it confirms that charging began.
+  Anyone who switched an alert before keeps their choice; only unchanged settings follow
+  the new default.

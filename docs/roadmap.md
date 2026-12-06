@@ -383,6 +383,8 @@
   while screenshots go to the shelf; Settings and onboarding open on the desktop the user
   is on (over a full-screen app, on their own desktop) and closing them no longer switches
   desktops. 613 tests pass; checked by hand on macOS 26.
+- **Done (2026-12-07, app):** the Unplugged battery alert is off by default (Plugged in,
+  Low and Very low stay on). 613 tests pass.
 - **Done (2026-12-06, marketing):** the launch film for Ember's LinkedIn page: a 21.5 s,
   4K, 60 fps Apple-style film (a MacBook opens, the glow lights the notch, hello, end card,
   "Coming soon"), with the user's Pixabay track. Source in `marketing/launch-video/`, spec

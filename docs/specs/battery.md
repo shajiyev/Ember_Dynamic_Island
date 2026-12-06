@@ -22,7 +22,7 @@ glow, a charging battery icon and the percentage, then go back to rest after 3 s
 | Alert | When | Glow | Left wing | Right wing | Shown for |
 |---|---|---|---|---|---|
 | Plugged in | Power adapter connected | Green | Battery icon with bolt | Percentage, e.g. `73%` | 3 s |
-| Unplugged | Power adapter removed | Ember orange | Battery icon, fill shows the level | Percentage | 3 s |
+| Unplugged (off by default since 2026-12-07; Settings → Battery) | Power adapter removed | Ember orange | Battery icon, fill shows the level | Percentage | 3 s |
 | Low | Level drops to 20% on battery | Yellow | Battery icon, 25% fill | `20%` | 5 s |
 | Very low | Level drops to 10% on battery | Red | Battery icon, empty fill | `10%` | 5 s |
 
