@@ -1858,3 +1858,11 @@ release. Reproduced by restarting BetterDisplay after Ember; the tap list
   open; a hidden window could not be found in ⌘-Tab, and Ember's menu bar would go); and
   SwiftUI's own Settings window (for a menu bar app it needs the same steps, and would lose
   the instant opening).
+
+## 2026-12-07 — Settings over full-screen apps differs by macOS version; kept
+- **Found:** with the simpler opening, macOS 26 takes the user to a desktop with Settings
+  when a full-screen app is in front, while macOS 15 (the VM) shows Settings on top of the
+  full-screen app. With an external display set as the main display, Settings opens there.
+- **Decision:** keep both as macOS does them. **Why:** the user likes Settings over the
+  full-screen app on macOS 15, and making the two alike would bring back the full-screen
+  check that was just removed.

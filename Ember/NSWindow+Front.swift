@@ -24,12 +24,19 @@ extension NSApplication {
     /// one of its windows was opened again meanwhile). Giving it up at once made macOS pick
     /// the next app itself, and switch to that app's desktop.
     func stepBack() {
-        var observer: NSObjectProtocol?
-        observer = NotificationCenter.default.addObserver(forName: NSApplication.didResignActiveNotification,
-                                                          object: self, queue: .main) { [weak self] _ in
-            if let observer { NotificationCenter.default.removeObserver(observer) }
-            guard let self, !self.windows.contains(where: { $0.isVisible && $0.styleMask.contains(.titled) }) else { return }
-            self.setActivationPolicy(.accessory)
+        guard Self.stepBackWatcher == nil else { return }
+        Self.stepBackWatcher = NotificationCenter.default.addObserver(
+            forName: NSApplication.didResignActiveNotification, object: self, queue: .main) { _ in
+            // The observer runs on the main queue, so this is already on the main actor.
+            MainActor.assumeIsolated {
+                if let watcher = Self.stepBackWatcher { NotificationCenter.default.removeObserver(watcher) }
+                Self.stepBackWatcher = nil
+                guard !NSApp.windows.contains(where: { $0.isVisible && $0.styleMask.contains(.titled) }) else { return }
+                NSApp.setActivationPolicy(.accessory)
+            }
         }
     }
+
+    /// Waits for Ember to leave the front after a window closed; one at a time.
+    private static var stepBackWatcher: NSObjectProtocol?
 }

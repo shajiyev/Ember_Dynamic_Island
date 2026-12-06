@@ -388,8 +388,10 @@
   elsewhere; the full-screen check and the window-list reading on close are gone from it
   (review of 2026-12-07). 609 tests pass; checked by hand on macOS 26 (desktops, Xcode and
   VS Code in full screen, gear and menu bar).
-- **Next for Settings:** before 1.0.1, try opening and closing it in the macOS 15 VM, with
-  an external display, with Stage Manager and with the Dock hiding automatically.
+- **Done (2026-12-07):** that way of opening and closing checked by the user with an
+  external display, Stage Manager, the Dock hiding automatically, and on macOS 15 in the VM
+  (desktops; over a full-screen app it shows on top there). A Swift 6 warning in the close
+  code fixed. 609 tests pass.
 - **Done (2026-12-07, app):** the Unplugged battery alert is off by default (Plugged in,
   Low and Very low stay on). 613 tests pass.
 - **Done (2026-12-06, marketing):** the launch film for Ember's LinkedIn page: a 21.5 s,

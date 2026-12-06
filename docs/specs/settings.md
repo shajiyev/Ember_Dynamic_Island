@@ -54,8 +54,10 @@ observers, no timers, no Apple Events.
 - It opens in front, ready to use, from the gear and from the menu, on the desktop the
   user is on (since 2026-12-06; before, macOS took the user to the desktop where it was
   first placed): the window always moves to the active desktop (`.moveToActiveSpace`).
-  Over a full-screen app macOS itself takes the user to a desktop with it; Ember does not
-  check for full screen. Onboarding's window opens the same way.
+  Over a full-screen app, macOS decides and Ember does not check for full screen: macOS 26
+  takes the user to a desktop with the window; macOS 15 shows it over the full-screen app
+  (seen in the VM 2026-12-07, and the user likes it). With an external display it opens on
+  the main display, where it was placed at launch. Onboarding's window opens the same way.
 - Closing it stays on the desktop the user is on: like any app after closing its last
   window, Ember stays in front until the user clicks elsewhere, and only then becomes a
   menu bar app again (`NSApp.stepBack()`). Until 2026-12-06 it did so at once, and macOS
