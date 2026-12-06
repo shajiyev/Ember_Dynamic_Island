@@ -156,8 +156,10 @@ Not on the page: changelog, screenshots, and any mention of other notch projects
 > **Does it cost anything?** No. Ember is free and open source under the GPL-3.0 licence:
 > no ads, no account, no in-app purchases.
 >
-> **Will it slow down my Mac or drain the battery?** It's built to stay light: it only
-> redraws when something changes. We'll measure it on real Macs before the first release.
+> **Will it slow down my Mac or drain the battery?** Barely. Measured on a MacBook Pro,
+> Ember uses no CPU at rest or while a song plays in the wings, and about 0.2% with a
+> timer running. It only redraws when something changes. (Brought up to date 2026-12-07
+> from docs/performance.md; it said it would be measured before the first release.)
 >
 > **How does it update?** Ember checks getember.online for new versions and asks before
 > installing one, which it then downloads from GitHub. Apart from fetching Spotify's song
@@ -271,12 +273,12 @@ Text, as agreed:
 > verify the developer. That's expected, and the steps to open it are under Get started.
 > Ember's code is public, so anyone can check exactly what it does.
 >
-> **Why it asks for permissions.** Some features need macOS's permission: Music and
-> Spotify to show what's playing and control it, and Calendar and Reminders to show what's
-> next. Ember asks
-> for each permission only when you turn on the feature that needs it, during setup or
-> later in Settings. Say no, and only that feature stays off. You can change your mind any
-> time in System Settings → Privacy & Security.
+> **Why it asks for permissions.** Some features need macOS's permission. Ember asks
+> only when you turn on the feature that needs it, during setup or later in Settings. Say
+> no, and only that feature stays off. You can change your mind any time in System
+> Settings → Privacy & Security. (2026-12-07, the user's choice: which
+> features need which permission is left out; the list was one more thing to keep up to
+> date, and Ember asks at the moment it matters. The README keeps the full list.)
 >
 > **What stays on your Mac: everything.** The Ember app has no account, no analytics and
 > no tracking. Your music, calendar and files are read on your Mac, shown in the notch,

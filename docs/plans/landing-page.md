@@ -3769,3 +3769,17 @@ Soon; an invitation to send ideas; the footer's Report a bug fixed.
 - [x] **Step 3: Checked** in headless Chrome at 1440, 820 and 390 px, light and dark:
   shut, then clicked open (sliding: 543 px mid-way, 589 when open at 1440). No errors; 68
   tests pass. Safari's slide not checked here.
+
+## Part 35: Out-of-date words brought up to date (2026-12-07)
+
+**Goal (the user's request):** find what on the page no longer matches the app; the
+Download button and "Ember isn't out yet" stay as they are until it goes live (the user's
+choice, though 1.0 is on GitHub since 2026-12-04).
+
+- [x] **Step 1: Read** every part outside the cards against docs/features.md, the README
+  and docs/performance.md.
+- [x] **Step 2: Fixed** in `index.html`: the permissions card listed only some of the
+  permissions; at the user's word it now lists none ("Some features need macOS's
+  permission. Ember asks only when you turn on the feature that needs it…"), so it cannot
+  fall behind again. The FAQ's battery answer gives the measured numbers instead of "We'll
+  measure it". The specs follow.

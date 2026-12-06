@@ -128,17 +128,11 @@ Straight after the cards.
 Heading "Safe to open. Private by design." with three cards:
 
 - **Why macOS warns you the first time:** unchanged from today's page.
-- **Why it asks for permissions:** "Some features need macOS's permission, and Ember asks
-  only when you turn that feature on:" then a short list (matching the README):
-  - Music and Spotify, to show what's playing and control it
-  - Calendar and Reminders, to show what's next
-  - your screenshots folder, to put new screenshots on the shelf
-  - Accessibility, to show volume and brightness in the notch
-  - your password, only to keep the Mac awake with the lid closed (asked by macOS, never
-    seen by Ember)
-
-  "Say no, and only that feature stays off. You can change your mind any time in System
-  Settings → Privacy & Security."
+- **Why it asks for permissions** (2026-12-07, the user's choice: the features that need
+  one are not listed; the README keeps that list): "Some features need macOS's permission.
+  Ember asks only when you turn on the feature that needs it, during setup or later in
+  Settings. Say no, and only that feature stays off. You can change your mind any time in
+  System Settings → Privacy & Security."
 - **What stays on your Mac: everything:** "The Ember app has no account, no analytics and
   no tracking. Your music, calendar and files are read on your Mac, shown in the notch,
   and never sent anywhere. The app only goes online for a daily update check from
@@ -159,9 +153,10 @@ In this order; unchanged answers stay as on today's page.
 - **Can I turn off what I don't need?** (new) "Yes. Every feature has its own switch in
   Settings, and so does the glow. Turn off everything but the shelf, and that's all Ember
   does."
-- **Will it slow down my Mac or drain the battery?** "No. We measured it: at rest, and even
-  while a song plays in the notch, Ember uses almost none of your Mac's power (0.0% of the
-  processor). It only does real work while you have the panel open."
+- **Will it slow down my Mac or drain the battery?** (built 2026-12-07, chosen by the user
+  over the earlier draft) "Barely. Measured on a MacBook Pro, Ember uses no CPU at rest or
+  while a song plays in the wings, and about 0.2% with a timer running. It only redraws
+  when something changes."
 - **How does it update?** "Once a day Ember checks getember.online for a new version and
   asks before installing it, then downloads it from GitHub. The check sends nothing about
   your Mac."
