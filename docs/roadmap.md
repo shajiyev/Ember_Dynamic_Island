@@ -399,9 +399,16 @@
   "Coming soon"), with the user's Pixabay track. Source in `marketing/launch-video/`, spec
   docs/specs/launch-video.md; the MP4 is kept in the user's Ember Assets folder, not the
   repo. Approved by the user. Next for it: the launch post's text.
-- **Next:** "Ship it" (milestone 3): release 1.0 (release plan, task 6; the notes are drafted
-  in docs/releases/1.0.md). Then the macOS 27 check on the real Mac once it is updated
-  (task 7, moved after 1.0 on 2026-12-04); fixes go out as 1.0.1.
+- **Done (2026-12-07):** 1.0.1 released (build 3; notes docs/releases/1.0.1.md), after the
+  user's macOS 15 check in the VM passed. Release plan, part 2, task 2.
+- **Next:** the first real update: Check for Updates on the user's Mac and in the VM (both
+  on 1.0) should offer 1.0.1 and keep settings and permissions. Then the macOS 27 check on the real Mac once it is updated (release plan, task 7); what
+  27 changes goes out in a later update.
+- **Next version (idea agreed 2026-12-07, to design after 1.0.1):** onboarding with demos in
+  the real notch, as its Glow page already does: each page plays a short example of its
+  feature (Music: a song in the wings, as Settings' Preview; Volume & Brightness: the
+  strip; Shelf: a file landing), and How to use asks the user to try each thing and ticks it
+  off. No drawn demos in the window: they would need updating with every change of look.
   Website: until the redesign ships, the rest of the page is out of date: Calendar and the
   file shelf still say "Planned", volume and brightness has no card, and the permissions
   card leaves out Accessibility.
@@ -414,8 +421,8 @@
   Website: live at https://www.getember.online (the domain getember.online, which forwards
   to www; also https://ember-sigma-two.vercel.app; first deployed 2026-11-14; not
   announced). Still to do: the user's check in Safari on Mac and iPhone. Later for
-  the site: testimonials, donations, a live GitHub star count, the
-  interactive Mac view.
+  the site, when the user asks: testimonials, donations, a live GitHub star count (the
+  interactive Mac view was dropped 2026-12-07).
 
 ## Milestones (draft)
 0. **Foundation** — docs, license, Xcode project, README skeleton (incl. credits to Atoll & Boring Notch).

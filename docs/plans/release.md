@@ -118,3 +118,17 @@ page's rework (docs/specs/landing-page.md, "Redesign after v1").
   9.9` stopped and changed nothing). Checked by the user on 2026-12-04 after the feed was
   deployed: on their Mac (1.0 build 1 in Applications), Check for Updates showed the 1.0
   notes as text.
+
+### Task 2: Release 1.0.1
+- [x] The notes completed (Requirements, Install for 1.0 users and new users, Feedback).
+  The user's macOS 15 check in the VM with a dry-run build of the same code: the menu,
+  every Settings page, Hover | Click, one Live activity glow row, Battery's Reset (Unplugged
+  off), Permissions, Show Welcome Again, Check for Updates, settings kept after a relaunch.
+- [x] `scripts/release.sh 1.0.1` on 2026-12-07: 1.0.1 build 3. Checked before publishing:
+  arm64 and x86_64, macOS 15.0 minimum, signed with Ember Code Signing, the zip's Sparkle
+  signature verified and its length matching the feed, the app's `SUPublicEDKey` matching
+  the signing key, the DMG's checksum valid. 609 tests passed from a clean build.
+- [ ] Published by the user: commit, tag v1.0.1, push, then the GitHub Release from the tag.
+- [ ] The first real update: on the user's Mac and in the VM, Check for Updates offers
+  1.0.1, shows its notes, installs it, and settings and permissions stay.
+
