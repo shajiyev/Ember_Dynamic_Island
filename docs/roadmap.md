@@ -401,8 +401,9 @@
   repo. Approved by the user. Next for it: the launch post's text.
 - **Done (2026-12-07):** 1.0.1 released (build 3; notes docs/releases/1.0.1.md), after the
   user's macOS 15 check in the VM passed. Release plan, part 2, task 2.
-- **Next:** the first real update: Check for Updates on the user's Mac and in the VM (both
-  on 1.0) should offer 1.0.1 and keep settings and permissions. Then the macOS 27 check on the real Mac once it is updated (release plan, task 7); what
+- **Done (2026-12-07):** the first real update: on the user's Mac and in the VM, 1.0 offered
+  1.0.1, installed it and kept settings and permissions.
+- **Next:** the macOS 27 check on the real Mac once it is updated (release plan, task 7); what
   27 changes goes out in a later update.
 - **Next version (idea agreed 2026-12-07, to design after 1.0.1):** onboarding with demos in
   the real notch, as its Glow page already does: each page plays a short example of its

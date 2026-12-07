@@ -128,7 +128,8 @@ page's rework (docs/specs/landing-page.md, "Redesign after v1").
   arm64 and x86_64, macOS 15.0 minimum, signed with Ember Code Signing, the zip's Sparkle
   signature verified and its length matching the feed, the app's `SUPublicEDKey` matching
   the signing key, the DMG's checksum valid. 609 tests passed from a clean build.
-- [ ] Published by the user: commit, tag v1.0.1, push, then the GitHub Release from the tag.
-- [ ] The first real update: on the user's Mac and in the VM, Check for Updates offers
-  1.0.1, shows its notes, installs it, and settings and permissions stay.
+- [x] Published by the user: commit, tag v1.0.1, push, then the GitHub Release from the tag
+  (2026-12-07, marked Latest; the site's appcast lists 1.0.1).
+- [x] The first real update: on the user's Mac and in the VM, Check for Updates offered
+  1.0.1, showed its notes and installed it; settings and permissions stayed (2026-12-07).
 
