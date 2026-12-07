@@ -1866,3 +1866,33 @@ release. Reproduced by restarting BetterDisplay after Ember; the tap list
 - **Decision:** keep both as macOS does them. **Why:** the user likes Settings over the
   full-screen app on macOS 15, and making the two alike would bring back the full-screen
   check that was just removed.
+
+## 2026-12-07 — The landing page: no interactive Mac view
+- **Decision:** the interactive Mac view in the hero (hovering the notch to see what Ember
+  offers) is dropped for good; testimonials, donations and a live star count stay for
+  later, raised only when the user asks. **Why:** the user's choice; the hero's hello and
+  the moment cards already show what Ember does.
+
+## 2026-12-07 — The website: an Updates page, and written as released
+- **Decision:** every version and its changes go on a page of their own,
+  `getember.online/updates/`, opened in a new tab from the nav and the footer, not on the
+  landing page. **Why:** the user's choice; the landing page stays about what Ember does.
+- **Decision:** the page is built by `scripts/updates-page.mjs` from the appcast and
+  `docs/releases/<version>.md`, run by `release.sh`; the notes' Requirements, Install and
+  Feedback stay on GitHub. **Why:** the notes are written once for GitHub and the update
+  window; built from them, the page cannot drift or be forgotten at a release. Built when
+  releasing (not fetched in the visitor's browser), it needs no JavaScript and nothing
+  from GitHub to show.
+- **Decision:** with 1.0.1 out, the landing page says Ember is out and points to GitHub
+  Releases for the download; the site's own Download buttons stay off ("Coming soon").
+  **Why:** the user's choice: the app is released, the site's download is not live yet.
+
+## 2026-12-07 — Feedback before the footer; the README's download button off for now
+- **Decision:** the footer's Report a bug became **Send feedback** (subject "Ember
+  feedback"), and a "Missing something? … Send feedback" line shows under the features'
+  "Explore everything Ember does" button and in the Updates page's opening line; no
+  feedback link in the top bar. **Why:** the user wanted feedback seen before the footer
+  and one wording for bugs and ideas; the top bar stays for moving around the site.
+- **Decision:** the README's download button is smaller (184 × 64, was 244 × 84) and, for
+  now, a "Coming soon" picture that is not a link; the DMG stays on the Releases page.
+  **Why:** the user's choice, matching the website's Download buttons, which are off too.

@@ -357,7 +357,12 @@
   part 34, 2026-12-07): the full list in four groups, Clipboard history and Color picker
   marked Soon, and an invitation to send ideas by email; the footer's Report a bug now
   opens the same email.
-  Next: the last step, the Download button live with the GitHub `Ember.dmg` link.
+  Then (plan parts 35 to 37, 2026-12-07): the permissions card and the battery answer
+  brought up to date; the Timer card's essay no longer grows on iPhone; the page written
+  as released (1.0.1 out: get it from GitHub Releases for now), and an **Updates page**
+  (`/updates/`, a new tab from the nav and footer) built from the appcast and the release
+  notes by `scripts/updates-page.mjs`, which `release.sh` now runs.
+  Next: the Download button live with the GitHub `Ember.dmg` link, when the user says so.
 - **Done (2026-12-04, app):** back and forward 10 seconds are on by default in the Music
   tab (⟲10, previous, play/pause, next, 10⟳); saved rows stay. 604 tests pass; to check by
   hand on macOS 26 with a fresh settings domain.

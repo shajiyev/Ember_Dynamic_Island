@@ -14,7 +14,8 @@
 - `docs/` — planning documents.
 - `scripts/` — helper scripts. `make-app-icon.swift` regenerates the app icon from the logo;
   `serve-site.py` serves the website locally without caching; `make-signing-certificate.sh`
-  makes Ember Code Signing once per Mac; `release.sh` makes a release (docs/specs/auto-updates.md).
+  makes Ember Code Signing once per Mac; `release.sh` makes a release (docs/specs/auto-updates.md);
+  `updates-page.mjs` builds the website's Updates page from the appcast and the release notes.
 - `Config/Info.plist` — Sparkle's keys (feed, public key, no system profile), merged with the
   Info.plist Xcode makes. Outside `Ember/`, so the synced folder does not copy it.
 - Swift packages: Sparkle (auto-updates), pinned in

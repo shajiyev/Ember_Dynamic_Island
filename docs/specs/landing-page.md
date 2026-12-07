@@ -51,7 +51,8 @@ sparks). No text, images, code or assets come from that site, and the site never
    (wider than the page's 960 px content), pinned to the top; cream, slightly see-through
    and blurred, like macOS menus. Left: the app icon (52 px) and "Ember" (23 px). Links
    16 px, 40 px apart; Download button 40 px tall.
-   Middle: links to Features, Privacy and FAQ; on hover or keyboard focus the text turns
+   Middle: links to Features, Privacy, FAQ and Updates (the last opens the Updates page in
+   a new tab; added 2026-12-07); on hover or keyboard focus the text turns
    clay rose (a touch deeper, `#9A4C44`, 4.8:1) and a short glowing clay rose line grows from the centre beneath it, like the
    pill's edge line. Right: a small **Download** button that jumps to Get started, in
    **clay rose** `#A8524A` with the label in the logo E's warm white `#FFF1E2` (4.8:1),
@@ -119,24 +120,25 @@ sparks). No text, images, code or assets come from that site, and the site never
    notch." Ember asks for a permission only when a feature that needs one is turned on.
 6. **Footer**, one row like the reference site's (stacked and centred at 760 px and
    narrower): left, the app icon (44 px) and "Ember" (back to the top); middle, quiet links that
-   darken on hover: GitHub (with its mark, new tab), Report a bug (a new email to
-   ember.share.feedback@gmail.com, subject "Ember bug report"; it went to GitHub Issues
-   until 2026-12-07, when the user asked to fix it: most visitors have no GitHub account),
-   Privacy, FAQ; right, "© 2026 Ember contributors. GPL-3.0 licence." and "Not
+   darken on hover: GitHub (with its mark, new tab), Send feedback (a new email to
+   ember.share.feedback@gmail.com, subject "Ember feedback"; it was Report a bug, to
+   GitHub Issues, until 2026-12-07: most visitors have no GitHub account, and the user
+   wanted one link for bugs and ideas alike),
+   Updates (new tab), Privacy, FAQ; right, "© 2026 Ember contributors. GPL-3.0 licence." and "Not
    affiliated with Apple."
 
 Removed after the user saw them: a "Built in the open" section, and the logo, name and
 tagline ("Your notch, glowing.") in the hero; the GitHub icon in the nav.
 
-**Later, not now** (the user wants to be reminded at deployment and when the page is
-called finished):
+**Later, not now** (since 2026-12-07 only when the user asks; no reminders):
 - **Testimonials**, once real users exist. Never invented quotes.
 - **Support / donations** (for example GitHub Sponsors).
 - **Live GitHub star count** in the hero, like the reference site's stars counter.
-- **An interactive Mac view in the hero:** hover the notch to see what Ember offers, like
-  the reference site. Until then, the hero's hello stays.
 
-Not on the page: changelog, screenshots, and any mention of other notch projects (see
+Dropped 2026-12-07 (the user's choice): an interactive Mac view in the hero (hovering the
+notch to see what Ember offers, like the reference site). The hero's hello stays.
+
+Not on the page: a changelog (it has a page of its own, "The Updates page"), screenshots, and any mention of other notch projects (see
 "Credit" below).
 
 ## FAQ text
@@ -150,8 +152,11 @@ Not on the page: changelog, screenshots, and any mention of other notch projects
 > MacBook Air from 2022) running macOS 15 Sequoia or later. External displays and Macs
 > without a notch aren't supported yet.
 >
-> **How do I install it?** Ember isn't out yet. When it is, you'll download it here, drag
-> it into Applications, and follow the three steps under "Light up your notch.".
+> **How do I install it?** Download Ember from GitHub Releases (Ember.dmg), drag it into
+> Applications, and open it. The first time, macOS asks you to confirm: the three steps
+> under Light up your notch show how. ("GitHub Releases" links to the latest release, "Light
+> up your notch" to the section. Written as released on 2026-12-07, with 1.0.1 out: until
+> then it said Ember wasn't out yet.)
 >
 > **Does it cost anything?** No. Ember is free and open source under the GPL-3.0 licence:
 > no ads, no account, no in-app purchases.
@@ -167,10 +172,14 @@ Not on the page: changelog, screenshots, and any mention of other notch projects
 
 ## Get started text
 
-> **Light up your notch.** Ember is almost ready. Star it on GitHub to follow along, and
-> download it here the day it ships.
+> **Light up your notch.** Ember is out. Download it from GitHub Releases for now; the
+> download here is coming soon.
 >
-> 1. **Download**: Get Ember from this page.
+> 1. **Download**: Get Ember.dmg from GitHub Releases.
+
+(Written as released on 2026-12-07; "GitHub Releases" links to the latest release. The
+site's own Download buttons stay off, with their "Coming soon" badge, until the user
+says so: then they link to `Ember.dmg` and these lines say "here" again.)
 > 2. **Drag to Applications**: Like any Mac app.
 > 3. **Open Anyway**: The first time only: macOS stops apps that aren't notarized. In
 >    System Settings → Privacy & Security, scroll down and click **Open Anyway**.
@@ -427,7 +436,7 @@ points wide) the 502-wide welcome panel fills 33%.
 
 ### Not now
 
-Clicking or hovering the screen (the "interactive Mac view" in the "Later" list); a
+Clicking or hovering the screen (the interactive Mac view, dropped 2026-12-07); a
 pointer in the hero.
 
 ## Redesign after v1 (idea agreed 2026-11-16, not designed in detail)
@@ -855,11 +864,14 @@ more).
   a small tag in the badge's colours by the name (the user wanted the planned items shown,
   2026-12-07). Features "later" without a date are left out: "Soon" would promise them.
   When 1.1 ships the tags come off.
-- **The last word:** under a line across all columns, "**Missing something?** Ideas and
-  suggestions are welcome. **Tell us** what you'd like Ember to do next." "Tell us" opens
-  a new email to ember.share.feedback@gmail.com, subject "Ember feedback": the address the
-  app's Share Feedback uses (docs/specs/settings.md, Feedback), so all ideas reach one
-  inbox. Unlike the app's, the email has no Ember or macOS version in it.
+- **Feedback, under the button:** "**Missing something?** Ideas and suggestions are
+  welcome. **Send feedback**", always shown under the button (and under the list when it
+  is open), so feedback is found before the footer (the user's request, 2026-12-07; it was
+  first the list's last line, "Tell us what you'd like Ember to do next", hidden while
+  the list was shut). "Send feedback" (semibold, `.section-link`) opens a new email to
+  ember.share.feedback@gmail.com, subject "Ember feedback": the address the app's Share
+  Feedback uses (docs/specs/settings.md, Feedback), so all ideas reach one inbox. Unlike
+  the app's, the email has no Ember or macOS version in it.
 
 ## Look (light mode)
 
@@ -939,6 +951,33 @@ replaced: the site moved to Ember rose with the new logo.)
   side padding 16 px (was 24), the logo 40 px and "Ember" 20 px (were 60 and 25), 8 px
   between the switch and Download, and Download's sides 14 px (were 20).
 
+## The Updates page (built 2026-12-07)
+
+The user's request: every version and what changed in it, on a page of its own, not on
+the landing page, opened in a new tab from the nav's and the footer's Updates link.
+
+- **Where:** `site/updates/index.html`, so `getember.online/updates/`.
+- **Built, not written:** `scripts/updates-page.mjs` makes it from what each release
+  already has: its version and date from `site/appcast.xml`, its notes from
+  `docs/releases/<version>.md` (the GitHub Release's text and Sparkle's update window).
+  `scripts/release.sh` runs it after adding a version to the appcast; after a fix to the
+  notes, run `node scripts/updates-page.mjs` by hand. Never edit the page itself.
+- **What it shows:** the main page's top bar (Ember back home, the light/dark switch,
+  Download to Get started) and footer; label "Updates", heading "What's new in Ember", one
+  line ("Every version, newest first. Ember checks for new ones once a day if you let it,
+  and installs nothing until you click. Found a bug or have an idea? **Send feedback**",
+  the link the same email as the main page's); then each version newest first, all open:
+  "Ember 1.0.1" and its date in words ("7 December 2026", UTC) on one line, its first
+  paragraph as the summary, then its headings (Fixed, Improved, What's in 1.0…) as small
+  clay rose capitals over their lists. A 720 px column; each version under a thin line.
+- **Left out:** each release's Requirements, Install and Feedback: the notes stop at the
+  first of those headings (they are for the GitHub Release page).
+- **The notes' Markdown:** only what they use: paragraphs, `##` headings, `- ` lists (an
+  item may run over several lines), `**bold**`, `[links](url)` (opened in a new tab);
+  `<!-- comments -->` are dropped; everything else is shown as text.
+- **Icons** (the sun, the moon, GitHub's mark) are copied from the main page's
+  `index.html` when the page is built, so they are drawn in one place.
+
 ## Files
 
 - `site/index.html`: all page content, plus page title, description and link-preview
@@ -971,6 +1010,9 @@ replaced: the site moved to Ember rose with the new logo.)
   the repo's `assets/` (Vercel only sees files inside `site/`). The link-preview image
   points at the full app icon on GitHub, because link previews need an absolute URL and
   the site has no domain yet.
+- `site/updates/index.html`: the Updates page, built by `scripts/updates-page.mjs` (tested
+  in `site/tests/updates-page.test.mjs`); its look is at the end of `styles.css`'s
+  sections, before Get started.
 - `.gitattributes` (repo root): hides `site/` from GitHub's language statistics.
 
 ## Credit

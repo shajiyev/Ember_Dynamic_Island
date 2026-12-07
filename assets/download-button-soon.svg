@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="196" height="68" viewBox="0 0 196 68" role="img" aria-label="Download Ember for Mac: coming soon">
+  <title>Download Ember for Mac: coming soon</title>
+  <!-- The README's download button while the download is off (as on the website): the
+       same black pill as download-button.svg, without its glow, the words faded, and a
+       rose "Coming soon" badge at the top right. Not a link. When the download goes live,
+       the README shows download-button.svg again, linked to Ember.dmg. -->
+  <rect x="9" y="13" width="166" height="46" rx="23" fill="none" stroke="#5A5652" stroke-width="2"/>
+  <rect x="10" y="14" width="164" height="44" rx="22" fill="#000"/>
+  <text x="92" y="34" text-anchor="middle" fill="#8C8680" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5" font-weight="600">Download for Mac</text>
+  <text x="92" y="48" text-anchor="middle" fill="#6B6661" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="9.5">Free · macOS 15 or later</text>
+  <rect x="124" y="1" width="70" height="18" rx="9" fill="#F2A496"/>
+  <text x="159" y="13.5" text-anchor="middle" fill="#42240F" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="9.5" font-weight="700">Coming soon</text>
+</svg>

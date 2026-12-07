@@ -1,18 +1,18 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="244" height="84" viewBox="0 0 244 84" role="img" aria-label="Download Ember for Mac: free, macOS 15 or later">
+<svg xmlns="http://www.w3.org/2000/svg" width="184" height="64" viewBox="0 0 184 64" role="img" aria-label="Download Ember for Mac: free, macOS 15 or later">
   <title>Download Ember for Mac</title>
   <!-- The README's download button: a black pill with the pill's resting glow, at its
        default Strength 75% and Spread 6 (PillStyle, drawn as on the website): a 2 pt
        edge line in the glow mixed 45% with white, then the rose glow around both.
-       The room around the pill is for the glow. -->
+       The room around the pill is for the glow. Made smaller on 2026-12-07 (was 244 × 84). -->
   <defs>
     <filter id="resting-glow" x="-20%" y="-50%" width="140%" height="200%">
-      <feDropShadow dx="0" dy="0" stdDeviation="3" flood-color="#D9776B" flood-opacity="0.75"/>
+      <feDropShadow dx="0" dy="0" stdDeviation="2.5" flood-color="#D9776B" flood-opacity="0.75"/>
     </filter>
   </defs>
   <g filter="url(#resting-glow)">
-    <rect x="11" y="11" width="222" height="62" rx="31" fill="none" stroke="#EEB4AC" stroke-opacity="0.75" stroke-width="2"/>
-    <rect x="12" y="12" width="220" height="60" rx="30" fill="#000"/>
+    <rect x="9" y="9" width="166" height="46" rx="23" fill="none" stroke="#EEB4AC" stroke-opacity="0.75" stroke-width="2"/>
+    <rect x="10" y="10" width="164" height="44" rx="22" fill="#000"/>
   </g>
-  <text x="122" y="40" text-anchor="middle" fill="#FFF1E2" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="17" font-weight="600">Download for Mac</text>
-  <text x="122" y="58" text-anchor="middle" fill="#A8A29B" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12">Free · macOS 15 or later</text>
+  <text x="92" y="30" text-anchor="middle" fill="#FFF1E2" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5" font-weight="600">Download for Mac</text>
+  <text x="92" y="44" text-anchor="middle" fill="#A8A29B" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="9.5">Free · macOS 15 or later</text>
 </svg>

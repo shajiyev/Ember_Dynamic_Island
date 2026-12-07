@@ -1131,18 +1131,14 @@ html:not(.js) .moments-nav { display: none; }
   letter-spacing: 0.02em;
   vertical-align: 1px;
 }
-/* The list's last word: an invitation to send ideas, across every column. */
+/* Under the button (and the list, when open): an invitation to send ideas. */
 .everything-more {
-  grid-column: 1 / -1;
-  margin: 8px 0 0;
-  padding-top: 24px;
-  border-top: 1px solid var(--line);
+  margin: 20px 0 0;
   text-align: center;
   font-size: 15px;
   color: var(--text-secondary);
 }
 .everything-more b { font-weight: 600; color: var(--text); }
-.everything-more a { color: var(--link); font-weight: 600; }
 @media (max-width: 900px) { .everything-list { grid-template-columns: repeat(2, 1fr); } }
 @media (max-width: 560px) { .everything-list { grid-template-columns: 1fr; gap: 24px; } }
 

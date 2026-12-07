@@ -1,0 +1,124 @@
+<!doctype html>
+<!-- Built by scripts/updates-page.mjs from site/appcast.xml and docs/releases/: change
+     those, then run it again, rather than editing this file. -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Updates – Ember</title>
+  <meta name="description" content="Every version of Ember, the Dynamic Island for your MacBook, and what changed in it.">
+  <link rel="icon" type="image/png" href="/assets/icon-64.png">
+  <link rel="apple-touch-icon" href="/assets/icon-180.png">
+  <link rel="stylesheet" href="/styles.css">
+  <script>
+    try { const theme = localStorage.getItem('theme'); if (theme === 'dark' || theme === 'light') document.documentElement.dataset.theme = theme; } catch {}
+  </script>
+  <script src="/theme.js" defer></script>
+  <script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body class="updates-page">
+  <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+    <symbol id="icon-sun" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></g></symbol>
+    <symbol id="icon-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+    <symbol id="icon-github" viewBox="0 0 16 16">
+      <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"/>
+    </symbol>
+  </svg>
+
+  <nav class="nav" aria-label="Main">
+    <div class="container nav-inner">
+      <a class="nav-brand" href="/">
+        <img src="/assets/icon-192.png" width="60" height="60" alt="">
+        Ember
+      </a>
+      <div class="nav-actions">
+        <button class="theme-switch" type="button" role="switch" aria-checked="false" aria-label="Dark mode" hidden>
+          <svg class="theme-sun" width="16" height="16" aria-hidden="true"><use href="#icon-sun"/></svg>
+          <svg class="theme-moon" width="16" height="16" aria-hidden="true"><use href="#icon-moon"/></svg>
+        </button>
+        <a class="button button-small button-ember" href="/#download">Download</a>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+    <section class="section">
+      <div class="container">
+        <p class="eyebrow">Updates</p>
+        <h1 class="updates-title">What's new in Ember</h1>
+        <p class="section-intro">Every version, newest first. Ember checks for new ones once a day if you let it, and installs nothing until you click. Found a bug or have an idea? <a class="section-link" href="mailto:ember.share.feedback@gmail.com?subject=Ember%20feedback">Send feedback</a></p>
+        <div class="releases">
+        <article class="release" id="v1.0.1">
+          <header class="release-header">
+            <h2>Ember 1.0.1</h2>
+            <time datetime="2026-12-07">7 December 2026</time>
+          </header>
+          <p class="release-summary">Small fixes and improvements since 1.0.</p>
+          <h3>Fixed</h3>
+          <ul>
+          <li><b>Keep awake:</b> with the lid closed, the Mac now goes to sleep when the time you chose runs out. Before, it could stay awake until the battery ran low.</li>
+          <li><b>Settings → Calendar:</b> each heads-up row now shows its own time. Before, every row showed the same one.</li>
+          <li><b>Settings:</b> the Music, Timer, Calendar and Battery pages show one Live activity glow setting again. Before, it appeared four times.</li>
+          <li><b>Settings:</b> closing Settings keeps you on the desktop you are on. Before, the Mac could switch to another desktop.</li>
+          </ul>
+          <h3>Improved</h3>
+          <ul>
+          <li><b>Calendar:</b> a reminder's time now shows under its name, so long names are no longer cut to a few letters.</li>
+          <li><b>Shelf:</b> clicking a selected file again unselects it.</li>
+          <li><b>Shelf:</b> a file no longer shows a magnifying glass under the pointer, only the × to remove it. Show in Finder is still in the right-click menu.</li>
+          <li><b>Settings:</b> Settings opens on the desktop you are on, instead of taking you to the desktop where it was opened before.</li>
+          <li><b>Settings:</b> "Open the panel on hover" is now <b>Open the panel with: Hover | Click</b>.</li>
+          <li><b>Settings:</b> the two-part buttons (Hover | Click, a feature's Live activity glow, and the glow in the welcome) slide to your choice.</li>
+          <li><b>Battery:</b> the Unplugged alert is off by default; turn it on in Settings → Battery.</li>
+          <li><b>Settings → Permissions:</b> the Screenshots folder shows Allowed or Not allowed while screenshots go to the shelf.</li>
+          </ul>
+        </article>
+
+        <article class="release" id="v1.0">
+          <header class="release-header">
+            <h2>Ember 1.0</h2>
+            <time datetime="2026-12-04">4 December 2026</time>
+          </header>
+          <p class="release-summary">The first release of Ember: a Dynamic Island for the MacBook notch. A black pill sits around the notch, glows when something is happening, and opens into a panel with your music, a timer, your calendar, a file shelf and more. Free and open source.</p>
+          <h3>What's in 1.0</h3>
+          <ul>
+          <li><b>Now Playing</b> for Apple Music and Spotify: the cover and an equalizer beside the notch, glowing in the cover's colour. The panel has the song, a scrubber and the buttons you choose. When the song changes, its name shows below the notch for a moment.</li>
+          <li><b>Timer</b>: a countdown beside the notch, three presets you set, and a sound when time's up.</li>
+          <li><b>Calendar</b>: the month, with the day's events and reminders if you want them, and a heads-up before each event.</li>
+          <li><b>File shelf</b>: drop files on the notch to keep them at hand, then drag them out, AirDrop them or preview them with Space. New screenshots can land there too.</li>
+          <li><b>Keep awake</b>: keep the Mac from sleeping for a chosen time, even with the lid closed.</li>
+          <li><b>Battery alerts</b>: the charger plugged in or out, 20% and 10% left.</li>
+          <li><b>Volume and brightness</b> in the pill, instead of macOS's own indicator.</li>
+          <li><b>Make it yours</b>: the glow and its colour, each feature's colour, a style for the Music and Timer tabs, the panel's width, which tabs show and where (down the side or around the notch), and a keyboard shortcut to open the panel.</li>
+          <li><b>Private</b>: hidden in screenshots and screen sharing. No accounts, no analytics, no tracking.</li>
+          <li><b>Updates</b>: Ember checks for new versions once a day if you allow it, and installs nothing until you click.</li>
+          </ul>
+        </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <a class="footer-brand" href="/">
+        <img src="/assets/icon-192.png" width="60" height="60" alt="">
+        Ember
+      </a>
+      <nav class="footer-links" aria-label="Footer">
+        <a href="https://github.com/shajiyev/Ember_Dynamic_Island" target="_blank" rel="noopener">
+          <svg width="16" height="16" aria-hidden="true"><use href="#icon-github"/></svg>
+          GitHub
+        </a>
+        <a href="mailto:ember.share.feedback@gmail.com?subject=Ember%20feedback">Send feedback</a>
+        <a href="/#privacy">Privacy</a>
+        <a href="/#faq">FAQ</a>
+      </nav>
+      <div class="footer-legal">
+        <p>© 2026 Ember contributors. GPL-3.0 licence.</p>
+        <p>Not affiliated with Apple.</p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

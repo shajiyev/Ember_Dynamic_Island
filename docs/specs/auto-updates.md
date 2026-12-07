@@ -54,15 +54,19 @@ for an update, what changed comes first, since that is what the update window sh
    signed with Ember Code Signing;
 2. makes `Ember-<version>.zip` (for Sparkle) and `Ember.dmg` (for first downloads) in
    `build/release/` (ignored by git). The DMG keeps one name in every release, so the
-   README's download button (`releases/latest/download/Ember.dmg`) always gets the newest;
+   README's download button (`releases/latest/download/Ember.dmg`) always gets the newest
+   (the button is off for now, 2026-12-07: the README shows `assets/download-button-soon.svg`,
+   "Coming soon", not a link, with the live button kept in a comment beside it);
 3. signs the zip with Sparkle's `sign_update` (the key from the keychain);
 4. adds the version to `site/appcast.xml` with its signature, size, the download address
    and a link to its notes file on `main` (raw.githubusercontent.com). A link ending in
    `.md` is drawn as Markdown in Sparkle's window; the GitHub Release page showed only
    GitHub's header there (seen 2026-12-04). From `main`, a fix to the notes reaches the
-   window too.
+   window too;
+5. rebuilds the website's Updates page (`site/updates/`, `scripts/updates-page.mjs`) from
+   the appcast and the notes (docs/specs/landing-page.md, "The Updates page").
 
-Then, by hand: commit the version change and the appcast, tag it `v<version>` and push
+Then, by hand: commit the version change, the appcast and the Updates page, tag it `v<version>` and push
 (the site deploys the appcast), then create the GitHub Release from the tag with the zip,
 the DMG and the notes in `docs/releases/<version>.md`:
 `gh release create v<version> build/release/Ember.dmg build/release/Ember-<version>.zip

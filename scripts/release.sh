@@ -4,9 +4,10 @@
 #   2. builds Release, signed with "Ember Code Signing",
 #   3. makes Ember-<version>.zip (for Sparkle) and Ember.dmg in build/release/,
 #   4. signs the zip with Sparkle's key from the login keychain,
-#   5. adds the version to site/appcast.xml.
+#   5. adds the version to site/appcast.xml,
+#   6. rebuilds the website's Updates page (site/updates/) from the appcast and the notes.
 # Then, by hand: create the GitHub Release v<version> with the zip, the DMG and its notes
-# (docs/releases/<version>.md), and commit the project and the appcast.
+# (docs/releases/<version>.md), and commit the project, the appcast and the Updates page.
 #
 # Run from anywhere, on the Mac that holds the keys:
 #     scripts/release.sh 1.1
@@ -92,8 +93,10 @@ if [ "$DRY_RUN" = 1 ]; then
 else
     ITEM="$ITEM" perl -0pi -e 's{  </channel>}{$ENV{ITEM}\n  </channel>}' "$APPCAST"
     echo "Added version $VERSION to site/appcast.xml."
+    # 6. The website's Updates page.
+    node "$ROOT/scripts/updates-page.mjs"
 fi
 
 echo "Made $ZIP and $DMG."
 echo "Next: gh release create v$VERSION \"$DMG\" \"$ZIP\" --title \"Ember $VERSION\" --notes-file $NOTES"
-echo "(after committing and pushing the project and the appcast, with the tag v$VERSION)."
+echo "(after committing and pushing the project, the appcast and site/updates/, with the tag v$VERSION)."

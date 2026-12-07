@@ -3806,3 +3806,34 @@ essay's text got bigger.
 
 Also on 2026-12-07: Good to know in the hero was tried and reverted at the user's word;
 the design is kept in the spec ("Redesign after v1", Hero) for later.
+
+## Part 37: The Updates page, and the page written as released (2026-12-07)
+
+**Goal (the user's request):** 1.0.1 is out; the site reads as released, with the Download
+button still off; every version and its changes on a page of its own, in a new tab.
+
+- [x] **Step 1: Agreed with the user:** a page of its own, not a section (first proposed
+  as a section between the FAQ and Get started); newest first.
+- [x] **Step 2: Test first, seen failing** (`site/tests/updates-page.test.mjs`): versions
+  from the appcast newest first; the date in words; the notes stop at Requirements,
+  Install and Feedback; summary, headings and lists (an item over several lines); links in
+  a new tab, comments dropped, text escaped.
+- [x] **Step 3: Built.** `scripts/updates-page.mjs` (writes `site/updates/index.html`);
+  `release.sh` runs it after the appcast; `styles.css`: the page's look (its top bar
+  without section links). `index.html`: Updates in the nav and footer (new tab); the FAQ's
+  install answer, Get started's line and step 1 point to GitHub Releases.
+- [x] **Step 4: Checked** in headless Chrome at 1440 (light) and 390 (dark): both versions,
+  newest first, no overflow, the top bar's buttons on the right; Get started reads as
+  released. 73 tests pass.
+
+## Part 38: Feedback before the footer, and the README's button (2026-12-07)
+
+- [x] **Feedback:** the footer's Report a bug is now Send feedback (on both pages; the
+  Updates page from `scripts/updates-page.mjs`); the features' feedback line moved out of
+  the folded list to show under its button; the Updates page's opening line ends "Found a
+  bug or have an idea? Send feedback". Agreed with the user: no top-bar link.
+- [x] **README:** `assets/download-button.svg` made smaller (184 × 64); a new
+  `assets/download-button-soon.svg` (no glow, faded words, a rose "Coming soon" badge on
+  its edge) shown instead, not linked; install step 1 points to the latest release only.
+  Previewed on GitHub's light and dark backgrounds.
+- [x] **Checked** in headless Chrome: the line under the button at 1440 px; 73 tests pass.

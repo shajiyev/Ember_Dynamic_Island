@@ -146,9 +146,10 @@ In this order; unchanged answers stay as on today's page.
 
 - **What is Ember?** Unchanged.
 - **Which Macs does it work on?** Unchanged.
-- **How do I install it?** "Download it here, drag it into Applications, and open it. The
-  first time, macOS asks you to confirm, and the three steps under "Light up your notch."
-  show how."
+- **How do I install it?** (built 2026-12-07, while the site's Download is off) "Download
+  Ember from GitHub Releases (Ember.dmg), drag it into Applications, and open it. The
+  first time, macOS asks you to confirm: the three steps under Light up your notch show
+  how." Once the Download goes live: "Download it here" again.
 - **Does it cost anything?** Unchanged.
 - **Can I turn off what I don't need?** (new) "Yes. Every feature has its own switch in
   Settings, and so does the glow. Turn off everything but the shelf, and that's all Ember
@@ -197,7 +198,8 @@ ending on "Make it yours". Scripts come later.
 ## Out of scope
 
 - The page's look, layout and motion: docs/specs/landing-page.md.
-- Testimonials, donations, a live star count, the interactive Mac view: later.
+- Testimonials, donations, a live star count: later, when the user asks. The interactive
+  Mac view: dropped 2026-12-07.
 
 ## Key files
 
