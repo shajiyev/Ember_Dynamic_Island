@@ -412,7 +412,10 @@
   post: nothing on the site or in the README points to the release (Get started, install
   FAQ, Updates links, README Install); 1.0.1 stays on GitHub Releases. At launch: bring
   them back (docs/specs/landing-page.md and the comments in README.md and site/index.html
-  say what), and turn on the Download buttons.
+  say what), turn on the Download buttons, and show Releases in the repo's sidebar again
+  (the gear beside About on the repo page → tick Releases; unticked 2026-12-07).
+- **Done (2026-12-07):** the "coming soon" announcement posted on LinkedIn, on the Ember
+  page, and reposted from the user's own profile.
 - **Next:** the macOS 27 check on the real Mac once it is updated (release plan, task 7); what
   27 changes goes out in a later update.
 - **Next version (idea agreed 2026-12-07, to design after 1.0.1):** onboarding with demos in
