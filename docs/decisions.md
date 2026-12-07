@@ -1896,3 +1896,15 @@ release. Reproduced by restarting BetterDisplay after Ember; the tap list
 - **Decision:** the README's download button is smaller (184 × 64, was 244 × 84) and, for
   now, a "Coming soon" picture that is not a link; the DMG stays on the Releases page.
   **Why:** the user's choice, matching the website's Download buttons, which are off too.
+
+## 2026-12-07 — Ember shown as "coming soon" until the launch post
+- **Decision:** until launch, the website and the README say Ember is coming soon and do not
+  point to the released app: the site's Get started and install FAQ go back to their
+  pre-release words, its nav and footer lose the Updates link, and the README's Install
+  steps and "Release notes and all versions" link are hidden in comments, to bring back at
+  launch. 1.0.1 stays on GitHub Releases (for the user's own Macs and the download count),
+  and the Updates page is still built and served, just not linked. **Why:** the user is
+  posting a "coming soon" announcement and wants visitors to see the app as not out yet;
+  anyone who finds the Releases page on their own can still download it, which the user
+  accepted. This replaces the earlier decision the same day that the landing page says
+  Ember is out.

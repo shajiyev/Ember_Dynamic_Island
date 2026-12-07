@@ -16,7 +16,8 @@ activities and quick tools.
 </p>
 
 <p>
-<sub>Open source · <a href="https://github.com/shajiyev/Ember_Dynamic_Island/releases/latest">Release notes and all versions</a></sub>
+<!-- Hidden until launch (the user's choice, 2026-12-07). At launch, add after "Open source": · <a href="https://github.com/shajiyev/Ember_Dynamic_Island/releases/latest">Release notes and all versions</a> -->
+<sub>Open source</sub>
 </p>
 
 </div>
@@ -52,6 +53,10 @@ The full list, including what comes later, is in [docs/features.md](docs/feature
 
 ## Install
 
+Ember is coming soon. The download and the steps to install it will be here when it's out.
+
+<!-- Hidden until launch (the user's choice, 2026-12-07). At launch, replace the line above with:
+
 1. Download **Ember.dmg** from the
    [latest release](https://github.com/shajiyev/Ember_Dynamic_Island/releases/latest).
 2. Open it and drag **Ember** onto **Applications**.
@@ -77,6 +82,7 @@ Instead of steps 3 and 4, this removes the "downloaded from the internet" mark m
 xattr -dr com.apple.quarantine /Applications/Ember.app
 ```
 </details>
+-->
 
 ## The first launch
 
@@ -158,7 +164,7 @@ are in [docs/](docs/): plans, specs, architecture, vision, roadmap, feature list
 ## For developers: building from source
 
 This is only for developers who want to compile Ember themselves. **You don't need it to
-use Ember:** download it above, and that is all.
+use Ember:** once it's out, download it above, and that is all.
 
 To build it, you need a Mac with Xcode 27 or later.
 

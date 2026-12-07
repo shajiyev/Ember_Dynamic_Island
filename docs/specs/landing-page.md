@@ -51,8 +51,9 @@ sparks). No text, images, code or assets come from that site, and the site never
    (wider than the page's 960 px content), pinned to the top; cream, slightly see-through
    and blurred, like macOS menus. Left: the app icon (52 px) and "Ember" (23 px). Links
    16 px, 40 px apart; Download button 40 px tall.
-   Middle: links to Features, Privacy, FAQ and Updates (the last opens the Updates page in
-   a new tab; added 2026-12-07); on hover or keyboard focus the text turns
+   Middle: links to Features, Privacy and FAQ (an Updates link, opening the Updates page in
+   a new tab, was added 2026-12-07 and taken out the same day until launch: it shows the
+   released versions); on hover or keyboard focus the text turns
    clay rose (a touch deeper, `#9A4C44`, 4.8:1) and a short glowing clay rose line grows from the centre beneath it, like the
    pill's edge line. Right: a small **Download** button that jumps to Get started, in
    **clay rose** `#A8524A` with the label in the logo E's warm white `#FFF1E2` (4.8:1),
@@ -124,7 +125,8 @@ sparks). No text, images, code or assets come from that site, and the site never
    ember.share.feedback@gmail.com, subject "Ember feedback"; it was Report a bug, to
    GitHub Issues, until 2026-12-07: most visitors have no GitHub account, and the user
    wanted one link for bugs and ideas alike),
-   Updates (new tab), Privacy, FAQ; right, "© 2026 Ember contributors. GPL-3.0 licence." and "Not
+   Privacy, FAQ (Updates, in a new tab, between GitHub and Send feedback comes back at
+   launch); right, "© 2026 Ember contributors. GPL-3.0 licence." and "Not
    affiliated with Apple."
 
 Removed after the user saw them: a "Built in the open" section, and the logo, name and
@@ -152,11 +154,14 @@ Not on the page: a changelog (it has a page of its own, "The Updates page"), scr
 > MacBook Air from 2022) running macOS 15 Sequoia or later. External displays and Macs
 > without a notch aren't supported yet.
 >
-> **How do I install it?** Download Ember from GitHub Releases (Ember.dmg), drag it into
-> Applications, and open it. The first time, macOS asks you to confirm: the three steps
-> under Light up your notch show how. ("GitHub Releases" links to the latest release, "Light
-> up your notch" to the section. Written as released on 2026-12-07, with 1.0.1 out: until
-> then it said Ember wasn't out yet.)
+> **How do I install it?** Ember isn't out yet. When it is, you'll download it here, drag
+> it into Applications, and follow the three steps under "Light up your notch.".
+
+(Until launch, the user's choice 2026-12-07: 1.0.1 is on GitHub Releases, but the site does
+not point there before the launch post. At launch it says: "Download Ember here (Ember.dmg),
+drag it into Applications, and open it. The first time, macOS asks you to confirm: the three
+steps under Light up your notch show how.", "here" linking to the DMG and "Light up your
+notch" to the section.)
 >
 > **Does it cost anything?** No. Ember is free and open source under the GPL-3.0 licence:
 > no ads, no account, no in-app purchases.
@@ -172,14 +177,15 @@ Not on the page: a changelog (it has a page of its own, "The Updates page"), scr
 
 ## Get started text
 
-> **Light up your notch.** Ember is out. Download it from GitHub Releases for now; the
-> download here is coming soon.
+> **Light up your notch.** Ember is almost ready. Star it on GitHub to follow along, and
+> download it here the day it ships.
 >
-> 1. **Download**: Get Ember.dmg from GitHub Releases.
+> 1. **Download**: Get Ember from this page.
 
-(Written as released on 2026-12-07; "GitHub Releases" links to the latest release. The
-site's own Download buttons stay off, with their "Coming soon" badge, until the user
-says so: then they link to `Ember.dmg` and these lines say "here" again.)
+(Until launch, the user's choice 2026-12-07: the site's Download buttons stay off, with
+their "Coming soon" badge, and nothing points to GitHub Releases, though 1.0.1 is there. At
+launch the buttons link to `Ember.dmg`, and the intro says Ember is out and can be
+downloaded here.)
 > 2. **Drag to Applications**: Like any Mac app.
 > 3. **Open Anyway**: The first time only: macOS stops apps that aren't notarized. In
 >    System Settings → Privacy & Security, scroll down and click **Open Anyway**.
@@ -954,7 +960,9 @@ replaced: the site moved to Ember rose with the new logo.)
 ## The Updates page (built 2026-12-07)
 
 The user's request: every version and what changed in it, on a page of its own, not on
-the landing page, opened in a new tab from the nav's and the footer's Updates link.
+the landing page, opened in a new tab from the nav's and the footer's Updates link. Until
+launch (2026-12-07) those links are out: the page lists the released versions. It is still
+built at each release and served at its address, just not linked.
 
 - **Where:** `site/updates/index.html`, so `getember.online/updates/`.
 - **Built, not written:** `scripts/updates-page.mjs` makes it from what each release

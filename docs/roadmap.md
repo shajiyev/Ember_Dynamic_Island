@@ -408,6 +408,11 @@
   user's macOS 15 check in the VM passed. Release plan, part 2, task 2.
 - **Done (2026-12-07):** the first real update: on the user's Mac and in the VM, 1.0 offered
   1.0.1, installed it and kept settings and permissions.
+- **Done (2026-12-07, website and README):** Ember shown as "coming soon" before the launch
+  post: nothing on the site or in the README points to the release (Get started, install
+  FAQ, Updates links, README Install); 1.0.1 stays on GitHub Releases. At launch: bring
+  them back (docs/specs/landing-page.md and the comments in README.md and site/index.html
+  say what), and turn on the Download buttons.
 - **Next:** the macOS 27 check on the real Mac once it is updated (release plan, task 7); what
   27 changes goes out in a later update.
 - **Next version (idea agreed 2026-12-07, to design after 1.0.1):** onboarding with demos in
