@@ -3206,7 +3206,7 @@ Found on the live site (spec: Hero, Motion, "The pill demo").
 - [x] **Step 4: The demo starts when seen.** `demo.js` waits for half of `.screen` to be in view. Checked: at 375 px the pill stays at rest until scrolled to, then plays from step 1; at 1280 px it starts as the page opens. The 20 tests pass.
 - [x] **Note: deploys on every push.** The docs-only commit `764a05b` deployed too, although "Skip deployments when there are no changes to the root directory" is on (the user's screenshot of the setting). Likely cause: the switch needs a JavaScript workspace, and `site/` has no `package.json`. An Ignored Build Step command (`git diff --quiet "$VERCEL_GIT_PREVIOUS_SHA" HEAD -- .`) would skip them; not set, at the user's choice.
 - [x] **Step 5: Section links, second fix.** The user still saw the jump on iPhone. Reproduced in Safari on the iOS 27 Simulator (a test copy that taps Download or opens with a `#section`, scrolls to the top and reloads): opened with `#download` already in the address, a reload went back to it (scroll 0 → 3982), because `hashchange` doesn't fire on the first load. Fix: `motion.js` also drops the `#section` just after `load`. Checked in the Simulator: opening `/#download` and `/#faq` still lands on the section, the address then has no `#`, and a reload from the top stays at the top; tapping Download still works. The 20 tests pass.
-- [x] **Step 6: A reload opens at the top.** The user's iPhone still went back to "Light up your notch" after Step 5 was live (checked: the live `motion.js` matched). Not reproducible here: the Simulator has no window, so Safari's own reload button can't be pressed, and Safari may restore a scroll position it saved earlier. At the user's suggestion, a reload now always opens on the hero: `history.scrollRestoration = 'manual'` in `motion.js` (the browser skips restoring, so there is no jump down and back up). Checked: Safari (iOS 27 Simulator) reloading 2000 px down restored to 2000 before and opens at 0 after; same in Chrome; tapping Download still scrolls down. The 20 tests pass. Still to confirm on the user's iPhone.
+- [x] **Step 6: A reload opens at the top.** The user's iPhone still went back to "Light up your notch" after Step 5 was live (checked: the live `motion.js` matched). Not reproducible here: the Simulator has no window, so Safari's own reload button can't be pressed, and Safari may restore a scroll position it saved earlier. At the user's suggestion, a reload now always opens on the hero: `history.scrollRestoration = 'manual'` in `motion.js` (the browser skips restoring, so there is no jump down and back up). Checked: Safari (iOS 27 Simulator) reloading 2000 px down restored to 2000 before and opens at 0 after; same in Chrome; tapping Download still scrolls down. The 20 tests pass. Confirmed on the user's iPhone on 2026-12-08: a reload opens at the top.
 
 ## Part 9: "Light up your notch." on fire (2026-11-14)
 
@@ -3768,7 +3768,8 @@ Soon; an invitation to send ideas; the footer's Report a bug fixed.
   docs/features.md.
 - [x] **Step 3: Checked** in headless Chrome at 1440, 820 and 390 px, light and dark:
   shut, then clicked open (sliding: 543 px mid-way, 589 when open at 1440). No errors; 68
-  tests pass. Safari's slide not checked here.
+  tests pass. Safari's slide not checked here; checked by the user in Safari on Mac and
+  iPhone on 2026-12-08: it slides.
 
 ## Part 35: Out-of-date words brought up to date (2026-12-07)
 

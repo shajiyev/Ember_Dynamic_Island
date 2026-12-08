@@ -1908,3 +1908,12 @@ release. Reproduced by restarting BetterDisplay after Ember; the tap list
   anyone who finds the Releases page on their own can still download it, which the user
   accepted. This replaces the earlier decision the same day that the landing page says
   Ember is out.
+
+## 2026-12-08 — Launch after the onboarding version
+- **Decision:** Ember launches after the next version (onboarding with demos), not with
+  1.0.1. Order: Safari check, then the onboarding version, then the macOS 27 and macOS 15
+  checks on it, then launch. **Why:** the user's choice: onboarding is every new user's first
+  look, and almost no one has installed Ember yet, so the launch crowd gets the better one;
+  checking the final version on 27 and 15 once avoids checking twice. The cost is time after
+  the coming-soon post, so the version stays to its agreed scope and the Ember page gets a
+  clip or two meanwhile.

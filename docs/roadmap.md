@@ -416,26 +416,31 @@
   (the gear beside About on the repo page → tick Releases; unticked 2026-12-07).
 - **Done (2026-12-07):** the "coming soon" announcement posted on LinkedIn, on the Ember
   page, and reposted from the user's own profile.
-- **Next:** the macOS 27 check on the real Mac once it is updated (release plan, task 7); what
-  27 changes goes out in a later update.
+- **Done (2026-12-08, website):** the user's Safari check on Mac and iPhone of the live
+  site: the hero's hello, reveals, moment cards, the features list's and FAQ's slides, the
+  light/dark switch, section links, footer links; on iPhone the layout, the hero's short
+  Download, text sizes, a reload opening at the top, and Reduce Motion. All fine.
+- **Order to launch (agreed 2026-12-08):** 1) Safari check (done); 2) the next version,
+  onboarding with demos (below), built and checked on macOS 26 and released as an update;
+  3) the macOS 27 check (release plan, task 7) and a macOS 15 check in the VM, both on that
+  version; 4) launch (the launch-day list above). Keep the onboarding version to what is
+  agreed below, and keep the Ember page warm with a short clip or two before launch.
 - **Next version (idea agreed 2026-12-07, to design after 1.0.1):** onboarding with demos in
   the real notch, as its Glow page already does: each page plays a short example of its
   feature (Music: a song in the wings, as Settings' Preview; Volume & Brightness: the
   strip; Shelf: a file landing), and How to use asks the user to try each thing and ticks it
   off. No drawn demos in the window: they would need updating with every change of look.
-  Website: until the redesign ships, the rest of the page is out of date: Calendar and the
-  file shelf still say "Planned", volume and brightness has no card, and the permissions
-  card leaves out Accessibility.
+  Website: the permissions card still leaves out Accessibility (for Volume & Brightness).
   Website content: **paused 2026-11-27, to resume in a fresh session** once the app's
   design and tab changes settle. Draft spec docs/specs/content.md: audience, core message,
   hero and moment cards agreed; the rest of the page (Make it yours, Privacy, FAQ, What's
   new, closing) shown but not yet confirmed. To resume: re-check the cards against
-  docs/features.md, confirm that part, then design the redesign's look and motion
-  (including the hero's live activity demo) in docs/specs/landing-page.md.
+  docs/features.md, confirm that part, then design the redesign's look and motion in
+  docs/specs/landing-page.md (the hero keeps its hello; no feature scene there).
   Website: live at https://www.getember.online (the domain getember.online, which forwards
   to www; also https://ember-sigma-two.vercel.app; first deployed 2026-11-14; not
-  announced). Still to do: the user's check in Safari on Mac and iPhone. Later for
-  the site, when the user asks: testimonials, donations, a live GitHub star count (the
+  announced until the coming-soon post of 2026-12-07). Checked in Safari on Mac and
+  iPhone 2026-12-08. Later for the site, when the user asks: testimonials, donations, a live GitHub star count (the
   interactive Mac view was dropped 2026-12-07).
 
 ## Milestones (draft)
