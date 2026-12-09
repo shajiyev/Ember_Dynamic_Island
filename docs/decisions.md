@@ -1933,3 +1933,26 @@ release. Reproduced by restarting BetterDisplay after Ember; the tap list
 - **Decision:** a corner button whose icon shows the mode, not a grey line under "AirDrop".
   **Why:** built first as a line; the user found "Contacts Only" filled the area's width.
 
+## 2026-12-10 — Onboarding: a premium look instead of demos
+- **Decision:** the onboarding gets a better-looking window, not demos of each feature in
+  the notch (the idea of 2026-12-07, dropped). **Why:** the user found Atoll's onboarding
+  looked much better while covering the same steps; demos drawn in the window would need
+  updating with every change of look.
+- **Decision:** Ember's own palette, Dusk (the "hello" gradient's rose, pink, violet and blue
+  with softened warm and green tones), for the onboarding now and for Settings in its
+  redesign. **Why:** Settings' sidebar colours were Atoll's (Apple's stock colours), part of
+  why it looks like Atoll's.
+- **Decision:** frosted glass on macOS 26 and later, the window's own background on macOS
+  15; light and dark follow the Mac. **Why:** the user's choice, and Settings' rule
+  (decisions 2026-12-03).
+- **Decision:** only placement, words and colours change; the fonts stay. **Why:** the user
+  found a changed title font strange in the mockups.
+- **Decision:** the onboarding and the Settings redesign are released together, in 1.0.2
+  (with the AirDrop button), before the launch; 1.0.2 waits for both. **Why:** the launch is when strangers first compare Ember with
+  Atoll; one release keeps the two windows from looking mismatched.
+- **Decision:** the pages follow the website's order of features, and Keep awake gets a page
+  for Also with the lid closed. **Why:** the user's choice; the website's Keep awake card
+  shows the lid closed, and the switch was otherwise only in Settings.
+- **Decision:** the screenshot-thumbnail switch is "Hide macOS screenshot thumbnail" (on
+  hides it), in the onboarding and in Settings. **Why:** the user found "macOS screenshot
+  thumbnail", on when it shows, confusing.

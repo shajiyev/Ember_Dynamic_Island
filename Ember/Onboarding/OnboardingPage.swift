@@ -1,11 +1,13 @@
 import Foundation
 
-/// The onboarding window's pages, in order (docs/specs/onboarding.md).
+/// The onboarding window's pages, in the website's order of features (docs/specs/onboarding.md).
 nonisolated enum OnboardingPage: CaseIterable {
+    case overview
     case glow
     case music
-    case calendar
     case shelf
+    case keepAwake
+    case calendar
     case levels
     case howTo
     case done
@@ -21,25 +23,45 @@ nonisolated enum OnboardingPage: CaseIterable {
 
     var title: String {
         switch self {
+        case .overview: return "Here's what Ember does"
         case .glow: return "Glow"
         case .music: return "Music"
         case .calendar: return "Calendar"
         case .shelf: return "Shelf"
+        case .keepAwake: return "Keep Awake"
         case .levels: return "Volume & Brightness"
         case .howTo: return "How to use Ember"
         case .done: return "You're all set"
         }
     }
 
-    var symbolName: String {
+    /// The few lines under the title.
+    var lines: String {
         switch self {
-        case .glow: return "sparkles"
-        case .music: return "music.note"
-        case .calendar: return "calendar"
-        case .shelf: return "tray.full"
-        case .levels: return "speaker.wave.2.fill"
-        case .howTo: return "hand.point.up.left.fill"
-        case .done: return "checkmark.circle.fill"
+        case .overview: return "Your notch lights up when something happens, and opens into quick tools."
+        case .glow: return "A soft glow around the notch shows when something is happening. Watch the notch as you choose."
+        case .music: return "Show what's playing in Apple Music or Spotify, with its controls in the panel."
+        case .calendar: return "Your day's events and reminders beside the month. The month itself needs no permission."
+        case .shelf: return "Drag files onto the notch to keep them at hand. Ember can also put every new screenshot there."
+        case .keepAwake: return "Keep your Mac awake for a while from the cup tab, for an export, a download or a long task."
+        case .levels: return "Show the volume and the screen's brightness in the pill, instead of macOS's own."
+        case .howTo: return "A few things worth knowing."
+        case .done: return "Ember is in your notch. You can change any of this later in Settings."
+        }
+    }
+
+    /// The tile at the top of the page: the feature whose Dusk colour it takes, and its
+    /// symbol. Nil on the first and last pages, which show the app icon instead.
+    var tile: (feature: SettingsPage, symbol: String)? {
+        switch self {
+        case .overview, .done: return nil
+        case .glow: return (.glow, "sparkles")
+        case .music: return (.music, "music.note")
+        case .calendar: return (.calendar, "calendar")
+        case .shelf: return (.shelf, "tray.full")
+        case .keepAwake: return (.keepAwake, "cup.and.saucer.fill")
+        case .levels: return (.levels, "speaker.wave.2.fill")
+        case .howTo: return (.glow, "hand.point.up.left.fill")
         }
     }
 }

@@ -203,7 +203,7 @@ ending on "Make it yours". Scripts come later.
 
 ## Key files
 
-Not built yet. Today's page is `site/index.html`.
+`site/index.html` (the page, built 2026-12-04 to 12-07) and `site/updates/` (What's new).
 
 ## Gotchas
 
@@ -212,7 +212,7 @@ Not built yet. Today's page is `site/index.html`.
 
 ## Tests
 
-None yet.
+None for the words; the page's own tests are listed in docs/specs/landing-page.md.
 
 ## Last updated
 

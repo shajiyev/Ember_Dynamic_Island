@@ -311,7 +311,7 @@
   docs/plans/landing-page.md, parts 16 to 19. 10 tests pass; checked in headless Chrome on macOS
   26.6.2 at 1440, 1280, 1024, 800 and (as phones) 430, 390, 375 and 320 px, light and
   dark, with Reduce Motion and without JavaScript.
-- **In progress (website):** the redesign (docs/specs/landing-page.md, "Redesign after
+- **Done (website, all but the Download button):** the redesign (docs/specs/landing-page.md, "Redesign after
   v1"). Agreed 2026-11-30 to 2026-12-03: every word of the page (docs/specs/content.md);
   the hero keeps the Mac screen with the hello, no feature scene; the feature cards in
   Canopy's style, one at a time with dots, each with its own scene of the real app on a
@@ -424,23 +424,25 @@
   AirDrop to this Mac (Off, Contacts Only, Everyone for 10 Minutes; Ember turns Everyone
   back after 10 minutes). Spec docs/specs/file-shelf.md, "AirDrop receiving mode"; plan
   part 5. Checked on screen on macOS 26.6.2; for 1.0.2 (docs/releases/1.0.2.md).
-- **Order to launch (agreed 2026-12-08):** 1) Safari check (done); 2) the next version,
-  onboarding with demos (below), built and checked on macOS 26 and released as an update;
-  3) the macOS 27 check (release plan, task 7) and a macOS 15 check in the VM, both on that
-  version; 4) launch (the launch-day list above). Keep the onboarding version to what is
-  agreed below, and keep the Ember page warm with a short clip or two before launch.
-- **Next version (idea agreed 2026-12-07, to design after 1.0.1):** onboarding with demos in
-  the real notch, as its Glow page already does: each page plays a short example of its
-  feature (Music: a song in the wings, as Settings' Preview; Volume & Brightness: the
-  strip; Shelf: a file landing), and How to use asks the user to try each thing and ticks it
-  off. No drawn demos in the window: they would need updating with every change of look.
-  Website: the permissions card still leaves out Accessibility (for Volume & Brightness).
-  Website content: **paused 2026-11-27, to resume in a fresh session** once the app's
-  design and tab changes settle. Draft spec docs/specs/content.md: audience, core message,
-  hero and moment cards agreed; the rest of the page (Make it yours, Privacy, FAQ, What's
-  new, closing) shown but not yet confirmed. To resume: re-check the cards against
-  docs/features.md, confirm that part, then design the redesign's look and motion in
-  docs/specs/landing-page.md (the hero keeps its hello; no feature scene there).
+- **Order to launch (agreed 2026-12-08, step 2 changed 2026-12-09):** 1) Safari check
+  (done); 2) the next version, the onboarding and the Settings redesigned (below), built and
+  checked on macOS 26 and released together as one update; 3) the macOS 27 check (release
+  plan, task 7) and a macOS 15 check in the VM, both on that version; 4) launch (the
+  launch-day list above). Keep the Ember page warm with a short clip or two before launch.
+- **Done (2026-12-10, app, not released):** the onboarding redesigned to feel premium and
+  Ember's own (Atoll's covers the same steps but looked better): a first page on what Ember
+  does, Dusk-coloured tiles (Ember's own palette, `Ember/Look/`), cards, frosted glass on
+  macOS 26 and the window's own background on 15, a rose glow from the top, the pages in the
+  website's order, a new Keep Awake page (Also with the lid closed), Open Settings on the
+  last page; the fonts as before. The screenshot-thumbnail switch is now "Hide macOS
+  screenshot thumbnail", in Settings too. The demos idea of 2026-12-07 was dropped for it.
+  Spec docs/specs/onboarding.md, plan docs/plans/onboarding.md (part 2). 618 tests pass;
+  checked by the user on macOS 26 and on macOS 15 in the VM. Ships in 1.0.2 together
+  with the Settings redesign: 1.0.2 waits for both (the user's choice 2026-12-10,
+  one redesign in one release; its notes already hold the AirDrop button).
+- **Next:** the Settings redesign, so it no longer looks like Atoll's: Ember's own look, the
+  same visual language as the new onboarding (Dusk tiles, cards, the rose glow), designed
+  and planned like it. Then both released together.
   Website: live at https://www.getember.online (the domain getember.online, which forwards
   to www; also https://ember-sigma-two.vercel.app; first deployed 2026-11-14; not
   announced until the coming-soon post of 2026-12-07). Checked in Safari on Mac and

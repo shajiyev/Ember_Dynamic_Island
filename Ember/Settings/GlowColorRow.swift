@@ -52,7 +52,7 @@ struct FeatureColorRow: View {
 
 /// The offered colours as circles, then Custom. The chosen one is ringed unless
 /// `ringsChoice` is false (a feature's own colour is chosen instead).
-private struct ColorChoices: View {
+struct ColorChoices: View {
     @Binding var color: Color
     let ringsChoice: Bool
 

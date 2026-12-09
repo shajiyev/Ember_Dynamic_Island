@@ -36,7 +36,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     /// The keyboard shortcut that opens and closes the panel (Settings → General).
     lazy var panelHotKey = GlobalHotKey { [weak self] in self?.controller.shortcutPressed() }
     lazy var onboardingWindow = OnboardingWindow(settings: settings, calendar: calendar, levels: levels,
-                                                 askAccessibility: { [weak self] in self?.mediaKeys.start(askForAccess: true) })
+                                                 askAccessibility: { [weak self] in self?.mediaKeys.start(askForAccess: true) },
+                                                 openSettings: { [weak self] in self?.settingsWindow.show() })
     lazy var settingsWindow = SettingsWindow(settings: settings, calendar: calendar, levels: levels, keepAwake: keepAwake,
                                              updater: updater,
                                              hotKey: panelHotKey,

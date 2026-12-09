@@ -3,11 +3,21 @@ import Testing
 @testable import Ember
 
 struct OnboardingTests {
-    @Test func thePagesGoGlowMusicCalendarShelfLevelsHowToDone() {
-        #expect(OnboardingPage.allCases == [.glow, .music, .calendar, .shelf, .levels, .howTo, .done])
-        #expect(OnboardingPage.glow.next == .music && OnboardingPage.howTo.next == .done)
+    /// The website's order (the moment cards: Glow, Music, File shelf, Timer, Keep awake,
+    /// Calendar), skipping the features without a page; Volume & Brightness has no card.
+    @Test func thePagesFollowTheWebsitesOrder() {
+        #expect(OnboardingPage.allCases == [.overview, .glow, .music, .shelf, .keepAwake, .calendar, .levels, .howTo, .done])
+        #expect(OnboardingPage.overview.next == .glow && OnboardingPage.howTo.next == .done)
         #expect(OnboardingPage.done.next == nil)
-        #expect(OnboardingPage.music.previous == .glow && OnboardingPage.glow.previous == nil)
+        #expect(OnboardingPage.glow.previous == .overview && OnboardingPage.overview.previous == nil)
+    }
+
+    @Test func theFirstAndLastPagesShowTheAppIconTheOthersAColouredTile() {
+        #expect(OnboardingPage.allCases.filter { $0.tile == nil } == [.overview, .done])
+        #expect(OnboardingPage.music.tile?.feature == .music)
+        #expect(OnboardingPage.levels.tile?.feature == .levels)
+        #expect(OnboardingPage.keepAwake.tile?.feature == .keepAwake)
+        #expect(OnboardingPage.howTo.tile?.feature == .glow)
     }
 
     @Test func theFeaturesNeedingAPermissionAskTurnOnOrNotNow() {

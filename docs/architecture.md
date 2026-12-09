@@ -178,10 +178,17 @@
   - `HelloView.swift`: the greeting shown in the open panel through
     `PillController.showWelcome(_:)`, which holds the panel open (`PillEvent.held`) until
     `endWelcome()`.
-  - `OnboardingWindow.swift`, `OnboardingView.swift`: the window and its seven pages;
-    closing it sets `AppSettings.onboarded`. Before that, the app delegate turns Music, Add
+  - `OnboardingWindow.swift`, `OnboardingView.swift`: the window (540 × 580) and its nine
+    pages, in the website's order of features; Open Settings on the last; closing it sets
+    `AppSettings.onboarded`. `OnboardingLook.swift`: the look (glass on macOS 26, solid
+    before; the rose glow from the top; the card and its rows). Before that, the app delegate turns Music, Add
     screenshots to the shelf and Volume & Brightness off (`prepareForOnboarding()`) so no
     permission is asked unasked.
+- `Ember/Look/` — pieces of Ember's own look shared by its windows (from 2026-12-10).
+  - `Palette.swift`: Dusk, Ember's colour per feature (`Palette.dusk(_:)`, keyed by
+    `SettingsPage`). Pure. The onboarding uses it; Settings' sidebar moves to it in the
+    Settings redesign.
+  - `FeatureTile.swift`: the coloured square with a white symbol, in any size.
 - `Ember/KeepAwake/` — Keep awake (#18).
   - `KeepAwakeTimes.swift`, `KeepAwakeScript.swift`: the pure rules: the four times and
     their texts; the shell that turns lid-closed sleep off with a watcher that turns it back

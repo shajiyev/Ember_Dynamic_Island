@@ -1,15 +1,17 @@
 import ApplicationServices
 import SwiftUI
 
-/// The onboarding window's pages (docs/specs/onboarding.md): a symbol, a title, a few lines
-/// and the page's choice, with Back, the page dots and the page's buttons at the bottom.
+/// The onboarding window's pages (docs/specs/onboarding.md): a tile, a title, a few lines and
+/// the page's card, with Back, the page dots and the page's buttons at the bottom.
 struct OnboardingView: View {
     @Bindable var settings: AppSettings
     let calendar: CalendarModel
     let levels: LevelModel
     let askAccessibility: () -> Void
+    let openSettings: () -> Void
     let finish: () -> Void
 
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var page = OnboardingPage.allCases[0]
     /// Whether the last move was Back, so the pages slide the other way.
     @State private var goingBack = false
@@ -18,104 +20,170 @@ struct OnboardingView: View {
     @State private var showsBrightness = true
     @State private var levelsTurnedOn = false
     @State private var launchesAtLogin = LaunchAtLogin.status != .off
+    @State private var thumbnailOn = ScreenshotThumbnail.isOn
 
     var body: some View {
         VStack(spacing: 0) {
-            VStack(spacing: 14) {
-                Image(systemName: page.symbolName)
-                    .font(.system(size: 34, weight: .medium))
-                    .foregroundStyle(PillStyle.glowColor)
-                    .frame(height: 44)
-                Text(page.title)
-                    .font(.title2.weight(.semibold))
-                content
-                    .frame(maxWidth: 380)
+            VStack(spacing: 0) {
+                header
+                VStack(spacing: 16) { content }
+                    .padding(.top, 20)
             }
-            .padding(.top, 44)
+            .padding(.top, 40)
+            .padding(.horizontal, 48)
             .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
             .id(page)
-            .transition(.asymmetric(insertion: .move(edge: goingBack ? .leading : .trailing).combined(with: .opacity),
-                                    removal: .move(edge: goingBack ? .trailing : .leading).combined(with: .opacity)))
+            .transition(pageTransition)
             bottomBar
         }
-        .frame(width: 520, height: 420)
+        .frame(width: OnboardingLook.windowSize.width, height: OnboardingLook.windowSize.height)
+        .modifier(OnboardingBackground())
         .animation(.smooth(duration: 0.35), value: page)
+    }
+
+    /// Moving on, the next page comes in from the right; Back brings the earlier one in from
+    /// the left. With Reduce Motion, they fade.
+    private var pageTransition: AnyTransition {
+        if reduceMotion { return .opacity }
+        return .asymmetric(insertion: .move(edge: goingBack ? .leading : .trailing).combined(with: .opacity),
+                           removal: .move(edge: goingBack ? .trailing : .leading).combined(with: .opacity))
+    }
+
+    @ViewBuilder private var header: some View {
+        if let tile = page.tile {
+            FeatureTile(symbol: tile.symbol, color: Palette.dusk(tile.feature), size: 60)
+        } else {
+            AppIcon(glows: page == .done)
+        }
+        Text(page.title)
+            .font(.title2.weight(.semibold))
+            .padding(.top, 14)
+        Text(page.lines)
+            .multilineTextAlignment(.center)
+            .foregroundStyle(.secondary)
+            .fixedSize(horizontal: false, vertical: true)
+            .padding(.top, 6)
     }
 
     @ViewBuilder private var content: some View {
         switch page {
+        case .overview:
+            OnboardingCard {
+                FeatureRow(symbol: "music.note", color: Palette.dusk(.music),
+                           title: "Music", line: "What's playing, with its controls.")
+                FeatureRow(symbol: "tray.full", color: Palette.dusk(.shelf),
+                           title: "Shelf", line: "Drop files on the notch, keep them close.")
+                FeatureRow(symbol: "timer", color: Palette.dusk(.timer),
+                           title: "Timer & Calendar", line: "Focus sprints and your next event.")
+                FeatureRow(symbol: "cup.and.saucer.fill", color: Palette.dusk(.keepAwake),
+                           title: "Battery & Keep awake", line: "Charging alerts, and a Mac that stays awake.")
+                FeatureRow(symbol: "speaker.wave.2.fill", color: Palette.dusk(.levels),
+                           title: "Volume & Brightness", line: "Levels that grow out of the notch.")
+            }
         case .glow:
-            Lines("A soft glow around the notch shows when something is happening. Watch the notch as you choose.")
-            Form {
-                LabeledContent("Glow") {
+            OnboardingCard {
+                CardRow("Glow") {
                     SlidingPicker(title: "Glow", selection: $settings.glowOn, options: [(true, "Yes"), (false, "No")])
                 }
                 if settings.glowOn {
-                    GlowColorRow(color: $settings.glowColor)
+                    CardRow(SettingsItem.glowColor.title) {
+                        ColorChoices(color: $settings.glowColor, ringsChoice: true)
+                    }
                 }
             }
-            .formStyle(.grouped)
-            .scrollDisabled(true)
-            .frame(height: 130)
         case .music:
-            Lines("Show what's playing in Apple Music or Spotify, with its controls in the panel. macOS asks once to let Ember talk to each player.")
-        case .calendar:
-            Lines("Your day's events and reminders beside the month. Each asks for its own permission when you switch it on. The month needs none.")
-            Form {
-                ForEach(CalendarSource.allCases, id: \.self) { source in
-                    Toggle(CalendarLook.switchTitle(source), isOn: Binding(
-                        get: { calendar.shows(source) },
-                        set: { on in Task { await calendar.turn(source, on: on) } }))
+            OnboardingCard {
+                NoteRow("macOS asks once to let Ember talk to each player.")
+            }
+        case .keepAwake:
+            OnboardingCard {
+                CardRow(SettingsItem.keepAwakeLidClosed.title,
+                        detail: "The Mac keeps working when you close it. macOS asks for your password when it starts and when you stop it.") {
+                    Toggle(SettingsItem.keepAwakeLidClosed.title, isOn: $settings.keepAwakeLidClosed)
+                        .labelsHidden()
+                        .toggleStyle(.switch)
                 }
             }
-            .formStyle(.grouped)
-            .scrollDisabled(true)
-            .frame(height: 110)
-        case .shelf:
-            Lines("Drag files onto the notch to keep them at hand. Ember can also put every new screenshot there; for that, macOS asks once to let Ember see the folder your screenshots go to (the Desktop, unless you changed it).")
-            Form { ScreenshotThumbnailRow() }
-                .formStyle(.grouped)
-                .scrollDisabled(true)
-                .frame(height: 100)
-        case .levels:
-            Lines("Show the volume and the screen's brightness in the pill instead of macOS's own. Needs Accessibility, so Ember can see those keys first.")
-            Form {
-                Toggle(LevelLook.switchTitle(.volume), isOn: $showsVolume)
-                Toggle(LevelLook.switchTitle(.brightness), isOn: $showsBrightness)
+        case .calendar:
+            OnboardingCard {
+                ForEach(CalendarSource.allCases, id: \.self) { source in
+                    CardRow(CalendarLook.switchTitle(source)) {
+                        Toggle(CalendarLook.switchTitle(source), isOn: Binding(
+                            get: { calendar.shows(source) },
+                            set: { on in Task { await calendar.turn(source, on: on) } }))
+                            .labelsHidden()
+                            .toggleStyle(.switch)
+                    }
+                }
             }
-            .formStyle(.grouped)
-            .scrollDisabled(true)
-            .frame(height: 110)
-            .disabled(levelsTurnedOn)
-            if levelsTurnedOn {
-                AccessibilityStatus()
+        case .shelf:
+            OnboardingCard {
+                NoteRow("For screenshots, macOS asks once to let Ember see the folder they go to (the Desktop, unless you changed it).")
+                CardRow("Hide macOS screenshot thumbnail",
+                        detail: "Screenshots then reach the shelf at once, not about 5 seconds later.") {
+                    Toggle("Hide macOS screenshot thumbnail", isOn: Binding(
+                        get: { !thumbnailOn },
+                        set: { hides in
+                            ScreenshotThumbnail.set(!hides)
+                            thumbnailOn = ScreenshotThumbnail.isOn
+                        }))
+                        .labelsHidden()
+                        .toggleStyle(.switch)
+                }
+            }
+        case .levels:
+            OnboardingCard {
+                CardCell {
+                    Toggle(LevelLook.switchTitle(.volume), isOn: $showsVolume)
+                        .toggleStyle(.checkbox)
+                        .disabled(levelsTurnedOn)
+                }
+                CardCell {
+                    Toggle(LevelLook.switchTitle(.brightness), isOn: $showsBrightness)
+                        .toggleStyle(.checkbox)
+                        .disabled(levelsTurnedOn)
+                }
+                if levelsTurnedOn {
+                    CardCell { AccessibilityStatus() }
+                } else {
+                    NoteRow("Needs Accessibility, so Ember sees those keys first.")
+                }
             }
         case .howTo:
-            VStack(alignment: .leading, spacing: 12) {
-                HowToRow(symbol: "cursorarrow", text: "Hover the notch to open the panel.")
-                HowToRow(symbol: "doc.on.doc", text: "Drag files onto the notch to keep them on the shelf.")
-                HowToRow(symbol: "cup.and.saucer", text: "The cup tab keeps your Mac awake for a while.")
-                HowToRow(symbol: "gearshape", text: "The gear, or Ember's menu bar icon, opens Settings.")
+            OnboardingCard {
+                FeatureRow(symbol: "cursorarrow", color: Palette.dusk(.glow),
+                           title: "Hover the notch", line: "The panel opens.")
+                FeatureRow(symbol: "tray.full", color: Palette.dusk(.shelf),
+                           title: "Drag files onto the notch", line: "They wait on the shelf.")
+                FeatureRow(symbol: "gearshape.fill", color: Palette.dusk(.general),
+                           title: "The gear, or the menu bar icon", line: "Opens Settings.")
             }
         case .done:
-            Lines("Everything you chose can be changed in Settings at any time.")
-            Toggle("Start Ember when you log in", isOn: Binding(
-                get: { launchesAtLogin },
-                set: { on in
-                    LaunchAtLogin.turn(on: on)
-                    launchesAtLogin = LaunchAtLogin.status != .off
-                }))
-                .toggleStyle(.checkbox)
+            OnboardingCard {
+                CardRow("Start Ember when you log in") {
+                    Toggle("Start Ember when you log in", isOn: Binding(
+                        get: { launchesAtLogin },
+                        set: { on in
+                            LaunchAtLogin.turn(on: on)
+                            launchesAtLogin = LaunchAtLogin.status != .off
+                        }))
+                        .labelsHidden()
+                        .toggleStyle(.switch)
+                }
+            }
+            Button("Open Settings", action: openSettings)
         }
     }
 
     private var bottomBar: some View {
         HStack {
-            if let previous = page.previous {
-                Button("‹ Back") { go(to: previous, back: true) }
-                    .buttonStyle(.borderless)
+            Group {
+                if let previous = page.previous {
+                    Button("‹ Back") { go(to: previous, back: true) }
+                        .buttonStyle(.borderless)
+                }
             }
-            Spacer()
+            .frame(maxWidth: .infinity, alignment: .leading)
             HStack(spacing: 6) {
                 ForEach(OnboardingPage.allCases, id: \.self) { each in
                     Circle()
@@ -124,8 +192,8 @@ struct OnboardingView: View {
                 }
             }
             .accessibilityHidden(true)
-            Spacer()
-            buttons
+            HStack(spacing: 8) { buttons }
+                .frame(maxWidth: .infinity, alignment: .trailing)
         }
         .padding(.horizontal, 24)
         .padding(.bottom, 20)
@@ -136,11 +204,11 @@ struct OnboardingView: View {
         case .music:
             Button("Not Now") { settings.musicOn = false; moveOn() }
             Button("Turn On") { settings.musicOn = true; moveOn() }
-                .keyboardShortcut(.defaultAction)
+                .modifier(MainButton())
         case .shelf:
             Button("Not Now") { settings.screenshotsToShelf = false; moveOn() }
             Button("Turn On") { settings.screenshotsToShelf = true; moveOn() }
-                .keyboardShortcut(.defaultAction)
+                .modifier(MainButton())
         case .levels where !levelsTurnedOn:
             Button("Not Now") {
                 for kind in LevelKind.allCases { levels.turn(kind, on: false) }
@@ -153,13 +221,13 @@ struct OnboardingView: View {
                 levelsTurnedOn = levels.takesAnyKey
                 if !levelsTurnedOn { moveOn() }
             }
-            .keyboardShortcut(.defaultAction)
+            .modifier(MainButton())
         case .done:
             Button("Done", action: finish)
-                .keyboardShortcut(.defaultAction)
+                .modifier(MainButton())
         default:
             Button("Continue", action: moveOn)
-                .keyboardShortcut(.defaultAction)
+                .modifier(MainButton())
         }
     }
 
@@ -177,31 +245,31 @@ struct OnboardingView: View {
     }
 }
 
-/// A page's few lines, centred.
-private struct Lines: View {
-    let text: String
-    init(_ text: String) { self.text = text }
-
-    var body: some View {
-        Text(text)
-            .multilineTextAlignment(.center)
-            .foregroundStyle(.secondary)
-            .fixedSize(horizontal: false, vertical: true)
+/// The page's main button (Continue, Turn On, Done): Ember rose, and the Return key.
+private struct MainButton: ViewModifier {
+    func body(content: Content) -> some View {
+        content
+            .buttonStyle(.borderedProminent)
+            .tint(PillStyle.glowColor)
+            .keyboardShortcut(.defaultAction)
     }
 }
 
-private struct HowToRow: View {
-    let symbol: String
-    let text: String
+/// The app icon at the top of the first and last pages; on the last, its rose glow fades in.
+private struct AppIcon: View {
+    let glows: Bool
+    @State private var lit = false
 
     var body: some View {
-        HStack(spacing: 12) {
-            Image(systemName: symbol)
-                .font(.system(size: 16))
-                .foregroundStyle(PillStyle.glowColor)
-                .frame(width: 24)
-            Text(text)
-        }
+        Image(nsImage: NSApp.applicationIconImage)
+            .resizable()
+            .frame(width: 72, height: 72)
+            .shadow(color: PillStyle.glowColor.opacity(glows && lit ? 0.6 : 0), radius: 14)
+            .shadow(color: .black.opacity(0.2), radius: 6, y: 3)
+            .accessibilityHidden(true)
+            .onAppear {
+                withAnimation(.easeOut(duration: 1.2).delay(0.3)) { lit = true }
+            }
     }
 }
 

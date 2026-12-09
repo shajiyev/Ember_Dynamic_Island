@@ -471,20 +471,20 @@ private struct HeadsUpRows: View {
     }
 }
 
-/// A switch for macOS's floating thumbnail, with why it delays the shelf: on, a screenshot
-/// reaches the shelf only when the thumbnail goes. Shown under Add screenshots to the shelf
-/// and on onboarding's Shelf page. It reads macOS's setting each time it appears, since
-/// ⇧⌘5 → Options changes it too.
+/// A switch that hides macOS's floating thumbnail, with why: while it shows, a screenshot
+/// reaches the shelf only when it goes. Shown under Add screenshots to the shelf (onboarding's
+/// Shelf page has the same switch in its card). It reads macOS's setting each time it
+/// appears, since ⇧⌘5 → Options changes it too.
 struct ScreenshotThumbnailRow: View {
     @State private var isOn = ScreenshotThumbnail.isOn
 
     var body: some View {
-        Toggle(isOn: Binding(get: { isOn }, set: { on in
-            ScreenshotThumbnail.set(on)
+        Toggle(isOn: Binding(get: { !isOn }, set: { hides in
+            ScreenshotThumbnail.set(!hides)
             isOn = ScreenshotThumbnail.isOn
         })) {
-            Text("macOS screenshot thumbnail")
-            Text("The preview that slides in after a screenshot. While it shows, the screenshot reaches the shelf only when it goes, after about 5 seconds; turned off, it arrives at once.")
+            Text("Hide macOS screenshot thumbnail")
+            Text("The preview that slides in after a screenshot. Hidden, screenshots reach the shelf at once, not about 5 seconds later.")
         }
         .onAppear { isOn = ScreenshotThumbnail.isOn }
     }
