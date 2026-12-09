@@ -859,7 +859,7 @@ more).
     you stop it, even with the lid closed) · Out of the way (hidden in screenshots and
     screen sharing, and in full-screen apps if you like).
   - **Tools:** File shelf (files one drop away; new screenshots land there too) · AirDrop
-    (drop files on the shelf's AirDrop area to send them) · Timer (a countdown by the
+    (send files from the shelf, and choose who can send to you) · Timer (a countdown by the
     notch, with a chime when time's up) · Calendar (today's events and reminders, and a
     heads-up before each event) · Clipboard history **Soon** (what you copied lately, one
     click away) · Color picker **Soon** (pick any colour on your screen).

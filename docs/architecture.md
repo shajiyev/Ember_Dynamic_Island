@@ -261,6 +261,11 @@
   - `ScreenshotWatcher.swift`: new screenshots, through a Spotlight query, started only
     after the screenshots folder has been opened once (`ScreenshotFolder`), so macOS asks
     for it. `ScreenshotThumbnail` reads and sets macOS's floating thumbnail.
+  - `AirDropMode.swift`: who can AirDrop to this Mac (Off, Contacts Only, Everyone). It
+    reads and writes macOS's `com.apple.sharingd` `DiscoverableMode`, then restarts
+    `sharingd` (`killall`) so it takes effect, since macOS has no public way to set it.
+    Everyone is turned back to Contacts Only after 10 minutes by a main-actor `Task`.
+    `AirDropModeButton.swift`: the round button in the AirDrop area's corner and its menu.
 - `Ember/Shortcut/` — the keyboard shortcut that opens the panel. `KeyShortcut` (the key
   and modifiers, the text shown, saving), `ShortcutCheck` (fine, not recommended or
   refused, and why), `SystemShortcuts` (macOS's default shortcuts corrected by the Mac's

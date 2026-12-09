@@ -34,7 +34,8 @@ activities and quick tools.
 - **Calendar**: the month, with your day's events and reminders beside it if you want
   them; tick reminders off right there.
 - **File shelf**: drag files onto the notch to keep them at hand, then drag them out again,
-  AirDrop them, or preview them with Space. New screenshots can land there too.
+  AirDrop them, or preview them with Space. New screenshots can land there too, and a
+  button beside AirDrop sets who can AirDrop to your Mac.
 - **Keep awake**: keep your Mac from sleeping for a while, even with the lid closed.
 - **Make it yours**: the glow's colour and strength, each feature's colour, the panel's
   layout and width, which tabs show and where, a keyboard shortcut to open the panel.
