@@ -684,7 +684,8 @@ files are on the shelf, and only then does the email open.
   the right (`PanelLayout.contentInset`), 12 from top and bottom: AirDrop on a fifth of
   the width after the 12 gap (`ShelfLook.airDropShare`), then the shelf. Dashed frames,
   corners 14, 1.5 wide: AirDrop's blue `#0A84FF` at 60% (its symbol 22 and "AirDrop" 12
-  medium at 70%), the shelf's white at 35% (empty: the tray 22 and "Drop files here to keep
+  medium at 70%; 6 in from its top left the receiving mode, `AirDropModeButton`: a 20 circle
+  of white at 10% with two people, Contacts Only, macOS's default), the shelf's white at 35% (empty: the tray 22 and "Drop files here to keep
   them handy"). Lit: a solid line and a 12% fill in the shelf's colour, Ember rose (the
   Shelf's Colour starts empty: the pill's own). Files: 44 previews over their names (10 pt,
   85%), 60 wide, 10 apart from the left; Clear all (10 pt on white 10%, 20 tall) 6 in

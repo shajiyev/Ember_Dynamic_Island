@@ -420,6 +420,10 @@
   site: the hero's hello, reveals, moment cards, the features list's and FAQ's slides, the
   light/dark switch, section links, footer links; on iPhone the layout, the hero's short
   Download, text sizes, a reload opening at the top, and Reduce Motion. All fine.
+- **Done (2026-12-09):** the shelf's AirDrop area has a corner button that sets who can
+  AirDrop to this Mac (Off, Contacts Only, Everyone for 10 Minutes; Ember turns Everyone
+  back after 10 minutes). Spec docs/specs/file-shelf.md, "AirDrop receiving mode"; plan
+  part 5. Checked on screen on macOS 26.6.2; for 1.0.2 (docs/releases/1.0.2.md).
 - **Order to launch (agreed 2026-12-08):** 1) Safari check (done); 2) the next version,
   onboarding with demos (below), built and checked on macOS 26 and released as an update;
   3) the macOS 27 check (release plan, task 7) and a macOS 15 check in the VM, both on that

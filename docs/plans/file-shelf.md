@@ -1411,3 +1411,23 @@ Added 2026-11-20 (spec: "Quick Look"). Built inline, test-first.
   registered while the Shelf tab is shown with a selection and removed when the tab goes
   or the selection empties; a Quick Look item in the right-click menu. BUILD; the user
   checks on screen.
+
+# Part 5: AirDrop receiving mode
+
+Added 2026-12-09 (spec: "AirDrop receiving mode"). Built inline, test-first.
+
+### Task 16: The mode line and its menu
+
+- [x] Test first (`AirDropModeTests`): "Off", "Contacts Only", "Everyone" give their modes
+  and each mode gives its value back; an unknown or missing value gives none; Everyone's
+  menu title says 10 minutes; only Everyone turns back to Contacts Only.
+- [x] `Ember/Shelf/AirDropMode.swift`: `AirDropMode` (the three modes, their stored values
+  and menu titles), `current` (read from `com.apple.sharingd`), `choose(_:)` (write, then
+  `killall sharingd`; Everyone turns back to Contacts Only after 10 minutes).
+- [x] `Ember/Shelf/AirDropModeButton.swift`, in the AirDrop area's top-left corner
+  (`ShelfPanelView`): a round button whose icon shows the mode, opening an `NSMenu` of the
+  three modes, the current one checked, Everyone with a subtitle saying why. BUILD. (First
+  a grey line under "AirDrop"; moved to the corner after the user's check.)
+- [x] Website shelf card (`site/index.html`, `site/cards.css`) and
+  docs/specs/landing-page.md: the corner button in the AirDrop area.
+- [x] Release note in docs/releases/1.0.2.md. Checked on screen by the user on macOS 26.6.2.

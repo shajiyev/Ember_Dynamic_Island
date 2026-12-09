@@ -24,7 +24,8 @@ Mocked up while designing (`.superpowers/brainstorm/`, not committed).
 - A tab after Music, **Shelf**, with a tray icon (`tray.full`), in both panel layouts. The
   tab row's order is Music, Shelf, Timer, Calendar, all left of the notch.
 - **Always the same view:** on the left fifth, the **AirDrop** area (a dashed frame tinted
-  AirDrop blue, its symbol and "AirDrop"); on the rest, the **shelf** (a white dashed frame).
+  AirDrop blue, its symbol and "AirDrop", and in its corner a button for the Mac's AirDrop
+  receiving mode; see "AirDrop receiving mode"); on the rest, the **shelf** (a white dashed frame).
 - **Items** in one row inside the shelf, **newest first**: the file's thumbnail (a real
   preview for images, PDFs and videos; the Finder icon otherwise), 44 pt, with its name
   under it (one line, shortened in the middle). The row scrolls sideways when it holds more
@@ -185,6 +186,49 @@ previewed: Space and the menu item do nothing for it.
 
 Until 2026-11-20 Quick Look previews were in "Not in this feature"; the user asked for them.
 
+### AirDrop receiving mode (added 2026-12-09)
+
+Who may AirDrop files to this Mac, set from the AirDrop area, as in Control Center.
+
+```
+┌ ─ ─ ─ ─ ─ ─ ┐
+ (👥)                 small round button; a click opens the menu
+     ((•))
+    AirDrop
+└ ─ ─ ─ ─ ─ ─ ┘
+     Off
+   ✓ Contacts Only
+     Everyone for 10 Minutes
+       Then back to Contacts Only, so strangers can't keep sending you files
+```
+
+- In the AirDrop area's top-left corner, 6 in, a small round button drawn like the shelf's
+  Clear all (a 20 circle of white at 10%, 20% under the pointer). Its icon shows the Mac's
+  current mode: two people for Contacts Only (`person.2.fill`), a globe for Everyone
+  (`globe`), a crossed-out person for Off (`person.slash.fill`); its tooltip names it.
+  A click opens a menu under the pointer: **Off**, **Contacts Only**, **Everyone for 10
+  Minutes** (with the grey line above under it, saying why), the current one checked.
+  Choosing one changes it at once; Control Center shows the same.
+- **Everyone lasts 10 minutes**, as from Control Center: then Ember turns it back to
+  Contacts Only, unless it was changed meanwhile. Set by Ember, macOS keeps Everyone with no
+  end (checked 2026-12-09: still Everyone in Control Center after 13 minutes), so the end is
+  Ember's own. If Ember quits within the 10 minutes, Everyone stays (the user's choice).
+- The mode is read each time the button appears and when it is clicked, so a change made in
+  Control Center shows. If macOS holds a value Ember does not know, the button shows `…`
+  and the menu checks nothing.
+- First built as a grey line under "AirDrop" ("Contacts Only ⌄"); changed the same day,
+  the user's choice: "Contacts Only" filled the area's width.
+- Checked on screen by the user on macOS 26.6.2 (2026-12-09).
+- Dropping files on the area still sends them with AirDrop, as before.
+- **How:** the mode is macOS's `com.apple.sharingd` `DiscoverableMode` ("Off", "Contacts
+  Only", "Everyone"). macOS has no public way to set it, so Ember writes it and restarts
+  macOS's sharing process (`killall sharingd`), which picks it up; Handoff and Universal
+  Clipboard pause for about a second. Checked on macOS 26.6.2: all three modes showed in
+  Control Center.
+- Atoll's corner button on its share area picks the sharing service instead (AirDrop,
+  Messages, Mail…); the user wanted the receiving mode. Level 1: only the idea of a setting
+  in that area.
+
 ## How it is built
 
 ### Why these approaches
@@ -212,6 +256,8 @@ New folder `Ember/Shelf/`:
 | `ShelfDropFrame.swift` | The dashed frame of each area, lit while files are over it; `ShelfLook`. |
 | `ShelfItemInteraction.swift` | An item's AppKit side: click, ⌘-click, double-click, hover, the right-click menu, and the drag source for dragging items out. |
 | `ScreenshotWatcher.swift` | Notices new screenshots through Spotlight (`kMDItemIsScreenCapture`). |
+| `AirDropMode.swift` | The Mac's AirDrop receiving mode (`AirDropMode`): reading it, setting it (the value, then restarting `sharingd`), Everyone's 10 minutes, the menu's words. Added 2026-12-09. |
+| `AirDropModeButton.swift` | The mode button in the AirDrop area's corner and its menu. Added 2026-12-09. |
 
 Changed:
 - `Ember/Pill/PillState.swift`, `PillController.swift`, `PillView.swift`: a file drag over
@@ -241,6 +287,9 @@ Unit tests, written first:
   selection, and a second click on the only selected item unselecting it; dragging an unselected item takes it alone, a selected one takes the
   selection; which area a drop position falls in, and that the shelf's own items only go
   to AirDrop.
+- `AirDropModeTests` (added 2026-12-09): each stored value gives its mode and back; an
+  unknown or missing value gives none; Everyone's menu words and 10 minutes; only Everyone
+  turns back to Contacts Only when the time is up.
 - `ShelfBookmarksTests`: a dropped file is found again; a moved file is followed; a deleted
   file is missing.
 - `PillModelTests`, `PillControllerTests`: a file drag opens the pill even with hover off;
@@ -268,6 +317,10 @@ Music, Timer, Calendar and the volume strip unchanged.
 - **Files & Folders permission:** reading a shelved file in Desktop, Documents or Downloads
   (its thumbnail, for example) might make macOS ask for access. Checked: no prompt appeared
   (macOS 26.6.2), so no prompt text or README line is needed.
+
+- **AirDrop receiving mode (2026-12-09):** writing `DiscoverableMode` and restarting
+  `sharingd` is not a public API and could stop working in a later macOS; checked on
+  macOS 26.6.2. Still to check on macOS 15.
 
 ## Code reused from Atoll / Boring Notch
 

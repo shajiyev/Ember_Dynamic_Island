@@ -1917,3 +1917,19 @@ release. Reproduced by restarting BetterDisplay after Ember; the tap list
   checking the final version on 27 and 15 once avoids checking twice. The cost is time after
   the coming-soon post, so the version stays to its agreed scope and the Ember page gets a
   clip or two meanwhile.
+
+## 2026-12-09 — AirDrop's receiving mode from the shelf
+- **Decision:** the shelf's AirDrop area gets a small round button in its top-left corner
+  that sets who can AirDrop to this Mac: Off, Contacts Only, Everyone for 10 Minutes. Ember
+  writes macOS's `com.apple.sharingd` `DiscoverableMode` and restarts `sharingd`. **Why:**
+  the user saw a settings button on Atoll's share area and wanted the receiving mode (Atoll's
+  picks the sharing service instead). macOS has no public way to set it; this way was
+  checked on macOS 26.6.2 (all three modes showed in Control Center) and could break in a
+  later macOS.
+- **Decision:** Everyone lasts 10 minutes: Ember turns it back to Contacts Only, and the
+  menu says why. **Why:** set this way, macOS keeps Everyone with no end (still on after 13
+  minutes), unlike Control Center; the user chose to match Control Center so strangers
+  can't keep sending files. If Ember quits within the 10 minutes, Everyone stays.
+- **Decision:** a corner button whose icon shows the mode, not a grey line under "AirDrop".
+  **Why:** built first as a line; the user found "Contacts Only" filled the area's width.
+

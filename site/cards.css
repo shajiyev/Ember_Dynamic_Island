@@ -473,6 +473,10 @@
 }
 .shelf-airdrop { flex: none; width: 76.8px; border-color: rgb(10 132 255 / 0.6); color: #0a84ff; }
 .shelf-airdrop span { color: rgb(255 255 255 / 0.7); }
+/* 6 in from the AirDrop area's top left: the receiving mode (AirDropModeButton), a 20 circle
+   of white at 10% with its icon (9, white at 70%); macOS's own default, Contacts Only (two
+   people, person.2.fill). */
+.shelf-airdrop-mode { position: absolute; top: 6px; left: 6px; display: grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; background: rgb(255 255 255 / 0.1); color: rgb(255 255 255 / 0.7); }
 .shelf-keep { flex: 1; border-color: rgb(255 255 255 / 0.35); }
 .shelf.is-lit .shelf-keep {
   border-style: solid;

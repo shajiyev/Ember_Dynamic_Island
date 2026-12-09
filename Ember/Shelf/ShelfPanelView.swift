@@ -34,6 +34,10 @@ struct ShelfPanelView: View {
                             .foregroundStyle(.white.opacity(target == .airDrop ? 1 : 0.7))
                     }
                 }
+                .overlay(alignment: .topLeading) {
+                    AirDropModeButton()
+                        .padding(6)
+                }
                 .frame(width: (proxy.size.width - ShelfLook.spacing) * ShelfLook.airDropShare)
                 ShelfDropFrame(color: nil, litColor: color, isTargeted: target == .keep) {
                     shelf
