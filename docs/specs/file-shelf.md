@@ -137,8 +137,9 @@ Mocked up while designing (`.superpowers/brainstorm/`, not committed).
 - **macOS's floating thumbnail (added 2026-11-23):** while the thumbnail that slides in
   after a screenshot shows (about 5 s), macOS has not written the file yet, so the
   screenshot reaches the shelf only when it goes. Settings → Shelf (under Add screenshots
-  to the shelf) and onboarding's Shelf page have a switch, **macOS screenshot thumbnail**,
-  that says so and turns it on or off as ⇧⌘5 → Options would (`ScreenshotThumbnail`,
+  to the shelf) and onboarding's Shelf page have a switch, **Hide macOS screenshot thumbnail**
+  (named the other way round, on = shown, until 2026-12-10), that says so and hides or
+  shows it as ⇧⌘5 → Options would (`ScreenshotThumbnail`,
   `com.apple.screencapture` `show-thumbnail`, on by default). It shows macOS's setting,
   read each time it appears; nothing changes unless the user flips it.
 
@@ -320,7 +321,9 @@ Music, Timer, Calendar and the volume strip unchanged.
 
 - **AirDrop receiving mode (2026-12-09):** writing `DiscoverableMode` and restarting
   `sharingd` is not a public API and could stop working in a later macOS; checked on
-  macOS 26.6.2. Still to check on macOS 15.
+  macOS 26.6.2. On macOS 15.6.1 (the UTM VM, 2026-12-09) the value is written and read back
+  and `sharingd` restarts, but the VM has no Wi-Fi or Bluetooth, so AirDrop itself cannot
+  run there and its effect is unchecked; it needs a real Mac on macOS 15.
 
 ## Code reused from Atoll / Boring Notch
 
