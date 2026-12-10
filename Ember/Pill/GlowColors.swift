@@ -42,6 +42,18 @@ nonisolated enum GlowColors {
         return (hue, saturation, brightness)
     }
 
+    /// The colour of Settings' switches, sliders and buttons: the glow colour, except a very
+    /// light one (White, a pale custom colour), on which a switch that is on looks off and a
+    /// button's white label disappears; those take Ember rose.
+    static func controlTint(for glow: Color) -> Color {
+        let srgb = NSColor(glow).usingColorSpace(.sRGB) ?? NSColor(PillStyle.glowColor)
+        let linear = [srgb.redComponent, srgb.greenComponent, srgb.blueComponent].map { part in
+            part <= 0.04045 ? part / 12.92 : pow((part + 0.055) / 1.055, 2.4)
+        }
+        let luminance = 0.2126 * linear[0] + 0.7152 * linear[1] + 0.0722 * linear[2]
+        return luminance > 0.7 ? PillStyle.glowColor : glow
+    }
+
     private static func rgb(_ red: Int, _ green: Int, _ blue: Int) -> Color {
         Color(red: Double(red) / 255, green: Double(green) / 255, blue: Double(blue) / 255)
     }

@@ -60,7 +60,8 @@
     `PillController.glow`): the Glow switch, the glow colour, which glows are on, and each
     glow's strength, spread and fade. Its pure `glow(for:activity:panelColor:)` gives the
     glow for a state, or none. `GlowColors.swift`: the six offered colours and the hex,
-    typed-code and hue/saturation/brightness conversions. Each live activity glow
+    typed-code and hue/saturation/brightness conversions, and Settings' control colour
+    (`controlTint`). Each live activity glow
     (`GlowFeature`) is Off, Shared or Custom (`FeatureGlow`, its own `GlowValues`), set on
     the feature's own Settings page (`FeatureGlowSection`), whose Preview plays
     `GlowFeature.exampleActivity` (`Ember/Activity/GlowExample.swift`) through the Settings
@@ -186,8 +187,7 @@
     permission is asked unasked.
 - `Ember/Look/` — pieces of Ember's own look shared by its windows (from 2026-12-10).
   - `Palette.swift`: Dusk, Ember's colour per feature (`Palette.dusk(_:)`, keyed by
-    `SettingsPage`). Pure. The onboarding uses it; Settings' sidebar moves to it in the
-    Settings redesign.
+    `SettingsPage`). Pure. The onboarding and Settings (tiles, page headers) use it.
   - `FeatureTile.swift`: the coloured square with a white symbol, in any size.
 - `Ember/KeepAwake/` — Keep awake (#18).
   - `KeepAwakeTimes.swift`, `KeepAwakeScript.swift`: the pure rules: the four times and
@@ -292,9 +292,14 @@
   - `SettingsWindow.swift`: the AppKit window, built once just after launch (`prepare()`)
     and hidden on close, so it opens in front at once (decisions 2026-11-24); the Dock icon
     (activation policy `.regular`) only while it is open.
-  - `SettingsView.swift`: the sidebar (search, groups, icon squares) and the selected page,
-    styled after Atoll's settings; glass on macOS 26, the standard look before (a
-    background behind the sidebar layout froze scrolling on macOS 15).
+  - `SettingsView.swift`: the sidebar (search, groups, `FeatureTile`s) and the selected
+    page under its header, in Ember's own look (from 2026-12-10; before, Atoll's); the
+    window tinted with `GlowColors.controlTint` (the glow colour, Ember rose for very light
+    ones); glass on macOS 26, the standard look before (a background behind the sidebar
+    layout froze scrolling on macOS 15). `SettingsPageHeader.swift`: each page's tile, title
+    and line, and the glow behind the page on macOS 26 (`SettingsPageBackground`).
+    `SteppedSlider.swift`: the stepped sliders, filled on macOS 15 too (no tick marks
+    there).
   - `GeneralPage.swift`, `FeaturePages.swift`, `FeedbackPage.swift`, `SettingsRow.swift`:
     the pages, the search tint and scroll target, the footers' alignment, and the delay, speed, cooldown, strength, spread and fade
     rows, and `ResetSection` (each page's Reset to Defaults; `AppSettings.reset(_:)` forgets

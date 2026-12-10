@@ -19,6 +19,7 @@ what each one changes.
 | Page | Status |
 |---|---|
 | The window, search, menu, the panel's gear | Built 2026-11-15 (#0, #26a); the menu's Features section 2026-11-18 |
+| The look | Atoll's style 2026-11-15; Ember's own (Dusk tiles, page headers, the glow, controls in the glow colour) 2026-12-10, for 1.0.2 |
 | General | Built: System and Opening the panel 2026-11-15 (open and close speeds 2026-11-17); Privacy and full screen 2026-11-20; Live activities 2026-11-18; Tabs and the width rule 2026-11-17; Panel layout 2026-11-16 (#38); Open the panel on and Stay on the last tab 2026-11-16 (#39). Width 2026-11-18; the keyboard shortcut 2026-11-18 |
 | Glow | Built: Resting glow 2026-11-15 (#29); a switch per glow, a strength, spread and fade for each glow, every glow centred, a softer live activity glow 2026-11-17. the Glow switch (all glows off) and the glow colour 2026-11-17; defaults chosen again 2026-11-20 |
 | Music | Built 2026-11-15; Show shuffle and Show repeat 2026-11-16 (#33) |
@@ -68,31 +69,82 @@ observers, no timers, no Apple Events.
   launch and only hidden when closed (about 37 MB; decisions 2026-11-24); each opening
   starts on General with an empty search.
 
-### The look (Atoll's settings style)
+### The look (Ember's own; built 2026-12-10, checked on macOS 26 and 15)
 
-Taken from Atoll's settings (`SettingsView.swift`), adapted to Ember.
-- **Sidebar:** a search field at the top, a divider, then the pages in groups with small
-  grey headers: General and Glow (no header), **Tabs** (Music, Timer, Calendar, Shelf, Keep
-  Awake since 2026-11-27: the panel's tabs; one header since 2026-11-21, before that Media
-  and Productivity), **System** (Battery, Volume & Brightness, Permissions), then **Help**
-  (Feedback, About). Permissions and About since 2026-11-18; until 2026-12-03 Permissions,
-  Feedback and About sat last without a header.
-  Rows about 36–44 pt tall, about 210 pt wide.
-- **Icons:** a 26 pt rounded square (corner 8) filled with a gradient from the page's
-  colour to 70% of it, a thin white edge, a soft shadow in the same colour, and a white SF
-  Symbol at 13 pt semibold.
-- **Colours:** General blue, Glow Ember rose (`PillStyle.glowColor`), Music green, Timer
-  Ember's timer orange (`TimerLook.color`), Calendar cyan, Shelf brown, Battery green,
-  Volume & Brightness indigo, Feedback grey.
-- **Pages:** a grouped `Form` (`.formStyle(.grouped)`). Each section has a header and,
-  where it helps, a short grey footer saying what its settings do, starting at the left
-  edge on every macOS (`settingsFooter()`).
+Until 2026-12-10 the look was taken from Atoll's settings (`SettingsView.swift`), with
+Atoll's colours, and the user found Settings looked too much like Atoll's. The redesign
+gives it the new onboarding's language (docs/specs/onboarding.md, section 4) while keeping
+its structure; it is released with the onboarding in 1.0.2. Only placement, words and
+colours change: **the fonts stay**.
+
+- **Sidebar** (unchanged in structure): a search field at the top, a divider, then the
+  pages in groups with small grey headers: General and Glow (no header), **Tabs** (Music,
+  Timer, Calendar, Shelf, Keep Awake), **System** (Battery, Volume & Brightness,
+  Permissions), then **Help** (Feedback, About). Rows about 36–44 pt tall, about 210 pt
+  wide. **The selected row is Ember rose**, not macOS's blue: macOS draws it in the app's
+  accent colour, now declared (`AccentColor` in the asset catalogue, named by the build
+  setting `ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME`; until 2026-12-10 the colour
+  was empty and nothing named it). It cannot follow the glow colour: the accent is fixed
+  when the app is built (the user's choice 2026-12-10: it stays rose). Someone who chose an
+  accent colour other than Multicolour in System Settings sees theirs, as in every app.
+- **Icons:** the shared `FeatureTile` (`Ember/Look/`), 26 pt: a rounded square (corner 8)
+  filled with a gradient from the page's colour to 70% of it, a thin white edge, a soft
+  shadow in the same colour, and a white SF Symbol at 13 pt semibold.
+- **Colours:** Dusk, Ember's own palette (`Palette.dusk`, table in docs/specs/onboarding.md,
+  "The palette: Dusk"), replacing Atoll's (General blue, Music green, Calendar cyan…).
+- **Page header (new):** every page opens with its tile at 44 pt, its title
+  (`.title2` semibold, as the onboarding) and one line in grey saying what the page is for.
+  It stays in place while the page scrolls. The lines:
+
+| Page | Line |
+|---|---|
+| General | How Ember opens, where it shows, and what the panel holds. |
+| Glow | The soft light around the notch when something is happening. |
+| Music | What's playing in Apple Music or Spotify, in the wings and the Music tab. |
+| Timer | A countdown in the wings, with presets and a sound when it ends. |
+| Calendar | The month with your day's events and reminders, and a heads-up before each event. |
+| Shelf | Files dropped on the notch, kept at hand, and new screenshots too. |
+| Keep Awake | Keeps your Mac awake for a while, with the lid open or closed. |
+| Battery | Alerts when you plug in or the battery runs low, and the battery in the panel. |
+| Volume & Brightness | The volume and brightness in the pill, instead of macOS's own. |
+| Permissions | What Ember is allowed to use, and where to change it. |
+| Feedback | Report a bug or share an idea. |
+| About | The version, updates, and the welcome again. |
+
+- **The glow (macOS 26 and later only):** the approved mockup's glow: a wide, shallow
+  ellipse (980 × 380 pt) centred 30 pt above the page column's top, at 36% (dark) or 26%
+  (light) of the colour, 6% at 55% of the way out, gone at 75%: a faint wash that ends
+  before the first box. **In the user's glow colour** (`settings.glowColor`), so it changes
+  live on the Glow page; kept when the glow is off (the colour stays saved; rose by
+  default). It lies on the window's solid background (`windowBackgroundColor`), with the
+  form's own background hidden so the glow fades behind it (the first try, a round wash on
+  the see-through glass, the user found ugly). On macOS 15 Settings has no glow: a
+  background behind its layout froze scrolling there (Gotchas). The onboarding's glow
+  follows the user's colour too.
+- **Controls in the glow colour** (the user's ask, 2026-12-10): the window's `.tint` is
+  `GlowColors.controlTint(for: settings.glowColor)`: the glow colour, except a very light
+  one (relative luminance above 0.7: White, a pale custom colour), on which a switch that is
+  on looks off and a button's white label disappears; those take Ember rose. It colours
+  switches, sliders, checkboxes, Hover/Click and the other sliding buttons, the selected
+  style card's border, a search match's highlight and the keyboard shortcut. Not the
+  sidebar's selection (above). The onboarding stays Ember rose.
+- **macOS 15:** a slider with tick marks has no filled part there, so the stepped sliders
+  show none and snap to their steps themselves (`SteppedSlider`); the toolbar above the page,
+  an empty grey strip with a line, is made see-through (`SettingsWindow`). Switches are
+  drawn duller in the tint there (amber looks mustard): macOS's own drawing, left as it is.
+- **Pages:** unchanged inside: a grouped `Form` (`.formStyle(.grouped)`). Each section has
+  a header and, where it helps, a short grey footer saying what its settings do, starting
+  at the left edge on every macOS (`settingsFooter()`). Inside the boxes a page still looks
+  like a standard Mac settings page (the user's choice, 2026-12-10: custom cards on every
+  page would be three to four times the work, with more layout risk).
 - **Background:** glass on macOS 26 (`glassEffect`, inside `if #available(macOS 26, *)`);
   before 26 nothing of our own: the window keeps macOS's standard look (changed 2026-12-03;
   a thin material there froze scrolling, see Gotchas).
 - **Number boxes with arrows** (Timer presets, Keep awake times): the system stepper on
   macOS 26; before 26, larger arrows of Ember's own (`PresetArrows`), since the system's
   are tiny there.
+- **The website** shows this window in its Glow card: that drawing follows the redesign in
+  the same work (docs/specs/landing-page.md, "The Glow card").
 
 ### Reset to Defaults (built 2026-11-18)
 
@@ -743,12 +795,14 @@ with their permission flows; the pages bind to those models.
 |---|---|
 | `AppSettings.swift` | Every option no feature model owns, its default and limits, saving, `onChange`. No UI, no system code. |
 | `LaunchAtLogin.swift` | The only `SMAppService` code: read the status, turn it on or off, open Login Items. |
-| `SettingsWindow.swift` | Builds the window just after launch, shows it in front (`showInFront`, in `Ember/NSWindow+Front.swift`); hides it on close and steps back (`NSApp.stepBack()`). Can open on a given page. |
-| `SettingsPage.swift` | `SettingsPage` and `SettingsGroup`: each page's title, symbol, colour and sidebar group. |
+| `SettingsWindow.swift` | Builds the window just after launch, shows it in front (`showInFront`, in `Ember/NSWindow+Front.swift`); hides it on close and steps back (`NSApp.stepBack()`). Can open on a given page. Before macOS 26, a see-through title bar. |
+| `SettingsPage.swift` | `SettingsPage` and `SettingsGroup`: each page's title, symbol, colour (Dusk, from `Palette`), header line and sidebar group. |
 | `SettingsSearch.swift` | The search index (`SettingsItem`) and the pure matching rule. |
-| `SettingsView.swift` | The sidebar (search field, grouped pages, the icon square) and the selected page. |
+| `SettingsView.swift` | The sidebar (search field, grouped pages, each page's `FeatureTile`) and the selected page under its header; the window's tint (`GlowColors.controlTint`). |
+| `SettingsPageHeader.swift` | `SettingsPageHeader` (a page's tile, title and line) and `SettingsPageBackground` (the glow on macOS 26). |
+| `SteppedSlider.swift` | A slider in steps, filled on every macOS: tick marks on 26, snapping without them on 15. |
 | `SettingsRow.swift` | What the pages share: the search tint and scroll target (`settingsItem`), the footer's alignment (`settingsFooter`), the slider rows. |
-| `SlidingPicker.swift` | The two- and three-part buttons (Open the panel with, a feature's Live activity glow, onboarding's Glow): drawn like macOS's segmented control, but the blue part slides to the choice (macOS's jumps). VoiceOver reads it as a plain picker. Since 2026-12-06. |
+| `SlidingPicker.swift` | The two- and three-part buttons (Open the panel with, a feature's Live activity glow, onboarding's Glow): drawn like macOS's segmented control, but the part in the tint slides to the choice (macOS's jumps). VoiceOver reads it as a plain picker. Since 2026-12-06. |
 | `GeneralPage.swift` | General and Glow. |
 | `StyleCards.swift` | The Style cards on Music and Timer (`ChoiceCard`, shared with the tab position cards). |
 | `FeaturePages.swift` | Music, Timer, Calendar, Shelf, Battery, Volume & Brightness. |
@@ -763,6 +817,19 @@ In `Ember/Panel/`: `PanelSettingsButton.swift` (the gear) and `AllFeaturesOffVie
   layer on every scroll event: in a macOS 15 virtual machine each scroll froze the screen
   for 10–15 s. `SettingsBackground` is a modifier that adds the glass on 26 and nothing
   before. Found by elimination in the VM (decisions 2026-12-03).
+- **The page glow is macOS 26 only** (2026-12-10), for the same reason: it would be a
+  background behind the layout. Not tried on macOS 15 on purpose.
+- **No `fixedSize` in the page header** (found 2026-12-10, macOS 26): `.fixedSize(vertical:)`
+  on its line made the page column ask for more height than the window has; the split view
+  was then laid out taller than the window and centred, so neither the sidebar's top nor a
+  page's end could be scrolled to. Found by photographing the window with one change taken
+  out at a time. The line wraps on its own.
+- **Sliders with tick marks have no fill on macOS 15** (`SteppedSlider`, above).
+- **The toolbar strip on macOS 15:** SwiftUI's `toolbarBackground(.hidden, for:
+  .windowToolbar)` took effect only after a redraw (a click on a colour); the window's own
+  `titlebarAppearsTransparent` and `titlebarSeparatorStyle = .none` hold from the start.
+- **`Color.accentColor` ignores `.tint`:** controls that draw their own colour fill with
+  `.tint` (the shape style), so they follow the window's tint.
 - **Footers:** macOS 15 sets a section footer against the right edge; `settingsFooter()`
   starts it at the left. Wrapping the footer in a frame stops macOS 15 from greying it, so
   the modifier greys it itself.
@@ -786,6 +853,10 @@ Unit tests, written first, per part:
   pages; every page has at least one entry in the index; each new setting is found; a
   search's scroll target is the first match on the page; the index lists the pages in
   sidebar order, each page top to bottom (checked for the rows once out of place).
+- **The look:** `SettingsPageTests`: every page has a header line; every page's colour
+  is its Dusk colour (`Palette.dusk`). `GlowColorsTests`: the controls follow each preset
+  but White, pure white and a pale custom colour, which take Ember rose. `SteppedSliderTests`:
+  a dragged value snaps to the nearest step, inside the range.
 - **Every page:** `AppSettingsTests`: every default; values survive a new `AppSettings` on
   the same UserDefaults suite; values outside their range are held to it.
 - **General:** `PillModelTests` (hover off: entering does not open, a click does);
@@ -802,13 +873,18 @@ Manual checks on macOS 26 (the plan has the full lists):
    appears; closing removes it; one window only.
 2. Each setting changes the pill or panel at once, as its page's section says.
 3. Quit and reopen: every choice is kept.
-4. The look reads well in light and dark mode; search filters the sidebar and tints the
-   matches; "No Results" shows.
+4. The look reads well in light and dark mode: the Dusk tiles, the rose selection, each
+   page's header and line, the glow and the controls in the chosen glow colour (changing
+   live on the Glow page; rose controls for White); the sidebar scrolls to its top and every
+   page to its end; search filters the sidebar and tints the matches; "No Results" shows.
+   Checked by the user 2026-12-10.
 5. **Performance:** with Music, Calendar and both battery switches off, Activity Monitor
    shows Ember idle; with the window closed, memory returns to what it was before opening it.
 6. **Glow:** the sliders change the real pill at once; each switch hides its glow.
 
-On macOS 15 (a virtual machine, 2026-12-03): every page opens; scrolling with two fingers
+On macOS 15 (a virtual machine, 2026-12-03; the redesign 2026-12-10): every page opens,
+with its header and no glow, no grey strip above it; the sliders filled in the glow colour,
+still in steps; scrolling with two fingers
 does not freeze; footers start at the left, in grey; the number boxes' arrows are large; a
 search scrolls to its first match.
 

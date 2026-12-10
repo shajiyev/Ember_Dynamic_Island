@@ -37,7 +37,7 @@ private struct SettingsHighlight: ViewModifier {
         content.background {
             if matches.contains(item) {
                 RoundedRectangle(cornerRadius: 6, style: .continuous)
-                    .fill(Color.accentColor.opacity(0.15))
+                    .fill(.tint.opacity(0.15))
                     .padding(-6)
             }
         }
@@ -52,7 +52,7 @@ struct DelayRow: View {
     var body: some View {
         LabeledContent(item.title) {
             HStack(spacing: 8) {
-                Slider(value: $seconds, in: AppSettings.delayRange, step: 0.1)
+                SteppedSlider(value: $seconds, range: AppSettings.delayRange, step: 0.1)
                     .frame(width: 160)
                 Text(seconds.formatted(.number.precision(.fractionLength(1))) + " s")
                     .monospacedDigit()
@@ -72,7 +72,7 @@ struct CooldownRow: View {
     var body: some View {
         LabeledContent(item.title) {
             HStack(spacing: 8) {
-                Slider(value: $seconds, in: AppSettings.cooldownRange, step: 1)
+                SteppedSlider(value: $seconds, range: AppSettings.cooldownRange, step: 1)
                     .frame(width: 160)
                 Text("\(Int(seconds)) s")
                     .monospacedDigit()
@@ -95,7 +95,7 @@ struct StrengthRow: View {
     var body: some View {
         LabeledContent(title ?? item?.title ?? "") {
             HStack(spacing: 8) {
-                Slider(value: $strength, in: GlowSettings.strengthRange, step: 0.05)
+                SteppedSlider(value: $strength, range: GlowSettings.strengthRange, step: 0.05)
                     .frame(width: 160)
                 Text("\(Int((strength * 100).rounded()))%")
                     .monospacedDigit()
@@ -118,7 +118,7 @@ struct SpreadRow: View {
     var body: some View {
         LabeledContent(title ?? item?.title ?? "") {
             HStack(spacing: 8) {
-                Slider(value: $spread, in: GlowSettings.spreadRange, step: 1)
+                SteppedSlider(value: $spread, range: GlowSettings.spreadRange, step: 1)
                     .frame(width: 160)
                 Text("\(Int(spread.rounded())) pt")
                     .monospacedDigit()
@@ -142,7 +142,7 @@ struct FadeRow: View {
     var body: some View {
         LabeledContent(title ?? item?.title ?? "") {
             HStack(spacing: 8) {
-                Slider(value: $fade, in: GlowSettings.fadeRange, step: 0.05)
+                SteppedSlider(value: $fade, range: GlowSettings.fadeRange, step: 0.05)
                     .frame(width: 160)
                 Text("\(Int((fade * 100).rounded()))%")
                     .monospacedDigit()
@@ -162,14 +162,9 @@ struct SpeedRow: View {
 
     var body: some View {
         LabeledContent(item.title) {
-            Slider(value: Binding(get: { log2(speed) }, set: { speed = pow(2, $0) }), in: -1...1, step: 0.25) {
-                EmptyView()
-            } minimumValueLabel: {
-                Text("Slow").foregroundStyle(.secondary)
-            } maximumValueLabel: {
-                Text("Fast").foregroundStyle(.secondary)
-            }
-            .frame(width: 204)
+            SteppedSlider(value: Binding(get: { log2(speed) }, set: { speed = pow(2, $0) }), range: -1...1, step: 0.25,
+                          minimumLabel: "Slow", maximumLabel: "Fast")
+                .frame(width: 204)
         }
         .settingsItem(item)
     }

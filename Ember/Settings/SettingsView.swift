@@ -9,8 +9,9 @@ final class SettingsNavigation {
     var searchText = ""
 }
 
-/// The Settings window's content, styled after Atoll's settings: a sidebar with search and
-/// the pages in groups, and the selected page as a grouped form.
+/// The Settings window's content, in Ember's own look (docs/specs/settings.md): a sidebar
+/// with search and the pages in groups, and the selected page under its header as a
+/// grouped form.
 struct SettingsView: View {
     @Bindable var navigation: SettingsNavigation
     let settings: AppSettings
@@ -52,23 +53,29 @@ struct SettingsView: View {
             .navigationSplitViewColumnWidth(210)
             .toolbar(removing: .sidebarToggle)
         } detail: {
-            ScrollViewReader { proxy in
-                detail(for: navigation.page)
-                    .formStyle(.grouped)
-                    .toggleStyle(.switch)
-                    .environment(\.settingsMatches, SettingsSearch.matches(navigation.searchText))
-                    .navigationTitle(navigation.page.title)
-                    // A search brings its first match on the page into view; on another
-                    // page, once that page is laid out.
-                    .onChange(of: SettingsSearch.firstMatch(on: navigation.page, for: navigation.searchText)) { _, item in
-                        guard let item else { return }
-                        DispatchQueue.main.async {
-                            withAnimation { proxy.scrollTo(item, anchor: .center) }
+            VStack(spacing: 0) {
+                SettingsPageHeader(page: navigation.page)
+                ScrollViewReader { proxy in
+                    detail(for: navigation.page)
+                        .formStyle(.grouped)
+                        .toggleStyle(.switch)
+                        .environment(\.settingsMatches, SettingsSearch.matches(navigation.searchText))
+                        // A search brings its first match on the page into view; on another
+                        // page, once that page is laid out.
+                        .onChange(of: SettingsSearch.firstMatch(on: navigation.page, for: navigation.searchText)) { _, item in
+                            guard let item else { return }
+                            DispatchQueue.main.async {
+                                withAnimation { proxy.scrollTo(item, anchor: .center) }
+                            }
                         }
-                    }
+                }
             }
+            .navigationTitle(navigation.page.title)
+            .toolbar(removing: .title)   // the header shows it; the window keeps it for Mission Control
+            .modifier(SettingsPageBackground(glowColor: settings.glowColor))
         }
         .searchable(text: $navigation.searchText, placement: .sidebar, prompt: "Search")
+        .tint(GlowColors.controlTint(for: settings.glowColor))   // switches, sliders, buttons
         .frame(width: 700, height: 500)
         .modifier(SettingsBackground())
         .onChange(of: navigation.searchText) {
@@ -104,34 +111,10 @@ private struct SidebarRow: View {
 
     var body: some View {
         HStack(spacing: 10) {
-            SettingsIcon(page: page)
+            FeatureTile(symbol: page.symbolName, color: page.color)
             Text(page.title)
         }
         .padding(.vertical, 4)
-    }
-}
-
-/// A white symbol on a rounded square filled with a gradient of the page's colour, with a
-/// thin light edge and a soft shadow.
-private struct SettingsIcon: View {
-    let page: SettingsPage
-
-    var body: some View {
-        RoundedRectangle(cornerRadius: 8, style: .continuous)
-            .fill(LinearGradient(colors: [page.color, page.color.opacity(0.7)],
-                                 startPoint: .topLeading, endPoint: .bottomTrailing))
-            .frame(width: 26, height: 26)
-            .overlay {
-                RoundedRectangle(cornerRadius: 8, style: .continuous)
-                    .strokeBorder(.white.opacity(0.2), lineWidth: 0.7)
-                    .blendMode(.plusLighter)
-            }
-            .shadow(color: page.color.opacity(0.35), radius: 2, y: 1)
-            .overlay {
-                Image(systemName: page.symbolName)
-                    .font(.system(size: 13, weight: .semibold))
-                    .foregroundStyle(.white)
-            }
     }
 }
 

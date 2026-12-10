@@ -41,4 +41,15 @@ struct GlowColorsTests {
         #expect(GlowColors.color(typed: "zz") == nil)
         #expect(GlowColors.color(typed: "#D9776") == nil)
     }
+
+    @Test func settingsControlsFollowTheGlowColourExceptVeryLightOnesWhichUseEmberRose() {
+        for name in ["Ember rose", "Amber", "Mint", "Blue", "Lilac"] {
+            let color = try! #require(GlowColors.presets.first { $0.name == name }).color
+            #expect(GlowColors.hex(of: GlowColors.controlTint(for: color)) == GlowColors.hex(of: color), "\(name)")
+        }
+        for hex in ["#F2F2F2", "#FFFFFF", "#FFF4C2"] {   // White, pure white, a pale custom yellow
+            let color = try! #require(GlowColors.color(hex: hex))
+            #expect(GlowColors.controlTint(for: color) == PillStyle.glowColor, "\(hex)")
+        }
+    }
 }

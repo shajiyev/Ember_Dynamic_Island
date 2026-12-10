@@ -67,20 +67,25 @@ nonisolated enum SettingsPage: CaseIterable, Hashable {
         }
     }
 
-    /// The icon square's colour: Atoll's, except Glow (Ember rose) and Timer (the timer's orange).
-    var color: Color {
+    /// The page's tile colour: Dusk, Ember's own palette (Palette.swift).
+    var color: Color { Palette.dusk(self) }
+
+    /// The line under the page's title: what the page is for (docs/specs/settings.md, "The
+    /// look").
+    var line: String {
         switch self {
-        case .general: return .blue
-        case .glow: return PillStyle.glowColor
-        case .music: return .green
-        case .timer: return TimerLook.color
-        case .calendar: return .cyan
-        case .shelf: return .brown
-        case .battery: return Color(red: 0.202, green: 0.783, blue: 0.348)
-        case .levels: return .indigo
-        case .keepAwake: return .teal
-        case .permissions: return .purple
-        case .feedback, .about: return .gray
+        case .general: return "How Ember opens, where it shows, and what the panel holds."
+        case .glow: return "The soft light around the notch when something is happening."
+        case .music: return "What's playing in Apple Music or Spotify, in the wings and the Music tab."
+        case .timer: return "A countdown in the wings, with presets and a sound when it ends."
+        case .calendar: return "The month with your day's events and reminders, and a heads-up before each event."
+        case .shelf: return "Files dropped on the notch, kept at hand, and new screenshots too."
+        case .keepAwake: return "Keeps your Mac awake for a while, with the lid open or closed."
+        case .battery: return "Alerts when you plug in or the battery runs low, and the battery in the panel."
+        case .levels: return "The volume and brightness in the pill, instead of macOS's own."
+        case .permissions: return "What Ember is allowed to use, and where to change it."
+        case .feedback: return "Report a bug or share an idea."
+        case .about: return "The version, updates, and the welcome again."
         }
     }
 

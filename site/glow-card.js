@@ -28,6 +28,9 @@ export function glowCard(card) {
   function pick(name) {
     settings.querySelectorAll('.settings-color').forEach((circle) => circle.classList.toggle('is-chosen', circle.dataset.color === name));
     pill.style.setProperty('--glow', APP.colors[name]);
+    settings.style.setProperty('--page-glow', APP.colors[name]);
+    // Settings' controls take the glow colour, but Ember rose for White (GlowColors.controlTint).
+    settings.style.setProperty('--control', APP.colors[name === 'white' ? 'emberRose' : name]);
   }
 
   const actions = {

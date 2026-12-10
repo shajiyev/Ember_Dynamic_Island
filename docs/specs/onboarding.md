@@ -91,7 +91,9 @@ user's rule.
 - **Light and dark** follow the Mac's appearance, like the website.
 - **Background:** frosted glass on macOS 26 and later; solid (the window's standard
   background) on macOS 15, as Settings does (`SettingsBackground`).
-- **The rose glow:** a soft radial light of Ember rose (`PillStyle.glowColor`, `#D9776B`)
+- **The glow:** a soft radial light in **the user's glow colour** (`settings.glowColor`,
+  Ember rose `#D9776B` by default; it followed only rose until 2026-12-10, when Settings'
+  redesign chose the user's colour for both windows), so it changes live on the Glow page;
   falling from the middle of the top edge, as if from the notch, fading out by about half
   the window's height. Stronger in dark mode (about 42% at the top) than in light (about
   30%).

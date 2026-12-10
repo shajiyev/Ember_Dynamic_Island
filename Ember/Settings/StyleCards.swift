@@ -110,7 +110,7 @@ struct ChoiceCard<Sketch: View>: View {
             .background(RoundedRectangle(cornerRadius: 10).fill(.quaternary.opacity(0.5)))
             .overlay {
                 RoundedRectangle(cornerRadius: 10)
-                    .strokeBorder(isSelected ? PillStyle.glowColor : .clear, lineWidth: 2)
+                    .strokeBorder(isSelected ? AnyShapeStyle(.tint) : AnyShapeStyle(.clear), lineWidth: 2)
             }
             .contentShape(RoundedRectangle(cornerRadius: 10))
         }

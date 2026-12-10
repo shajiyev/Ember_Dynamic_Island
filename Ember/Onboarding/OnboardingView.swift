@@ -37,7 +37,7 @@ struct OnboardingView: View {
             bottomBar
         }
         .frame(width: OnboardingLook.windowSize.width, height: OnboardingLook.windowSize.height)
-        .modifier(OnboardingBackground())
+        .modifier(OnboardingBackground(glowColor: settings.glowColor))
         .animation(.smooth(duration: 0.35), value: page)
     }
 

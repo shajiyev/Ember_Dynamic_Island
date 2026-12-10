@@ -587,8 +587,13 @@ your way." The scene (12.1 s, then the next card), at the app's defaults:
   works with Settings open, so the window stays, and its page shows Glow going off too.
 - **Settings** (`SettingsView`, `GlowPage`, `GlowColorRow`, `StrengthRow`): 700 × 500, a
   210 sidebar (Search; General, Glow; Tabs: Music, Timer, Calendar, Shelf, Keep Awake;
-  System: Battery, Volume & Brightness, Permissions, each with its coloured icon square),
-  the page as a grouped form: Glow and Glow colour (six 18 circles 8 apart, the chosen one
+  System: Battery, Volume & Brightness, Permissions, each with its icon square in its Dusk
+  colour, Glow's row tinted Ember rose), then the page's header (the 44 rose tile, **Glow**
+  and its line "The soft light around the notch when something is happening."), with the
+  chosen glow colour glowing from the page's top (rose, then blue, then white, following
+  the picks; blue without JavaScript), switches and sliders in the glow colour too (blue,
+  then Ember rose again for White, as `GlowColors.controlTint` does; the Settings redesign,
+  2026-12-10, docs/specs/settings.md "The look"), and the page as a grouped form: Glow and Glow colour (six 18 circles 8 apart, the chosen one
   ringed, then Custom), then each glow's section with its footer, as in the app: Resting
   glow (75%, 6 pt, 55%), Live activity glow (70%, 6 pt, 55%), Open panel glow (80%, 10 pt,
   60%), then Reset to Defaults; 160-wide sliders, the value after. The page goes on past the

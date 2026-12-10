@@ -65,6 +65,14 @@ final class SettingsWindow: NSObject, NSWindowDelegate {
         let window = NSWindow(contentViewController: hosting)
         window.styleMask = [.titled, .closable, .miniaturizable, .fullSizeContentView]
         window.toolbarStyle = .unified
+        // Before macOS 26 the toolbar above the page is an empty grey strip with a line under
+        // it (the page header shows the title); see-through, the page runs up to the top edge
+        // as on 26. Set here: SwiftUI's toolbarBackground(.hidden) took effect only after a
+        // redraw there (seen in the macOS 15 VM, 2026-12-10).
+        if #unavailable(macOS 26.0) {
+            window.titlebarAppearsTransparent = true
+            window.titlebarSeparatorStyle = .none
+        }
         window.isReleasedWhenClosed = false
         window.delegate = self
         window.center()

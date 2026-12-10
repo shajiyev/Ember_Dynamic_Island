@@ -440,9 +440,18 @@
   checked by the user on macOS 26 and on macOS 15 in the VM. Ships in 1.0.2 together
   with the Settings redesign: 1.0.2 waits for both (the user's choice 2026-12-10,
   one redesign in one release; its notes already hold the AirDrop button).
-- **Next:** the Settings redesign, so it no longer looks like Atoll's: Ember's own look, the
-  same visual language as the new onboarding (Dusk tiles, cards, the rose glow), designed
-  and planned like it. Then both released together.
+- **Done (2026-12-10, app, not released):** Settings redesigned in Ember's own look, so it
+  no longer looks like Atoll's: Dusk tiles, a header on every page (its tile, title and one
+  line), a glow at the top in the user's glow colour (macOS 26 only), switches, sliders and
+  buttons in the glow colour too (Ember rose for White), the selected page in rose; the
+  native forms and the fonts as before. The onboarding's glow follows the user's colour now
+  too. The website's Glow card draws the new window. Spec docs/specs/settings.md ("The
+  look"), plan docs/plans/settings.md (part 20). 622 tests pass; checked by the user on
+  macOS 26 and on macOS 15 in the VM. Ships in 1.0.2 with the onboarding and the AirDrop
+  button.
+- **Next:** release 1.0.2 (the onboarding, Settings and the AirDrop button; its notes are
+  ready), then the macOS 27 check and launch (the order above). The feature film's Glow
+  moment can now be checked against the new Settings on the website card.
   Website: live at https://www.getember.online (the domain getember.online, which forwards
   to www; also https://ember-sigma-two.vercel.app; first deployed 2026-11-14; not
   announced until the coming-soon post of 2026-12-07). Checked in Safari on Mac and

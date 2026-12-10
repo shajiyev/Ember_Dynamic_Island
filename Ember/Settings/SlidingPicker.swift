@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// A two- or three-part button drawn like macOS's segmented control, whose blue selection
+/// A two- or three-part button drawn like macOS's segmented control, whose selection (in the tint)
 /// slides to the part clicked (macOS's own jumps). Used for Open the panel with, a feature's
 /// Live activity glow and onboarding's glow. VoiceOver reads it as a plain picker.
 struct SlidingPicker<Value: Hashable>: View {
@@ -42,7 +42,7 @@ struct SlidingPicker<Value: Hashable>: View {
                 .frame(height: 22)
                 .background {
                     if chosen {
-                        Capsule().fill(Color.accentColor).matchedGeometryEffect(id: "thumb", in: thumb)
+                        Capsule().fill(.tint).matchedGeometryEffect(id: "thumb", in: thumb)
                     }
                 }
                 .overlay(alignment: .leading) {

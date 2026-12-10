@@ -7,9 +7,11 @@ nonisolated enum OnboardingLook {
     static let windowSize = CGSize(width: 540, height: 580)
 }
 
-/// Frosted glass behind the window on macOS 26 and later, with Ember rose glowing down from
-/// the middle of the top edge, as if from the notch.
+/// Frosted glass behind the window on macOS 26 and later, with the user's glow colour
+/// glowing down from the middle of the top edge, as if from the notch.
 struct OnboardingBackground: ViewModifier {
+    /// The user's glow colour (`settings.glowColor`), so the glow changes as they choose.
+    let glowColor: Color
     @Environment(\.colorScheme) private var colorScheme
 
     func body(content: Content) -> some View {
@@ -19,8 +21,8 @@ struct OnboardingBackground: ViewModifier {
     }
 
     private var glow: some View {
-        RadialGradient(colors: [PillStyle.glowColor.opacity(colorScheme == .dark ? 0.42 : 0.30),
-                                PillStyle.glowColor.opacity(0.06),
+        RadialGradient(colors: [glowColor.opacity(colorScheme == .dark ? 0.42 : 0.30),
+                                glowColor.opacity(0.06),
                                 .clear],
                        center: .top, startRadius: 0, endRadius: OnboardingLook.windowSize.height * 0.55)
             .ignoresSafeArea()

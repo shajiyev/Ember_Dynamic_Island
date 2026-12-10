@@ -14,6 +14,7 @@ in those features' plans. The map below finds every page's work.
 | Timer, Calendar, Battery, Volume & Brightness | Part 1 (Tasks 3, 4, 6); Part 6 (the countdown in the notch, Show an example) |
 | Shelf | docs/plans/file-shelf.md |
 | Feedback | Part 1 (Tasks 6, 7) |
+| The look (every page) | Part 20 (the redesign in Ember's own look, 2026-12-10) |
 
 ---
 
@@ -2780,3 +2781,368 @@ Spec: docs/specs/settings.md, Timer ("When time's up", "Alert sounds").
 - [x] The user checked on screen (2026-11-23). Checkpoint and commit.
 
 After Part 19, the two Music features in docs/plans/now-playing.md (Parts 2 and 3).
+
+---
+
+## Part 20: The look — Ember's own (2026-12-10)
+
+> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development
+> (recommended) or superpowers:executing-plans to implement this part task-by-task. Steps
+> use checkbox (`- [ ]`) syntax for tracking.
+
+**Goal:** Settings in Ember's own look instead of Atoll's: Dusk tiles, the selected page in
+Ember rose, a header on every page, a glow in the user's glow colour (macOS 26 only), rose
+controls. Released with the onboarding redesign in 1.0.2.
+
+**Spec:** docs/specs/settings.md, "The look (Ember's own…)", Gotchas, Testing; the glow's
+colour also in docs/specs/onboarding.md, section 4.
+
+**Architecture:** `SettingsPage` gains each page's header line and takes its colour from
+`Palette` (`Ember/Look/`, built for the onboarding). A new `SettingsPageHeader.swift` holds
+the header and the page glow. `SettingsView` swaps its private `SettingsIcon` for the
+shared `FeatureTile`, puts the header above each page's form and tints the window rose.
+The onboarding's background takes the glow colour as a value. The website's Glow card
+redraws its Settings window to match.
+
+**Tech stack:** Swift 6, SwiftUI, Swift Testing; plain HTML/CSS/JS for the site
+(`node --test site/tests/`).
+
+### Global constraints
+
+- Structure unchanged: sidebar, groups, search, Reset to Defaults, window size 700 × 500.
+- Inside each page the grouped `Form` is unchanged.
+- Fonts unchanged: the header's title `.font(.title2.weight(.semibold))`, its line the body
+  text in secondary.
+- The page glow only `if #available(macOS 26.0, *)`; on macOS 15 nothing behind the layout
+  (Gotchas: it froze scrolling).
+- Ember rose (`PillStyle.glowColor`) for the selection and controls; only the glow follows
+  `settings.glowColor`.
+- Website demos follow the app's look (CLAUDE.md, Hard rules): the Glow card changes in the
+  same work, with docs/specs/landing-page.md.
+- Another session may be active: build with `-derivedDataPath` in the scratchpad, never
+  `DerivedData/` (memory "parallel sessions"). The user makes every commit.
+
+### Build and test
+
+```bash
+# TEST (a scratch DerivedData, so no other session's build is touched)
+D=<scratchpad>/DerivedData
+xcodebuild test -project Ember.xcodeproj -scheme Ember -destination 'platform=macOS' \
+  -derivedDataPath "$D" 2>&1 | grep -E "^✘|\*\* TEST|Test run with|: error:"
+
+# BUILD (Debug, then the same with -configuration Release; no warnings in either)
+xcodebuild -project Ember.xcodeproj -scheme Ember -configuration Debug -destination 'platform=macOS' \
+  -derivedDataPath "$D" build 2>&1 | grep -E "\*\* BUILD|: error:|: warning:"
+
+# SITE
+node --test site/tests/*.test.mjs
+```
+
+### Task 48: Each page's colour and header line
+
+**Files:**
+- Modify: `Ember/Settings/SettingsPage.swift` (`color`; new `line`)
+- Create: `EmberTests/SettingsPageTests.swift`
+
+**Interfaces:**
+- Consumes: `Palette.dusk(_ feature: SettingsPage) -> Color` (`Ember/Look/Palette.swift`).
+- Produces: `SettingsPage.color` (now Dusk), `SettingsPage.line: String`.
+
+- [x] **Step 1: Write the failing tests** in `EmberTests/SettingsPageTests.swift`:
+
+```swift
+import Testing
+@testable import Ember
+
+struct SettingsPageTests {
+    @Test func everyPageHasAHeaderLine() {
+        for page in SettingsPage.allCases {
+            #expect(!page.line.isEmpty, "\(page.title) has no line")
+        }
+    }
+
+    @Test func everyPageTakesItsDuskColour() {
+        for page in SettingsPage.allCases {
+            #expect(page.color == Palette.dusk(page), "\(page.title) is not in Dusk")
+        }
+    }
+}
+```
+
+- [x] **Step 2: Run the tests; they fail:** `value of type 'SettingsPage' has no member
+  'line'`.
+
+- [x] **Step 3: In `Ember/Settings/SettingsPage.swift`,** replace the `color` property and
+  its comment with:
+
+```swift
+    /// The page's tile colour: Dusk, Ember's own palette (Palette.swift).
+    var color: Color { Palette.dusk(self) }
+
+    /// The line under the page's title: what the page is for (docs/specs/settings.md, "The
+    /// look").
+    var line: String {
+        switch self {
+        case .general: return "How Ember opens, where it shows, and what the panel holds."
+        case .glow: return "The soft light around the notch when something is happening."
+        case .music: return "What's playing in Apple Music or Spotify, in the wings and the Music tab."
+        case .timer: return "A countdown in the wings, with presets and a sound when it ends."
+        case .calendar: return "The month with your day's events and reminders, and a heads-up before each event."
+        case .shelf: return "Files dropped on the notch, kept at hand, and new screenshots too."
+        case .keepAwake: return "Keeps your Mac awake for a while, with the lid open or closed."
+        case .battery: return "Alerts when you plug in or the battery runs low, and the battery in the panel."
+        case .levels: return "The volume and brightness in the pill, instead of macOS's own."
+        case .permissions: return "What Ember is allowed to use, and where to change it."
+        case .feedback: return "Report a bug or share an idea."
+        case .about: return "The version, updates, and the welcome again."
+        }
+    }
+```
+
+  (`SettingsPage` is `nonisolated`; `Palette` is too, so this compiles as is.)
+
+- [x] **Step 4: Run the tests; they pass.** BUILD Debug: no warnings.
+
+### Task 49: The window in the new look
+
+**Files:**
+- Create: `Ember/Settings/SettingsPageHeader.swift`
+- Modify: `Ember/Settings/SettingsView.swift` (the detail column, `SidebarRow`, remove
+  `SettingsIcon`, the tint)
+- Modify: `Ember/Onboarding/OnboardingLook.swift`, `Ember/Onboarding/OnboardingView.swift`
+  (the glow's colour)
+
+**Interfaces:**
+- Consumes: `SettingsPage.color`, `.line`, `.symbolName`, `.title` (Task 48);
+  `FeatureTile(symbol:color:size:)`; `AppSettings.glowColor: Color`.
+- Produces: `SettingsPageHeader(page:)`, `SettingsPageGlow(color:)` (view modifier);
+  `OnboardingBackground(glowColor:)`.
+
+- [x] **Step 1: Create `Ember/Settings/SettingsPageHeader.swift`:**
+
+```swift
+import SwiftUI
+
+/// The top of a Settings page: its tile, its title and one line saying what the page is
+/// for (docs/specs/settings.md, "The look"). It stays in place while the page scrolls.
+struct SettingsPageHeader: View {
+    let page: SettingsPage
+
+    var body: some View {
+        HStack(spacing: 12) {
+            FeatureTile(symbol: page.symbolName, color: page.color, size: 44)
+            VStack(alignment: .leading, spacing: 2) {
+                Text(page.title)
+                    .font(.title2.weight(.semibold))
+                Text(page.line)
+                    .foregroundStyle(.secondary)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+            Spacer(minLength: 0)
+        }
+        .padding(.horizontal, 20)
+        .padding(.top, 14)
+        .padding(.bottom, 2)
+        .accessibilityElement(children: .combine)
+        .accessibilityAddTraits(.isHeader)
+    }
+}
+
+/// The user's glow colour, glowing softly from the top of the page area, on macOS 26 and
+/// later only: before 26 any background behind Settings' layout froze scrolling (Gotchas,
+/// decisions 2026-12-03), so it is not drawn there at all.
+struct SettingsPageGlow: ViewModifier {
+    let color: Color
+    @Environment(\.colorScheme) private var colorScheme
+
+    @ViewBuilder
+    func body(content: Content) -> some View {
+        if #available(macOS 26.0, *) {
+            content.background(alignment: .top) {
+                RadialGradient(colors: [color.opacity(colorScheme == .dark ? 0.36 : 0.26),
+                                        color.opacity(0.05),
+                                        .clear],
+                               center: .top, startRadius: 0, endRadius: 260)
+                    .ignoresSafeArea()
+                    .allowsHitTesting(false)
+            }
+        } else {
+            content
+        }
+    }
+}
+```
+
+- [x] **Step 2: The detail column.** In `SettingsView.body`, replace the `detail:` closure
+  with (the `ScrollViewReader` block is today's, moved inside):
+
+```swift
+        } detail: {
+            VStack(spacing: 0) {
+                SettingsPageHeader(page: navigation.page)
+                ScrollViewReader { proxy in
+                    detail(for: navigation.page)
+                        .formStyle(.grouped)
+                        .toggleStyle(.switch)
+                        .environment(\.settingsMatches, SettingsSearch.matches(navigation.searchText))
+                        // A search brings its first match on the page into view; on another
+                        // page, once that page is laid out.
+                        .onChange(of: SettingsSearch.firstMatch(on: navigation.page, for: navigation.searchText)) { _, item in
+                            guard let item else { return }
+                            DispatchQueue.main.async {
+                                withAnimation { proxy.scrollTo(item, anchor: .center) }
+                            }
+                        }
+                }
+            }
+            .navigationTitle(navigation.page.title)
+            .toolbar(removing: .title)   // the header shows it; the window keeps it for Mission Control
+            .modifier(SettingsPageGlow(color: settings.glowColor))
+        }
+```
+
+  and after `.searchable(…)` add `.tint(PillStyle.glowColor)`.
+
+- [x] **Step 3: The sidebar's tiles.** Replace `SidebarRow`'s `SettingsIcon(page: page)`
+  with `FeatureTile(symbol: page.symbolName, color: page.color)`, and delete the
+  `SettingsIcon` struct and its doc comment (its drawing now lives in `FeatureTile`). Change
+  `SettingsView`'s doc comment to: `/// The Settings window's content, in Ember's own look
+  (docs/specs/settings.md): a sidebar with search and the pages in groups, and the selected
+  page under its header as a grouped form.`
+
+- [x] **Step 4: The onboarding's glow follows the user's colour.** In
+  `Ember/Onboarding/OnboardingLook.swift`, give `OnboardingBackground` the colour:
+
+```swift
+struct OnboardingBackground: ViewModifier {
+    /// The user's glow colour (`settings.glowColor`), so the glow changes as they choose.
+    let glowColor: Color
+    @Environment(\.colorScheme) private var colorScheme
+```
+
+  and in its `glow`, replace both `PillStyle.glowColor` with `glowColor`. Update its doc
+  comment to "…with the user's glow colour glowing down from the middle of the top edge…".
+  In `OnboardingView.body`, change `.modifier(OnboardingBackground())` to
+  `.modifier(OnboardingBackground(glowColor: settings.glowColor))`.
+
+- [x] **Step 5: TEST and BUILD** (Debug and Release, no warnings).
+
+- [x] **Step 6: Look at it on macOS 26,** light and dark: every page's header and line, the
+  Dusk tiles, the glow (Glow page: picking a colour changes it at once), rose switches and
+  sliders, search still tints and scrolls to matches, Reset to Defaults.
+  - **The sidebar's selection:** if it is still macOS's blue with the default accent
+    (System Settings → Appearance → Accent colour: Multicolour), set the app's accent:
+    in `Ember/Assets.xcassets/AccentColor.colorset/Contents.json` give the colour
+    `"color" : { "color-space" : "srgb", "components" : { "red" : "0.851", "green" : "0.467", "blue" : "0.420", "alpha" : "1.000" } }`
+    (Ember rose, `#D9776B`). With any other accent chosen by the user, macOS shows the
+    user's, as every app does; write that into the spec's sidebar line.
+  - **The toolbar title:** if `.toolbar(removing: .title)` leaves the window without a
+    title in the Window menu or Mission Control, keep the title and say so in the spec.
+  - In the onboarding: the glow takes the chosen colour on the Glow page.
+
+### Task 50: The website's Glow card
+
+**Files:**
+- Modify: `site/index.html` (the drawn Settings window in the Glow card, `.window.settings`)
+- Modify: `site/cards.css` (`.settings-*`)
+- Modify: `site/glow-card.js` (`pick`)
+- Modify: `docs/specs/landing-page.md` ("The Glow card")
+
+- [x] **Step 1: The sidebar's colours.** In `site/index.html`, set each `.settings-icon`'s
+  `--page` to its Dusk colour: General `#8C8A93`, Glow `#D9776B`, Music `#D9587A`, Timer
+  `#F08A3C`, Calendar `#8B6CE8`, Shelf `#B98559`, Keep Awake `#2FA3A0`, Battery `#4FAE7A`,
+  Volume & Brightness `#4F7FE6`, Permissions `#A564D3`. In `site/cards.css`, the chosen row
+  in rose: `.settings-pages .is-chosen { background: rgb(217 119 107 / 0.28); }`.
+
+- [x] **Step 2: The page header.** Replace `<p class="settings-title">Glow</p>` with
+
+```html
+                    <div class="settings-header">
+                      <i class="settings-icon is-big" style="--page: #D9776B"><svg width="22" height="22"><use href="#icon-sparkles"/></svg></i>
+                      <p><b>Glow</b>The soft light around the notch when something is happening.</p>
+                    </div>
+```
+
+  and in `site/cards.css` replace the `.settings-title` rule with
+
+```css
+.settings-header { display: flex; align-items: center; gap: 12px; margin: 0 0 14px; }
+.settings-header p { margin: 0; font-size: 12px; line-height: 15px; color: rgb(255 255 255 / 0.55); }
+.settings-header b { display: block; font-size: 15px; font-weight: 700; color: rgb(255 255 255 / 0.9); }
+.settings-icon.is-big { width: 44px; height: 44px; border-radius: 15px; flex: none; }
+```
+
+- [x] **Step 3: The glow in the chosen colour, and rose controls.** In `site/cards.css`:
+  `.settings-page` gets
+  `background: radial-gradient(70% 45% at 50% 0, color-mix(in srgb, var(--page-glow, #D9776B) 36%, transparent), transparent 75%);`,
+  `.settings-switch` and `.slider-fill` change `#0a84ff` to `#D9776B`. In
+  `site/glow-card.js`, `pick(name)` also sets the page's glow:
+
+```js
+  function pick(name) {
+    settings.querySelectorAll('.settings-color').forEach((circle) => circle.classList.toggle('is-chosen', circle.dataset.color === name));
+    pill.style.setProperty('--glow', APP.colors[name]);
+    settings.style.setProperty('--page-glow', APP.colors[name]);
+  }
+```
+
+  Without JavaScript or with Reduce Motion the page shows Blue chosen (spec): give the
+  `.window.settings` element `style="--page-glow: #5AA9F0"` in the HTML, so the still
+  picture matches.
+
+- [x] **Step 4: SITE tests pass** (`node --test site/tests/`). Check in headless Chrome
+  (memory "site headless checks": phones need CDP emulation; use port 8766, not 8765) at
+  1440 and 390 px, light and dark: the header fits; the Strength knob the pointer drags is
+  still in view (the header is about 30 px taller than the old title: if the knob leaves
+  the window, lower the drawing's `.settings-page` top padding from 16 px to 8 px and the
+  header's bottom margin to 10 px); the glow turns blue, then white, with the notch.
+
+- [x] **Step 5: The spec.** In docs/specs/landing-page.md, "The Glow card": the Settings
+  drawing now has Dusk tiles, a rose selection, the page header and line, rose switches and
+  sliders, and the page glow following the chosen colour (blue, then white).
+
+### Task 51: Checks by hand, release note and checkpoint
+
+- [x] **Step 1: The user checks on macOS 26** (light and dark): every page, search, the
+  Glow page's live glow, Reset to Defaults; the onboarding's glow following the colour.
+- [x] **Step 2: The user checks on macOS 15 in the VM** (a new build and install script
+  under new names in the UTM share folder): every page has its header, no glow, the Dusk
+  tiles; two-finger scrolling never freezes.
+- [ ] **Step 3: The user checks the website's Glow card** in Safari once deployed (or
+  locally with `scripts/serve-site.py`).
+- [x] **Step 4: Release note** in `docs/releases/1.0.2.md`, under **Improved**:
+  "**Settings:** a new look in Ember's own colours, with a line at the top of each page
+  saying what it is for."
+- [x] **Step 5: Checkpoint** (global protocol): roadmap Current status, features.md (#0
+  Settings), architecture.md (`SettingsPageHeader.swift`), the spec's Files / Gotchas /
+  Testing as built, decisions.md (2026-12-10: Settings in Ember's own look, native forms
+  kept, the glow in the user's colour, macOS 26 only). Check the diff for secrets and
+  personal paths; check `git status` for another session's pending docs. Prepare the file
+  list and the commit message for the user.
+
+### As built (2026-12-10)
+
+What changed from the steps above while building and checking:
+- **Scrolling broke on macOS 26** (the user: the sidebar would not scroll to its top, nor a
+  page to its end): the header line's `.fixedSize(vertical:)` made the layout taller than
+  the window. Found by photographing the real window from a scratch test with one change
+  taken out at a time; the modifier is gone (spec, Gotchas).
+- **The glow:** the first, a round wash on the see-through glass, the user found ugly.
+  It is now the approved mockup's wide, shallow ellipse on the window's solid background,
+  with the form's background hidden (macOS 26 only). `SettingsPageGlow(color:)` became
+  `SettingsPageBackground(glowColor:)`.
+- **The accent:** the sidebar's selection and Hover/Click stayed blue: the app declared no
+  accent colour. `AccentColor` is now Ember rose and named in the build settings
+  (`ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME`).
+- **Controls in the glow colour** (the user's ask): the window's tint is
+  `GlowColors.controlTint(for:)` (tested: very light colours take Ember rose, the user's
+  choice); `SlidingPicker`, the style cards' border and the search highlight fill with
+  `.tint`. The sidebar's selection stays rose (the user's choice: macOS draws it in the
+  fixed accent). The website's card follows (switches and sliders blue, rose again for
+  White).
+- **macOS 15** (the VM): stepped sliders had no fill: `SteppedSlider` (tested) snaps
+  without tick marks there; the empty grey toolbar strip above the header is made
+  see-through in `SettingsWindow` (SwiftUI's `toolbarBackground(.hidden)` applied only
+  after a redraw).
+- CLEAN, TEST, BUILD (Debug and Release, no warnings): 622 tests pass; 73 site tests pass.
+  Checked by the user on macOS 26 and on macOS 15 in the VM (2026-12-10).

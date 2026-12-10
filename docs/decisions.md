@@ -1956,3 +1956,23 @@ release. Reproduced by restarting BetterDisplay after Ember; the tap list
 - **Decision:** the screenshot-thumbnail switch is "Hide macOS screenshot thumbnail" (on
   hides it), in the onboarding and in Settings. **Why:** the user found "macOS screenshot
   thumbnail", on when it shows, confusing.
+
+## 2026-12-10 — Settings: Ember's own look
+- **Decision:** Settings keeps its structure (sidebar, groups, search, native grouped forms)
+  and takes the onboarding's language: Dusk tiles, a header on every page with one line
+  saying what it is for, a glow at the top. **Why:** the user found it looked too much like
+  Atoll's; restyling the forms into custom cards would be three to four times the work,
+  with more layout risk.
+- **Decision:** the glow at the top of Settings and the onboarding follows the user's glow
+  colour, not always rose. **Why:** the user's choice; it changes live on the Glow page.
+- **Decision:** the glow is drawn on macOS 26 only. **Why:** before 26 any background
+  behind Settings' layout froze scrolling (2026-12-03); the user preferred no glow there
+  to the risk.
+- **Decision:** switches, sliders and buttons take the glow colour too, except very light
+  colours (White, pale custom ones), which take Ember rose; the sidebar's selection stays
+  rose. **Why:** the user's ask; on a white tint a switch that is on looks off and a white
+  label disappears; macOS draws the sidebar's selection in the app's fixed accent colour,
+  which cannot change while Ember runs.
+- **Decision:** on macOS 15 the stepped sliders show no tick marks and snap to their steps
+  themselves. **Why:** found in the VM: macOS 15 fills no slider that has tick marks, so the
+  user could not see the chosen part.
