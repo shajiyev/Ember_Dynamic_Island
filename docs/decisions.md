@@ -1976,3 +1976,6 @@ release. Reproduced by restarting BetterDisplay after Ember; the tap list
 - **Decision:** on macOS 15 the stepped sliders show no tick marks and snap to their steps
   themselves. **Why:** found in the VM: macOS 15 fills no slider that has tick marks, so the
   user could not see the chosen part.
+- **Decision (later the same day):** the glow at the top of Settings, and the onboarding's
+  glows, fade away while Glow is off. **Why:** the user's ask: with every glow off, a glow
+  in Settings or the welcome window contradicted the switch.

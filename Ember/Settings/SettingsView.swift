@@ -72,7 +72,7 @@ struct SettingsView: View {
             }
             .navigationTitle(navigation.page.title)
             .toolbar(removing: .title)   // the header shows it; the window keeps it for Mission Control
-            .modifier(SettingsPageBackground(glowColor: settings.glowColor))
+            .modifier(SettingsPageBackground(glowColor: settings.glowColor, glowOn: settings.glowOn))
         }
         .searchable(text: $navigation.searchText, placement: .sidebar, prompt: "Search")
         .tint(GlowColors.controlTint(for: settings.glowColor))   // switches, sliders, buttons

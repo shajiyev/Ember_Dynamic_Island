@@ -58,7 +58,7 @@ Back brings the earlier one in from the left. With Reduce Motion, they fade inst
 | **Calendar** | Calendar | "Your day's events and reminders beside the month. The month itself needs no permission." | Show Calendar Events and Show Reminders as switches, each asking for its own permission when switched on (as in Settings). | Continue |
 | **Volume & Brightness** | Volume & Brightness | "Show the volume and the screen's brightness in the pill, instead of macOS's own." | Show volume and Show brightness, both ticked; a note row with a lock: "Needs Accessibility, so Ember sees those keys first." After Turn on, that row shows "Waiting for Accessibility…" until it is allowed, then "Allowed". | Not now · **Turn on** |
 | **How to use Ember** | Glow's colour, a pointing hand | "A few things worth knowing." | Three rows (the cup tab's tip went to the Keep Awake page, 2026-12-10), each a small tile, what to do and what happens: **Hover the notch** "The panel opens." (Glow's colour) · **Drag files onto the notch** "They wait on the shelf." (Shelf) · **The gear, or the menu bar icon** "Opens Settings." (General) | Continue |
-| **You're all set** | the app icon, its rose glow fading in | "Ember is in your notch. You can change any of this later in Settings." | Start Ember when you log in (a switch, off). Under the card, **Open Settings** (new 2026-12-09): closes the window, which finishes onboarding, and opens Settings. | **Done** |
+| **You're all set** | the app icon, its rose glow fading in (none while Glow is off) | "Ember is in your notch. You can change any of this later in Settings." | Start Ember when you log in (a switch, off). Under the card, **Open Settings** (new 2026-12-09): closes the window, which finishes onboarding, and opens Settings. | **Done** |
 
 - **Turn on** switches the feature on, which brings macOS's prompt (Music: the first time
   Ember talks to a running player; Volume & Brightness: at once, with System Settings'
@@ -96,7 +96,8 @@ user's rule.
   redesign chose the user's colour for both windows), so it changes live on the Glow page;
   falling from the middle of the top edge, as if from the notch, fading out by about half
   the window's height. Stronger in dark mode (about 42% at the top) than in light (about
-  30%).
+  30%). While Glow is off (the Glow page's Off) it fades away in 0.4 s, and so does the
+  last page's glow around the icon, as in Settings (the user's ask, 2026-12-10).
 - **Tiles:** a rounded square filled with a gradient of its colour (to 70% of it), a thin
   light edge, a soft shadow in the same colour and a white SF Symbol: 26 pt (corner 8,
   symbol 13 pt semibold) in rows, 60 pt (corner 15) at the top of a page. The same tile as

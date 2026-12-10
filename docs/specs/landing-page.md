@@ -577,7 +577,7 @@ your way." The scene (12.1 s, then the next card), at the app's defaults:
 | 2.1 → 2.85 | It clicks **White** (`#F2F2F2`). | (The user chose Blue, then White; Mint at first, changed 2026-12-04.) |
 | 3.4 → 5.15 | It drags Strength from 75% to 100%: the knob and number move in 5% steps, the glow brightens with them. | `StrengthRow`: 10-100%, step 0.05 |
 | 5.65 → 6.7 | It clicks **Ember's icon** in the menu bar; Ember's menu opens. On phones the view first pans to the menu bar's right end. | `PillMenu`; the icon is `MenuBarIcon` |
-| 6.95 → 7.65 | It unchecks **Glow** in the menu's Glow section: the menu closes, the glow fades out, the notch is plain black; in Settings the switch turns off and the rest greys out. On phones the view pans back. | `settings.glowOn`; Glow's switches in the menu since 2026-12-03 |
+| 6.95 → 7.65 | It unchecks **Glow** in the menu's Glow section: the menu closes, the glow fades out, the notch is plain black; in Settings the switch turns off, the rest greys out and the page's glow fades away. On phones the view pans back. | `settings.glowOn`; Glow's switches in the menu since 2026-12-03 |
 | 8.15 → 9.15 | The pointer goes to the notch; the panel opens on **Music** with nothing played yet: "Nothing playing" (14 medium, 60%) over Open Music and Open Spotify, and no glow or edge line around it. Added 2026-12-06 at the user's request: the open panel without a glow. | Music is the tab at launch (`PanelSelection`); `NowPlayingPanelView.nothingPlaying`; Glow off, nothing glows, the edge line included (`PillView`: its opacity is the glow's) |
 | 10.35 → 10.85 | The pointer leaves to the Resting glow's note in Settings; the panel closes to rest. | Close delay 0.2 |
 | 11.5 → 12.1 | Fade to black; the next card. | |

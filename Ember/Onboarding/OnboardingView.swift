@@ -37,7 +37,7 @@ struct OnboardingView: View {
             bottomBar
         }
         .frame(width: OnboardingLook.windowSize.width, height: OnboardingLook.windowSize.height)
-        .modifier(OnboardingBackground(glowColor: settings.glowColor))
+        .modifier(OnboardingBackground(glowColor: settings.glowColor, glowOn: settings.glowOn))
         .animation(.smooth(duration: 0.35), value: page)
     }
 
@@ -53,7 +53,7 @@ struct OnboardingView: View {
         if let tile = page.tile {
             FeatureTile(symbol: tile.symbol, color: Palette.dusk(tile.feature), size: 60)
         } else {
-            AppIcon(glows: page == .done)
+            AppIcon(glows: page == .done && settings.glowOn)   // no glow while Glow is off
         }
         Text(page.title)
             .font(.title2.weight(.semibold))

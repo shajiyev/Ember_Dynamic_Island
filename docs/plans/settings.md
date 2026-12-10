@@ -3146,3 +3146,7 @@ What changed from the steps above while building and checking:
   after a redraw).
 - CLEAN, TEST, BUILD (Debug and Release, no warnings): 622 tests pass; 73 site tests pass.
   Checked by the user on macOS 26 and on macOS 15 in the VM (2026-12-10).
+- **After the commit** (the user's ask): the page glow fades away while Glow is off
+  (`SettingsPageBackground(glowColor:glowOn:)`), and on the website's card when its scene
+  turns Glow off. The onboarding too: its glow and the last page's glow around the icon
+  (`OnboardingBackground(glowColor:glowOn:)`).

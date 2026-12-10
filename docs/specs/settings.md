@@ -115,8 +115,9 @@ colours change: **the fonts stay**.
   ellipse (980 × 380 pt) centred 30 pt above the page column's top, at 36% (dark) or 26%
   (light) of the colour, 6% at 55% of the way out, gone at 75%: a faint wash that ends
   before the first box. **In the user's glow colour** (`settings.glowColor`), so it changes
-  live on the Glow page; kept when the glow is off (the colour stays saved; rose by
-  default). It lies on the window's solid background (`windowBackgroundColor`), with the
+  live on the Glow page. While Glow is off (Settings → Glow's main switch, or the menu) it
+  fades away in 0.4 s, as every glow does, and comes back when Glow is turned on (the
+  user's ask, 2026-12-10; first it stayed). It lies on the window's solid background (`windowBackgroundColor`), with the
   form's own background hidden so the glow fades behind it (the first try, a round wash on
   the see-through glass, the user found ugly). On macOS 15 Settings has no glow: a
   background behind its layout froze scrolling there (Gotchas). The onboarding's glow

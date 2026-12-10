@@ -12,6 +12,8 @@ nonisolated enum OnboardingLook {
 struct OnboardingBackground: ViewModifier {
     /// The user's glow colour (`settings.glowColor`), so the glow changes as they choose.
     let glowColor: Color
+    /// The Glow switch (`settings.glowOn`): off, the glow fades away, as every glow does.
+    let glowOn: Bool
     @Environment(\.colorScheme) private var colorScheme
 
     func body(content: Content) -> some View {
@@ -25,6 +27,8 @@ struct OnboardingBackground: ViewModifier {
                                 glowColor.opacity(0.06),
                                 .clear],
                        center: .top, startRadius: 0, endRadius: OnboardingLook.windowSize.height * 0.55)
+            .opacity(glowOn ? 1 : 0)
+            .animation(.easeInOut(duration: 0.4), value: glowOn)
             .ignoresSafeArea()
             .allowsHitTesting(false)
     }
