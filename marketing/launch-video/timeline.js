@@ -48,14 +48,15 @@ export const CAMERA = [
   { at: DURATION, zoom: 0.3, x: 780, y: 760, ease: 'linear' },
 ];
 
-export function cameraAt(t) {
-  const next = CAMERA.findIndex((key) => key.at > t);
+/** The camera at `t`, from a list of keys like CAMERA (the feature film has its own). */
+export function cameraAt(t, keys = CAMERA) {
+  const next = keys.findIndex((key) => key.at > t);
   if (next <= 0) {
-    const { zoom, x, y } = next === 0 ? CAMERA[0] : CAMERA.at(-1);
+    const { zoom, x, y } = next === 0 ? keys[0] : keys.at(-1);
     return { zoom, x, y };
   }
-  const from = CAMERA[next - 1];
-  const to = CAMERA[next];
+  const from = keys[next - 1];
+  const to = keys[next];
   const raw = progress(t, from.at, to.at);
   const way = to.ease === 'inOut' ? easeInOut(raw) : raw;
   // The zoom moves evenly in steps of ×, so a big push feels as steady as a small one.

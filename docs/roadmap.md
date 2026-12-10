@@ -440,6 +440,14 @@
   checked by the user on macOS 26 and on macOS 15 in the VM. Ships in 1.0.2 together
   with the Settings redesign: 1.0.2 waits for both (the user's choice 2026-12-10,
   one redesign in one release; its notes already hold the AirDrop button).
+- **Done (2026-12-10, marketing):** the feature film for the launch post: 1:06.5, 4K,
+  60 fps, square; an AI voice (ten lines by the user in ElevenLabs), titles and a caption
+  file; the website's moment cards in the landing page's order, then Keep awake with the
+  lid closing and opening as the voice says it, the music low throughout, and "Available now". Source in `marketing/feature-film/`, spec
+  docs/specs/feature-film.md, plan docs/plans/feature-film.md (parts 1 and 2 built); the
+  MP4 is kept in the user's Ember Assets folder. Rendered from the released 1.0.2's look
+  (the redesigned Settings), with the Shelf moment dressed as trip photos and room above
+  the screen. Next for it: the launch post's text.
 - **Done (2026-12-10, app, not released):** Settings redesigned in Ember's own look, so it
   no longer looks like Atoll's: Dusk tiles, a header on every page (its tile, title and one
   line), a glow at the top in the user's glow colour (macOS 26 only), switches, sliders and

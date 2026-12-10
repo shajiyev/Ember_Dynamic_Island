@@ -1933,6 +1933,26 @@ release. Reproduced by restarting BetterDisplay after Ember; the tap list
 - **Decision:** a corner button whose icon shows the mode, not a grey line under "AirDrop".
   **Why:** built first as a line; the user found "Contacts Only" filled the area's width.
 
+
+## 2026-12-09 — Marketing: the feature film for the launch post
+- **Decision:** the launch post gets a new film showing what Ember does (Music, Volume,
+  Shelf, Timer, Calendar, Glow, then Keep awake), not the "Coming soon" film with a new
+  ending. **Why:** the user's choice; followers have seen the hello, so the launch answers
+  "what does it do?". Tabs in a sidebar and the charger alert were left out by the user.
+- **Decision:** an AI voice (ElevenLabs, Starter plan) tells it, from a script of ten lines
+  recorded by the user; short titles on screen and a caption file for muted viewers.
+  **Why:** the user asked for a real-sounding voice; LinkedIn plays videos muted, and the
+  paid plan is the one whose audio may be used in a promo.
+- **Decision:** the music plays from the first frame and cuts to silence when the lid
+  closes for Keep awake ("50 minutes later"), coming back further into the track when it
+  opens. **Why:** the user's idea for the scene; coming back further on shows time passed
+  rather than the Mac sleeping. The song shown in the Music card is made up for the film,
+  so it is not taken for the soundtrack or a real song.
+- **Decision:** the film's middle plays the website's own moment cards, on a clock of the
+  film's own (`marketing/feature-film/film-clock.js`) that holds their CSS animations at
+  film time. **Why:** the film then shows the cards exactly as the site does, for little new
+  drawing; proved exact on the Shelf card on 2026-12-10 (the same frames on every render).
+
 ## 2026-12-10 — Onboarding: a premium look instead of demos
 - **Decision:** the onboarding gets a better-looking window, not demos of each feature in
   the notch (the idea of 2026-12-07, dropped). **Why:** the user found Atoll's onboarding
@@ -1957,6 +1977,26 @@ release. Reproduced by restarting BetterDisplay after Ember; the tap list
   hides it), in the onboarding and in Settings. **Why:** the user found "macOS screenshot
   thumbnail", on when it shows, confusing.
 
+## 2026-12-10 — Marketing: the feature film follows the landing page's order
+- **Decision:** the film's moments play in the order of the landing page's features
+  section (Glow, Music, Shelf, Timer, Calendar), with Volume right after Music and Keep
+  awake last. **Why:** the user's choice; the film and the page then tell the same story,
+  and the lid's silence still closes it.
+- **Decision:** each moment card plays in its own page (an `iframe`) on the film's MacBook
+  screen. **Why:** the website's cards and the launch film share class names (`.mac`,
+  `.screen`, `.pill`); in one page their styles clash.
+- **Decision:** line 07 re-recorded by the user as "Your notch, your colour." (was "Even
+  the glow is your colour."); the title stays "Make it yours.". **Why:** with Glow now the
+  first feature, "Even…" no longer followed anything.
+- **Decision:** the opening's glow blooms bigger than the app's (a spread of 40 pt at its
+  peak, fading over about a second), its light's margin widened for it in the film's own
+  `card.css`. **Why:** the user approved a bigger, brighter bloom so the glow reads in the
+  wide shot; the app's 40 pt margin cut it off in a box.
+- **Decision:** inside the screen the frame keeps room above it (100 of 1080: the bezel and
+  the lid's edge), and the views are a little wider (zoom 1.32 / 1.55 / 2.35). **Why:** the
+  user found the frame too tight at the top: a platform that trims or rounds the edges
+  could cut the notch.
+
 ## 2026-12-10 — Settings: Ember's own look
 - **Decision:** Settings keeps its structure (sidebar, groups, search, native grouped forms)
   and takes the onboarding's language: Dusk tiles, a header on every page with one line
@@ -1976,6 +2016,37 @@ release. Reproduced by restarting BetterDisplay after Ember; the tap list
 - **Decision:** on macOS 15 the stepped sliders show no tick marks and snap to their steps
   themselves. **Why:** found in the VM: macOS 15 fills no slider that has tick marks, so the
   user could not see the chosen part.
+- **Decision:** the film's Shelf moment shows three made-up trip photos in a "Lisbon trip"
+  Finder window with a sidebar, not the website's group project. **Why:** the user found it
+  identical to the landing page's card; same actions, different files and window.
 - **Decision (later the same day):** the glow at the top of Settings, and the onboarding's
   glows, fade away while Glow is off. **Why:** the user's ask: with every glow off, a glow
   in Settings or the welcome window contradicted the switch.
+- **Decision:** line 05 re-recorded by the user as "Set a timer right from the notch. The
+  countdown stays in sight." (was "Start a timer in two clicks…"). **Why:** the film shows
+  three clicks (the Timer tab, 25 min, Start), so "two clicks" was untrue.
+- **Decision:** the music stays at one low level for the whole film, through the lid too;
+  the lid's thud and the silence are gone; line 09 is cut at its pause, "Close the lid,
+  walk away." as the lid closes and "When you're back, it's done." as it opens. **Why:**
+  the user's choice after watching: the music swelling between lines and stopping for the
+  lid drew attention away from the voice; the time jump still shows in "50 minutes later".
+  This replaces the 2026-12-09 decision's silence.
+- **Decision:** the opening is one push from the first frame into the screen; the end card
+  comes a second after the camera is back in the screen (the film is 1:06.5); the pointer
+  stops beside the notch's camera, never on it. **Why:** the user's notes after watching:
+  the push paused between its two parts, the last shot lingered, and the pointer sat on
+  the camera.
+- **Decision:** the film's song is "Late Summer Drive" by Arden Vale (made up; checked to
+  be no known song or artist), with a cover drawn to look like a real record (a city at
+  dusk through a car window), in place of "Afterlight" by Juno Vale and its abstract cover.
+  **Why:** the user found the song looked missing; a real song was ruled out because its
+  cover is a label's artwork and a real artist would seem to endorse Ember.
+- **Decision:** the Glow moment ends by picking Ember rose again, and the glow's swell is
+  quieter (0.35). **Why:** the user's notes: ending on white, the rose glow in the next
+  moment looked like the choice undone; the swell was too loud over the low music.
+- **Decision:** the film's song is a real one after all: "Attention" by Charlie Puth, the
+  user's choice, shown as the app showed it (sharp cover, red glow `#EA3E43`), replacing
+  "Late Summer Drive". Its cover stays out of the repo (in the user's Ember Assets folder,
+  copied in at render time, `.gitignore`d). **Why:** the user found the made-up song did
+  not look right; a real record shows Ember as people will use it. The cover belongs to
+  its owner; the repo keeps serving only blurred covers, as the website does.

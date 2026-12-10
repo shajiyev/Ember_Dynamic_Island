@@ -1,0 +1,30 @@
+/* The feature film's own look, over the launch film's (marketing/launch-video/film.css):
+   the cards in the MacBook's screen (docs/specs/feature-film.md). */
+
+/* Each moment's card fills the screen; film.js shows the ones on screen. */
+.screen .card {
+  position: absolute; left: 0; top: 0; width: 1512px; height: 982px; border: 0;
+  visibility: hidden;
+}
+
+/* The titles: one short line in large type in the lower part of the frame, over a soft
+   shade so it reads on the wallpaper. film.js sets the text, --shown and --rise. */
+.title {
+  --shown: 0; --rise: 0;
+  position: absolute; left: 0; right: 0; bottom: 0; height: 420px;
+  display: flex; align-items: flex-end; justify-content: center; padding-bottom: 118px;
+  background: linear-gradient(transparent, rgb(0 0 0 / 0.6));
+  opacity: var(--shown); pointer-events: none;
+}
+.title p {
+  margin: 0; translate: 0 calc(var(--rise) * 16px);
+  font: 600 58px/1.1 -apple-system, BlinkMacSystemFont, "SF Pro Display", sans-serif;
+  letter-spacing: -0.8px; color: #fff; text-align: center;
+}
+
+/* "50 minutes later": small, in the middle of the dimmed studio, no shade. */
+.title.is-quiet { height: 100%; align-items: center; padding: 0; background: none; }
+.title.is-quiet p { font-size: 34px; font-weight: 500; letter-spacing: 0.2px; color: rgb(255 255 255 / 0.8); }
+
+/* The end card's address, under "Free · Available now". */
+.address { margin-top: 10px; color: #BDB4AB; font-weight: 500; }

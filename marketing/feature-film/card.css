@@ -1,0 +1,68 @@
+/* A website moment card as the feature film's MacBook screen (docs/specs/feature-film.md):
+   only its Mac screen, 1512 × 982 like the studio MacBook's, edge to edge. */
+html, body { margin: 0; background: #000; overflow: hidden; }
+.screen { width: 1512px; height: 982px; }
+.screen .moment { display: block; width: 1512px; padding: 0; border: 0; border-radius: 0; background: none; }
+.screen .moment-words { display: none; }
+.screen .mac { border-radius: 0; box-shadow: none; }
+/* The film sets the glow itself in the opening (card.js), frame by frame. */
+.screen .pill.film-glow { transition: none; }
+
+/* The volume strip (volume-strip.js), as the app draws it (LevelStrip, CapsuleBar): 32
+   below the wings at their width, the black growing down with it; a speaker 20 wide, the
+   capsule bar (4 tall, #4D4D4D, the fill white, gliding 0.15 s to each step) with its 17
+   step dots (2 × 2, white at 25%, 4 below), and the percentage (12 semibold, 38 wide),
+   8 apart, 6 + 14 = 20 in from each side. */
+.mac .pill[data-state="active"].with-level { height: 64px; }
+.level-strip { top: 32px; display: flex; align-items: center; gap: 8px; width: 281px; height: 32px; padding: 0 20px; }
+.mac .pill[data-state="active"].with-level .level-strip { opacity: 1; filter: none; transition: opacity 0.3s 0.1s, filter 0.3s 0.1s; }
+.level-symbol { flex: 0 0 20px; height: 13px; color: #fff; }
+.level-bar { position: relative; flex: 1; height: 4px; border-radius: 2px; background: #4D4D4D; }
+.level-fill { position: absolute; inset: 0 auto 0 0; width: calc(var(--level, 0) * 100%); border-radius: 2px; background: #fff; transition: width 0.15s ease; }
+.level-dots { position: absolute; left: 0; right: 0; top: 8px; display: flex; justify-content: space-between; }
+.level-dots i { width: 2px; height: 2px; border-radius: 50%; background: rgb(255 255 255 / 0.25); }
+.level-text { flex: 0 0 38px; text-align: right; font: 600 12px/1 var(--font); font-variant-numeric: tabular-nums; color: #fff; }
+/* The key drawn higher than on the website, so it shows in the film's close view of the
+   pill, above the title. */
+.mac-key { bottom: auto; top: 170px; }
+
+/* The opening's bloom (film.js) reaches past the light's 40 pt margin (styles.css, the
+   app's glowMargin): while the film lights the glow, the margin is 120. */
+.pill.film-glow .light {
+  inset: -120px;
+  -webkit-mask-image: linear-gradient(to bottom, transparent 120px, #000 calc(120px + var(--glow-fade) * (100% - 240px)));
+  mask-image: linear-gradient(to bottom, transparent 120px, #000 calc(120px + var(--glow-fade) * (100% - 240px)));
+}
+.pill.film-glow .light::before { inset: 120px; }
+
+/* The Shelf moment's trip photos (trip-photos.js): a Finder window with its sidebar, a
+   little smaller than the website's so it fits the film's view (402 × 1.5 points, centred
+   under the notch at x 756; 180 high, so it ends above the title). The files, the selection box and its places move right by the sidebar. */
+.mac:not(.is-zoomed) .finder.trip { left: 455px; width: 402px; height: 180px; scale: 1.5; }
+.finder.trip .window-bar { padding-left: 120px; }
+.finder.trip .window-lights { z-index: 2; }
+.finder.trip .finder-files { padding-left: 129px; }
+.finder.trip [data-place="band-start"], .finder.trip .finder-band { left: 126px; }
+.finder.trip [data-place="band-end"] { left: 396px; }
+.finder-sidebar {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  width: 120px;
+  padding: 44px 8px 0;
+  box-sizing: border-box;
+  border-right: 1px solid #000;
+  background: #28282a;
+  font-size: 11px;
+  line-height: 20px;
+  color: rgb(255 255 255 / 0.85);
+}
+.finder-sidebar small { padding: 0 6px; font-size: 10px; font-weight: 600; color: rgb(255 255 255 / 0.4); }
+.finder-sidebar span { display: flex; align-items: center; gap: 6px; padding: 0 6px; border-radius: 5px; }
+.finder-sidebar span.is-chosen { background: rgb(255 255 255 / 0.1); }
+.finder-sidebar i { width: 11px; height: 8px; border-radius: 2px; background: #3b8cf0; }

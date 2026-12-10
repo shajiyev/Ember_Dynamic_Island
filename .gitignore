@@ -35,3 +35,7 @@ sparkle_private_key*
 
 # Code coverage data written by instrumented runs
 *.profraw
+
+# The feature film's song cover: a real record's artwork, copied in from the user's Ember
+# Assets folder at render time (marketing/feature-film/make.sh), never committed
+marketing/feature-film/song-cover.png

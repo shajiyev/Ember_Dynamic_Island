@@ -1,30 +1,36 @@
-// Renders Ember's launch film (docs/specs/launch-video.md) to PNG frames with headless
-// Chrome, one exact frame at a time. It serves the repo itself, so the film can import the
-// website's hello, and talks to Chrome over its debugging connection: no npm packages.
-//   node marketing/launch-video/render.mjs <folder>              every frame, 0000.png…
-//   node marketing/launch-video/render.mjs <folder> --at 2.5,8.3  only those seconds
+// Renders Ember's films to PNG frames with headless Chrome, one exact frame at a time: the
+// launch film (docs/specs/launch-video.md) and the feature film (docs/specs/feature-film.md).
+// It serves the repo itself, so a film can import the website's files, and talks to Chrome
+// over its debugging connection: no npm packages.
+//   node marketing/launch-video/render.mjs <folder>                       every frame, 0000.png…
+//   node marketing/launch-video/render.mjs <folder> --at 2.5,8.3          only those seconds
+//   node marketing/launch-video/render.mjs <folder> --film feature-film   another film's page
 import { createServer } from 'node:http';
 import { spawn } from 'node:child_process';
 import { mkdtemp, mkdir, readFile, writeFile, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { extname, join, normalize } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { DURATION, FPS } from './timeline.js';
 
 const CHROME = process.env.CHROME ?? '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
 const ROOT = fileURLToPath(new URL('../../', import.meta.url));
 /** The page is laid out at 1080 × 1080 and drawn at twice that: a 2160 × 2160 (4K) film. */
 const SCALE = 2;
-const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css' };
+const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css',
+  '.svg': 'image/svg+xml', '.jpg': 'image/jpeg', '.png': 'image/png', '.woff2': 'font/woff2' };
 
-const [folder, flag, list] = process.argv.slice(2);
+const args = process.argv.slice(2);
+const folder = args[0];
+const option = (name) => (args.includes(name) ? args[args.indexOf(name) + 1] : undefined);
+/** The film: its folder next to this one (launch-video or feature-film). */
+const film = option('--film') ?? 'launch-video';
+const at = option('--at');
 if (!folder) {
-  console.error('Usage: node render.mjs <folder> [--at 2.5,8.3]');
+  console.error('Usage: node render.mjs <folder> [--film feature-film] [--at 2.5,8.3]');
   process.exit(1);
 }
-const seconds = flag === '--at'
-  ? list.split(',').map(Number)
-  : Array.from({ length: DURATION * FPS }, (_, i) => i / FPS);
+const { DURATION, FPS } = at ? { DURATION: 0, FPS: 60 } : await import(`../${film}/timeline.js`);
+const seconds = at ? at.split(',').map(Number) : Array.from({ length: Math.round(DURATION * FPS) }, (_, i) => i / FPS);
 
 // The repo, served on a free port, to this Mac only.
 const server = createServer(async (request, response) => {
@@ -38,7 +44,7 @@ const server = createServer(async (request, response) => {
   }
 });
 await new Promise((ready) => server.listen(0, '127.0.0.1', ready));
-const url = `http://127.0.0.1:${server.address().port}/marketing/launch-video/index.html?t=0`;
+const url = `http://127.0.0.1:${server.address().port}/marketing/${film}/index.html?t=0`;
 
 // Headless Chrome with a throwaway profile; it prints its debugging address on stderr.
 const profile = await mkdtemp(join(tmpdir(), 'ember-film-'));
@@ -94,9 +100,10 @@ await evaluate('window.film.ready');
 await mkdir(folder, { recursive: true });
 for (const [index, second] of seconds.entries()) {
   // Draw, then wait for Chrome to paint it before taking the picture.
-  await evaluate(`film.draw(${second}); new Promise((painted) => requestAnimationFrame(() => requestAnimationFrame(painted)))`);
+  await evaluate(`Promise.resolve(film.draw(${second})).then(() => film.painted ? film.painted()
+    : new Promise((painted) => requestAnimationFrame(() => requestAnimationFrame(painted))))`);
   const { data } = await page('Page.captureScreenshot', { format: 'png', clip: { x: 0, y: 0, width: 1080, height: 1080, scale: 1 } });
-  const name = flag === '--at' ? `at-${second}s.png` : `${String(index).padStart(4, '0')}.png`;
+  const name = at ? `at-${second}s.png` : `${String(index).padStart(4, '0')}.png`;
   await writeFile(join(folder, name), Buffer.from(data, 'base64'));
   if (index % FPS === 0) process.stdout.write(`\r${index + 1} / ${seconds.length}`);
 }
