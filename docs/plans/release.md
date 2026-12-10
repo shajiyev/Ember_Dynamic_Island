@@ -133,3 +133,25 @@ page's rework (docs/specs/landing-page.md, "Redesign after v1").
 - [x] The first real update: on the user's Mac and in the VM, Check for Updates offered
   1.0.1, showed its notes and installed it; settings and permissions stayed (2026-12-07).
 
+
+## Part 3: release 1.0.2 (the redesign)
+
+### Task 1: Release 1.0.2
+- [x] Waited for the onboarding, the Settings redesign and the AirDrop button, released
+  together as one redesign (the user's choice, 2026-12-10). The notes' opening line says so.
+- [x] 622 tests passed from a clean build. The user's macOS 15 check in the VM with a
+  dry-run build of the same code (`Ember-1.0.2-trial.dmg`): the welcome window, every
+  Settings page, a setting kept after a relaunch, the shelf's AirDrop button and its menu
+  (AirDrop itself cannot run in the VM), Check for Updates (2026-12-10).
+- [x] `scripts/release.sh 1.0.2` on 2026-12-10: 1.0.2 build 4. Checked before publishing:
+  arm64 and x86_64, macOS 15.0 minimum, signed with Ember Code Signing, the zip's Sparkle
+  signature verified and its length matching the feed, the app's `SUPublicEDKey` matching
+  the signing key, the DMG's checksum valid.
+- [x] Rebuilt the same day for one more change (the glows in Settings and the welcome
+  window go off with Glow): the earlier runs' version change, appcast entry and Updates
+  page put back, then `scripts/release.sh 1.0.2` again: still 1.0.2 build 4, one appcast
+  entry; the same checks passed. The macOS 15 check above still holds: Settings' glow is
+  drawn only on macOS 26, and the welcome window's only fades while Glow is off.
+- [ ] Published by the user: commit, tag v1.0.2, push, then the GitHub Release from the tag.
+- [ ] The update: on the user's Mac and in the VM, Check for Updates offers 1.0.2, shows
+  its notes and installs it; settings and permissions stay.
