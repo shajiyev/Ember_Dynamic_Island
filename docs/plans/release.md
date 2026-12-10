@@ -152,6 +152,8 @@ page's rework (docs/specs/landing-page.md, "Redesign after v1").
   page put back, then `scripts/release.sh 1.0.2` again: still 1.0.2 build 4, one appcast
   entry; the same checks passed. The macOS 15 check above still holds: Settings' glow is
   drawn only on macOS 26, and the welcome window's only fades while Glow is off.
-- [ ] Published by the user: commit, tag v1.0.2, push, then the GitHub Release from the tag.
-- [ ] The update: on the user's Mac and in the VM, Check for Updates offers 1.0.2, shows
-  its notes and installs it; settings and permissions stay.
+- [x] Published by the user: commit, tag v1.0.2, push, then the GitHub Release from the tag
+  (2026-12-10, 14:15 UTC).
+- [x] The update: on the user's Mac and in the VM (the trial build labelled 1.0.1), Check
+  for Updates offered 1.0.2, showed its notes and installed it; settings and permissions
+  stayed (2026-12-10).

@@ -449,12 +449,13 @@
   look"), plan docs/plans/settings.md (part 20). 622 tests pass; checked by the user on
   macOS 26 and on macOS 15 in the VM. Ships in 1.0.2 with the onboarding and the AirDrop
   button.
-- **In progress (2026-12-10, release):** 1.0.2 built and checked (build 4: the onboarding,
-  Settings and the AirDrop button; plan docs/plans/release.md, part 3). 622 tests pass;
-  the trial build checked by the user on macOS 15 in the VM.
-- **Next:** publish 1.0.2 (commit, tag, push, the GitHub Release), check the update on
-  the user's Mac and in the VM, then the macOS 27 check and launch (the order above). The feature film's Glow
-  moment can now be checked against the new Settings on the website card.
+- **Done (2026-12-10, release):** 1.0.2 released (build 4): the redesigned welcome window
+  and Settings, with their glows going off while Glow is off, and the shelf's AirDrop
+  button. Checked on macOS 26 and on macOS 15 in the VM; the update from 1.0.1 checked on
+  the user's Mac and in the VM. Plan docs/plans/release.md, part 3.
+- **Next:** the macOS 27 check on 1.0.2 (release plan, task 7), then launch (the order
+  above). The feature film's final review against the released app, its render and the
+  launch post's text (its own session).
   Website: live at https://www.getember.online (the domain getember.online, which forwards
   to www; also https://ember-sigma-two.vercel.app; first deployed 2026-11-14; not
   announced until the coming-soon post of 2026-12-07). Checked in Safari on Mac and
