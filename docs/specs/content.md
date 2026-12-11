@@ -90,12 +90,13 @@ for the landing page spec), each with its own demo of the real pill.
 3. **Timer:** "Work in sprints." (changed by the user 2026-12-05 from "Study in 25-minute
    sprints.") Start a countdown from the notch and watch it
    tick beside it, with a chime when time's up.
-4. **Keep awake:** "Close the lid, keep it working." Keep your Mac awake for half an
+4. **Calendar:** "Alerts before your next event." A gentle heads-up by the notch
+   with a soft sound; today's events and reminders are one hover away.
+5. **Keep awake:** "Close the lid, keep it working." Keep your Mac awake for half an
    hour, a few hours or until you stop it, right from the notch. Turn on "Also with the lid
    closed" in Settings, and it keeps working with the lid shut too (macOS asks for your
-   password). (Moved before Calendar by the user, 2026-12-06.)
-5. **Calendar:** "Alerts before your next event." A gentle heads-up by the notch
-   with a soft sound; today's events and reminders are one hover away.
+   password). (Moved before Calendar by the user, 2026-12-06; back after it 2026-12-12,
+   to follow the panel's tab order.)
 Dropped 2026-12-07 (the user's choice, like Canopy): a sixth card, "And the little
 things". Its lines (the battery, volume and brightness, the song's name, the panel opening
 where you left it, ⌃⌥N) are in the full list instead.

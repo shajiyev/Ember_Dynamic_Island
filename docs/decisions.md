@@ -2050,3 +2050,8 @@ release. Reproduced by restarting BetterDisplay after Ember; the tap list
   copied in at render time, `.gitignore`d). **Why:** the user found the made-up song did
   not look right; a real record shows Ember as people will use it. The cover belongs to
   its owner; the repo keeps serving only blurred covers, as the website does.
+
+## 2026-12-12 — Website: Keep awake after Calendar
+- **Decision:** the cards go Glow, Music, File shelf, Timer, Calendar, Keep awake (reverses
+  the 2026-12-06 order). **Why:** the user's choice: in the panel's tabs Keep awake comes
+  after Calendar, so the cards follow the same order.

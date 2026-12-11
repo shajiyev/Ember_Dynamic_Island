@@ -769,7 +769,8 @@ only silent: drawn sound rings were tried and taken out at the user's request. T
 
 ### The Keep awake card
 
-Fifth of the cards, after Timer (the user's choice, 2026-12-06; it was last).
+Last of the cards, after Calendar (the user's choice, 2026-12-12: the panel's tabs go
+Calendar, then Keep awake; from 2026-12-06 it was fifth, before Calendar).
 Words (docs/specs/content.md): "Close the lid, keep it working." Agreed with the user on
 2026-12-06: a video exporting is the long job; the lid closing is the screen going black
 with "Lid closed · 50 minutes later"; Also with the lid closed is taken as already on (the
@@ -802,7 +803,8 @@ icon's dot).
 
 ### The Calendar card
 
-Last of the cards since 2026-12-06 (Keep awake moved before it, the user's choice).
+Fifth of the cards, after Timer, since 2026-12-12 (Keep awake moved after it, the user's
+choice, to follow the panel's tab order).
 Words (docs/specs/content.md): "Alerts before your next event." (the user's words,
 2026-12-06; was "Five minutes before your next class.") Agreed with the user on
 2026-12-06: nothing open on the screen (only the wallpaper and the menu bar, so the eye
