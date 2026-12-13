@@ -467,8 +467,10 @@
   on one item at most, a dragged selection in the order it was made. Plan
   docs/plans/release.md, part 4; docs/plans/file-shelf.md, part 6. The site, README and
   download buttons still say macOS 15 until the release.
-- **Next (2026-12-12):** #28, Ember on Macs without a notch and on external displays, also
-  for 1.1 (brainstorm first). Then the content for it (landing page, README, docs, launch
+- **In progress (2026-12-13):** #28 screens without a notch, also for 1.1: Tasks 1–4 of 8 done
+  (the capsule's geometry, which screens, when a capsule hides, Settings → Displays, not
+  applied yet). Spec docs/specs/no-notch-screens.md, plan
+  docs/plans/no-notch-screens.md. Then the content for it (landing page, README, docs, launch
   video) and the 1.1 release (release plan, part 4).
 - **Next:** the macOS 27 check on 1.0.2 (release plan, task 7), then launch (the order
   above). The feature film's final review against the released app, its render and the

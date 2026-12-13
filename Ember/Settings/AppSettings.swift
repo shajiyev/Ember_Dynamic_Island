@@ -42,6 +42,20 @@ final class AppSettings {
     var hidesInFullScreen: Bool { didSet { save(hidesInFullScreen, Key.hidesInFullScreen) } }
     /// With `hidesInFullScreen`, alerts still show.
     var alertsInFullScreen: Bool { didSet { save(alertsInFullScreen, Key.alertsInFullScreen) } }
+    /// Where the island shows (Settings → Displays → Show on).
+    var showOn: ShowOn { didSet { save(showOn.rawValue, Key.showOn) } }
+    /// The capsule's width at rest on screens without a notch, held to its range.
+    var islandWidth: Double {
+        didSet {
+            let clamped = Self.clampedIslandWidth(islandWidth)
+            guard clamped == islandWidth else { islandWidth = clamped; return }
+            save(islandWidth, Key.islandWidth)
+        }
+    }
+    /// The capsule hides at rest and comes out when the pointer reaches the top centre.
+    var hidesAutomatically: Bool { didSet { save(hidesAutomatically, Key.hidesAutomatically) } }
+    /// While hiding automatically, live activities still bring the capsule out.
+    var activitiesWhileHidden: Bool { didSet { save(activitiesWhileHidden, Key.activitiesWhileHidden) } }
     /// The keyboard shortcut that opens and closes the panel; nil when the user cleared it.
     var panelShortcut: KeyShortcut? { didSet { save(panelShortcut?.saved ?? "", Key.panelShortcut) } }
     var openSpeed: Double {
@@ -269,6 +283,10 @@ final class AppSettings {
         static let tapsTrackpadOnOpen = "tapsTrackpadOnOpen"
         static let hidesInFullScreen = "hidesInFullScreen"
         static let alertsInFullScreen = "alertsInFullScreen"
+        static let showOn = "showOn"
+        static let islandWidth = "islandWidth"
+        static let hidesAutomatically = "hidesAutomatically"
+        static let activitiesWhileHidden = "activitiesWhileHidden"
         static let closeSpeed = "closeSpeed"
         static let glowOn = "glowOn"
         static let glowColor = "glowColor"
@@ -343,6 +361,11 @@ final class AppSettings {
         tapsTrackpadOnOpen = defaults.object(forKey: Key.tapsTrackpadOnOpen) as? Bool ?? false
         hidesInFullScreen = defaults.object(forKey: Key.hidesInFullScreen) as? Bool ?? false
         alertsInFullScreen = bool(Key.alertsInFullScreen)
+        showOn = defaults.string(forKey: Key.showOn).flatMap(ShowOn.init(rawValue:)) ?? .pointerScreen
+        islandWidth = Self.clampedIslandWidth(defaults.object(forKey: Key.islandWidth) as? Double
+                                              ?? Double(PillMetrics.capsuleDefaultWidth))
+        hidesAutomatically = defaults.object(forKey: Key.hidesAutomatically) as? Bool ?? false
+        activitiesWhileHidden = bool(Key.activitiesWhileHidden)
         // Never saved: ⌃⌥N. Saved empty: cleared by the user.
         panelShortcut = defaults.string(forKey: Key.panelShortcut).map { $0.isEmpty ? nil : KeyShortcut(saved: $0) ?? .standard }
             ?? .standard
@@ -418,6 +441,9 @@ final class AppSettings {
         PillTiming(openDelay: openDelay, closeDelay: closeDelay, openSpeed: openSpeed, closeSpeed: closeSpeed)
     }
 
+    /// Hide automatically and its live activities switch, for the pill.
+    var autoHide: AutoHide { AutoHide(isOn: hidesAutomatically, showsActivities: activitiesWhileHidden) }
+
     func isOn(_ tab: PanelTab) -> Bool {
         switch tab {
         case .music: return musicOn
@@ -441,7 +467,7 @@ final class AppSettings {
 
     /// The pages with a Reset to Defaults button. Launch at login, Show Calendar Events, Show
     /// Reminders and Volume & Brightness are not here: they are tied to macOS or a permission.
-    static let resettablePages: [SettingsPage] = [.general, .glow, .music, .timer, .calendar, .shelf, .battery, .keepAwake]
+    static let resettablePages: [SettingsPage] = [.general, .displays, .glow, .music, .timer, .calendar, .shelf, .battery, .keepAwake]
 
     /// Before the first onboarding: Music and screenshots on the shelf stay off until the
     /// user turns them on there, so macOS's Automation and Desktop prompts never come unasked
@@ -481,6 +507,11 @@ final class AppSettings {
             tabPlacement = fresh.tabPlacement
             railArrangement = fresh.railArrangement
             panelWidth = fresh.panelWidth
+        case .displays:
+            showOn = fresh.showOn
+            islandWidth = fresh.islandWidth
+            hidesAutomatically = fresh.hidesAutomatically
+            activitiesWhileHidden = fresh.activitiesWhileHidden
         case .glow:
             glowOn = fresh.glowOn
             glowColor = fresh.glowColor
@@ -551,6 +582,7 @@ final class AppSettings {
                     Key.showsMenuBarIcon, Key.tapsTrackpadOnOpen,
                     Key.opensOnTab, Key.tabCooldown, Key.lastingPriority, Key.tabsLeft, Key.tabsRight,
                     Key.tabPlacement, Key.tabsRail, Key.panelWidth]
+        case .displays: return [Key.showOn, Key.islandWidth, Key.hidesAutomatically, Key.activitiesWhileHidden]
         case .glow:
             return [Key.glowOn, Key.glowColor, Key.alwaysOnGlow, Key.restGlowStrength, Key.restGlowSpread, Key.restGlowFade,
                     Key.activityGlowOn, Key.activityGlowStrength, Key.activityGlowSpread, Key.activityGlowFade,
@@ -601,6 +633,11 @@ final class AppSettings {
 
     private static func clamped(_ delay: TimeInterval) -> TimeInterval {
         min(max(delay, delayRange.lowerBound), delayRange.upperBound)
+    }
+
+    private static func clampedIslandWidth(_ width: Double) -> Double {
+        let range = PillMetrics.capsuleWidthRange
+        return min(max(width, Double(range.lowerBound)), Double(range.upperBound))
     }
 
     private static func clampedWidth(_ width: Double) -> Double {

@@ -21,10 +21,11 @@ struct SettingsSearchTests {
         // "Still show alerts", "In the notch, show first", "Show shuffle", "Show repeat", "Show the countdown in
         // the notch", "Show Calendar Events", "Show Reminders", "Show an example", "Show
         // Volume & Brightness in the Pill".
-        #expect(SettingsSearch.matches("show") == [.showsMenuBarIcon, .alertsInFullScreen, .lastingPriority, .songOnChange, .timerInWings,
+        #expect(SettingsSearch.matches("show") == [.showsMenuBarIcon, .alertsInFullScreen, .lastingPriority, .showOn,
+                                                   .activitiesWhileHidden, .songOnChange, .timerInWings,
                                                    .timesUpExample, .calendarEvents, .reminders, .headsUpExample,
                                                    .batteryExample, .volumeInPill, .brightnessInPill, .showWelcome])
-        #expect(SettingsSearch.pages(for: "show") == [.general, .music, .timer, .calendar, .battery, .levels, .about])
+        #expect(SettingsSearch.pages(for: "show") == [.general, .displays, .music, .timer, .calendar, .battery, .levels, .about])
     }
 
     @Test func theLayoutAndThePlayerButtonsAreFound() {
@@ -248,5 +249,11 @@ struct SettingsSearchTests {
         #expect(SettingsSearch.matches("rail") == [.tabPlacement])
         #expect(SettingsSearch.matches("top row") == [.tabArrangement, .tabPlacement])
         #expect(SettingsItem.tabPlacement.page == .general)
+    }
+
+    @Test func theDisplaysSettingsAreFound() {
+        #expect(SettingsSearch.pages(for: "monitor") == [.displays])
+        #expect(SettingsSearch.matches("auto-hide") == [.hidesAutomatically, .activitiesWhileHidden])
+        #expect(SettingsSearch.matches("capsule") == [.islandWidth])
     }
 }

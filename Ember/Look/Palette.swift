@@ -17,6 +17,7 @@ nonisolated enum Palette {
         case .battery: return "#4FAE7A"
         case .keepAwake: return "#2FA3A0"
         case .general: return "#8C8A93"
+        case .displays: return "#6E8CA6"
         case .permissions: return "#A564D3"
         case .feedback, .about: return "#6B6972"
         }

@@ -409,7 +409,7 @@ struct AppSettingsTests {
     }
 
     @Test func everyPageWithAResetButtonHasSomethingToReset() {
-        #expect(AppSettings.resettablePages == [.general, .glow, .music, .timer, .calendar, .shelf, .battery, .keepAwake])
+        #expect(AppSettings.resettablePages == [.general, .displays, .glow, .music, .timer, .calendar, .shelf, .battery, .keepAwake])
     }
 
     @Test func aFeaturesOwnGlowStartsFromTheSharedValuesAndSurvivesARelaunch() {
@@ -636,5 +636,35 @@ struct AppSettingsTests {
         #expect(settings.panelSize.width == topRowWidth + RailLayout.panelRoom)
         #expect(settings.panelWidth == Double(PanelLayout.defaultWidth))   // the slider's width leaves the rail out
         #expect(settings.openSideRoom == TopRowLayout.sideRoom(left: 0, right: 0, showsBattery: true))
+    }
+
+    @Test func theDisplaysSettingsHaveTheSpecsDefaultsAndSurviveARelaunch() {
+        let defaults = freshDefaults()
+        let settings = AppSettings(defaults: defaults)
+        #expect(settings.showOn == .pointerScreen)
+        #expect(settings.islandWidth == 130)
+        #expect(!settings.hidesAutomatically)
+        #expect(settings.activitiesWhileHidden)
+        settings.showOn = .allScreens
+        settings.islandWidth = 150
+        settings.hidesAutomatically = true
+        settings.activitiesWhileHidden = false
+
+        let relaunched = AppSettings(defaults: defaults)
+        #expect(relaunched.showOn == .allScreens)
+        #expect(relaunched.islandWidth == 150)
+        #expect(relaunched.autoHide == AutoHide(isOn: true, showsActivities: false))
+        relaunched.reset(.displays)
+        #expect(relaunched.showOn == .pointerScreen)
+        #expect(relaunched.islandWidth == 130)
+        #expect(relaunched.autoHide == AutoHide())
+    }
+
+    @Test func theIslandWidthIsHeldTo100To160() {
+        let settings = AppSettings(defaults: freshDefaults())
+        settings.islandWidth = 400
+        #expect(settings.islandWidth == 160)
+        settings.islandWidth = 20
+        #expect(settings.islandWidth == 100)
     }
 }

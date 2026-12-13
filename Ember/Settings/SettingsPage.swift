@@ -21,6 +21,7 @@ nonisolated enum SettingsGroup: CaseIterable {
 /// A page of the Settings window, in sidebar order, with its sidebar icon.
 nonisolated enum SettingsPage: CaseIterable, Hashable {
     case general
+    case displays
     case glow
     case music
     case timer
@@ -36,6 +37,7 @@ nonisolated enum SettingsPage: CaseIterable, Hashable {
     var title: String {
         switch self {
         case .general: return "General"
+        case .displays: return "Displays"
         case .glow: return "Glow"
         case .music: return "Music"
         case .timer: return "Timer"
@@ -53,6 +55,7 @@ nonisolated enum SettingsPage: CaseIterable, Hashable {
     var symbolName: String {
         switch self {
         case .general: return "gearshape.fill"
+        case .displays: return "display"
         case .glow: return "sparkles"
         case .music: return "music.note"
         case .timer: return "timer"
@@ -75,6 +78,7 @@ nonisolated enum SettingsPage: CaseIterable, Hashable {
     var line: String {
         switch self {
         case .general: return "How Ember opens, where it shows, and what the panel holds."
+        case .displays: return "Where the island shows, and how it looks on screens without a notch."
         case .glow: return "The soft light around the notch when something is happening."
         case .music: return "What's playing in Apple Music or Spotify, in the wings and the Music tab."
         case .timer: return "A countdown in the wings, with presets and a sound when it ends."
@@ -91,7 +95,7 @@ nonisolated enum SettingsPage: CaseIterable, Hashable {
 
     var group: SettingsGroup {
         switch self {
-        case .general, .glow: return .main
+        case .general, .displays, .glow: return .main
         case .music, .timer, .calendar, .shelf, .keepAwake: return .tabs
         case .battery, .levels, .permissions: return .system
         case .feedback, .about: return .help

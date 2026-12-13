@@ -23,6 +23,10 @@ nonisolated enum SettingsItem: CaseIterable, Hashable {
     case tabPlacement
     case tabArrangement
     case panelWidth
+    case showOn
+    case islandWidth
+    case hidesAutomatically
+    case activitiesWhileHidden
     case glowOn
     case glowColor
     case alwaysOnGlow
@@ -98,6 +102,7 @@ nonisolated enum SettingsItem: CaseIterable, Hashable {
         case .launchAtLogin, .showsMenuBarIcon, .tapsTrackpadOnOpen, .opensOnHover, .openDelay, .closeDelay, .openSpeed, .closeSpeed, .panelShortcut, .opensOnTab, .tabCooldown,
              .hidesInCaptures, .hidesInFullScreen, .alertsInFullScreen, .lastingPriority, .panelWidth, .tabArrangement, .tabPlacement:
             return .general
+        case .showOn, .islandWidth, .hidesAutomatically, .activitiesWhileHidden: return .displays
         case .glowOn, .glowColor, .alwaysOnGlow, .restGlowStrength, .restGlowSpread, .restGlowFade, .activityGlow, .activityGlowStrength, .activityGlowSpread,
              .activityGlowFade, .panelGlow, .panelGlowStrength, .panelGlowSpread, .panelGlowFade:
             return .glow
@@ -136,6 +141,10 @@ nonisolated enum SettingsItem: CaseIterable, Hashable {
         case .alertsInFullScreen: return "Still show alerts"
         case .lastingPriority: return "In the notch, show first"
         case .panelWidth: return "Width"
+        case .showOn: return "Show on"
+        case .islandWidth: return "Island width"
+        case .hidesAutomatically: return "Hide automatically"
+        case .activitiesWhileHidden: return "Show live activities while hidden"
         case .tabArrangement: return "Tabs"
         case .tabPlacement: return "Tab position"
         case .glowOn: return "Glow"
@@ -210,6 +219,10 @@ nonisolated enum SettingsItem: CaseIterable, Hashable {
         case .alertsInFullScreen: return ["full-screen", "Time's up", "battery"]
         case .lastingPriority: return ["priority", "song", "both"]
         case .panelWidth: return ["wider", "narrower", "size"]
+        case .showOn: return ["screen", "monitor", "display", "external", "pointer", "all screens"]
+        case .islandWidth: return ["capsule", "size", "pill"]
+        case .hidesAutomatically: return ["auto-hide", "Dock", "hidden"]
+        case .activitiesWhileHidden: return ["auto-hide", "song", "timer", "alert"]
         case .tabArrangement: return ["arrange", "drag", "top row", "side"]
         case .tabPlacement: return ["sidebar", "rail", "top row", "left"]
         case .glowOn: return ["no glow", "all glows", "off"]

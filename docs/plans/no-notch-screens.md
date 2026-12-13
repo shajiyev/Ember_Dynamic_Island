@@ -73,7 +73,7 @@ Before Task 1, run TEST once and note the count (`Test run with N tests`).
   `.capsuleWidthRange`, `.capsuleDefaultWidth`. `notchRect` keeps its name and means "the
   island at rest" (the notch, or the capsule).
 
-- [ ] **Step 1: Write the failing tests.** Create `EmberTests/ScreenInfoTests.swift`:
+- [x] **Step 1: Write the failing tests.** Create `EmberTests/ScreenInfoTests.swift`:
 
 ```swift
 import CoreGraphics
@@ -157,9 +157,9 @@ Add to `NotchGeometryTests` (inside the struct, at the end):
     }
 ```
 
-- [ ] **Step 2: Run TEST.** Expected: build errors, `ScreenInfo` and `capsuleOn` not found.
+- [x] **Step 2: Run TEST.** Expected: build errors, `ScreenInfo` and `capsuleOn` not found.
 
-- [ ] **Step 3: Implement.** Create `Ember/Pill/ScreenInfo.swift`:
+- [x] **Step 3: Implement.** Create `Ember/Pill/ScreenInfo.swift`:
 
 ```swift
 import AppKit
@@ -303,9 +303,9 @@ strip in Task 7 sits at the screen's edge):
 
 and add to its comment: "It reaches the top of the screen, over the capsule's gap."
 
-- [ ] **Step 4: Run TEST.** Expected: `** TEST SUCCEEDED **`, 10 more tests.
+- [x] **Step 4: Run TEST.** Expected: `** TEST SUCCEEDED **`, 10 more tests.
 
-- [ ] **Step 5: Roadmap and commit.** Roadmap **In progress**: "#28 screens without a notch:
+- [x] **Step 5: Roadmap and commit.** Roadmap **In progress**: "#28 screens without a notch:
   Task 1 of 8 done (the capsule's geometry)". Give the user:
   `git add Ember/Pill/ScreenInfo.swift Ember/Pill/NotchGeometry.swift EmberTests/ScreenInfoTests.swift EmberTests/NotchGeometryTests.swift docs/roadmap.md && git commit -m "Added the capsule's geometry for screens without a notch" -m $'- A capsule centred in the menu bar, 100 to 160 pt wide at rest and 200 pt with an activity\n- A level shows inside a capsule at rest' && git push`
 
@@ -325,7 +325,7 @@ and add to its comment: "It reaches the top of the screen, over the capsule's ga
   `ScreenChoice.reuse(from: [CGDirectDisplayID], to: [CGDirectDisplayID]) -> [CGDirectDisplayID: CGDirectDisplayID]`
   (each wanted screen → the screen whose island it takes over; missing = a new island).
 
-- [ ] **Step 1: Write the failing tests.** Create `EmberTests/ScreenChoiceTests.swift`:
+- [x] **Step 1: Write the failing tests.** Create `EmberTests/ScreenChoiceTests.swift`:
 
 ```swift
 import CoreGraphics
@@ -377,9 +377,9 @@ struct ScreenChoiceTests {
 }
 ```
 
-- [ ] **Step 2: Run TEST.** Expected: build error, `ScreenChoice` not found.
+- [x] **Step 2: Run TEST.** Expected: build error, `ScreenChoice` not found.
 
-- [ ] **Step 3: Implement.** Create `Ember/Pill/ScreenChoice.swift`:
+- [x] **Step 3: Implement.** Create `Ember/Pill/ScreenChoice.swift`:
 
 ```swift
 import CoreGraphics
@@ -432,9 +432,9 @@ nonisolated enum ScreenChoice {
 }
 ```
 
-- [ ] **Step 4: Run TEST.** Expected: `** TEST SUCCEEDED **`, 7 more tests.
+- [x] **Step 4: Run TEST.** Expected: `** TEST SUCCEEDED **`, 7 more tests.
 
-- [ ] **Step 5: Roadmap and commit.** Roadmap **In progress**: "… Task 2 of 8 done (which
+- [x] **Step 5: Roadmap and commit.** Roadmap **In progress**: "… Task 2 of 8 done (which
   screens)". Give the user:
   `git add Ember/Pill/ScreenChoice.swift EmberTests/ScreenChoiceTests.swift docs/roadmap.md && git commit -m "Added the rules for which screens get an island" -m $'- The screen with the pointer or all screens\n- An island moving to another screen is kept, with its state' && git push`
 
@@ -451,7 +451,7 @@ nonisolated enum ScreenChoice {
 - Produces: `AutoHide(isOn:showsActivities:)` (defaults false, true);
   `IslandVisibility.isTucked(_ autoHide: AutoHide, shape: IslandShape, state: PillState, hasLevel: Bool, isPointerNear: Bool) -> Bool`.
 
-- [ ] **Step 1: Write the failing tests.** Create `EmberTests/IslandVisibilityTests.swift`:
+- [x] **Step 1: Write the failing tests.** Create `EmberTests/IslandVisibilityTests.swift`:
 
 ```swift
 import Testing
@@ -493,9 +493,9 @@ struct IslandVisibilityTests {
 }
 ```
 
-- [ ] **Step 2: Run TEST.** Expected: build error, `AutoHide` not found.
+- [x] **Step 2: Run TEST.** Expected: build error, `AutoHide` not found.
 
-- [ ] **Step 3: Implement.** Create `Ember/Pill/IslandVisibility.swift`:
+- [x] **Step 3: Implement.** Create `Ember/Pill/IslandVisibility.swift`:
 
 ```swift
 /// Settings → Displays: Hide automatically and Show live activities while hidden.
@@ -519,9 +519,9 @@ nonisolated enum IslandVisibility {
 }
 ```
 
-- [ ] **Step 4: Run TEST.** Expected: `** TEST SUCCEEDED **`, 6 more tests.
+- [x] **Step 4: Run TEST.** Expected: `** TEST SUCCEEDED **`, 6 more tests.
 
-- [ ] **Step 5: Roadmap and commit.** Roadmap **In progress**: "… Task 3 of 8 done (when a
+- [x] **Step 5: Roadmap and commit.** Roadmap **In progress**: "… Task 3 of 8 done (when a
   capsule hides)". Give the user:
   `git add Ember/Pill/IslandVisibility.swift EmberTests/IslandVisibilityTests.swift docs/roadmap.md && git commit -m "Added the rules for when a capsule hides" -m $'- Hidden at rest while Hide automatically is on, until the pointer comes near\n- Live activities show it when allowed; levels always do' && git push`
 
@@ -543,7 +543,7 @@ nonisolated enum IslandVisibility {
   `SettingsItem.showOn`, `.islandWidth`, `.hidesAutomatically`, `.activitiesWhileHidden`.
   Nothing applies them to the pill yet (Tasks 5–7 do).
 
-- [ ] **Step 1: Write the failing tests.** Add to `AppSettingsTests`:
+- [x] **Step 1: Write the failing tests.** Add to `AppSettingsTests`:
 
 ```swift
     @Test func theDisplaysSettingsHaveTheSpecsDefaultsAndSurviveARelaunch() {
@@ -598,9 +598,9 @@ and add to the struct:
     }
 ```
 
-- [ ] **Step 2: Run TEST.** Expected: build errors, `showOn` and `.displays` not found.
+- [x] **Step 2: Run TEST.** Expected: build errors, `showOn` and `.displays` not found.
 
-- [ ] **Step 3: Implement the settings.** In `AppSettings.swift`, after `alertsInFullScreen`:
+- [x] **Step 3: Implement the settings.** In `AppSettings.swift`, after `alertsInFullScreen`:
 
 ```swift
     /// Where the island shows (Settings → Displays → Show on).
@@ -671,7 +671,7 @@ After `clampedWidth`:
     }
 ```
 
-- [ ] **Step 4: Implement the page's place in Settings.** `SettingsPage.swift`: add
+- [x] **Step 4: Implement the page's place in Settings.** `SettingsPage.swift`: add
   `case displays` after `case general`; title `"Displays"`; symbol `"display"`; line
   `"Where the island shows, and how it looks on screens without a notch."`; group: add
   `.displays` to `case .general, .glow: return .main`. `Palette.swift`: add
@@ -698,7 +698,7 @@ After `clampedWidth`:
 
   `SettingsView.swift` `detail(for:)`: `case .displays: DisplaysPage(settings: settings)`.
 
-- [ ] **Step 5: The page.** Create `Ember/Settings/DisplaysPage.swift`:
+- [x] **Step 5: The page.** Create `Ember/Settings/DisplaysPage.swift`:
 
 ```swift
 import SwiftUI
@@ -760,10 +760,10 @@ private struct IslandWidthRow: View {
 }
 ```
 
-- [ ] **Step 6: Run TEST, then BUILD.** Expected: `** TEST SUCCEEDED **`, 3 more tests; both
+- [x] **Step 6: Run TEST, then BUILD.** Expected: `** TEST SUCCEEDED **`, 3 more tests; both
   builds succeed with no warnings.
 
-- [ ] **Step 7: Roadmap and commit.** Roadmap **In progress**: "… Task 4 of 8 done (Settings →
+- [x] **Step 7: Roadmap and commit.** Roadmap **In progress**: "… Task 4 of 8 done (Settings →
   Displays, not applied yet)". Give the user:
   `git add Ember/Settings/DisplaysPage.swift Ember/Settings/AppSettings.swift Ember/Settings/SettingsPage.swift Ember/Settings/SettingsSearch.swift Ember/Settings/SettingsView.swift Ember/Look/Palette.swift EmberTests/AppSettingsTests.swift EmberTests/SettingsSearchTests.swift docs/roadmap.md && git commit -m "Added the Displays page to Settings" -m $'- Show on, Island width, Hide automatically and Show live activities while hidden\n- Saved, reset with the page and found by search; not applied to the island yet' && git push`
 
