@@ -94,4 +94,58 @@ struct NotchGeometryTests {
         #expect(try geometry().rect(for: .active, stripHeight: PillMetrics.songStripHeight)
                 == CGRect(x: 615.5, y: 906, width: 281, height: 76))
     }
+
+    // A 2560 × 1440 monitor to the right of the 14" MacBook Pro, with a 24 pt menu bar.
+    private let monitor = CGRect(x: 1512, y: 0, width: 2560, height: 1440)
+
+    private func capsule(width: CGFloat = 130, openSideRoom: CGFloat = 0) -> NotchGeometry {
+        NotchGeometry(capsuleOn: monitor, menuBarHeight: 24, width: width,
+                      openSize: CGSize(width: 620, height: 200), openSideRoom: openSideRoom)
+    }
+
+    @Test func theCapsuleFloatsCentredInTheMenuBar() {
+        let geometry = capsule()
+        #expect(geometry.shape == .capsule)
+        #expect(geometry.notchRect == CGRect(x: 2727, y: 1418, width: 130, height: 20))
+        #expect(geometry.topGap == 2)
+    }
+
+    @Test func theCapsulesWidthIsHeldToItsRange() {
+        #expect(capsule(width: 300).notchRect.width == 160)
+        #expect(capsule(width: 50).notchRect.width == 100)
+    }
+
+    @Test func aLiveActivityWidensTheCapsuleTo200PointsOnly() {
+        #expect(capsule().rect(for: .active) == CGRect(x: 2692, y: 1418, width: 200, height: 20))
+    }
+
+    @Test func thePanelGrowsDownFromTheCapsulesTop() {
+        #expect(capsule().rect(for: .open) == CGRect(x: 2482, y: 1238, width: 620, height: 200))
+        #expect(capsule(openSideRoom: 300).rect(for: .open).width == 730)
+    }
+
+    @Test func theCapsulesWindowReachesTheTopOfTheScreen() throws {
+        #expect(capsule().windowFrame.maxY == monitor.maxY)
+        #expect(try geometry().windowFrame.maxY == builtIn.maxY)
+    }
+
+    @Test func theNotchHasNoGap() throws {
+        #expect(try geometry().shape == .notch)
+        #expect(try geometry().topGap == 0)
+    }
+
+    @Test func aLevelShowsInsideOnlyACapsuleAtRest() throws {
+        #expect(capsule().showsLevelInside(state: .rest))
+        #expect(!capsule().showsLevelInside(state: .active))
+        #expect(!capsule().showsLevelInside(state: .open))
+        #expect(try !geometry().showsLevelInside(state: .rest))
+    }
+
+    @Test func aScreenGetsItsNotchOrElseACapsule() {
+        let notched = ScreenInfo(id: 1, frame: builtIn, topLeftArea: left, topRightArea: right, menuBarHeight: 32)
+        let plain = ScreenInfo(id: 2, frame: monitor, topLeftArea: nil, topRightArea: nil, menuBarHeight: 24)
+        let size = CGSize(width: 620, height: 200)
+        #expect(NotchGeometry.island(on: notched, openSize: size, openSideRoom: 0, capsuleWidth: 130).shape == .notch)
+        #expect(NotchGeometry.island(on: plain, openSize: size, openSideRoom: 0, capsuleWidth: 140).notchRect.width == 140)
+    }
 }
