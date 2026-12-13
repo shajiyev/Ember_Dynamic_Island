@@ -31,7 +31,7 @@ little wider, the cover on its left and the equalizer on its right, inside the c
   height; circular corners, not continuous ones, which look like a rounded rectangle), like
   the iPhone's island. It never reaches below the menu bar, so it never covers a window's
   title bar.
-- Width at rest: **100 pt** by default, 70 to 130 pt, set by the user (see Settings →
+- Width at rest: **90 pt** by default (100 until 2026-12-13), 70 to 130 pt, set by the user (see Settings →
   Displays).
 - **Live activity:** the capsule grows to a fixed width of about **200 pt** (tuned on
   screen) and a little taller, to **73% of the menu bar's height** (18 pt in a 24 pt menu
@@ -100,9 +100,13 @@ All sizes live in one place (`NotchGeometry`), next to the notch's.
 For capsules only: a notch island is already hidden at rest (it is the notch).
 
 - **Hide automatically** (off by default): the capsule is hidden at rest. When the pointer
-  reaches the top centre of the screen (the capsule's place, a little wider), the capsule
-  slides down into view; hovering on opens the panel after the usual delay, as today. When
-  the pointer leaves and nothing holds it, it slides back up.
+  reaches the very top of the screen anywhere from the middle of its left half to the
+  middle of its right half (half the screen wide, centred; widened 2026-12-13 from the
+  capsule's place, which was too hard to hit), the capsule slides down into view. Hovering
+  on it opens the panel after the usual delay, but **only once it is in place**: the pointer
+  it passes while sliding out does not open the panel (it used to open and close at once
+  when the pointer was at the top centre). When the pointer leaves and nothing holds it, it
+  slides back up. Files dragged there bring it out too.
 - **Show live activities while hidden** (on by default; available only while Hide
   automatically is on): a live activity brings the capsule out for as long as it lasts (a
   song: as long as it plays). Off: live activities do not show the hidden capsule.
@@ -145,7 +149,7 @@ page. Recorded in docs/specs/settings.md (its page list and a Displays section) 
 |---|---|---|
 | Show on | The screen with the pointer | Two-part picker: The screen with the pointer / All screens. |
 | Shape | Capsule | Capsule / Notch: what the island looks like on screens without a notch (see "A drawn notch"). |
-| Island width | 100 pt | Stepped slider (10 pt steps) for the capsule's width at rest, on every screen without a notch, from 70 to 130 pt (chosen 2026-12-13), well short of the 200 pt live-activity width, so an activity always visibly grows out of it. The activity width does not change. |
+| Island width | 90 pt | Stepped slider (10 pt steps) for the capsule's width at rest, on every screen without a notch, from 70 to 130 pt (chosen 2026-12-13), well short of the 200 pt live-activity width, so an activity always visibly grows out of it. The activity width does not change. |
 | Glow | Shared | Off / Shared / Custom, like a feature's Live activity glow (asked 2026-12-13). Shared: capsules glow as the notch does (the Glow page's values). Off: no glow around capsules; the notch keeps its own. Custom: the capsule's own Strength and Spread for every glow on a capsule (resting, live activity, open panel), with a Preview; no Fade, as a capsule's glow is even all round. Colours stay as they are, and a glow switched off on the Glow page or on a feature's page stays off. Greyed out while Glow is off. |
 | Hide automatically | off | Described above. |
 | Show live activities while hidden | on | Described above; greyed out while Hide automatically is off. |
@@ -202,6 +206,20 @@ Planned:
   `NSStatusBar.system.thickness`.
 - With "Displays have separate Spaces" off, only the main screen has a menu bar; a capsule on
   another screen sits at the top centre all the same.
+- Hide automatically finds the pointer by looking where it is 10 times a second
+  (`NotchGeometry.revealArea`), only while the setting is on and the island is a capsule.
+  Nothing is put over the menu bar to catch the pointer: an invisible strip there (built
+  first) also took the clicks meant for the menu bar, which across half the screen would
+  break flicking the pointer up to a menu. A clear strip would not even see the pointer:
+  macOS sends it through fully clear pixels to the window below. Hidden, the area is the
+  top 3 pt; out, it reaches down to the capsule's top, so moving onto it crosses no gap.
+  It also reaches 1 pt above the screen: a pointer flicked up rests exactly on the top edge
+  (y == the screen's maxY), which a rectangle ending there does not contain (found
+  2026-12-13: the capsule hid but never came out).
+- Moving to another screen is never animated (`PillController.refreshDisplay`): the shape
+  changes from the notch to a capsule at the same moment as it hides, and the tuck's
+  animation used to morph the notch's shape at the monitor's centre on its way up.
+  Cost with both looks running: 0.2–0.25% CPU (docs/performance.md).
 - The island follows the pointer by looking where it is 5 times a second, only with "The
   screen with the pointer" and more than one screen. Watching pointer events instead cost
   2–2.5% CPU while the pointer moved: macOS sends every movement to the app

@@ -11,6 +11,11 @@ struct PillView: View {
     @State private var panelGlow: Color?
     /// The pointer is on the part of the pill that opens the panel (`pointerOpensPanel`).
     @State private var isPointerOnPill = false
+    /// The pointer is on the shape (`PillController.pointerNear`).
+    @State private var isOnShape = false
+    /// A hidden capsule is sliding out: the pointer it passes on the way does not open the
+    /// panel, only a pointer on it once it is in place.
+    @State private var isSlidingOut = false
 
     /// Whether a pointer `y` points down from the top of the pill counts as being on the
     /// pill for opening and closing the panel: anywhere on the open panel, but not on the
@@ -106,8 +111,10 @@ struct PillView: View {
             // One handler for the whole shape, so moving between the panel and the strip
             // never reports leaving and entering in the wrong order.
             .onContinuousHover { phase in
+                if case .active = phase { isOnShape = true } else { isOnShape = false }
                 let isOnPill = switch phase {
-                case .active(let point): Self.pointerOpensPanel(atY: point.y, state: state, stateHeight: stateHeight)
+                case .active(let point):
+                    !isSlidingOut && Self.pointerOpensPanel(atY: point.y, state: state, stateHeight: stateHeight)
                 case .ended: false
                 }
                 guard isOnPill != isPointerOnPill else { return }
@@ -120,7 +127,19 @@ struct PillView: View {
             }
             .onDrop(of: [.fileURL], delegate: FileDropDelegate(controller: controller, width: size.width, overhang: overhang))
             .padding(.top, controller.geometry?.topInset(for: state) ?? 0)
+            // Hidden automatically, the capsule slides up past the top of the screen, glow
+            // and all; the window ends there, so nothing of it shows.
+            .offset(y: controller.isTucked ? -(size.height + (controller.geometry?.topGap ?? 0) + PillMetrics.glowMargin) : 0)
             .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
+            .onChange(of: isOnShape) { _, near in controller.pointerNear(near) }
+            .onChange(of: controller.isTucked) { _, tucked in
+                guard !tucked else { return }
+                isSlidingOut = true
+                Task {
+                    try? await Task.sleep(for: .seconds(PillStyle.slideDuration))
+                    isSlidingOut = false
+                }
+            }
             .ignoresSafeArea()
             .animation(PillStyle.animation(from: controller.previousState, to: state, timing: controller.timing),
                        value: state)
@@ -129,6 +148,7 @@ struct PillView: View {
             .animation(PillStyle.animation, value: controller.glow)
             .animation(PillStyle.animation, value: controller.isConcealed)
             .animation(PillStyle.animation, value: stripHeight)
+            .animation(PillStyle.animation, value: controller.isTucked)
     }
 }
 

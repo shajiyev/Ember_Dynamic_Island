@@ -642,7 +642,7 @@ struct AppSettingsTests {
         let defaults = freshDefaults()
         let settings = AppSettings(defaults: defaults)
         #expect(settings.showOn == .pointerScreen)
-        #expect(settings.islandWidth == 100)
+        #expect(settings.islandWidth == 90)
         #expect(!settings.hidesAutomatically)
         #expect(settings.activitiesWhileHidden)
         settings.showOn = .allScreens
@@ -656,7 +656,7 @@ struct AppSettingsTests {
         #expect(relaunched.autoHide == AutoHide(isOn: true, showsActivities: false))
         relaunched.reset(.displays)
         #expect(relaunched.showOn == .pointerScreen)
-        #expect(relaunched.islandWidth == 100)
+        #expect(relaunched.islandWidth == 90)
         #expect(relaunched.autoHide == AutoHide())
     }
 

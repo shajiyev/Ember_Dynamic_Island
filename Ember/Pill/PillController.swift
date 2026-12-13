@@ -103,6 +103,50 @@ final class PillController {
     private(set) var isConcealed = false
     /// The state the pill is drawn in: the resting notch while concealed.
     var shownState: PillState { isConcealed ? .rest : state }
+    /// Hide automatically (Settings → Displays); only a capsule hides.
+    var autoHide = AutoHide() {
+        didSet { if autoHide != oldValue { watchRevealArea() } }
+    }
+    /// The pointer is on the island (`PillView`).
+    private(set) var isPointerNear = false
+    /// The pointer is where it brings a hidden capsule out (`NotchGeometry.revealArea`).
+    private var isPointerInRevealArea = false
+    @ObservationIgnored private var revealTimer: Timer?
+    /// Slid up above the top of the screen (`IslandVisibility`).
+    var isTucked: Bool {
+        IslandVisibility.isTucked(autoHide, shape: geometry?.shape ?? .notch, state: state,
+                                  hasLevel: level != nil, isPointerNear: isPointerNear || isPointerInRevealArea)
+    }
+
+    /// `PillView` reports the pointer coming onto the island and leaving.
+    func pointerNear(_ near: Bool) {
+        if near != isPointerNear { isPointerNear = near }
+    }
+
+    /// While a capsule hides automatically, looks where the pointer is 10 times a second.
+    /// Nothing is put over the menu bar to catch it, so no click there is ever taken.
+    private func watchRevealArea() {
+        let watches = autoHide.isOn && geometry?.shape == .capsule
+        guard watches != (revealTimer != nil) else { return }
+        revealTimer?.invalidate()
+        revealTimer = nil
+        guard watches else {
+            if isPointerInRevealArea { isPointerInRevealArea = false }
+            return
+        }
+        let timer = Timer(timeInterval: 0.1, repeats: true) { [weak self] _ in
+            MainActor.assumeIsolated { self?.checkRevealArea() }
+        }
+        timer.tolerance = 0.02
+        RunLoop.main.add(timer, forMode: .common)
+        revealTimer = timer
+    }
+
+    /// The pointer's position works during a file drag too, so dragged files bring it out.
+    private func checkRevealArea() {
+        let inside = geometry?.revealArea(isOut: !isTucked).contains(NSEvent.mouseLocation) ?? false
+        if inside != isPointerInRevealArea { isPointerInRevealArea = inside }
+    }
     @ObservationIgnored private var fullScreenTimer: Timer?
     /// Whether files dragged onto the pill open it (a feature that takes files is on).
     @ObservationIgnored var acceptsFileDrags = false
@@ -367,6 +411,8 @@ final class PillController {
     /// Takes the island away for good: its screen is gone or no longer chosen.
     func remove() {
         screen = nil
+        revealTimer?.invalidate()
+        revealTimer = nil
         watchFullScreen(false)
         stopWatchingForClose()
         window?.close()
@@ -374,9 +420,16 @@ final class PillController {
     }
 
     private func refreshDisplay() {
-        geometry = screen.map {
-            NotchGeometry.island(on: $0, openSize: openSize, openSideRoom: openSideRoom, capsuleWidth: capsuleWidth)
+        // Never animated: moved to another screen, the island is drawn there as it should be
+        // at once (hidden, if it hides), not morphed from the notch's shape on the way.
+        var still = Transaction()
+        still.disablesAnimations = true
+        withTransaction(still) {
+            geometry = screen.map {
+                NotchGeometry.island(on: $0, openSize: openSize, openSideRoom: openSideRoom, capsuleWidth: capsuleWidth)
+            }
         }
+        watchRevealArea()
 
         guard let geometry else {
             window?.orderOut(nil)

@@ -31,7 +31,7 @@ the app talks to it instead of one controller.
 - Changed after the first looks, 2026-12-13 (the code blocks of Tasks 1–5 show the first
   values): a level no longer shows inside an idle capsule (hovering it opened the panel);
   it grows down below as on the notch, a resting capsule widening to 200 pt for it.
-  Capsule sizes: rest width 100 pt by default, 70…130 pt; height two thirds of the
+  Capsule sizes: rest width 90 pt by default (100 until 2026-12-13), 70…130 pt; height two thirds of the
   menu bar's, centred in it; true half-circle ends; the glow even all round; the open
   panel's top row 32 pt on a capsule.
 - Defaults: Show on = The screen with the pointer; Hide automatically off; Show live
@@ -1305,7 +1305,7 @@ final class IslandScreens {
 - Produces: `PillController.autoHide: AutoHide`, `.isPointerNear: Bool`,
   `pointerNear(_ near: Bool)`, `.isTucked: Bool`; `PillMetrics.revealHeight`, `.revealMargin`.
 
-- [ ] **Step 1: Write the failing test.** Add to `PillControllerTests`:
+- [x] **Step 1: Write the failing test.** Add to `PillControllerTests`:
 
 ```swift
     @Test func withoutAScreenTheIslandIsNeverTucked() {
@@ -1318,9 +1318,9 @@ final class IslandScreens {
     }
 ```
 
-- [ ] **Step 2: Run TEST.** Expected: build error, `autoHide` not found.
+- [x] **Step 2: Run TEST.** Expected: build error, `autoHide` not found.
 
-- [ ] **Step 3: The controller.** Add to `PillController`, after `isConcealed`/`shownState`:
+- [x] **Step 3: The controller.** Add to `PillController`, after `isConcealed`/`shownState`:
 
 ```swift
     /// Hide automatically (Settings → Displays); only a capsule hides.
@@ -1351,7 +1351,7 @@ final class IslandScreens {
   In `AppDelegate+Settings.swift`, inside `islands.configure { … }`, add
   `island.autoHide = settings.autoHide`.
 
-- [ ] **Step 4: The view.** In `PillView`, add the state
+- [x] **Step 4: The view.** In `PillView`, add the state
 
 ```swift
     /// The pointer is on the shape, on the strip that reveals a hidden capsule, or files are
@@ -1390,9 +1390,13 @@ final class IslandScreens {
   `.animation(PillStyle.animation, value: controller.isTucked)` after the `levelInside`
   animation.
 
-- [ ] **Step 5: Run TEST, then BUILD.** Expected: `** TEST SUCCEEDED **`, 1 more test; both
+- [x] **Step 5: Run TEST, then BUILD.** Expected: `** TEST SUCCEEDED **`, 1 more test; both
   builds succeed with no warnings.
 
+- Changed after the first look (2026-12-13), in place of the strip in Step 4: the area
+  that brings the capsule out is half the screen wide (`NotchGeometry.revealArea`), found by
+  a 10-a-second look in `PillController` instead of a strip that would take menu bar clicks;
+  the panel does not open while the capsule slides out (`PillView.isSlidingOut`).
 - [ ] **Step 6: Check by hand (the user, from Xcode, on the monitor).** Hide automatically
   on: the capsule slides up; the pointer at the top centre brings it down and hovering on
   opens the panel; leaving, it slides up again. A song brings it out and keeps it out while

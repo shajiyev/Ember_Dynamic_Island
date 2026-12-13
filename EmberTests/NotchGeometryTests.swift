@@ -161,6 +161,24 @@ struct NotchGeometryTests {
         #expect(try geometry().topGap == 0)
     }
 
+    @Test func theAreaThatRevealsAHiddenCapsuleIsHalfTheScreenWideAtTheVeryTop() throws {
+        // From the middle of the screen's left half to the middle of its right half; 3 pt
+        // tall while hidden, down to the capsule's top once out (no gap to cross).
+        // It reaches 1 pt above the screen: a pointer flicked up rests on the top edge
+        // (y == maxY), which a rectangle ending there does not contain.
+        let island = capsule()
+        let hidden = island.revealArea(isOut: false)
+        #expect(hidden == CGRect(x: monitor.midX - monitor.width / 4, y: monitor.maxY - 3, width: monitor.width / 2, height: 4))
+        #expect(hidden.contains(CGPoint(x: monitor.midX, y: monitor.maxY)))
+        #expect(island.revealArea(isOut: true).contains(CGPoint(x: monitor.midX, y: monitor.maxY)))
+        #expect(hidden.contains(CGPoint(x: monitor.midX - monitor.width / 4 + 1, y: monitor.maxY - 1)))
+        #expect(!hidden.contains(CGPoint(x: monitor.midX, y: monitor.maxY - 4)))
+        let out = island.revealArea(isOut: true)
+        #expect(out.minY == island.notchRect.maxY - 1)
+        #expect(out.maxY == monitor.maxY + 1)
+        #expect(try geometry().revealArea(isOut: false) == .zero)
+    }
+
     @Test func aStripBelowARestingCapsuleWidensItToTheActivityWidth() throws {
         // A level or a new song grows down below the capsule, as below the notch; at rest the
         // capsule is too narrow for the strip's symbol, bar and text, so it takes 200 pt.

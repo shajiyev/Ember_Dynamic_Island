@@ -34,6 +34,8 @@ nonisolated struct PillStyle: Equatable {
     }
     /// The springs' response at the first speed, in seconds.
     private static let response = 0.38
+    /// About how long `animation` takes to settle, in seconds: a hidden capsule sliding out.
+    static let slideDuration = response
     /// Settles without overshooting, so shrinking back to the notch or the wings never dips
     /// into the notch first. Also used for glow changes.
     static let animation = Animation.spring(response: response, dampingFraction: 1)

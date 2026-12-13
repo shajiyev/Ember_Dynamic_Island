@@ -443,4 +443,13 @@ struct PillControllerTests {
         controller.endWelcome()
         #expect(controller.state != .open)
     }
+
+    @Test func withoutAScreenTheIslandIsNeverTucked() {
+        // Tucking is for capsules; with no geometry the controller treats the island as a notch.
+        let controller = PillController(timing: fast)
+        controller.autoHide = AutoHide(isOn: true, showsActivities: true)
+        #expect(!controller.isTucked)
+        controller.pointerNear(true)
+        #expect(controller.isPointerNear)
+    }
 }

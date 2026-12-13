@@ -28,7 +28,7 @@ nonisolated enum PillMetrics {
     /// The capsule's width at rest (Settings → Displays → Island width), well short of the
     /// activity width, so an activity always visibly grows out of it.
     static let capsuleWidthRange: ClosedRange<CGFloat> = 70...130
-    static let capsuleDefaultWidth: CGFloat = 100
+    static let capsuleDefaultWidth: CGFloat = 90
     /// The open panel's top row on a capsule (`notchHeight` for its content): as tall as a 14"
     /// MacBook's notch, so the battery and the gear sit clear of the panel's rounded corners.
     static let capsuleTopRowHeight: CGFloat = 32
@@ -39,6 +39,9 @@ nonisolated enum PillMetrics {
     static let capsuleWingWidth: CGFloat = 40
     /// How far that content lies in from the capsule's ends.
     static let capsuleWingInset: CGFloat = 6
+    /// The band at the very top of the screen that brings a hidden capsule out: this tall,
+    /// and half the screen wide, centred (`NotchGeometry.revealArea`).
+    static let revealHeight: CGFloat = 3
 }
 
 /// The island's outline: the real notch, or a capsule drawn in the menu bar of a screen
@@ -62,6 +65,8 @@ nonisolated struct NotchGeometry: Equatable {
     let topGap: CGFloat
     /// The capsule's height with a live activity; unused for the notch.
     private let capsuleActivityHeight: CGFloat
+    /// The band that brings a hidden capsule out (`revealArea`); empty for the notch.
+    private let revealBand: CGRect
 
     /// - Parameters:
     ///   - screenFrame: the screen's frame (`NSScreen.frame`).
@@ -88,6 +93,7 @@ nonisolated struct NotchGeometry: Equatable {
         shape = .notch
         topGap = 0
         capsuleActivityHeight = 0
+        revealBand = .zero
         self.openSize = CGSize(width: max(openSize.width, width + 2 * openSideRoom), height: openSize.height)
     }
 
@@ -104,6 +110,10 @@ nonisolated struct NotchGeometry: Equatable {
         notchRect = CGRect(x: screenFrame.midX - width / 2, y: screenFrame.maxY - topGap - height,
                            width: width, height: height)
         shape = .capsule
+        // 1 pt above the screen too: a pointer flicked up rests on the top edge (y == maxY),
+        // which a rectangle ending there does not contain.
+        revealBand = CGRect(x: screenFrame.midX - screenFrame.width / 4, y: screenFrame.maxY - PillMetrics.revealHeight,
+                            width: screenFrame.width / 2, height: PillMetrics.revealHeight + 1)
         self.openSize = CGSize(width: max(openSize.width, width + 2 * openSideRoom), height: openSize.height)
     }
 
@@ -114,6 +124,15 @@ nonisolated struct NotchGeometry: Equatable {
                       openSize: openSize, openSideRoom: openSideRoom)
             ?? NotchGeometry(capsuleOn: screen.frame, menuBarHeight: screen.menuBarHeight, width: capsuleWidth,
                              openSize: openSize, openSideRoom: openSideRoom)
+    }
+
+    /// Where the pointer brings a hidden capsule out, and keeps it out: from the middle of the
+    /// screen's left half to the middle of its right half, at the very top; once out, down to
+    /// the capsule's top, so the pointer moving onto it crosses no gap. Empty for the notch.
+    func revealArea(isOut: Bool) -> CGRect {
+        guard isOut, revealBand != .zero else { return revealBand }
+        let bottom = notchRect.maxY - 1
+        return CGRect(x: revealBand.minX, y: bottom, width: revealBand.width, height: revealBand.maxY - bottom)
     }
 
     /// How far the open panel's content reaches past the shape on each side, under its clip:

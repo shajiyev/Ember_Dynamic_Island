@@ -53,6 +53,10 @@ Measured on the Release build, a MacBook and a monitor connected, as Ember's CPU
 | Pointer events (`NSEvent` global + local monitors) | 0–0.35 % | 2.25–2.5 % |
 | A look 5 times a second (`IslandScreens.watchPointer`) | 0.10–0.15 % | 0.10 % |
 
+With Hide automatically on, a second look watches the top of the screen 10 times a second
+(only for a capsule with the setting on): **0.20–0.25 %**, still or moving, both looks
+together (2026-12-13).
+
 A sample showed Ember's own code almost absent with the event monitors: the cost was macOS
 delivering every pointer movement to the app. The look runs only while there is something
 to follow (that setting and more than one screen), so a MacBook alone pays nothing.
