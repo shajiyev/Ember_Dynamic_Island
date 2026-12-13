@@ -1,5 +1,5 @@
 import Foundation
-import Synchronization
+import os
 import Testing
 @testable import Ember
 
@@ -12,8 +12,8 @@ import Testing
         let songs: [String]
         let coverDelay: [String: Double]
         let commandDelay: Double
-        private let reads = Mutex(0)
-        private let position = Mutex<TimeInterval>(10)
+        private let reads = OSAllocatedUnfairLock(initialState: 0)
+        private let position = OSAllocatedUnfairLock<TimeInterval>(initialState: 10)
 
         init(songs: [String], coverDelay: [String: Double] = [:], commandDelay: Double = 0) {
             self.songs = songs

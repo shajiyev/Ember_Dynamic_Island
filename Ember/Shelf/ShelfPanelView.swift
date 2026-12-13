@@ -14,8 +14,21 @@ struct ShelfPanelView: View {
     @Environment(\.panelWidth) private var panelWidth
     /// How far in the content starts from the panel's left edge (the rail's room in Sidebar mode).
     let contentLeading: CGFloat
-    /// The width of the shelf's row, so its empty space fills it.
-    @State private var rowWidth: CGFloat = 0
+    /// The width of the shelf's area, so its row's empty space fills it.
+    @State private var areaWidth: CGFloat = 0
+    /// The size of the row itself (wider than the area once it scrolls); a box stays inside it.
+    @State private var rowSize: CGSize = .zero
+    /// Where each item is in the row, for the box.
+    @State private var itemFrames: [UUID: CGRect] = [:]
+    /// The box being drawn, from where it started to the pointer, in the row; and the
+    /// selection from before it.
+    @State private var boxStart: CGPoint?
+    @State private var boxEnd: CGPoint = .zero
+    @State private var selectionBeforeBox: Set<UUID> = []
+    @State private var scroller = ShelfRowScroller()
+    /// The item under the pointer, the only one showing ×. One for the whole shelf, so an exit
+    /// macOS skips can leave × on one item at most, until the pointer enters another.
+    @State private var hoveredItem: UUID?
 
     var body: some View {
         // The area under dragged files, if the drop would do anything there: the shelf's own
@@ -68,14 +81,36 @@ struct ShelfPanelView: View {
             ScrollView(.horizontal, showsIndicators: false) {
                 HStack(spacing: 10) {
                     ForEach(model.items) { item in
-                        ShelfItemView(item: item, model: model, closePanel: { closePanel() })
+                        ShelfItemView(item: item, model: model, closePanel: { closePanel() }, hoveredItem: $hoveredItem)
+                            .onGeometryChange(for: CGRect.self) { $0.frame(in: .named(Self.row)) } action: {
+                                itemFrames[item.id] = $0
+                            }
                     }
                 }
                 .padding(.horizontal, 10)
-                .frame(minWidth: rowWidth, maxHeight: .infinity, alignment: .leading)
-                .background { clearsSelectionOnClick }
+                .frame(minWidth: areaWidth, maxHeight: .infinity, alignment: .leading)
+                .coordinateSpace(.named(Self.row))
+                .onGeometryChange(for: CGSize.self) { $0.size } action: { rowSize = $0 }
+                .background {
+                    ShelfRowScrollerLink(scroller: scroller)
+                    drawsBox
+                }
+                // In the row, so it scrolls with the items and the shelf's edges cut it off.
+                .overlay(alignment: .topLeading) {
+                    if let box {
+                        RoundedRectangle(cornerRadius: 3)
+                            .fill(.white.opacity(0.12))
+                            .strokeBorder(.white.opacity(0.5), lineWidth: 1)
+                            .frame(width: box.width, height: box.height)
+                            .offset(x: box.minX, y: box.minY)
+                            .allowsHitTesting(false)
+                    }
+                }
             }
-            .onGeometryChange(for: CGFloat.self) { $0.size.width } action: { rowWidth = $0 }
+            .onGeometryChange(for: CGFloat.self) { $0.size.width } action: { areaWidth = $0 }
+            .task(id: boxStart != nil) { await followBox() }
+            // Files added or removed move the others under a pointer that may not move.
+            .onChange(of: model.items.map(\.id)) { hoveredItem = nil }
             .overlay(alignment: .topTrailing) {
                 ShelfClearButton { model.clear() }
                     .padding(6)
@@ -83,9 +118,67 @@ struct ShelfPanelView: View {
         }
     }
 
+    /// The coordinate space of the shelf's row, where the box and the items' frames are.
+    private static let row = "shelfRow"
+
+    /// The box being drawn, kept inside the row.
+    private var box: CGRect? {
+        boxStart.map { ShelfBox.rect(from: $0, to: boxEnd, inside: CGRect(origin: .zero, size: rowSize)) }
+    }
+
+    /// The row's empty space: a press and a move of a few points draws a box that adds the items
+    /// it touches to the selection from before; a press without moving clears the selection.
+    /// Behind the items, like `clearsSelectionOnClick`, so their own clicks come first.
+    private var drawsBox: some View {
+        Color.clear
+            .contentShape(Rectangle())
+            .gesture(DragGesture(minimumDistance: 0, coordinateSpace: .named(Self.row))
+                .onChanged { drag in
+                    if boxStart == nil {
+                        guard hypot(drag.translation.width, drag.translation.height) >= 3 else { return }
+                        selectionBeforeBox = model.selection
+                        boxStart = drag.startLocation
+                        hoveredItem = nil
+                    }
+                    boxEnd = drag.location
+                    selectUnderBox()
+                }
+                .onEnded { drag in
+                    if hypot(drag.translation.width, drag.translation.height) < 3 { model.clearSelection() }
+                    boxStart = nil
+                })
+    }
+
+    private func selectUnderBox() {
+        guard let box else { return }
+        let frames = itemFrames.filter { id, _ in model.items.contains { $0.id == id } }
+        model.select(ShelfBox.selection(touching: box, frames: frames, before: selectionBeforeBox))
+    }
+
+    /// While a box is drawn, 60 times a second: scrolls the row while the pointer is near its
+    /// left or right edge (the box grows with it, so it reaches files scrolled into view), and
+    /// ends the box once the button is up. Let go outside the panel, the release never reaches
+    /// the gesture, and the box would stay.
+    private func followBox() async {
+        while boxStart != nil, !Task.isCancelled {
+            try? await Task.sleep(for: .milliseconds(16))
+            guard NSEvent.pressedMouseButtons & 1 == 1 else {
+                boxStart = nil
+                return
+            }
+            let visible = scroller.visible
+            let step = ShelfBox.scrollStep(pointerX: boxEnd.x - visible.offset, visibleWidth: visible.width)
+            guard step != 0 else { continue }
+            let moved = scroller.scroll(by: step)
+            guard moved != 0 else { continue }
+            boxEnd.x += moved
+            selectUnderBox()
+        }
+    }
+
     /// Empty space that clears the selection when clicked. It sits behind the items rather than
     /// around them: a tap gesture around the items would also fire on their clicks, before them,
-    /// and empty the selection a ⌘-click adds to.
+    /// and empty the selection a click adds to.
     private var clearsSelectionOnClick: some View {
         Color.clear
             .contentShape(Rectangle())
@@ -93,13 +186,15 @@ struct ShelfPanelView: View {
     }
 }
 
-/// One shelved file: its thumbnail and name (or "Missing"), highlighted while selected. Under
-/// the pointer it shows × (remove) in its top-right corner.
+/// One shelved file: its thumbnail and name (or "Missing"); while selected, a soft highlight,
+/// a light outline and a check in its top-left corner. Under the pointer it shows × (remove)
+/// in its top-right corner.
 private struct ShelfItemView: View {
     let item: ShelfItem
     let model: ShelfModel
     let closePanel: () -> Void
-    @State private var isHovered = false
+    /// The one item under the pointer, kept by the shelf: only it shows ×.
+    @Binding var hoveredItem: UUID?
 
     var body: some View {
         let isMissing = model.isMissing(item)
@@ -133,16 +228,39 @@ private struct ShelfItemView: View {
         .padding(.horizontal, 2)
         .background(RoundedRectangle(cornerRadius: 10).fill(.white.opacity(isSelected ? 0.12 : 0)))
         .overlay {
+            if isSelected {
+                RoundedRectangle(cornerRadius: 10).strokeBorder(.white.opacity(0.7), lineWidth: 1.5)
+            }
+        }
+        .overlay(alignment: .topLeading) {
+            if isSelected {
+                Image(systemName: "checkmark.circle.fill")
+                    .font(.system(size: 13))
+                    .symbolRenderingMode(.palette)
+                    .foregroundStyle(.black, .white)
+                    .padding(3)
+            }
+        }
+        .overlay {
             ShelfItemInteraction(
-                onClick: { extending in model.click(item.id, extending: extending) },
+                onClick: { model.click(item.id) },
                 onDoubleClick: {
                     guard !isMissing else { return }
                     model.open(item.id)
                     closePanel()
                 },
-                onHover: { isHovered = $0 },
+                onHover: { inside in
+                    if inside {
+                        hoveredItem = item.id
+                    } else if hoveredItem == item.id {
+                        hoveredItem = nil
+                    }
+                },
                 dragFiles: { model.filesForDrag(of: item.id) },
-                onDragStart: { model.draggingOut(true) },
+                onDragStart: {
+                    hoveredItem = nil
+                    model.draggingOut(true)
+                },
                 onDragEnd: { backOnShelf in
                     model.draggingOut(false)
                     // Once the files are let go elsewhere, the panel has done its job.
@@ -151,7 +269,7 @@ private struct ShelfItemView: View {
                 menu: { menu(isMissing: isMissing) })
         }
         .overlay(alignment: .topTrailing) {
-            if isHovered {
+            if hoveredItem == item.id {
                 ShelfCornerButton(symbol: "xmark", help: "Remove from the shelf") {
                     model.remove([item.id])
                 }

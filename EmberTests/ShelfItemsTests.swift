@@ -58,28 +58,79 @@ struct ShelfItemsTests {
         #expect(list.itemsForDrag(of: b.id, selection: [a.id, c.id]) == [b])
     }
 
-    @Test func draggingASelectedItemTakesTheSelection() {
+    @Test func draggingASelectedItemTakesTheSelectionLastSelectedFirst() {
         let a = item("/a"), b = item("/b"), c = item("/c")
         let list = ShelfList(items: [a, b, c])
-        #expect(list.itemsForDrag(of: c.id, selection: [a.id, c.id]) == [a, c])
+        // Apps put dropped files in the other order, so they land first-selected first.
+        #expect(list.itemsForDrag(of: c.id, selection: [a.id, c.id]) == [c, a])
+        #expect(list.itemsForDrag(of: a.id, selection: [c.id, a.id]) == [a, c])
     }
 
-    @Test func aClickSelectsOnlyThatItem() {
+    @Test func theSelectionKeepsTheOrderItemsJoinedIn() {
+        let a = UUID(), b = UUID(), c = UUID()
+        let shelf = [a, b, c]
+        // c, then a: c stays first.
+        #expect(ShelfList.selectionOrder(before: [c], now: [c, a], shelf: shelf) == [c, a])
+        // An item taken out leaves the others in their order.
+        #expect(ShelfList.selectionOrder(before: [c, a, b], now: [c, b], shelf: shelf) == [c, b])
+        // Several joining at once (a box) follow the shelf's order, after the others.
+        #expect(ShelfList.selectionOrder(before: [c], now: [a, b, c], shelf: shelf) == [c, a, b])
+    }
+
+    @Test func aClickAddsAnUnselectedItemToTheSelection() {
         let a = UUID(), b = UUID()
-        #expect(ShelfList.selection(afterClicking: b, extending: false, current: [a]) == [b])
-        // One of several selected: only it stays selected.
-        #expect(ShelfList.selection(afterClicking: b, extending: false, current: [a, b]) == [b])
+        #expect(ShelfList.selection(afterClicking: a, current: []) == [a])
+        #expect(ShelfList.selection(afterClicking: b, current: [a]) == [a, b])
     }
 
-    @Test func clickingTheOnlySelectedItemAgainUnselectsIt() {
-        let a = UUID()
-        #expect(ShelfList.selection(afterClicking: a, extending: false, current: [a]) == [])
-    }
-
-    @Test func aCommandClickAddsOrRemovesTheItem() {
+    @Test func aClickOnASelectedItemTakesOnlyItOut() {
         let a = UUID(), b = UUID()
-        #expect(ShelfList.selection(afterClicking: b, extending: true, current: [a]) == [a, b])
-        #expect(ShelfList.selection(afterClicking: a, extending: true, current: [a, b]) == [b])
+        #expect(ShelfList.selection(afterClicking: a, current: [a, b]) == [b])
+        #expect(ShelfList.selection(afterClicking: a, current: [a]) == [])
+    }
+
+    @Test func theBoxRunsBetweenTheTwoPointsEitherWayRound() {
+        let area = CGRect(x: 0, y: 0, width: 300, height: 100)
+        let box = CGRect(x: 20, y: 10, width: 80, height: 50)
+        #expect(ShelfBox.rect(from: CGPoint(x: 20, y: 10), to: CGPoint(x: 100, y: 60), inside: area) == box)
+        #expect(ShelfBox.rect(from: CGPoint(x: 100, y: 60), to: CGPoint(x: 20, y: 10), inside: area) == box)
+    }
+
+    @Test func theBoxStopsAtTheShelfsEdges() {
+        let area = CGRect(x: 0, y: 0, width: 300, height: 100)
+        #expect(ShelfBox.rect(from: CGPoint(x: 250, y: 50), to: CGPoint(x: 400, y: -30), inside: area)
+                == CGRect(x: 250, y: 0, width: 50, height: 50))
+    }
+
+    @Test func theBoxAddsTheItemsItTouchesToThoseSelectedBefore() {
+        let a = UUID(), b = UUID(), c = UUID()
+        let frames = [a: CGRect(x: 10, y: 10, width: 60, height: 70),
+                      b: CGRect(x: 80, y: 10, width: 60, height: 70),
+                      c: CGRect(x: 150, y: 10, width: 60, height: 70)]
+        // Touches a's right edge and b, not c.
+        let box = CGRect(x: 60, y: 30, width: 40, height: 20)
+        #expect(ShelfBox.selection(touching: box, frames: frames, before: []) == [a, b])
+        #expect(ShelfBox.selection(touching: box, frames: frames, before: [c]) == [a, b, c])
+        // Shrunk off every item, only what was selected before is left.
+        #expect(ShelfBox.selection(touching: CGRect(x: 72, y: 0, width: 4, height: 5), frames: frames, before: [c]) == [c])
+    }
+
+    @Test func theRowScrollsOnlyWhileThePointerIsNearAnEdge() {
+        // A 300-wide shelf: the middle does not scroll.
+        #expect(ShelfBox.scrollStep(pointerX: 150, visibleWidth: 300) == 0)
+        #expect(ShelfBox.scrollStep(pointerX: 30, visibleWidth: 300) == 0)
+        // Near the left edge it scrolls left, near the right edge right.
+        #expect(ShelfBox.scrollStep(pointerX: 10, visibleWidth: 300) < 0)
+        #expect(ShelfBox.scrollStep(pointerX: 290, visibleWidth: 300) > 0)
+    }
+
+    @Test func theRowScrollsFasterTheFurtherOutThePointerIs() {
+        let near = ShelfBox.scrollStep(pointerX: 290, visibleWidth: 300)
+        let edge = ShelfBox.scrollStep(pointerX: 300, visibleWidth: 300)
+        let past = ShelfBox.scrollStep(pointerX: 340, visibleWidth: 300)
+        #expect(near < edge && edge < past)
+        #expect(past <= ShelfBox.fastestStep)
+        #expect(ShelfBox.scrollStep(pointerX: -40, visibleWidth: 300) == -past)
     }
 
     @Test func theNameIsTheFilesName() {

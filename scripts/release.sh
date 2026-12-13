@@ -83,7 +83,7 @@ ITEM="    <item>
       <pubDate>$(LC_ALL=C date -u '+%a, %d %b %Y %H:%M:%S +0000')</pubDate>
       <sparkle:version>$BUILD</sparkle:version>
       <sparkle:shortVersionString>$VERSION</sparkle:shortVersionString>
-      <sparkle:minimumSystemVersion>15.0</sparkle:minimumSystemVersion>
+      <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
       <sparkle:releaseNotesLink>$NOTES_URL</sparkle:releaseNotesLink>
       <enclosure url=\"$REPO/releases/download/v$VERSION/Ember-$VERSION.zip\" type=\"application/octet-stream\" $SIGNATURE />
     </item>"

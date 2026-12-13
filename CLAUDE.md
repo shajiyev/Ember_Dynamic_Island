@@ -13,7 +13,7 @@ live activities and quick tools. It is intended for public, open-source release.
 - Build check from the terminal:
   `xcodebuild -project Ember.xcodeproj -scheme Ember -configuration Debug -destination 'platform=macOS' build`
 - License: **GPL-3.0** (see LICENSE)
-- Minimum macOS: **15.0** (deployment target). Developed and tested on macOS 26.
+- Minimum macOS: **14.0** (deployment target). Developed and tested on macOS 26.
   Newer-only APIs must be wrapped in `if #available(...)`.
 - Distribution: free only — DMG on GitHub Releases + Sparkle; no paid Apple Developer
   account, not notarized. Never commit a signing Team ID or keys.

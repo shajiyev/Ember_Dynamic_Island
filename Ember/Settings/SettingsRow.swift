@@ -162,9 +162,14 @@ struct SpeedRow: View {
 
     var body: some View {
         LabeledContent(item.title) {
-            SteppedSlider(value: Binding(get: { log2(speed) }, set: { speed = pow(2, $0) }), range: -1...1, step: 0.25,
-                          minimumLabel: "Slow", maximumLabel: "Fast")
-                .frame(width: 204)
+            // Slow and Fast in the grey of the other sliders' values, beside the slider:
+            // drawn as the slider's own end labels they took another colour.
+            HStack(spacing: 8) {
+                Text("Slow").foregroundStyle(.secondary)
+                SteppedSlider(value: Binding(get: { log2(speed) }, set: { speed = pow(2, $0) }), range: -1...1, step: 0.25)
+                Text("Fast").foregroundStyle(.secondary)
+            }
+            .frame(width: 204)
         }
         .settingsItem(item)
     }

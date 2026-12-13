@@ -743,7 +743,7 @@ only silent: drawn sound rings were tried and taken out at the user's request. T
   (17, 70%; 30% dimmed), the stopwatch (the white 32 circle with crown and side button,
   drawn 0.8×; 30% dimmed), +1 (14 semibold).
 - **The wings** (`ActivityWings`): the symbol 13 semibold in the timer's colour in the left
-  wing, the text 12 semibold white in the right; glow the activity's colour at 70% / 6.
+  wing, the text 11 semibold white in the right (12 until 2026-12-12); glow the activity's colour at 70% / 6.
 - **The essay:** a TextEdit window drawn like Finder and Mail (no app icon), x 506-1006, y
   200-468 where the phones' zoom shows it (tall enough for the grown essay); with the whole
   screen in view 1.4× and centred. The menu bar reads TextEdit's menus.

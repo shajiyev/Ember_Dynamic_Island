@@ -24,9 +24,13 @@ nonisolated struct PillStyle: Equatable {
 
     /// The Ember glow: rose, #D9776B, the same as the logo's glow (docs/specs/logo.md).
     static let glowColor = Color(red: 0xD9 / 255, green: 0x77 / 255, blue: 0x6B / 255)
-    /// The brighter line on the pill's bottom edge: the glow colour mixed with white.
+    /// The brighter line on the pill's bottom edge: the glow colour mixed with white. macOS 14
+    /// cannot mix perceptually, so there it mixes in plain RGB: a shade apart, on a thin line.
     static func edgeColor(for glowColor: Color) -> Color {
-        glowColor.mix(with: .white, by: 0.45)
+        if #available(macOS 15.0, *) {
+            return glowColor.mix(with: .white, by: 0.45)
+        }
+        return Color(nsColor: NSColor(glowColor).blended(withFraction: 0.45, of: .white) ?? NSColor(glowColor))
     }
     /// The springs' response at the first speed, in seconds.
     private static let response = 0.38

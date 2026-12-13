@@ -461,6 +461,15 @@
   and Settings, with their glows going off while Glow is off, and the shelf's AirDrop
   button. Checked on macOS 26 and on macOS 15 in the VM; the update from 1.0.1 checked on
   the user's Mac and in the VM. Plan docs/plans/release.md, part 3.
+- **Done, not released (2026-12-12):** for 1.1, committed without a release: macOS 14 support (minimum 14.0, seven fallbacks; checked in a new
+  macOS 14.6.1 VM and the macOS 15 VM, two fixes found on 14), wing text 11 pt, Slow/Fast in
+  the sliders' grey, and on the shelf: selecting without ⌘, a box that scrolls the row, the ×
+  on one item at most, a dragged selection in the order it was made. Plan
+  docs/plans/release.md, part 4; docs/plans/file-shelf.md, part 6. The site, README and
+  download buttons still say macOS 15 until the release.
+- **Next (2026-12-12):** #28, Ember on Macs without a notch and on external displays, also
+  for 1.1 (brainstorm first). Then the content for it (landing page, README, docs, launch
+  video) and the 1.1 release (release plan, part 4).
 - **Next:** the macOS 27 check on 1.0.2 (release plan, task 7), then launch (the order
   above). The feature film's final review against the released app, its render and the
   launch post's text (its own session).
@@ -478,7 +487,8 @@
 3. **Ship it** — DMG on GitHub Releases, Sparkle auto-updates, README first-launch
    instructions for the Gatekeeper warning. Investigate a stable self-signed certificate
    so permissions survive updates.
-   Before each public release: smoke-test on macOS 15 (virtual machine or external boot disk).
+   Before each public release: smoke-test on macOS 14 and macOS 15, each in its own virtual
+   machine on its newest release (macOS 14 since 2026-12-12).
    **Before the first release: a real update** (2026-11-23): install version N on a test
    account, publish N+1 with `scripts/release.sh`, update from the app, and check that the
    permissions are kept. And the backups of the Sparkle key and the certificate exist

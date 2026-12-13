@@ -1,11 +1,11 @@
 import AppKit
 import SwiftUI
 
-/// The AppKit part of a shelf item: click, ⌘-click, double-click, the right-click menu, hover,
+/// The AppKit part of a shelf item: click, double-click, the right-click menu, hover,
 /// and dragging the files out. SwiftUI's own dragging carries one item and cannot let Finder
 /// move a file, so the drag starts here, offering copy, move and link, and Finder decides.
 struct ShelfItemInteraction: NSViewRepresentable {
-    let onClick: (_ extending: Bool) -> Void
+    let onClick: () -> Void
     let onDoubleClick: () -> Void
     let onHover: (Bool) -> Void
     /// The files to drag with their thumbnails, asked for when a drag starts.
@@ -55,9 +55,9 @@ struct ShelfItemInteraction: NSViewRepresentable {
         }
 
         override func mouseUp(with event: NSEvent) {
-            guard let down = mouseDown else { return }
+            guard mouseDown != nil else { return }
             mouseDown = nil
-            handlers?.onClick(down.modifierFlags.contains(.command))
+            handlers?.onClick()
         }
 
         override func mouseDragged(with event: NSEvent) {

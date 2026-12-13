@@ -14,6 +14,12 @@ extension NSWindow {
         collectionBehavior.insert(.moveToActiveSpace)
         NSApp.setActivationPolicy(.regular)
         makeKeyAndOrderFront(nil)
+        // macOS 14 can turn the request down even during the click, and the window then
+        // opened behind the app in front (seen in the macOS 14 VM, 2026-12-12); in front of
+        // every app it shows either way.
+        if #unavailable(macOS 15.0) {
+            orderFrontRegardless()
+        }
         NSApp.activate()
     }
 }

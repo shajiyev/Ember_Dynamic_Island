@@ -44,7 +44,7 @@ struct AirDropModeButton: View {
                 mode = choice
             }
             item.state = choice == mode ? .on : .off
-            if choice == .everyone {
+            if choice == .everyone, #available(macOS 14.4, *) {
                 item.subtitle = "Then back to Contacts Only, so strangers can't keep sending you files"
             }
             menu.addItem(item)

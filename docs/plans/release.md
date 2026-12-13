@@ -157,3 +157,74 @@ page's rework (docs/specs/landing-page.md, "Redesign after v1").
 - [x] The update: on the user's Mac and in the VM (the trial build labelled 1.0.1), Check
   for Updates offered 1.0.2, showed its notes and installed it; settings and permissions
   stayed (2026-12-10).
+
+## Part 4: release 1.1 (macOS 14, then Macs without a notch)
+
+Ember opens on macOS 14 (Sonoma) as well (asked 2026-12-11: people the user asked to test
+it were still on 14). The 15.0 minimum (decision 2026-11-10) was a choice: a test build aimed
+at 14.0 failed in only three places. Nothing public changes until the macOS 14 check passes.
+Each macOS version is checked once per release, on its newest release; the compiler makes
+sure nothing Ember uses is missing on older releases of 14.
+
+### Task 1: A build that opens on macOS 14 (kept local)
+- [x] Deployment target 14.0. A build aimed at 14.0 found seven places, not the three of the
+  first try (the compiler stops at a few per pass): the song time's hand pointer (15+ only),
+  `MusicButtonLayout` (now `MusicButtonSpread`, a `Layout` of Ember's own on every macOS,
+  with `MusicButtonSpreadTests`), the AirDrop "Everyone" second line (14.4+), the pill's
+  edge-line colour (`mix` is 15+; RGB on 14), the welcome cards' hairlines (`Group(subviews:)`
+  on 15+, `_VariadicView` on 14), the Settings title (`toolbar(removing:)` on 15+, the
+  window's `titleVisibility` on 14), and a test's `Mutex` (now `OSAllocatedUnfairLock`).
+- [x] 627 tests passed from a clean build, no new warnings; the app says 14.0 minimum, arm64
+  and x86_64. Trial DMGs `ember-macos14-a.dmg`, then `-b.dmg`, in the VM's shared folder.
+
+### Task 2: macOS 14 check in a new VM (the user)
+- [x] UTM VM "macOS for Ember macOS14" with macOS 14.6.1 (the newest full macOS 14 IPSW,
+  `UniversalMac_14.6.1_23G93_Restore.ipsw` from Apple's CDN), automatic updates off.
+- [x] With `-a`: everything passed but two things, fixed in `-b`: the Timer presets and
+  Keep awake times cut off three-digit numbers and sat low (the number field's empty label
+  kept room in the form; now hidden), and Settings opened behind the app in front (now in
+  front of every app on 14). Also changed at the user's request, on every macOS: Slow and
+  Fast in the other sliders' grey, beside the slider. With `-b` all passed (2026-12-12).
+- [x] The macOS 15 check in its VM and a look on macOS 26 with the same build (2026-12-12).
+  The shelf's AirDrop button cannot be reached in a VM (no notch, no pill), so on 14 and 15
+  only the compiler vouches for it; it is checked on the user's Mac.
+- [x] No Gatekeeper warning on the first opening in the VM: the DMG came through the shared
+  folder, which carries no "downloaded from the internet" mark, so this says nothing about
+  what macOS 14 users see.
+
+### Task 2b: Two look changes asked during the check (the user's Mac)
+- [x] The wings' text 11 pt, not 12 (every live activity), so the timer's "23:29" clears the
+  wing's edge; the website's Timer card follows (`.wing-text`).
+- [x] A selected shelf item: a light outline and a white check in its top-left corner, as
+  well as the soft highlight (the user's reference picture).
+- [x] Also for 1.1, the user's asks: selecting on the shelf without ⌘ and with a box that
+  scrolls the row, the × on one item at most, a dragged selection in the order it was made
+  (docs/plans/file-shelf.md, part 6). Checked by the user on macOS 26.6.2. None of these
+  show in the VMs (no notch), so the macOS 14 and 15 checks with `-b` still hold.
+
+### Task 3: Make it public (only after Task 2 passes)
+- [x] `scripts/release.sh` writes `minimumSystemVersion` 14.0 for new appcast entries; the
+  entries already in `site/appcast.xml` keep 15.0 (those builds need 15).
+- [x] "macOS 14 or later" in CLAUDE.md and `docs/vision.md`.
+- [ ] "macOS 14 or later" in `site/index.html` (badge and FAQ), README (requirements and the
+  download button's alt text) and both download button pictures in `assets/`: made, then put
+  back on 2026-12-12 so the commit before 1.1 does not claim it publicly; redone at release
+  (with the wording for Macs without a notch).
+- [x] The release checklist (`docs/roadmap.md`, milestone 3): smoke-test on macOS 14 and 15
+  before each public release. A dated entry in `docs/decisions.md` replacing the 15.0 minimum.
+- [ ] The release notes: "Ember now runs on macOS 14 Sonoma" under New, and the requirements
+  line.
+
+### Task 4: Release
+- [ ] 632 tests passed from a clean build. `scripts/release.sh 1.1` on 2026-12-12: 1.1
+  build 5. Then 1.1 grew (Macs without a notch and external displays, the user's choice), so
+  the run's version change, appcast entry and Updates page were put back and the rest
+  committed; the script runs again at release. That first run's checks, to repeat then: arm64 and x86_64, macOS 14.0 minimum (app, DMG and the
+  appcast entry), signed with Ember Code Signing, the zip's Sparkle signature verified and
+  its length matching the feed, the app's `SUPublicEDKey` matching the signing key, the
+  DMG's checksum valid.
+- [ ] Published by the user: commit, tag v1.1, push, then the GitHub Release from the tag.
+- [ ] The update checked on the user's Mac (from 1.0.2) and in the macOS 15 VM; in the macOS
+  14 VM, the DMG downloaded from the Release in Safari, to see the Gatekeeper warning macOS 14
+  users get (the shared-folder copy showed none) and add a line for it to the install steps
+  if it differs from macOS 15's.

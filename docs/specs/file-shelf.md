@@ -55,18 +55,35 @@ Mocked up while designing (`.superpowers/brainstorm/`, not committed).
 
 ### Working with items
 
-- **Click** selects an item (a soft highlight); clicking it again while it is the only one
-  selected unselects it (since 2026-12-06); with several selected, a click keeps only the
-  clicked one. **⌘-click** adds or removes an item from the selection; clicking empty space
-  clears it.
+- **Click** switches an item in or out of the selection, whatever else is selected: a
+  second item clicked joins the first, a selected item clicked leaves it (since 2026-12-12;
+  ⌘ no longer matters). Selected items show a soft highlight, a light outline and a white
+  check in their top-left corner (since 2026-12-12). Clicking empty space clears the
+  selection.
+- **A box** (since 2026-12-12): pressing on the shelf's empty space and moving draws a
+  see-through box (a light fill and a thin light border) from that point to the pointer.
+  The items it touches join the selection while it is drawn, the ones selected before
+  stay; shrinking it off an item lets that item go again (unless it was selected before).
+  The box stays inside the shelf's area: past its edges it stops at them. With the pointer
+  near the shelf's left or right edge (or past it) the row scrolls that way, faster the
+  further out, and the box grows with it, as in Finder, so one box can select every file.
+  The box ends when the button is let go, even outside the panel. A press without moving
+  is a click.
 - **Double-click** opens the file in its app; the panel closes.
 - **Right-click:** Open, Show in Finder, Remove (for the clicked item, or the selection if it
   is part of it).
 - **Under the pointer**, an item shows a small × in its top-right corner that removes it.
+  Only one item at a time: the shelf keeps the one the pointer last entered, and drawing a
+  box, dragging files out, or files added or removed clear it (since 2026-12-12: macOS
+  skips some exits, and the × stayed on items the pointer had left).
   (Its top-left magnifying glass for Show in Finder was removed 2026-12-06, the user's
   choice; Show in Finder stays in the right-click menu and for VoiceOver.)
 - **Dragging an item out** drags the selection if the item is in it, otherwise the item
-  alone. Finder decides what happens, as with any file drag: into a folder on the same disk
+  alone. The selection should land in the order it was made, the first item selected first
+  (since 2026-12-12; a box adds items in the order it touches them). Ember hands it over
+  last-selected first, because the apps it was dropped into put the files the other way
+  round. Dropped files come
+  onto the shelf in the order Finder hands them over. Finder decides what happens, as with any file drag: into a folder on the same disk
   it moves, onto another disk it copies, ⌥ copies; into apps (Mail, Messages, chats) it
   attaches a copy. The item stays on the shelf and follows the file if it was moved. Once
   the files are let go anywhere but back on the shelf, the panel closes.
@@ -249,13 +266,14 @@ New folder `Ember/Shelf/`:
 
 | File | Job |
 |---|---|
-| `ShelfItems.swift` | The pure rules: the item list (`ShelfItem`: an id, its bookmark and last path), adding (newest first, a file already there moves to the front), removing, clearing; the selection after a click or ⌘-click; which items a drag takes (the selection if the dragged item is in it, otherwise the item alone); `ShelfDropTarget`, the area at a drop position (AirDrop left of 0.24, the shelf right of it). |
+| `ShelfItems.swift` | The pure rules: the item list (`ShelfItem`: an id, its bookmark and last path), adding (newest first, a file already there moves to the front), removing, clearing; the selection after a click, and after a box (`ShelfBox`: the box between two points kept inside the shelf's area, the items it touches); which items a drag takes (the selection if the dragged item is in it, otherwise the item alone); `ShelfDropTarget`, the area at a drop position (AirDrop left of 0.24, the shelf right of it). |
 | `ShelfBookmarks.swift` | Turning dropped files into bookmarks and bookmarks back into file URLs (following moved files, noticing missing ones). The only file-system code. |
 | `ShelfModel.swift` | The shelf's state while Ember runs: items, selection, where each file is now, thumbnails; add, remove, clear, open, show in Finder, AirDrop. |
 | `ShelfThumbnails.swift` | Thumbnails from Quick Look's thumbnail service, falling back to the Finder icon. |
-| `ShelfPanelView.swift` | The Shelf tab: the AirDrop area, the shelf with its item row or empty line, Clear all, the hover buttons. |
+| `ShelfPanelView.swift` | The Shelf tab: the AirDrop area, the shelf with its item row or empty line, Clear all, the hover buttons, the selection box drawn from the row's empty space. |
 | `ShelfDropFrame.swift` | The dashed frame of each area, lit while files are over it; `ShelfLook`. |
-| `ShelfItemInteraction.swift` | An item's AppKit side: click, ⌘-click, double-click, hover, the right-click menu, and the drag source for dragging items out. |
+| `ShelfRowScroller.swift` | Scrolls the row while a box is drawn against its edge, through the `NSScrollView` under SwiftUI's `ScrollView` (no scrolling by points in SwiftUI before macOS 15). Added 2026-12-12. |
+| `ShelfItemInteraction.swift` | An item's AppKit side: click, double-click, hover, the right-click menu, and the drag source for dragging items out. |
 | `ScreenshotWatcher.swift` | Notices new screenshots through Spotlight (`kMDItemIsScreenCapture`). |
 | `AirDropMode.swift` | The Mac's AirDrop receiving mode (`AirDropMode`): reading it, setting it (the value, then restarting `sharingd`), Everyone's 10 minutes, the menu's words. Added 2026-12-09. |
 | `AirDropModeButton.swift` | The mode button in the AirDrop area's corner and its menu. Added 2026-12-09. |
@@ -284,8 +302,9 @@ Changed:
 
 Unit tests, written first:
 - `ShelfItemsTests`: adding puts items first, in the dropped order; a file already there moves
-  to the front without a duplicate; removing one or several; clearing; click and ⌘-click
-  selection, and a second click on the only selected item unselecting it; dragging an unselected item takes it alone, a selected one takes the
+  to the front without a duplicate; removing one or several; clearing; a click switching an
+  item in or out of the selection (since 2026-12-12); the box kept inside the shelf's area,
+  and the items it touches joining what was selected before; dragging an unselected item takes it alone, a selected one takes the
   selection; which area a drop position falls in, and that the shelf's own items only go
   to AirDrop.
 - `AirDropModeTests` (added 2026-12-09): each stored value gives its mode and back; an

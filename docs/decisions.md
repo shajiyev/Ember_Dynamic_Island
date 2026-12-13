@@ -2055,3 +2055,46 @@ release. Reproduced by restarting BetterDisplay after Ember; the tap list
 - **Decision:** the cards go Glow, Music, File shelf, Timer, Calendar, Keep awake (reverses
   the 2026-12-06 order). **Why:** the user's choice: in the panel's tabs Keep awake comes
   after Calendar, so the cards follow the same order.
+
+## 2026-12-12 — Minimum macOS 14.0 (Sonoma)
+- **Decision:** Ember's minimum is macOS 14.0, down from 15.0 (replaces the 2026-11-10
+  decision). **Why:** people the user asked to test Ember were still on macOS 14. The 15.0
+  minimum was a choice, not a limit: seven places needed something macOS 14 has, each with
+  a fallback that looks the same or nearly so (the song time's hand pointer and the AirDrop
+  "Everyone" second line only where macOS has them; the edge line's colour mixed in RGB on
+  14; the Music buttons spaced by a layout of Ember's own on every macOS; the welcome cards'
+  rows and the Settings title the older way on 14).
+- **Decision:** each macOS version is checked once per release, on its newest release:
+  14 and 15 in their own UTM VMs, 26 on the user's Mac, 27 on the real Mac. **Why:** the
+  compiler refuses anything newer than the minimum without a fallback, so nothing Ember
+  uses is missing on earlier releases; a bug Apple fixed in a later update could still
+  show there, which is rare and fixed when reported.
+- **Fixed (found in the macOS 14 VM):** the Timer presets and Keep awake times cut off
+  three-digit numbers (macOS 14 keeps room for a number field's empty label in a form);
+  Settings and the welcome window opened behind the app in front (on 14 they now order
+  themselves in front of every app). **Also, on every macOS:** Settings → General's Slow
+  and Fast are the grey of the other sliders' values, beside the slider instead of its
+  end labels, which took another colour (the user's request).
+- **Note:** the appcast entries for 1.0–1.0.2 keep `minimumSystemVersion` 15.0, as those
+  builds need 15; macOS 14 users start with the first release built for 14.
+
+## 2026-12-12 — Shelf: selecting without ⌘, with a box
+- **Decision:** a click switches a shelf item in or out of the selection; ⌘ no longer
+  matters. **Why:** the user's ask: selecting several files should need no keyboard.
+- **Decision:** a box drawn on the shelf's empty space adds the items it touches to the
+  selection from before, stays inside the shelf, and scrolls the row near its edges (as in
+  Finder). **Why:** the user's choices: the box should add, not replace, to fit the click
+  rule; and one box should reach every file, "as real as possible".
+- **Decision:** the × shows on one item at most, kept by the shelf, not by each item.
+  **Why:** macOS skips some pointer exits, which left × on several items; each item checking
+  the pointer's position itself showed × on all of them.
+- **Decision:** a dragged selection is handed over last-selected first. **Why:** handed over
+  first-selected first, the files landed last-selected first in the user's check; reversed,
+  they land as selected. The user kept it after trying it.
+
+## 2026-12-12 — 1.1 also brings Macs without a notch and external displays
+- **Decision:** 1.1 waits for #28 (Ember on Macs without a notch and on external displays);
+  the macOS 14 and shelf work is committed now without a release. **Why:** the user's
+  choice, for the same reason as macOS 14: a broader audience. The release run's version
+  change, appcast entry and Updates page, and the public "macOS 14 or later" wording, were
+  put back, so nothing public promises what the download cannot do yet.

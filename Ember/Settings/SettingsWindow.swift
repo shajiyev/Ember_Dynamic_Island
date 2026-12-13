@@ -73,6 +73,10 @@ final class SettingsWindow: NSObject, NSWindowDelegate {
             window.titlebarAppearsTransparent = true
             window.titlebarSeparatorStyle = .none
         }
+        // macOS 14 cannot remove the title from SwiftUI (`ToolbarWithoutTitle`).
+        if #unavailable(macOS 15.0) {
+            window.titleVisibility = .hidden
+        }
         window.isReleasedWhenClosed = false
         window.delegate = self
         window.center()

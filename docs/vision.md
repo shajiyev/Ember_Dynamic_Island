@@ -33,5 +33,5 @@ black and lights up with a warm rose glow (Ember rose, `#D9776B`) when something
 - Using Atoll / Boring Notch branding. (Their GPL-3.0 code may be reused with credit.)
 
 ## Supported Macs
-- macOS 15 (Sequoia) or later; developed and tested on macOS 26.
+- macOS 14 (Sonoma) or later; developed and tested on macOS 26.
 - v1: MacBooks with a notch, built-in display only. Floating pill for other screens comes later.

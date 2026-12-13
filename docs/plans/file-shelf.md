@@ -1431,3 +1431,39 @@ Added 2026-12-09 (spec: "AirDrop receiving mode"). Built inline, test-first.
 - [x] Website shelf card (`site/index.html`, `site/cards.css`) and
   docs/specs/landing-page.md: the corner button in the AirDrop area.
 - [x] Release note in docs/releases/1.0.2.md. Checked on screen by the user on macOS 26.6.2.
+
+# Part 6: Selecting without ⌘, and with a box
+
+Added 2026-12-12 (spec: "Working with items"), for 1.1. Built inline, test-first.
+
+### Task 17: A click switches an item in or out
+
+- [x] Test first (`ShelfItemsTests`): a click on an unselected item adds it to any
+  selection; a click on a selected item takes it out and keeps the others.
+- [x] `ShelfList.selection(afterClicking:current:)` without `extending`; `ShelfModel.click`,
+  `ShelfItemInteraction`'s `onClick` lose the ⌘ flag.
+
+### Task 18: The selection box
+
+- [x] Test first (`ShelfItemsTests`): `ShelfBox.rect(from:to:inside:)` is the box between two
+  points, either way round, cut at the area's edges; `ShelfBox.selection(touching:frames:before:)`
+  adds the items whose frames the box touches to the selection from before, and only those.
+- [x] `ShelfPanelView`: the row's empty space takes a drag (`DragGesture` in the shelf area's
+  coordinates; under 3 points it is a click that clears the selection); the items report
+  their frames in the same coordinates; the box is drawn over the shelf area, under Clear all.
+- [x] After the first check: the box lives in the row (scrolls with it, cut by the shelf's
+  edges); near either edge the row scrolls (`ShelfBox.scrollStep`, tested; `ShelfRowScroller`)
+  and the box grows with it; the box ends when the button is up, even when it was let go
+  outside the panel (it stayed on screen, the release never reaching the gesture).
+- [x] After the second check: a dragged selection keeps the order it was made in, handed
+  over last-selected first (handed over first-selected first, it landed reversed)
+  (`ShelfList.selectionOrder`, tested; the model keeps the order beside the set); an item's ×
+  shows on one item at most: the shelf keeps `hoveredItem` (set on entry, cleared on the
+  same item's exit, a box, a drag out, or files added or removed), as macOS skips some exits.
+  (A first try, each item checking the pointer's position itself, showed × on every item.)
+- [x] Checked by the user on macOS 26 (the VMs have no shelf): clicking two items, unclicking
+  one, clicking empty space; a box over several items, with some selected before; a box
+  pulled past the shelf's edges; a box while the row is scrolled; the pointer leaving the
+  panel while drawing (the panel must stay open); dragging a selection out still works.
+  All passed on macOS 26.6.2 (2026-12-12), after the fixes above.
+- [x] Release note in docs/releases/1.1.md.

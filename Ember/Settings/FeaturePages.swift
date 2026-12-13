@@ -148,7 +148,10 @@ struct PresetField: View {
 
     var body: some View {
         HStack(spacing: 2) {
+            // Without a label: macOS 14 keeps room for even an empty one inside a form,
+            // which cut three-digit numbers and pushed the field down.
             TextField("", value: $minutes, format: .number)
+                .labelsHidden()
                 .frame(width: 40)
                 .multilineTextAlignment(.trailing)
             if #available(macOS 26.0, *) {

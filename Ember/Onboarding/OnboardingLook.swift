@@ -58,18 +58,40 @@ struct OnboardingCard<Content: View>: View {
     @ViewBuilder let content: Content
 
     var body: some View {
-        VStack(spacing: 0) {
-            Group(subviews: content) { rows in
-                ForEach(Array(rows.enumerated()), id: \.element.id) { index, row in
-                    if index > 0 { Divider().padding(.leading, 12) }
-                    row
-                }
-            }
-        }
+        rows
         .background(RoundedRectangle(cornerRadius: 10, style: .continuous)
             .fill(.white.opacity(colorScheme == .dark ? 0.06 : 0.75)))
         .overlay(RoundedRectangle(cornerRadius: 10, style: .continuous)
             .strokeBorder(.primary.opacity(0.08), lineWidth: 0.5))
+    }
+
+    /// The rows one under another, a hairline between each two.
+    @ViewBuilder private var rows: some View {
+        if #available(macOS 15.0, *) {
+            VStack(spacing: 0) {
+                Group(subviews: content) { rows in
+                    ForEach(Array(rows.enumerated()), id: \.element.id) { index, row in
+                        if index > 0 { Divider().padding(.leading, 12) }
+                        row
+                    }
+                }
+            }
+        } else {
+            // macOS 14 has no `Group(subviews:)`; its older, underscored form does the same.
+            _VariadicView.Tree(DividedRows()) { content }
+        }
+    }
+}
+
+/// `OnboardingCard`'s rows on macOS 14.
+private struct DividedRows: _VariadicView_UnaryViewRoot {
+    func body(children: _VariadicView.Children) -> some View {
+        VStack(spacing: 0) {
+            ForEach(Array(children.enumerated()), id: \.element.id) { index, row in
+                if index > 0 { Divider().padding(.leading, 12) }
+                row
+            }
+        }
     }
 }
 

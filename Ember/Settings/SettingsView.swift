@@ -71,7 +71,7 @@ struct SettingsView: View {
                 }
             }
             .navigationTitle(navigation.page.title)
-            .toolbar(removing: .title)   // the header shows it; the window keeps it for Mission Control
+            .modifier(ToolbarWithoutTitle())   // the header shows it; the window keeps it for Mission Control
             .modifier(SettingsPageBackground(glowColor: settings.glowColor, glowOn: settings.glowOn))
         }
         .searchable(text: $navigation.searchText, placement: .sidebar, prompt: "Search")
@@ -115,6 +115,19 @@ private struct SidebarRow: View {
             Text(page.title)
         }
         .padding(.vertical, 4)
+    }
+}
+
+/// No title in the toolbar, on macOS 15 and later; on macOS 14 the window hides it
+/// (`SettingsWindow`).
+private struct ToolbarWithoutTitle: ViewModifier {
+    @ViewBuilder
+    func body(content: Content) -> some View {
+        if #available(macOS 15.0, *) {
+            content.toolbar(removing: .title)
+        } else {
+            content
+        }
     }
 }
 

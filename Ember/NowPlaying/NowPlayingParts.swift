@@ -94,7 +94,7 @@ struct SongBar: View {
                         .overlay(alignment: .trailing) { Text(endText) }
                 }
                 .buttonStyle(.plain)
-                .pointerStyle(.link)
+                .linkPointer()
                 .accessibilityLabel(showsTimeLeft ? "Show song length" : "Show time left")
                 .accessibilityValue(endText)
             }
@@ -177,6 +177,17 @@ struct PlayerToggleButton: View {
 
 /// A button style that draws the label as it is, without the dimming `.plain` adds while
 /// the button is pressed.
+private extension View {
+    /// The pointing hand over something clickable, on macOS 15 and later; the arrow before.
+    @ViewBuilder func linkPointer() -> some View {
+        if #available(macOS 15.0, *) {
+            pointerStyle(.link)
+        } else {
+            self
+        }
+    }
+}
+
 private struct UndimmedButtonStyle: ButtonStyle {
     func makeBody(configuration: Configuration) -> some View {
         configuration.label
@@ -189,14 +200,46 @@ struct MusicButtonLayout<Content: View>: View {
     @ViewBuilder let content: Content
 
     var body: some View {
-        HStack(spacing: 0) {
-            Group(subviews: content) { places in
-                ForEach(Array(places.enumerated()), id: \.offset) { index, place in
-                    if index > 0 { Spacer(minLength: 8) }
-                    place
-                }
-            }
+        MusicButtonSpread().callAsFunction { content }
+    }
+}
+
+/// Lays the Music row out: every button at its own width, centred top to bottom, the free
+/// width split evenly between them and never closer than 8 points. It fills the width it is
+/// offered.
+struct MusicButtonSpread: Layout {
+    static let smallestGap: CGFloat = 8
+
+    /// Where each button starts, from the left edge, when buttons of `widths` spread across `width`.
+    static func starts(of widths: [CGFloat], across width: CGFloat) -> [CGFloat] {
+        guard widths.count > 1 else { return widths.map { (width - $0) / 2 } }
+        let free = width - widths.reduce(0, +)
+        let gap = max(smallestGap, free / CGFloat(widths.count - 1))
+        var x: CGFloat = 0
+        return widths.map { buttonWidth in
+            defer { x += buttonWidth + gap }
+            return x
         }
-        .frame(maxWidth: .infinity)
+    }
+
+    /// The width that holds the buttons `smallestGap` apart.
+    static func narrowestWidth(of widths: [CGFloat]) -> CGFloat {
+        widths.reduce(0, +) + smallestGap * CGFloat(max(widths.count - 1, 0))
+    }
+
+    func sizeThatFits(proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) -> CGSize {
+        let sizes = subviews.map { $0.sizeThatFits(.unspecified) }
+        let narrowest = Self.narrowestWidth(of: sizes.map(\.width))
+        let width = proposal.width.map { max($0, narrowest) } ?? narrowest
+        return CGSize(width: width, height: sizes.map(\.height).max() ?? 0)
+    }
+
+    func placeSubviews(in bounds: CGRect, proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) {
+        let sizes = subviews.map { $0.sizeThatFits(.unspecified) }
+        let starts = Self.starts(of: sizes.map(\.width), across: bounds.width)
+        for (subview, (start, size)) in zip(subviews, zip(starts, sizes)) {
+            subview.place(at: CGPoint(x: bounds.minX + start, y: bounds.midY),
+                          anchor: .leading, proposal: ProposedViewSize(size))
+        }
     }
 }

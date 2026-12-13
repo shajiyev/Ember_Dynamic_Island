@@ -8,9 +8,6 @@ struct SteppedSlider: View {
     @Binding var value: Double
     let range: ClosedRange<Double>
     let step: Double
-    /// The words at either end (Slow, Fast), if any.
-    var minimumLabel: String? = nil
-    var maximumLabel: String? = nil
 
     var body: some View {
         if #available(macOS 26.0, *) {
@@ -22,17 +19,7 @@ struct SteppedSlider: View {
 
     @ViewBuilder
     private func slider(value: Binding<Double>, step: Double?) -> some View {
-        if let minimumLabel, let maximumLabel {
-            if let step {
-                Slider(value: value, in: range, step: step) { EmptyView() }
-                    minimumValueLabel: { Text(minimumLabel).foregroundStyle(.secondary) }
-                    maximumValueLabel: { Text(maximumLabel).foregroundStyle(.secondary) }
-            } else {
-                Slider(value: value, in: range) { EmptyView() }
-                    minimumValueLabel: { Text(minimumLabel).foregroundStyle(.secondary) }
-                    maximumValueLabel: { Text(maximumLabel).foregroundStyle(.secondary) }
-            }
-        } else if let step {
+        if let step {
             Slider(value: value, in: range, step: step)
         } else {
             Slider(value: value, in: range)

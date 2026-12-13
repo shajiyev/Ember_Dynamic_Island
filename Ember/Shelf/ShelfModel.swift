@@ -9,8 +9,13 @@ import Observation
 final class ShelfModel {
     private(set) var list = ShelfList()
     private(set) var selection: Set<UUID> = [] {
-        didSet { updateQuickLookKey() }
+        didSet {
+            selectionOrder = ShelfList.selectionOrder(before: selectionOrder, now: selection, shelf: list.items.map(\.id))
+            updateQuickLookKey()
+        }
     }
+    /// The selection in the order it was made, so dragged files go out first-selected first.
+    @ObservationIgnored private var selectionOrder: [UUID] = []
     /// The Shelf tab is on screen (the panel is open on it).
     @ObservationIgnored private var isTabShown = false
     /// Space, borrowed while the Shelf tab shows with a selection: the panel never takes the
@@ -63,12 +68,17 @@ final class ShelfModel {
         refresh()
     }
 
-    func click(_ id: UUID, extending: Bool) {
-        selection = ShelfList.selection(afterClicking: id, extending: extending, current: selection)
+    func click(_ id: UUID) {
+        selection = ShelfList.selection(afterClicking: id, current: selection)
     }
 
     func clearSelection() {
         selection = []
+    }
+
+    /// The selection a box on the shelf gives (`ShelfBox`).
+    func select(_ ids: Set<UUID>) {
+        selection = ids
     }
 
     func remove(_ ids: Set<UUID>) {
@@ -130,7 +140,7 @@ final class ShelfModel {
     /// none): the selection if the item is in it.
     func filesForDrag(of id: UUID) -> [(url: URL, thumbnail: NSImage?)] {
         refresh()
-        return list.itemsForDrag(of: id, selection: selection).compactMap { item in
+        return list.itemsForDrag(of: id, selection: selectionOrder).compactMap { item in
             locations[item.id].map { ($0, thumbnails[item.id]) }
         }
     }

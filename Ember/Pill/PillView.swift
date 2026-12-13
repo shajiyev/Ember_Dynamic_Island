@@ -203,7 +203,7 @@ private struct ActivityWings: View {
                     EqualizerView(color: activity.symbolColor)
                 } else {
                     Text(activity.text)
-                        .font(.system(size: 12, weight: .semibold))
+                        .font(.system(size: 11, weight: .semibold))   // "23:29" clear of the wing's edge
                         .monospacedDigit()
                         .lineLimit(1)
                         .minimumScaleFactor(0.7)   // "100%" shrinks instead of being cut off

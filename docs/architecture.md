@@ -153,7 +153,7 @@
     the time left, kept in UserDefaults as `showsTimeLeft`), `MusicControls` (play/pause
     with the saved row around it) and `PlayerToggleButton`.
   - `MusicButtonRow.swift`: `MusicButton` and `MusicButtonRow`, the six places around
-    play/pause (three a side, laid out evenly by `MusicButtonLayout` in `NowPlayingParts.swift`)
+    play/pause (three a side, laid out evenly by `MusicButtonLayout`, a `Layout` of Ember's own, `MusicButtonSpread`, in `NowPlayingParts.swift`)
     and Spare, with the drop rules (swap, take out). Pure. Arranged in Settings
     with `MusicButtonsEditor.swift`.
 - `Ember/Calendar/` — calendar & reminders (#14).
@@ -322,7 +322,8 @@
   or AirDrop.
 - `Ember/NSWindow+Front.swift` — `showInFront()`: Ember becomes a regular app, shows the
   window and asks to become active, all during the user's click (since macOS 14 only a
-  request, granted then); the window always comes to the user's desktop.
+  request, granted then; macOS 14 can still refuse it, so there the window also orders
+  itself in front of every app); the window always comes to the user's desktop.
   `NSApp.stepBack()` on closing: Ember stays in front, as any app does after its last
   window closes, and becomes a menu bar app again once the user clicks elsewhere.
 - `Ember/DistributedNotificationCenter+Immediate.swift` — `addImmediateObserver`: other
