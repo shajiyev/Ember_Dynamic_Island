@@ -41,6 +41,22 @@ build shows thousands more, from Debug's own bookkeeping; only Release counts.)
   equatable view (`PillLight`): SwiftUI redraws it only when the light itself changes.
   0.21 %.
 
+## The pointer watch (#28), 2026-12-13
+
+With Show on = The screen with the pointer, the island follows the pointer between screens.
+Measured on the Release build, a MacBook and a monitor connected, as Ember's CPU time over
+20 s, twice each; "moving" is the pointer circling over one screen, 60 moves a second.
+
+| Build | Still | Moving |
+|---|---|---|
+| Before #28's Task 6 (no pointer watch) | 0 % | 0–0.05 % |
+| Pointer events (`NSEvent` global + local monitors) | 0–0.35 % | 2.25–2.5 % |
+| A look 5 times a second (`IslandScreens.watchPointer`) | 0.10–0.15 % | 0.10 % |
+
+A sample showed Ember's own code almost absent with the event monitors: the cost was macOS
+delivering every pointer movement to the app. The look runs only while there is something
+to follow (that setting and more than one screen), so a MacBook alone pays nothing.
+
 ## Known, kept for after the beta
 
 - **Animations of the pill's size** (a level strip coming and going, the panel opening and

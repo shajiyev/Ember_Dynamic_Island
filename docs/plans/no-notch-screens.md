@@ -309,7 +309,7 @@ and add to its comment: "It reaches the top of the screen, over the capsule's ga
 - [x] **Step 4: Run TEST.** Expected: `** TEST SUCCEEDED **`, 10 more tests.
 
 - [x] **Step 5: Roadmap and commit.** Roadmap **In progress**: "#28 screens without a notch:
-  Task 1 of 8 done (the capsule's geometry)". Give the user:
+  Task 1 of 9 done (the capsule's geometry)". Give the user:
   `git add Ember/Pill/ScreenInfo.swift Ember/Pill/NotchGeometry.swift EmberTests/ScreenInfoTests.swift EmberTests/NotchGeometryTests.swift docs/roadmap.md && git commit -m "Added the capsule's geometry for screens without a notch" -m $'- A capsule centred in the menu bar, 100 to 160 pt wide at rest and 200 pt with an activity\n- A level shows inside a capsule at rest' && git push`
 
 ---
@@ -437,7 +437,7 @@ nonisolated enum ScreenChoice {
 
 - [x] **Step 4: Run TEST.** Expected: `** TEST SUCCEEDED **`, 7 more tests.
 
-- [x] **Step 5: Roadmap and commit.** Roadmap **In progress**: "… Task 2 of 8 done (which
+- [x] **Step 5: Roadmap and commit.** Roadmap **In progress**: "… Task 2 of 9 done (which
   screens)". Give the user:
   `git add Ember/Pill/ScreenChoice.swift EmberTests/ScreenChoiceTests.swift docs/roadmap.md && git commit -m "Added the rules for which screens get an island" -m $'- The screen with the pointer or all screens\n- An island moving to another screen is kept, with its state' && git push`
 
@@ -524,7 +524,7 @@ nonisolated enum IslandVisibility {
 
 - [x] **Step 4: Run TEST.** Expected: `** TEST SUCCEEDED **`, 6 more tests.
 
-- [x] **Step 5: Roadmap and commit.** Roadmap **In progress**: "… Task 3 of 8 done (when a
+- [x] **Step 5: Roadmap and commit.** Roadmap **In progress**: "… Task 3 of 9 done (when a
   capsule hides)". Give the user:
   `git add Ember/Pill/IslandVisibility.swift EmberTests/IslandVisibilityTests.swift docs/roadmap.md && git commit -m "Added the rules for when a capsule hides" -m $'- Hidden at rest while Hide automatically is on, until the pointer comes near\n- Live activities show it when allowed; levels always do' && git push`
 
@@ -766,7 +766,7 @@ private struct IslandWidthRow: View {
 - [x] **Step 6: Run TEST, then BUILD.** Expected: `** TEST SUCCEEDED **`, 3 more tests; both
   builds succeed with no warnings.
 
-- [x] **Step 7: Roadmap and commit.** Roadmap **In progress**: "… Task 4 of 8 done (Settings →
+- [x] **Step 7: Roadmap and commit.** Roadmap **In progress**: "… Task 4 of 9 done (Settings →
   Displays, not applied yet)". Give the user:
   `git add Ember/Settings/DisplaysPage.swift Ember/Settings/AppSettings.swift Ember/Settings/SettingsPage.swift Ember/Settings/SettingsSearch.swift Ember/Settings/SettingsView.swift Ember/Look/Palette.swift EmberTests/AppSettingsTests.swift EmberTests/SettingsSearchTests.swift docs/roadmap.md && git commit -m "Added the Displays page to Settings" -m $'- Show on, Island width, Hide automatically and Show live activities while hidden\n- Saved, reset with the page and found by search; not applied to the island yet' && git push`
 
@@ -980,7 +980,7 @@ and start `path(in:)` with:
   once. Quit, put the pointer on the MacBook, Run: the notch looks exactly as before. Note
   sizes that look wrong for Task 8.
 
-- [ ] **Step 9: Roadmap and commit.** Roadmap **In progress**: "… Task 5 of 8 done (the
+- [ ] **Step 9: Roadmap and commit.** Roadmap **In progress**: "… Task 5 of 9 done (the
   capsule on screen)". Give the user:
   `git add Ember/Pill/NotchShape.swift Ember/Pill/PillStyle.swift Ember/Pill/PillView.swift Ember/Pill/PillController.swift Ember/Pill/NotchGeometry.swift Ember/AppDelegate+Settings.swift EmberTests/PillStyleTests.swift docs/roadmap.md && git commit -m "Drew the island as a capsule on screens without a notch" -m $'- A floating capsule in the menu bar, with activities and levels inside it\n- The island starts on the screen with the pointer\n- Island width applies at once' && git push`
 
@@ -1004,7 +1004,7 @@ and start `path(in:)` with:
 
 The pure rules are tested (Tasks 1–3); this task is glue and is checked by hand in Step 6.
 
-- [ ] **Step 1: The controller is placed by its owner.** In `PillController`:
+- [x] **Step 1: The controller is placed by its owner.** In `PillController`:
   - Delete `var hasNotchDisplay` and the `screenObserver` property.
   - Add `@ObservationIgnored private(set) var screen: ScreenInfo?` under `geometry`, and
     under `onActivitySeen`:
@@ -1071,7 +1071,7 @@ The pure rules are tested (Tasks 1–3); this task is glue and is checked by han
 
     (the rest of `refreshDisplay()` stays: `guard let geometry else { window?.orderOut(nil); return }` …).
 
-- [ ] **Step 2: The coordinator.** Create `Ember/Pill/IslandScreens.swift`:
+- [x] **Step 2: The coordinator.** Create `Ember/Pill/IslandScreens.swift`:
 
 ```swift
 import AppKit
@@ -1224,7 +1224,7 @@ final class IslandScreens {
 }
 ```
 
-- [ ] **Step 3: The app talks to the islands.** In `Ember/EmberApp.swift`:
+- [x] **Step 3: The app talks to the islands.** In `Ember/EmberApp.swift`:
   - `let controller = PillController()` → `let islands = IslandScreens()`.
   - Replace every other `controller` with `islands` (the battery alert, song change,
     `onActivitySeen`, `levels.onReadout`, `onLevelChange`, the hot key, `notchWidth:` →
@@ -1266,11 +1266,11 @@ final class IslandScreens {
   `island.geometry?.openSize.width` and `island.send(.closeRequested)`; its comment adds "on
   the island they were dropped on".
 
-- [ ] **Step 4: Run CLEAN, TEST, then BUILD.** Expected: `** TEST SUCCEEDED **` with the same
+- [x] **Step 4: Run CLEAN, TEST, then BUILD.** Expected: `** TEST SUCCEEDED **` with the same
   count as after Task 5; both builds succeed with no warnings. A compile error naming
   `controller` means a use was missed in Step 3.
 
-- [ ] **Step 5: Measure the pointer watch.** Run the Release build, Show on = The screen with
+- [x] **Step 5: Measure the pointer watch.** Run the Release build, Show on = The screen with
   the pointer, and move the pointer in circles over one screen for 20 s while Activity
   Monitor shows Ember's % CPU; do the same with Ember quit (the baseline). Add the numbers
   to docs/performance.md under a new dated entry "The pointer watch (#28)". If Ember adds
@@ -1287,7 +1287,7 @@ final class IslandScreens {
     is on the monitor.
   - The menu bar menu no longer says "No display with a notch found" in the VMs.
 
-- [ ] **Step 7: Roadmap and commit.** Roadmap **In progress**: "… Task 6 of 8 done (one
+- [ ] **Step 7: Roadmap and commit.** Roadmap **In progress**: "… Task 6 of 9 done (one
   island per screen)". Give the user:
   `git add Ember/Pill/IslandScreens.swift Ember/Pill/PillController.swift Ember/EmberApp.swift Ember/AppDelegate+Settings.swift Ember/AppDelegate+Shelf.swift docs/roadmap.md docs/performance.md && git commit -m "Put an island on the pointer's screen or on every screen" -m $'- One island per chosen screen, fed the same activities, levels and settings\n- The island follows the pointer between screens; one panel open at a time\n- Removed the "needs a notch" line from the menu' && git push`
 
@@ -1402,13 +1402,38 @@ final class IslandScreens {
   the 3 pt strip at the top centre go to the strip, not the menu bar: note it in the spec's
   Gotchas in Task 8.
 
-- [ ] **Step 7: Roadmap and commit.** Roadmap **In progress**: "… Task 7 of 8 done (Hide
+- [ ] **Step 7: Roadmap and commit.** Roadmap **In progress**: "… Task 7 of 9 done (Hide
   automatically)". Give the user:
   `git add Ember/Pill/PillController.swift Ember/Pill/PillView.swift Ember/Pill/NotchGeometry.swift Ember/AppDelegate+Settings.swift EmberTests/PillControllerTests.swift docs/roadmap.md && git commit -m "Added Hide automatically for the capsule" -m $'- The capsule hides at rest and comes out at the top centre of the screen\n- Live activities bring it out unless turned off; levels and file drags always do' && git push`
 
 ---
 
-### Task 8: Tuning, the VMs, and the docs
+### Task 8: A drawn notch (Settings → Displays → Shape)
+
+Added 2026-12-13. Spec: "A drawn notch instead of the capsule". Written in full when Task 7
+is done (it builds on Task 7's `isTucked`), as the same steps: tests first, then code.
+
+**Files:** `Ember/Pill/NotchGeometry.swift`, `Ember/Pill/IslandVisibility.swift`,
+`Ember/Pill/GlowSettings.swift`, `Ember/Pill/PillView.swift`, `Ember/Pill/PillController.swift`,
+`Ember/Settings/AppSettings.swift`, `Ember/Settings/DisplaysPage.swift`,
+`Ember/Settings/SettingsSearch.swift`, `Ember/AppDelegate+Settings.swift`; tests in
+`NotchGeometryTests`, `IslandVisibilityTests`, `GlowSettingsTests`, `AppSettingsTests`,
+`SettingsSearchTests`.
+
+- [ ] Tests first: a drawn notch on a screen without one hangs from the top of the screen, as
+  tall as the menu bar and Island width wide, with the notch's states (wings beside it, the
+  panel from the top); `NotchGeometry.isDrawn` is true for a capsule and a drawn notch, false
+  for a real notch; tucking and the Displays glow apply to every drawn island (rules keyed on
+  `isDrawn`, not on the capsule); Settings keeps Shape (Capsule by default), resets it with
+  Displays and finds it by search.
+- [ ] Code: `IslandShape` gains nothing; the geometry gets `isDrawn`, and
+  `NotchGeometry.island(on:…)` takes the chosen shape; `IslandVisibility` and
+  `GlowSettings.glow(…shape:)` take `isDrawn`; Displays gets the Shape picker above Island
+  width.
+- [ ] The user looks (MacBook and monitor, All screens): the monitor's drawn notch next to
+  the real one. Roadmap, commit.
+
+### Task 9: Tuning, the VMs, and the docs
 
 **Files:**
 - Modify: `Ember/Pill/NotchGeometry.swift`, `Ember/Pill/PillStyle.swift` (values only, if the

@@ -31,6 +31,8 @@ final class PillController {
     var currentActivity: LiveActivity? { briefActivity ?? ongoingActivity }
     /// The island on the screen it lives on, or nil when there is no screen.
     private(set) var geometry: NotchGeometry?
+    /// The screen the island is on (`place(on:)`).
+    @ObservationIgnored private(set) var screen: ScreenInfo?
 
     /// A volume or brightness level, shown in a strip below the pill until its duration
     /// runs out (`showLevel(_:)`).
@@ -38,8 +40,6 @@ final class PillController {
     /// The new song, shown in a taller strip below the pill until its duration runs out
     /// (`showSong(_:)`). A level takes its place.
     private(set) var song: SongReadout?
-
-    var hasNotchDisplay: Bool { geometry != nil }
 
     /// The open and close delays; a change applies from the next delay.
     @ObservationIgnored var timing: PillTiming
@@ -62,7 +62,7 @@ final class PillController {
     /// (The height is `PanelLayout.height`; the pill module does not refer to the panel module.)
     @ObservationIgnored var openSize = CGSize(width: 460, height: 187) {
         didSet {
-            guard openSize != oldValue, screenObserver != nil else { return }
+            guard openSize != oldValue, screen != nil else { return }
             refreshDisplay()
         }
     }
@@ -70,14 +70,14 @@ final class PillController {
     /// panel grows, equally on both sides, when `openSize` is too narrow for it.
     @ObservationIgnored var openSideRoom: CGFloat = 0 {
         didSet {
-            guard openSideRoom != oldValue, screenObserver != nil else { return }
+            guard openSideRoom != oldValue, screen != nil else { return }
             refreshDisplay()
         }
     }
     /// The capsule's width at rest on a screen without a notch (Settings → Displays).
     @ObservationIgnored var capsuleWidth = PillMetrics.capsuleDefaultWidth {
         didSet {
-            guard capsuleWidth != oldValue, screenObserver != nil else { return }
+            guard capsuleWidth != oldValue, screen != nil else { return }
             refreshDisplay()
         }
     }
@@ -125,6 +125,8 @@ final class PillController {
     /// Called when the user has seen an activity that ends when seen: they hovered over or
     /// clicked the pill, or the panel was already open when it arrived.
     @ObservationIgnored var onActivitySeen: (() -> Void)?
+    /// Called when the panel opens, so the owner can close the panel on other screens.
+    @ObservationIgnored var onOpen: (() -> Void)?
     @ObservationIgnored private var briefTimeout: Task<Void, Never>?
     @ObservationIgnored private var levelTimeout: Task<Void, Never>?
     @ObservationIgnored private var songTimeout: Task<Void, Never>?
@@ -138,7 +140,6 @@ final class PillController {
     /// Set while a seen activity waits for the panel to open; it replaces it then.
     @ObservationIgnored private var activityAfterSeen: LiveActivity?
     @ObservationIgnored private var window: PillWindow?
-    @ObservationIgnored private var screenObserver: NSObjectProtocol?
     @ObservationIgnored private var panelContent = AnyView(EmptyView())
     /// Onboarding's greeting, shown in the open panel instead of the tabs (`showWelcome`).
     private(set) var welcome: AnyView?
@@ -164,8 +165,10 @@ final class PillController {
             break
         }
         if model.state != state { previousState = state }
-        if tapsTrackpadOnOpen && model.state == .open && state != .open { tapTrackpad() }
+        let opened = model.state == .open && state != .open
+        if tapsTrackpadOnOpen && opened { tapTrackpad() }
         state = model.state
+        if opened { onOpen?() }
         if state == .open { hideSong() }
         if state != .open { stopWatchingForClose() }
         updateVisibility()
@@ -334,26 +337,44 @@ final class PillController {
         }
     }
 
-    /// Puts the pill on the screen with the pointer (its notch, or a capsule) and moves it
-    /// there again when screens are connected, removed or rearranged. `panelContent` is what
-    /// the open panel shows.
+    /// What the open panel shows. Called once, before the first `place(on:)`.
     func start(panelContent: some View) {
         self.panelContent = AnyView(panelContent)
-        refreshDisplay()
-        screenObserver = NotificationCenter.default.addObserver(
-            forName: NSApplication.didChangeScreenParametersNotification,
-            object: nil,
-            queue: .main
-        ) { [weak self] _ in
-            // The observer runs on the main queue, so this is already on the main actor.
-            MainActor.assumeIsolated { self?.refreshDisplay() }
+    }
+
+    /// Puts the island on `screen`: its notch, or a capsule. Moving to another screen, it
+    /// fades out there and in here, keeping its state and activities.
+    func place(on screen: ScreenInfo?) {
+        let isMoving = self.screen != nil && screen != nil && self.screen?.id != screen?.id
+        self.screen = screen
+        guard isMoving, let window, window.isVisible else {
+            refreshDisplay()
+            return
+        }
+        Task { [weak self] in
+            await NSAnimationContext.runAnimationGroup { context in
+                context.duration = 0.15
+                window.animator().alphaValue = 0
+            }
+            self?.refreshDisplay()
+            await NSAnimationContext.runAnimationGroup { context in
+                context.duration = 0.15
+                window.animator().alphaValue = 1
+            }
         }
     }
 
+    /// Takes the island away for good: its screen is gone or no longer chosen.
+    func remove() {
+        screen = nil
+        watchFullScreen(false)
+        stopWatchingForClose()
+        window?.close()
+        window = nil
+    }
+
     private func refreshDisplay() {
-        let screens = NSScreen.screens.map { ScreenInfo($0) }
-        let pointer = ScreenChoice.screen(containing: NSEvent.mouseLocation, among: screens)
-        geometry = ScreenChoice.screens(for: .pointerScreen, among: screens, pointerScreen: pointer).first.map {
+        geometry = screen.map {
             NotchGeometry.island(on: $0, openSize: openSize, openSideRoom: openSideRoom, capsuleWidth: capsuleWidth)
         }
 

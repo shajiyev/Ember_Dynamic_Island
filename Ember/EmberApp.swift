@@ -9,7 +9,7 @@ struct EmberApp: App {
         // Settings → General → Show the menu bar icon.
         MenuBarExtra(isInserted: Binding(get: { appDelegate.settings.showsMenuBarIcon },
                                          set: { appDelegate.settings.showsMenuBarIcon = $0 })) {
-            PillMenu(controller: appDelegate.controller, settingsWindow: appDelegate.settingsWindow,
+            PillMenu(islands: appDelegate.islands, settingsWindow: appDelegate.settingsWindow,
                      settings: appDelegate.settings, levels: appDelegate.levels, keepAwake: appDelegate.keepAwake,
                      updater: appDelegate.updater)
         } label: {
@@ -19,7 +19,7 @@ struct EmberApp: App {
 }
 
 final class AppDelegate: NSObject, NSApplicationDelegate {
-    let controller = PillController()
+    let islands = IslandScreens()
     let battery = BatteryMonitor()
     let timer = TimerModel()
     let screen = ScreenUseMonitor()
@@ -34,15 +34,15 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     let shelf = ShelfModel()
     let screenshots = ScreenshotWatcher()
     /// The keyboard shortcut that opens and closes the panel (Settings → General).
-    lazy var panelHotKey = GlobalHotKey { [weak self] in self?.controller.shortcutPressed() }
+    lazy var panelHotKey = GlobalHotKey { [weak self] in self?.islands.shortcutPressed() }
     lazy var onboardingWindow = OnboardingWindow(settings: settings, calendar: calendar, levels: levels,
                                                  askAccessibility: { [weak self] in self?.mediaKeys.start(askForAccess: true) },
                                                  openSettings: { [weak self] in self?.settingsWindow.show() })
     lazy var settingsWindow = SettingsWindow(settings: settings, calendar: calendar, levels: levels, keepAwake: keepAwake,
                                              updater: updater,
                                              hotKey: panelHotKey,
-                                             notchWidth: { [weak self] in self?.controller.geometry?.notchRect.width },
-                                             showExample: { [weak self] in self?.controller.show($0) },
+                                             notchWidth: { [weak self] in self?.islands.notchWidth },
+                                             showExample: { [weak self] in self?.islands.show($0) },
                                              showWelcome: { [weak self] in self?.startOnboarding() })
     /// The timer's and the music's lasting activities; the wings show one (`LastingChoice`).
     var timerActivity: LiveActivity?
@@ -55,7 +55,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         battery.onAlert = { [weak self] alert, activity in
             guard let self, settings.batteryAlertsOn else { return }
             if alert.playsLowBatterySound { settings.lowBatterySound.play() }
-            controller.show(activity)
+            islands.show(activity)
         }
         timer.onActivity = { [weak self] activity in
             self?.timerActivity = activity
@@ -67,11 +67,11 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         }
         nowPlaying.onSongChange = { [weak self] song in
             guard let self, settings.showsSongOnChange else { return }
-            controller.showSong(song)
+            islands.showSong(song)
         }
         // Only "Time's up" ends when seen. Once seen, it rings no more, the panel opens on
         // the Timer tab, and the wings go back to the lasting choice.
-        controller.onActivitySeen = { [weak self] in
+        islands.onActivitySeen = { [weak self] in
             self?.timer.stopRinging()
             self?.timerActivity = nil
             self?.panelSelection.tab = .timer   // calls showLastingActivity()
@@ -83,10 +83,10 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         calendar.onHeadsUp = { [weak self] activity in self?.showCalendarHeadsUp(activity) }
         screen.onChange = { [timer] inUse in timer.screenInUse = inUse }
         screen.start()
-        levels.onReadout = { [controller] readout in controller.showLevel(readout) }
-        controller.onLevelChange = { [levels] fill in levels.set(level: fill) }
-        // Without a notch display there is no pill to show the level on, so macOS keeps the keys.
-        levels.canShow = { [controller] in controller.hasNotchDisplay }
+        levels.onReadout = { [islands] readout in islands.showLevel(readout) }
+        islands.onLevelChange = { [levels] fill in levels.set(level: fill) }
+        // With no screen there is no island to show the level on, so macOS keeps the keys.
+        levels.canShow = { [islands] in islands.hasIsland }
         mediaKeys.handler = { [levels] press in levels.handle(press) }
         levels.onSwitchChange = { [mediaKeys] on in
             if on { mediaKeys.start(askForAccess: true) } else { mediaKeys.stop() }
@@ -98,17 +98,17 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         }
         if levels.takesAnyKey { mediaKeys.start(askForAccess: false) }
         // Starts the features that are on; later changes in Settings apply at once.
-        controller.onFileDrop = { [weak self] urls, position in self?.receiveFiles(urls, at: position) }
-        controller.onFileDragEntered = { [weak self] in self?.panelSelection.holdShelfForDrag() }
+        islands.onFileDrop = { [weak self] urls, position, island in self?.receiveFiles(urls, at: position, on: island) }
+        islands.onFileDragEntered = { [weak self] in self?.panelSelection.holdShelfForDrag() }
         screenshots.onScreenshot = { [weak self] url in self?.receiveScreenshot(url) }
         settings.onChange = { [weak self] in self?.applySettings() }
         applySettings()
         keepAwake.checkAfterRestart()
         updater.start()
-        controller.start(panelContent: PanelView(battery: battery, timer: timer, nowPlaying: nowPlaying,
-                                                 calendar: calendar, selection: panelSelection,
-                                                 settings: settings, shelf: shelf, keepAwake: keepAwake,
-                                                 openSettings: { [weak self] page in self?.settingsWindow.show(page: page) }))
+        islands.start(panelContent: PanelView(battery: battery, timer: timer, nowPlaying: nowPlaying,
+                                              calendar: calendar, selection: panelSelection,
+                                              settings: settings, shelf: shelf, keepAwake: keepAwake,
+                                              openSettings: { [weak self] page in self?.settingsWindow.show(page: page) }))
         settingsWindow.prepare()
         if !settings.onboarded { startOnboarding() }
     }
@@ -117,15 +117,16 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         keepAwake.endOnQuit()
     }
 
-    /// Onboarding: "hello" in the notch, then the window from Get Started. Without a notch
-    /// display, straight to the window.
+    /// Onboarding: "hello" in the island on the pointer's screen, then the window from Get
+    /// Started. With no screen yet (Ember started at login before the displays), straight to
+    /// the window.
     func startOnboarding() {
-        guard controller.hasNotchDisplay else {
+        guard islands.hasIsland else {
             onboardingWindow.show()
             return
         }
-        controller.showWelcome(HelloView { [weak self] in
-            self?.controller.endWelcome()
+        islands.showWelcome(HelloView { [weak self] in
+            self?.islands.endWelcome()
             self?.onboardingWindow.show()
         })
     }
@@ -144,14 +145,14 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
                                          timerIsPaused: timer.countdown.isPaused,
                                          hidesPausedTimer: settings.hidesPausedTimer,
                                          priority: settings.lastingPriority)
-        controller.setOngoing(shown)
+        islands.setOngoing(shown)
         panelSelection.openingTab = shown == nil ? nil : shown == musicActivity ? .music : .timer
     }
 
     /// Shows the heads-up over whatever the wings show; the panel opens on the Calendar tab
     /// if it opens before the heads-up goes.
     private func showCalendarHeadsUp(_ activity: LiveActivity) {
-        controller.show(activity)
+        islands.show(activity)
         panelSelection.alertTab = .calendar
         calendarHeadsUpEnd?.cancel()
         calendarHeadsUpEnd = Task { [weak self] in
@@ -164,7 +165,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 
 /// The menu behind the menu bar icon: every feature's switch, then Settings and Quit.
 struct PillMenu: View {
-    let controller: PillController
+    let islands: IslandScreens
     let settingsWindow: SettingsWindow
     @Bindable var settings: AppSettings
     let levels: LevelModel
@@ -172,10 +173,6 @@ struct PillMenu: View {
     let updater: Updater
 
     var body: some View {
-        if !controller.hasNotchDisplay {
-            Text("No display with a notch found")
-            Divider()
-        }
         // The same switches as each feature's page in Settings, in the sidebar's order.
         Section("Features") {
             Toggle(SettingsItem.music.title, isOn: $settings.musicOn)
@@ -212,11 +209,11 @@ struct PillMenu: View {
         #if DEBUG
         Menu("Simulate Battery Alert") {
             ForEach(BatteryAlert.allCases, id: \.self) { alert in
-                Button(alert.title) { controller.show(alert.exampleActivity()) }
+                Button(alert.title) { islands.show(alert.exampleActivity()) }
             }
         }
         Button("Simulate Volume Change") {
-            controller.showLevel(LevelLook.readout(volume: VolumeState(level: 0.62, isMuted: false)))
+            islands.showLevel(LevelLook.readout(volume: VolumeState(level: 0.62, isMuted: false)))
         }
         Divider()
         #endif

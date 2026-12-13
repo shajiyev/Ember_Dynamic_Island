@@ -4,10 +4,20 @@ extension AppDelegate {
     /// Brings the pill and every feature in line with the Settings window's choices. Safe to
     /// call at any time: starting what runs, or stopping what is stopped, does nothing.
     func applySettings() {
-        controller.timing = settings.pillTiming
-        controller.opensOnHover = settings.opensOnHover
-        controller.tapsTrackpadOnOpen = settings.tapsTrackpadOnOpen
-        controller.glow = settings.glow
+        islands.showOn = settings.showOn
+        islands.configure { [settings] island in
+            island.timing = settings.pillTiming
+            island.opensOnHover = settings.opensOnHover
+            island.tapsTrackpadOnOpen = settings.tapsTrackpadOnOpen
+            island.glow = settings.glow
+            island.openSize = settings.panelSize
+            island.openSideRoom = settings.openSideRoom
+            island.capsuleWidth = settings.islandWidth
+            island.hidesInCaptures = settings.hidesInCaptures
+            island.hidesInFullScreen = settings.hidesInFullScreen
+            island.alertsInFullScreen = settings.alertsInFullScreen
+            island.acceptsFileDrags = settings.shelfOn
+        }
         nowPlaying.defaultGlow = settings.glowColor
         nowPlaying.chosenColor = settings.featureColors[.music]
         timer.color = settings.featureColors[.timer] ?? TimerLook.color
@@ -20,14 +30,7 @@ extension AppDelegate {
         calendar.hidesCompletedReminders = settings.hidesCompletedReminders
         battery.shownAlerts = settings.shownBatteryAlerts
         battery.alertColors = BatteryAlert.allCases.reduce(into: [:]) { $0[$1] = settings.featureColors[$1.colorSlot] }
-        controller.openSize = settings.panelSize
-        controller.openSideRoom = settings.openSideRoom
-        controller.capsuleWidth = settings.islandWidth
         panelHotKey.register(settings.panelShortcut)
-        controller.hidesInCaptures = settings.hidesInCaptures
-        controller.hidesInFullScreen = settings.hidesInFullScreen
-        controller.alertsInFullScreen = settings.alertsInFullScreen
-        controller.acceptsFileDrags = settings.shelfOn
         panelSelection.defaultTab = settings.opensOnTab
         panelSelection.returnCooldown = settings.tabCooldown
         if settings.shelfOn && settings.screenshotsToShelf { screenshots.start() } else { screenshots.stop() }

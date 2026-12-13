@@ -109,6 +109,21 @@ For capsules only: a notch island is already hidden at rest (it is the notch).
 - **Levels always show** a hidden capsule, whatever the switch says: Ember turns off macOS's
   own volume and brightness indicator, so the island is the only feedback for the key.
 
+### A drawn notch instead of the capsule (Settings → Displays → Shape)
+
+Added 2026-12-13 (asked by the user): on screens without a notch, the island can be a
+**drawn notch** instead of the capsule, so a MacBook and a monitor can look alike.
+
+- **Shape:** Capsule (default) or Notch, for every screen without a real notch.
+- The drawn notch looks and behaves like the real one: black, hanging from the top of the
+  screen, as tall as the menu bar, with the notch's flared top corners, its wings beside it,
+  its panel and its glow fading in from the top. Its width at rest is the Island width.
+- Unlike a real notch it can be seen at rest (it is black over the menu bar), so everything
+  that applies to the capsule applies to it too: Hide automatically, Show live activities
+  while hidden, and Displays → Glow.
+- It covers the middle of the menu bar, as the capsule does; macOS does not move menus
+  aside for it.
+
 ### Elsewhere in the app
 
 - The menu bar menu's "No display with a notch found" line goes: there is always a screen
@@ -129,6 +144,7 @@ page. Recorded in docs/specs/settings.md (its page list and a Displays section) 
 | Setting | Default | What it does |
 |---|---|---|
 | Show on | The screen with the pointer | Two-part picker: The screen with the pointer / All screens. |
+| Shape | Capsule | Capsule / Notch: what the island looks like on screens without a notch (see "A drawn notch"). |
 | Island width | 100 pt | Stepped slider (10 pt steps) for the capsule's width at rest, on every screen without a notch, from 70 to 130 pt (chosen 2026-12-13), well short of the 200 pt live-activity width, so an activity always visibly grows out of it. The activity width does not change. |
 | Glow | Shared | Off / Shared / Custom, like a feature's Live activity glow (asked 2026-12-13). Shared: capsules glow as the notch does (the Glow page's values). Off: no glow around capsules; the notch keeps its own. Custom: the capsule's own Strength and Spread for every glow on a capsule (resting, live activity, open panel), with a Preview; no Fade, as a capsule's glow is even all round. Colours stay as they are, and a glow switched off on the Glow page or on a feature's page stays off. Greyed out while Glow is off. |
 | Hide automatically | off | Described above. |
@@ -186,6 +202,10 @@ Planned:
   `NSStatusBar.system.thickness`.
 - With "Displays have separate Spaces" off, only the main screen has a menu bar; a capsule on
   another screen sits at the top centre all the same.
+- The island follows the pointer by looking where it is 5 times a second, only with "The
+  screen with the pointer" and more than one screen. Watching pointer events instead cost
+  2–2.5% CPU while the pointer moved: macOS sends every movement to the app
+  (docs/performance.md).
 - Ember can only be checked on Intel by someone with an Intel Mac; the release DMG must be
   universal (check with `lipo -archs`).
 
