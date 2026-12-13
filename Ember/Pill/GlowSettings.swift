@@ -88,6 +88,9 @@ nonisolated struct GlowSettings: Equatable {
     var panelStrength = PillStyle.style(for: .open).glowOpacity
     var panelSpread = Double(PillStyle.style(for: .open).glowRadius)
     var panelFade = PillStyle.style(for: .open).glowFade
+    /// The glows around a capsule (Settings → Displays → Glow): Shared glows as around the
+    /// notch; Off, none; Custom, its own strength and spread for every glow on a capsule.
+    var capsule = FeatureGlow()
 
     /// The live activity glow's values, used by every feature set to Shared.
     var activityValues: GlowValues {
@@ -97,7 +100,22 @@ nonisolated struct GlowSettings: Equatable {
     /// The glow for a state, or nil for none. Active: the activity's colour, unless it has
     /// none or its glow is off, with its feature's values (shared or its own). Open: the
     /// colour the panel's content asks for, or `color`.
-    func glow(for state: PillState, activity: LiveActivity?, panelColor: Color?) -> PillGlow? {
+    /// On a capsule (`shape`), `capsule` then takes it away (Off) or gives it the capsule's own
+    /// strength and spread (Custom); a glow that is off stays off.
+    func glow(for state: PillState, activity: LiveActivity?, panelColor: Color?,
+              shape: IslandShape = .notch) -> PillGlow? {
+        let glow = notchGlow(for: state, activity: activity, panelColor: panelColor)
+        guard shape == .capsule else { return glow }
+        switch capsule.mode {
+        case .off: return nil
+        case .shared: return glow
+        case .custom:
+            guard let glow, let own = capsule.custom else { return glow }
+            return PillGlow(color: glow.color, opacity: own.strength, radius: own.spread, fade: glow.fade)
+        }
+    }
+
+    private func notchGlow(for state: PillState, activity: LiveActivity?, panelColor: Color?) -> PillGlow? {
         guard isOn else { return nil }
         switch state {
         case .rest:

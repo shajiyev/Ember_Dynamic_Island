@@ -642,29 +642,45 @@ struct AppSettingsTests {
         let defaults = freshDefaults()
         let settings = AppSettings(defaults: defaults)
         #expect(settings.showOn == .pointerScreen)
-        #expect(settings.islandWidth == 130)
+        #expect(settings.islandWidth == 100)
         #expect(!settings.hidesAutomatically)
         #expect(settings.activitiesWhileHidden)
         settings.showOn = .allScreens
-        settings.islandWidth = 150
+        settings.islandWidth = 120
         settings.hidesAutomatically = true
         settings.activitiesWhileHidden = false
 
         let relaunched = AppSettings(defaults: defaults)
         #expect(relaunched.showOn == .allScreens)
-        #expect(relaunched.islandWidth == 150)
+        #expect(relaunched.islandWidth == 120)
         #expect(relaunched.autoHide == AutoHide(isOn: true, showsActivities: false))
         relaunched.reset(.displays)
         #expect(relaunched.showOn == .pointerScreen)
-        #expect(relaunched.islandWidth == 130)
+        #expect(relaunched.islandWidth == 100)
         #expect(relaunched.autoHide == AutoHide())
     }
 
-    @Test func theIslandWidthIsHeldTo100To160() {
+    @Test func theIslandWidthIsHeldTo70To130() {
         let settings = AppSettings(defaults: freshDefaults())
         settings.islandWidth = 400
-        #expect(settings.islandWidth == 160)
+        #expect(settings.islandWidth == 130)
         settings.islandWidth = 20
-        #expect(settings.islandWidth == 100)
+        #expect(settings.islandWidth == 70)
+    }
+
+    @Test func theCapsulesGlowIsSharedByDefaultSavedAndResetWithDisplays() {
+        let defaults = freshDefaults()
+        let settings = AppSettings(defaults: defaults)
+        #expect(settings.capsuleGlow == FeatureGlow())
+        settings.chooseCapsuleGlow(.custom)
+        #expect(settings.capsuleGlow.custom == settings.glow.activityValues)   // starts from the shared values
+        settings.capsuleGlow.custom?.strength = 0.4
+
+        let relaunched = AppSettings(defaults: defaults)
+        #expect(relaunched.capsuleGlow.mode == .custom)
+        #expect(relaunched.capsuleGlow.custom?.strength == 0.4)
+        #expect(relaunched.glow.capsule == relaunched.capsuleGlow)
+        relaunched.reset(.displays)
+        #expect(relaunched.capsuleGlow == FeatureGlow())
     }
 }

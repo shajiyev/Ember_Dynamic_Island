@@ -77,4 +77,33 @@ struct PillStyleTests {
     @Test func theGlowIsEmberRoseLikeTheLogo() {
         #expect(PillStyle.glowColor == Color(red: 0xD9 / 255, green: 0x77 / 255, blue: 0x6B / 255))
     }
+
+    @Test func theCapsuleIsRoundAtBothEndsAndThePanelAtEveryCorner() {
+        for state in [PillState.rest, .active, .open] {
+            let style = PillStyle.style(for: state, shape: .capsule, capsuleHeight: 22)
+            #expect(style.topCornerRadius == style.bottomCornerRadius)
+        }
+    }
+
+    @Test func theCapsulesEndsAreHalfCirclesWhateverTheMenuBarsHeight() {
+        // 16 pt in a 24 pt menu bar, 22 pt in a 30 pt one.
+        for height in [CGFloat(16), 22] {
+            #expect(PillStyle.style(for: .rest, shape: .capsule, capsuleHeight: height).topCornerRadius == height / 2)
+            #expect(PillStyle.style(for: .active, shape: .capsule, capsuleHeight: height).bottomCornerRadius == height / 2)
+        }
+    }
+
+    @Test func theNotchKeepsItsLook() {
+        for state in [PillState.rest, .active, .open] {
+            #expect(PillStyle.style(for: state, shape: .notch) == PillStyle.style(for: state))
+        }
+    }
+
+    @Test func aFloatingShapeLeavesItsCornersEmpty() {
+        let shape = NotchShape(topCornerRadius: 10, bottomCornerRadius: 10, flares: false)
+        let path = shape.path(in: CGRect(x: 0, y: 0, width: 130, height: 20))
+        #expect(!path.contains(CGPoint(x: 0.5, y: 0.5)))
+        #expect(!path.contains(CGPoint(x: 129.5, y: 0.5)))
+        #expect(path.contains(CGPoint(x: 65, y: 10)))
+    }
 }

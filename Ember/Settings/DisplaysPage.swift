@@ -4,6 +4,8 @@ import SwiftUI
 /// notch.
 struct DisplaysPage: View {
     @Bindable var settings: AppSettings
+    /// Plays an activity on the island (the glow's Preview).
+    let showExample: (LiveActivity) -> Void
 
     var body: some View {
         Form {
@@ -19,6 +21,7 @@ struct DisplaysPage: View {
             }
             Section {
                 IslandWidthRow(width: $settings.islandWidth)
+                CapsuleGlowRows(settings: settings, showExample: showExample)
                 Toggle(SettingsItem.hidesAutomatically.title, isOn: $settings.hidesAutomatically)
                     .settingsItem(.hidesAutomatically)
                 Toggle(SettingsItem.activitiesWhileHidden.title, isOn: $settings.activitiesWhileHidden)
@@ -27,7 +30,7 @@ struct DisplaysPage: View {
             } header: {
                 Text("Screens without a notch")
             } footer: {
-                Text("On an external monitor or a MacBook without a notch, the island is a capsule in the menu bar. Hidden automatically, it comes out when the pointer reaches the top centre of the screen. Volume and brightness always bring it out.")
+                Text("On an external monitor or a MacBook without a notch, the island is a capsule in the menu bar. Its glow is Shared with the notch (the Glow page), Off, or its own (Custom); every glow switched off on the Glow page stays off. Hidden automatically, it comes out when the pointer reaches the top centre of the screen. Volume and brightness always bring it out.")
                     .settingsFooter()
             }
             ResetSection(page: .displays, settings: settings)
@@ -53,5 +56,44 @@ private struct IslandWidthRow: View {
             }
         }
         .settingsItem(.islandWidth)
+    }
+}
+
+/// Displays → Glow: Off, Shared (as around the notch) or Custom, with the capsule's own
+/// Strength and Spread, like a feature's Live activity glow. No Fade: a capsule's glow is
+/// even all round.
+private struct CapsuleGlowRows: View {
+    @Bindable var settings: AppSettings
+    let showExample: (LiveActivity) -> Void
+
+    var body: some View {
+        Group {
+            LabeledContent(SettingsItem.capsuleGlow.title) {
+                SlidingPicker(title: SettingsItem.capsuleGlow.title,
+                              selection: Binding(get: { settings.capsuleGlow.mode }, set: { settings.chooseCapsuleGlow($0) }),
+                              options: FeatureGlowMode.allCases.map { ($0, $0.title) })
+            }
+            .settingsItem(.capsuleGlow)
+            if settings.capsuleGlow.mode == .custom {
+                StrengthRow(item: nil, strength: value(\.strength), title: "Strength")
+                SpreadRow(item: nil, spread: value(\.spread), title: "Spread")
+                LabeledContent("See this glow on a capsule, with the pointer on its screen.") {
+                    Button("Preview") {
+                        showExample(GlowFeature.music.exampleActivity(now: Date(), color: settings.featureColors[.music]))
+                    }
+                }
+            }
+        }
+        .disabled(!settings.glowOn)
+    }
+
+    /// One of the capsule's own values, for a slider.
+    private func value(_ path: WritableKeyPath<GlowValues, Double>) -> Binding<Double> {
+        Binding(get: { settings.capsuleGlow.custom?[keyPath: path] ?? settings.glow.activityValues[keyPath: path] },
+                set: { newValue in
+                    var glow = settings.capsuleGlow.choosing(.custom, shared: settings.glow.activityValues)
+                    glow.custom?[keyPath: path] = newValue
+                    settings.capsuleGlow = glow
+                })
     }
 }

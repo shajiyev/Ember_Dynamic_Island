@@ -56,6 +56,14 @@ final class AppSettings {
     var hidesAutomatically: Bool { didSet { save(hidesAutomatically, Key.hidesAutomatically) } }
     /// While hiding automatically, live activities still bring the capsule out.
     var activitiesWhileHidden: Bool { didSet { save(activitiesWhileHidden, Key.activitiesWhileHidden) } }
+    /// The glows around a capsule (Settings → Displays → Glow); own values held to the glow ranges.
+    var capsuleGlow: FeatureGlow {
+        didSet {
+            let clamped = Self.clampedGlow(capsuleGlow)
+            guard clamped == capsuleGlow else { capsuleGlow = clamped; return }
+            save(Self.saved(capsuleGlow), Key.capsuleGlow)
+        }
+    }
     /// The keyboard shortcut that opens and closes the panel; nil when the user cleared it.
     var panelShortcut: KeyShortcut? { didSet { save(panelShortcut?.saved ?? "", Key.panelShortcut) } }
     var openSpeed: Double {
@@ -287,6 +295,7 @@ final class AppSettings {
         static let islandWidth = "islandWidth"
         static let hidesAutomatically = "hidesAutomatically"
         static let activitiesWhileHidden = "activitiesWhileHidden"
+        static let capsuleGlow = "capsuleGlow"
         static let closeSpeed = "closeSpeed"
         static let glowOn = "glowOn"
         static let glowColor = "glowColor"
@@ -366,6 +375,7 @@ final class AppSettings {
                                               ?? Double(PillMetrics.capsuleDefaultWidth))
         hidesAutomatically = defaults.object(forKey: Key.hidesAutomatically) as? Bool ?? false
         activitiesWhileHidden = bool(Key.activitiesWhileHidden)
+        capsuleGlow = Self.clampedGlow(Self.featureGlow(saved: defaults.dictionary(forKey: Key.capsuleGlow)))
         // Never saved: ⌃⌥N. Saved empty: cleared by the user.
         panelShortcut = defaults.string(forKey: Key.panelShortcut).map { $0.isEmpty ? nil : KeyShortcut(saved: $0) ?? .standard }
             ?? .standard
@@ -462,7 +472,7 @@ final class AppSettings {
                             activitySpread: activityGlowSpread, activityFade: activityGlowFade,
                             features: featureGlows,
                             panel: panelGlowOn, panelStrength: panelGlowStrength, panelSpread: panelGlowSpread,
-                            panelFade: panelGlowFade)
+                            panelFade: panelGlowFade, capsule: capsuleGlow)
     }
 
     /// The pages with a Reset to Defaults button. Launch at login, Show Calendar Events, Show
@@ -475,6 +485,12 @@ final class AppSettings {
     func prepareForOnboarding() {
         musicOn = false
         screenshotsToShelf = false
+    }
+
+    /// Chooses Off, Shared or Custom for the capsule's glow; Custom the first time starts from
+    /// the shared live activity values.
+    func chooseCapsuleGlow(_ mode: FeatureGlowMode) {
+        capsuleGlow = capsuleGlow.choosing(mode, shared: glow.activityValues)
     }
 
     /// Chooses Off, Shared or Custom for a feature's glow; Custom the first time starts from
@@ -512,6 +528,7 @@ final class AppSettings {
             islandWidth = fresh.islandWidth
             hidesAutomatically = fresh.hidesAutomatically
             activitiesWhileHidden = fresh.activitiesWhileHidden
+            capsuleGlow = fresh.capsuleGlow
         case .glow:
             glowOn = fresh.glowOn
             glowColor = fresh.glowColor
@@ -582,7 +599,8 @@ final class AppSettings {
                     Key.showsMenuBarIcon, Key.tapsTrackpadOnOpen,
                     Key.opensOnTab, Key.tabCooldown, Key.lastingPriority, Key.tabsLeft, Key.tabsRight,
                     Key.tabPlacement, Key.tabsRail, Key.panelWidth]
-        case .displays: return [Key.showOn, Key.islandWidth, Key.hidesAutomatically, Key.activitiesWhileHidden]
+        case .displays: return [Key.showOn, Key.islandWidth, Key.hidesAutomatically, Key.activitiesWhileHidden,
+                                Key.capsuleGlow]
         case .glow:
             return [Key.glowOn, Key.glowColor, Key.alwaysOnGlow, Key.restGlowStrength, Key.restGlowSpread, Key.restGlowFade,
                     Key.activityGlowOn, Key.activityGlowStrength, Key.activityGlowSpread, Key.activityGlowFade,

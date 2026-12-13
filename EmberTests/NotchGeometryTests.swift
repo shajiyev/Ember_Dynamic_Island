@@ -98,30 +98,57 @@ struct NotchGeometryTests {
     // A 2560 × 1440 monitor to the right of the 14" MacBook Pro, with a 24 pt menu bar.
     private let monitor = CGRect(x: 1512, y: 0, width: 2560, height: 1440)
 
-    private func capsule(width: CGFloat = 130, openSideRoom: CGFloat = 0) -> NotchGeometry {
-        NotchGeometry(capsuleOn: monitor, menuBarHeight: 24, width: width,
+    private func capsule(width: CGFloat = 130, menuBarHeight: CGFloat = 24, openSideRoom: CGFloat = 0) -> NotchGeometry {
+        NotchGeometry(capsuleOn: monitor, menuBarHeight: menuBarHeight, width: width,
                       openSize: CGSize(width: 620, height: 200), openSideRoom: openSideRoom)
     }
 
     @Test func theCapsuleFloatsCentredInTheMenuBar() {
         let geometry = capsule()
         #expect(geometry.shape == .capsule)
-        #expect(geometry.notchRect == CGRect(x: 2727, y: 1418, width: 130, height: 20))
-        #expect(geometry.topGap == 2)
+        #expect(geometry.notchRect == CGRect(x: 2727, y: 1420, width: 130, height: 16))
+        #expect(geometry.topGap == 4)
+    }
+
+    @Test func theCapsuleIsTwoThirdsOfAnyMenuBarsHeight() {
+        // A 30 pt menu bar, as on some monitors: a 20 pt capsule with 5 pt above and below.
+        let geometry = capsule(menuBarHeight: 30)
+        #expect(geometry.notchRect == CGRect(x: 2727, y: 1415, width: 130, height: 20))
+        #expect(geometry.topGap == 5)
     }
 
     @Test func theCapsulesWidthIsHeldToItsRange() {
-        #expect(capsule(width: 300).notchRect.width == 160)
-        #expect(capsule(width: 50).notchRect.width == 100)
+        #expect(capsule(width: 300).notchRect.width == 130)
+        #expect(capsule(width: 50).notchRect.width == 70)
     }
 
-    @Test func aLiveActivityWidensTheCapsuleTo200PointsOnly() {
-        #expect(capsule().rect(for: .active) == CGRect(x: 2692, y: 1418, width: 200, height: 20))
+    @Test func aLiveActivityWidensTheCapsuleTo200PointsAndMakesItALittleTaller() {
+        // 73% of the menu bar's height, centred on the resting capsule: 18 pt in a 24 pt
+        // menu bar (16 at rest), 22 pt in a 30 pt one (20 at rest).
+        #expect(capsule().rect(for: .active) == CGRect(x: 2692, y: 1419, width: 200, height: 18))
+        #expect(capsule(menuBarHeight: 30).rect(for: .active) == CGRect(x: 2692, y: 1414, width: 200, height: 22))
     }
 
-    @Test func thePanelGrowsDownFromTheCapsulesTop() {
-        #expect(capsule().rect(for: .open) == CGRect(x: 2482, y: 1238, width: 620, height: 200))
-        #expect(capsule(openSideRoom: 300).rect(for: .open).width == 730)
+    @Test func thePanelGrowsDownFromTheCapsulesTopAsWideAsTheNotchPanelsBlack() throws {
+        // The notch's panel flares 19 pt out at each top corner, so its black body is 38 pt
+        // narrower than its frame; the capsule's panel is that body, and its content is laid
+        // out on the full width, 19 pt past each side, so everything sits as on the notch.
+        #expect(capsule().rect(for: .open) == CGRect(x: 2501, y: 1236, width: 582, height: 200))
+        #expect(capsule().panelOverhang == 19)
+        #expect(capsule(openSideRoom: 300).openSize.width == 730)
+        #expect(capsule(openSideRoom: 300).rect(for: .open).width == 692)
+        #expect(try geometry().panelOverhang == 0)
+    }
+
+    @Test func eachStateIsDrawnItsOwnDistanceBelowTheTopOfTheScreen() throws {
+        // A 30 pt menu bar: the resting capsule 5 pt down, the taller activity 4 pt, so it
+        // grows up and down alike and stays inside the menu bar; the panel from the capsule's top.
+        let geometry = capsule(menuBarHeight: 30)
+        #expect(geometry.topInset(for: .rest) == 5)
+        #expect(geometry.topInset(for: .active) == 4)
+        #expect(geometry.topInset(for: .open) == 5)
+        #expect(geometry.rect(for: .active).minY >= monitor.maxY - 30)
+        #expect(try self.geometry().topInset(for: .active) == 0)
     }
 
     @Test func theCapsulesWindowReachesTheTopOfTheScreen() throws {
@@ -134,11 +161,12 @@ struct NotchGeometryTests {
         #expect(try geometry().topGap == 0)
     }
 
-    @Test func aLevelShowsInsideOnlyACapsuleAtRest() throws {
-        #expect(capsule().showsLevelInside(state: .rest))
-        #expect(!capsule().showsLevelInside(state: .active))
-        #expect(!capsule().showsLevelInside(state: .open))
-        #expect(try !geometry().showsLevelInside(state: .rest))
+    @Test func aStripBelowARestingCapsuleWidensItToTheActivityWidth() throws {
+        // A level or a new song grows down below the capsule, as below the notch; at rest the
+        // capsule is too narrow for the strip's symbol, bar and text, so it takes 200 pt.
+        #expect(capsule().rect(for: .rest, stripHeight: 32) == CGRect(x: 2692, y: 1388, width: 200, height: 48))
+        #expect(capsule().rect(for: .active, stripHeight: 32).width == 200)
+        #expect(try geometry().rect(for: .rest, stripHeight: 32).width == geometry().notchRect.width)
     }
 
     @Test func aScreenGetsItsNotchOrElseACapsule() {
@@ -146,6 +174,6 @@ struct NotchGeometryTests {
         let plain = ScreenInfo(id: 2, frame: monitor, topLeftArea: nil, topRightArea: nil, menuBarHeight: 24)
         let size = CGSize(width: 620, height: 200)
         #expect(NotchGeometry.island(on: notched, openSize: size, openSideRoom: 0, capsuleWidth: 130).shape == .notch)
-        #expect(NotchGeometry.island(on: plain, openSize: size, openSideRoom: 0, capsuleWidth: 140).notchRect.width == 140)
+        #expect(NotchGeometry.island(on: plain, openSize: size, openSideRoom: 0, capsuleWidth: 110).notchRect.width == 110)
     }
 }

@@ -16,15 +16,29 @@ nonisolated enum PillMetrics {
     static let levelStripHeight: CGFloat = 32
     /// The strip that shows the new song (title, and the artist under it): a line taller.
     static let songStripHeight: CGFloat = levelStripHeight + 12
-    /// The space above and below the capsule on a screen without a notch, so it floats in
-    /// the menu bar.
-    static let capsuleGap: CGFloat = 2
+    /// The capsule's height as a share of the menu bar's, which differs between screens (24 pt
+    /// on most, 30 on some monitors); the rest is split above and below, so it floats.
+    static let capsuleHeightShare: CGFloat = 2.0 / 3
+    /// With a live activity the capsule grows a little taller too, to this share of the menu
+    /// bar's height (2 pt more than at rest in a 24 or 30 pt menu bar), so the song's cover
+    /// has room above and below it.
+    static let capsuleActivityHeightShare: CGFloat = 0.73
     /// The capsule's width while a live activity shows; the activity's content goes inside.
     static let capsuleActivityWidth: CGFloat = 200
-    /// The capsule's width at rest (Settings → Displays → Island width): at most 80% of the
+    /// The capsule's width at rest (Settings → Displays → Island width), well short of the
     /// activity width, so an activity always visibly grows out of it.
-    static let capsuleWidthRange: ClosedRange<CGFloat> = 100...160
-    static let capsuleDefaultWidth: CGFloat = 130
+    static let capsuleWidthRange: ClosedRange<CGFloat> = 70...130
+    static let capsuleDefaultWidth: CGFloat = 100
+    /// The open panel's top row on a capsule (`notchHeight` for its content): as tall as a 14"
+    /// MacBook's notch, so the battery and the gear sit clear of the panel's rounded corners.
+    static let capsuleTopRowHeight: CGFloat = 32
+    /// How far the notch's open panel flares out at each top corner: its black body is this
+    /// much narrower than its frame on each side (`PillStyle`'s open top corner radius).
+    static let panelFlare: CGFloat = 19
+    /// Each side's content inside a capsule with a live activity (cover, equalizer, text).
+    static let capsuleWingWidth: CGFloat = 40
+    /// How far that content lies in from the capsule's ends.
+    static let capsuleWingInset: CGFloat = 6
 }
 
 /// The island's outline: the real notch, or a capsule drawn in the menu bar of a screen
@@ -45,7 +59,9 @@ nonisolated struct NotchGeometry: Equatable {
     let openSize: CGSize
 
     /// Between the top of the screen and the island: none for the notch.
-    var topGap: CGFloat { shape == .capsule ? PillMetrics.capsuleGap : 0 }
+    let topGap: CGFloat
+    /// The capsule's height with a live activity; unused for the notch.
+    private let capsuleActivityHeight: CGFloat
 
     /// - Parameters:
     ///   - screenFrame: the screen's frame (`NSScreen.frame`).
@@ -70,18 +86,22 @@ nonisolated struct NotchGeometry: Equatable {
             height: height
         )
         shape = .notch
+        topGap = 0
+        capsuleActivityHeight = 0
         self.openSize = CGSize(width: max(openSize.width, width + 2 * openSideRoom), height: openSize.height)
     }
 
-    /// A capsule centred at the top of a screen without a notch, inside its menu bar, with
-    /// `PillMetrics.capsuleGap` above and below it. `width` is held to
-    /// `PillMetrics.capsuleWidthRange`.
+    /// A capsule centred at the top of a screen without a notch, inside its menu bar:
+    /// `PillMetrics.capsuleHeightShare` of its height, the same space above and below.
+    /// `width` is held to `PillMetrics.capsuleWidthRange`.
     init(capsuleOn screenFrame: CGRect, menuBarHeight: CGFloat, width: CGFloat, openSize: CGSize,
          openSideRoom: CGFloat = 0) {
         let range = PillMetrics.capsuleWidthRange
         let width = min(max(width, range.lowerBound), range.upperBound)
-        let height = menuBarHeight - 2 * PillMetrics.capsuleGap
-        notchRect = CGRect(x: screenFrame.midX - width / 2, y: screenFrame.maxY - PillMetrics.capsuleGap - height,
+        let height = (menuBarHeight * PillMetrics.capsuleHeightShare).rounded()
+        topGap = (menuBarHeight - height) / 2
+        capsuleActivityHeight = (menuBarHeight * PillMetrics.capsuleActivityHeightShare).rounded()
+        notchRect = CGRect(x: screenFrame.midX - width / 2, y: screenFrame.maxY - topGap - height,
                            width: width, height: height)
         shape = .capsule
         self.openSize = CGSize(width: max(openSize.width, width + 2 * openSideRoom), height: openSize.height)
@@ -96,17 +116,26 @@ nonisolated struct NotchGeometry: Equatable {
                              openSize: openSize, openSideRoom: openSideRoom)
     }
 
-    /// Whether a volume or brightness level shows inside the island, as a live activity
-    /// does, rather than in the strip below: only on a capsule with nothing else on it.
-    func showsLevelInside(state: PillState) -> Bool {
-        shape == .capsule && state == .rest
+    /// How far the open panel's content reaches past the shape on each side, under its clip:
+    /// on a capsule, the panel is as wide as the notch panel's black body and its content is
+    /// laid out on the notch panel's full width, so everything sits as far from the edges as
+    /// on the notch. None for the notch, whose frame already holds its flares.
+    var panelOverhang: CGFloat { shape == .capsule ? PillMetrics.panelFlare : 0 }
+
+    /// How far below the top of the screen the shape for `state` starts: the window reaches
+    /// the top of the screen, and a taller activity capsule starts higher than a resting one,
+    /// so it grows up and down alike and stays inside the menu bar.
+    func topInset(for state: PillState) -> CGFloat {
+        notchRect.maxY + topGap - rect(for: state).maxY
     }
 
     /// The frame of the pill's shape in the given state, with a strip of `stripHeight` below
-    /// it (a level's or a song's). The strip never changes the width.
+    /// it (a level's or a song's). The strip keeps the state's width, except below a resting
+    /// capsule, too narrow for the strip's symbol, bar and text: it takes the activity's width.
     func rect(for state: PillState, stripHeight: CGFloat = 0) -> CGRect {
-        let shape = shapeRect(for: state)
-        return CGRect(x: shape.minX, y: shape.minY - stripHeight, width: shape.width, height: shape.height + stripHeight)
+        let base = shapeRect(for: state)
+        let width = shape == .capsule && state == .rest && stripHeight > 0 ? PillMetrics.capsuleActivityWidth : base.width
+        return CGRect(x: base.midX - width / 2, y: base.minY - stripHeight, width: width, height: base.height + stripHeight)
     }
 
     private func shapeRect(for state: PillState) -> CGRect {
@@ -118,16 +147,15 @@ nonisolated struct NotchGeometry: Equatable {
                           width: notchRect.width, height: notchRect.height + extra)
         case .active:
             if shape == .capsule {
-                let width = PillMetrics.capsuleActivityWidth
-                return CGRect(x: notchRect.midX - width / 2, y: notchRect.minY, width: width, height: notchRect.height)
+                let width = PillMetrics.capsuleActivityWidth, height = capsuleActivityHeight
+                return CGRect(x: notchRect.midX - width / 2, y: notchRect.midY - height / 2, width: width, height: height)
             }
             let extra = PillMetrics.bottomExtension
             return CGRect(x: notchRect.minX - PillMetrics.wingWidth, y: notchRect.minY - extra,
                           width: notchRect.width + 2 * PillMetrics.wingWidth, height: notchRect.height + extra)
         case .open:
-            let size = openSize
-            return CGRect(x: notchRect.midX - size.width / 2, y: notchRect.maxY - size.height,
-                          width: size.width, height: size.height)
+            let width = openSize.width - 2 * panelOverhang, height = openSize.height
+            return CGRect(x: notchRect.midX - width / 2, y: notchRect.maxY - height, width: width, height: height)
         }
     }
 

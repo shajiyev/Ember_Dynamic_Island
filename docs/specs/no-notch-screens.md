@@ -22,20 +22,41 @@ little wider, the cover on its left and the equalizer on its right, inside the c
 
 ### The capsule
 
-- A black capsule centred at the top of the screen, inside the menu bar, with a small gap
-  above and below (about 2 pt each side, so a 24 pt menu bar holds a 20 pt capsule). It
-  never reaches below the menu bar, so it never covers a window's title bar.
-- Width at rest: about **130 pt** by default, set by the user (see Settings → Displays).
+- A black capsule centred at the top of the screen, inside the menu bar: **two thirds of the
+  menu bar's height**, the rest split above and below, because menu bars differ between
+  screens (24 pt on most, 30 on some monitors). A 24 pt menu bar holds a 16 pt capsule with
+  4 pt above and below; a 30 pt one a 20 pt capsule with 5 pt. (Decided after the first
+  looks, 2026-12-13: a fixed 2 pt, then 4 pt gap made it too tall on a 30 pt menu bar.) Its
+  ends are true half circles at any height (the corner radius is half the capsule's
+  height; circular corners, not continuous ones, which look like a rounded rectangle), like
+  the iPhone's island. It never reaches below the menu bar, so it never covers a window's
+  title bar.
+- Width at rest: **100 pt** by default, 70 to 130 pt, set by the user (see Settings →
+  Displays).
 - **Live activity:** the capsule grows to a fixed width of about **200 pt** (tuned on
-  screen), and the activity's content goes **inside** it: its left part (cover, symbol) at
+  screen) and a little taller, to **73% of the menu bar's height** (18 pt in a 24 pt menu
+  bar, 22 pt in a 30 pt one: 2 pt more than at rest), centred where it was, so the song's
+  cover has 3 pt above and below it (asked 2026-12-13: at the resting height the cover
+  touched the edges; 85% was then too tall). The activity's content goes **inside** it: its left part (cover, symbol) at
   the left end, its right part (equalizer, text) at the right end, like the iPhone. There is
   no dead middle as there is around a notch, so the island grows much less than on a notch
   Mac.
 - **Open panel:** grows out of the capsule downward as a floating panel with all four
   corners rounded, keeping the gap at the top. The panel's content is laid out as on a notch
-  Mac, the capsule standing in for the notch (the top row's tabs and buttons beside it).
-- **Glow:** the resting, live activity and panel glows look as they do on the notch,
-  following the capsule's shape.
+  Mac, the capsule standing in for the notch (the top row's tabs and buttons beside it). The
+  top row is 32 pt tall, as beside a 14" MacBook's notch, not the capsule's height, so the
+  battery and the gear sit clear of the panel's rounded top corners. The panel is as wide as
+  the notch panel's black body (its frame less the 19 pt top flare on each side) and its
+  content is laid out on the notch panel's full width, under the clip, so the battery, the
+  gear, the tabs and the content sit as far from the edges as on the MacBook (asked
+  2026-12-13).
+- **Glow:** the resting, live activity and panel glows have the notch's colours and
+  strengths, but go evenly all round the capsule, its bright edge line too (1 pt in every
+  state; the notch's resting line is 2 pt): nothing has to
+  fade in from the top of the screen as around a notch, so Settings → Glow's Fade does not
+  apply to a capsule. Above it, the glow ends at the screen's top edge, 4 or 5 pt up.
+  Settings → Displays → Glow turns the capsule's glow off or gives it its own strength and
+  spread (see below).
 - The capsule covers the middle of the menu bar. macOS moves menus aside for a real notch
   but not for a drawn island, so on a small screen an app with many menus can have one
   under the capsule. Hide automatically is the answer; the README says so.
@@ -44,17 +65,18 @@ All sizes live in one place (`NotchGeometry`), next to the notch's.
 
 ### Volume and brightness on a capsule
 
-- **The capsule is idle** (at rest, no live activity, panel closed): a level shows the way a
-  live activity does, the capsule growing sideways to the activity width with the level's
-  symbol, bar and percentage inside it; then it goes back to rest.
-- **The capsule is busy** (a live activity shows, or the panel is open): the level shows in
-  the strip that grows down below it, as on a notch Mac today.
-- If an activity starts while a level shows sideways, the activity takes the capsule and the
-  level moves to the strip below for the rest of its time.
+- A level always shows in the strip that grows down below the island, as on a notch Mac, in
+  every state. The strip is not part of what opens the panel on hover, so it can be dragged.
+  (Built first as "inside the capsule while idle", as designed; dropped 2026-12-13 after the
+  first look: the level inside was part of the capsule, so hovering it opened the panel.)
+- At rest the capsule (70–130 pt) is too narrow for the strip's symbol, bar and percentage,
+  so a strip below a resting capsule widens it to the activity width (200 pt); the new
+  song's strip too. With an activity or the open panel it is already wider.
 - The volume shows on any screen. Brightness shows for the Mac's **built-in** screen (with or
   without a notch), while the pointer is on it, as today. A monitor's own brightness is not
   part of #28 (see Out of scope).
-- The new song's strip (#42) stays as it is: below the island, on every screen.
+- The new song's strip (#42) stays as it is: below the island, on every screen (below a
+  resting capsule, at the activity width).
 
 ### Which screens: Settings → Displays → Show on
 
@@ -107,7 +129,8 @@ page. Recorded in docs/specs/settings.md (its page list and a Displays section) 
 | Setting | Default | What it does |
 |---|---|---|
 | Show on | The screen with the pointer | Two-part picker: The screen with the pointer / All screens. |
-| Island width | 130 pt | Stepped slider for the capsule's width at rest, on every screen without a notch. From about 100 pt to 80% of the capsule's live-activity width (about 160 pt at 200 pt), so an activity always visibly grows out of it. The activity width does not change. |
+| Island width | 100 pt | Stepped slider (10 pt steps) for the capsule's width at rest, on every screen without a notch, from 70 to 130 pt (chosen 2026-12-13), well short of the 200 pt live-activity width, so an activity always visibly grows out of it. The activity width does not change. |
+| Glow | Shared | Off / Shared / Custom, like a feature's Live activity glow (asked 2026-12-13). Shared: capsules glow as the notch does (the Glow page's values). Off: no glow around capsules; the notch keeps its own. Custom: the capsule's own Strength and Spread for every glow on a capsule (resting, live activity, open panel), with a Preview; no Fade, as a capsule's glow is even all round. Colours stay as they are, and a glow switched off on the Glow page or on a feature's page stays off. Greyed out while Glow is off. |
 | Hide automatically | off | Described above. |
 | Show live activities while hidden | on | Described above; greyed out while Hide automatically is off. |
 
@@ -136,13 +159,12 @@ windows, which would share one state and open the panel everywhere at once).
   screen, keeps one controller per island, and passes every live activity, level, song
   strip, setting and panel content to each. The app delegate talks to it instead of the one
   controller.
-- **Three small rule types, no UI, unit-tested:**
+- **Two small rule types, no UI, unit-tested:**
   - *Which screens*: from Show on, the list of screens (each with or without a notch) and the
     pointer's screen, which screens get an island and of which shape.
   - *Hidden or not*: from Hide automatically, Show live activities while hidden, the shape,
     whether the pointer is at the top centre, the island's state, and whether an activity
     or a level is showing.
-  - *Where a level shows*: sideways (capsule, idle) or in the strip below (everything else).
 - **The pointer's screen** comes from a mouse-moved watch (no permission needed) that does
   nothing until the pointer crosses to another screen. Its cost is measured and recorded in
   docs/performance.md.
@@ -162,8 +184,6 @@ Planned:
 - The menu bar's height is the screen's frame top minus its `visibleFrame` top; where that is
   0 (a menu bar set to hide automatically, or a screen without one) it falls back to
   `NSStatusBar.system.thickness`.
-- On a capsule at rest, the pointer on a level shown inside it opens the panel (the capsule is
-  the island), so that level cannot be dragged; the strip below the open panel can.
 - With "Displays have separate Spaces" off, only the main screen has a menu bar; a capsule on
   another screen sits at the top centre all the same.
 - Ember can only be checked on Intel by someone with an Intel Mac; the release DMG must be
@@ -174,7 +194,7 @@ Planned:
 - Unit tests for the capsule's sizes (rest, activity, open, the width limits) and for the
   three rule types.
 - By hand on macOS 26: the MacBook alone; with the monitor in both Show on modes; lid closed;
-  Hide automatically with and without activities; volume and brightness idle and busy.
+  Hide automatically with and without activities; volume and brightness at rest and with a song.
 - In the macOS 14 and 15 VMs (no notch): the capsule, Settings → Displays, the welcome.
 
 ## Last updated

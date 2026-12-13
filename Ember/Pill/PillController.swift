@@ -29,7 +29,7 @@ final class PillController {
     private(set) var ongoingActivity: LiveActivity?
     /// What the wings show: the brief activity if there is one, otherwise the ongoing one.
     var currentActivity: LiveActivity? { briefActivity ?? ongoingActivity }
-    /// The notch on the display the pill lives on, or nil when no display has a notch.
+    /// The island on the screen it lives on, or nil when there is no screen.
     private(set) var geometry: NotchGeometry?
 
     /// A volume or brightness level, shown in a strip below the pill until its duration
@@ -71,6 +71,13 @@ final class PillController {
     @ObservationIgnored var openSideRoom: CGFloat = 0 {
         didSet {
             guard openSideRoom != oldValue, screenObserver != nil else { return }
+            refreshDisplay()
+        }
+    }
+    /// The capsule's width at rest on a screen without a notch (Settings → Displays).
+    @ObservationIgnored var capsuleWidth = PillMetrics.capsuleDefaultWidth {
+        didSet {
+            guard capsuleWidth != oldValue, screenObserver != nil else { return }
             refreshDisplay()
         }
     }
@@ -327,8 +334,9 @@ final class PillController {
         }
     }
 
-    /// Puts the pill on the display that has a notch and keeps it there when displays
-    /// are connected, removed or rearranged. `panelContent` is what the open panel shows.
+    /// Puts the pill on the screen with the pointer (its notch, or a capsule) and moves it
+    /// there again when screens are connected, removed or rearranged. `panelContent` is what
+    /// the open panel shows.
     func start(panelContent: some View) {
         self.panelContent = AnyView(panelContent)
         refreshDisplay()
@@ -343,13 +351,11 @@ final class PillController {
     }
 
     private func refreshDisplay() {
-        geometry = NSScreen.screens.lazy.compactMap { screen in
-            NotchGeometry(screenFrame: screen.frame,
-                          topLeftArea: screen.auxiliaryTopLeftArea,
-                          topRightArea: screen.auxiliaryTopRightArea,
-                          openSize: self.openSize,
-                          openSideRoom: self.openSideRoom)
-        }.first
+        let screens = NSScreen.screens.map { ScreenInfo($0) }
+        let pointer = ScreenChoice.screen(containing: NSEvent.mouseLocation, among: screens)
+        geometry = ScreenChoice.screens(for: .pointerScreen, among: screens, pointerScreen: pointer).first.map {
+            NotchGeometry.island(on: $0, openSize: openSize, openSideRoom: openSideRoom, capsuleWidth: capsuleWidth)
+        }
 
         guard let geometry else {
             window?.orderOut(nil)

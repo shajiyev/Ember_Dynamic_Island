@@ -28,9 +28,12 @@ the app talks to it instead of one controller.
 - No secrets, personal paths or signing Team ID in any file.
 - A screen with a notch looks and behaves exactly as today. Every notch test keeps passing
   unchanged.
-- Capsule sizes (first values, tuned on screen in Task 8): rest width 130 pt by default,
-  100…160 pt (160 = 80% of the 200 pt activity width); 2 pt gap above and below inside the
-  menu bar.
+- Changed after the first looks, 2026-12-13 (the code blocks of Tasks 1–5 show the first
+  values): a level no longer shows inside an idle capsule (hovering it opened the panel);
+  it grows down below as on the notch, a resting capsule widening to 200 pt for it.
+  Capsule sizes: rest width 100 pt by default, 70…130 pt; height two thirds of the
+  menu bar's, centred in it; true half-circle ends; the glow even all round; the open
+  panel's top row 32 pt on a capsule.
 - Defaults: Show on = The screen with the pointer; Hide automatically off; Show live
   activities while hidden on.
 - Build and test with the commands below (scratch `-derivedDataPath`: another session may be
@@ -786,7 +789,7 @@ drawn as a capsule where there is no notch. (Task 6 makes it follow the pointer.
   true); `PillStyle.style(for: PillState, shape: IslandShape = .notch)`;
   `PillController.capsuleWidth: CGFloat`; `PillMetrics.capsuleWingWidth`, `.capsuleWingInset`.
 
-- [ ] **Step 1: Write the failing tests.** Add to `PillStyleTests`:
+- [x] **Step 1: Write the failing tests.** Add to `PillStyleTests`:
 
 ```swift
     @Test func theCapsuleIsRoundAtBothEndsAndThePanelAtEveryCorner() {
@@ -813,9 +816,9 @@ drawn as a capsule where there is no notch. (Task 6 makes it follow the pointer.
 
 (If `PillStyleTests.swift` does not import `SwiftUI` and `CoreGraphics`, add both.)
 
-- [ ] **Step 2: Run TEST.** Expected: build errors, `shape:` and `flares:` not known.
+- [x] **Step 2: Run TEST.** Expected: build errors, `shape:` and `flares:` not known.
 
-- [ ] **Step 3: The shape.** In `NotchShape`, add after `bottomCornerRadius`:
+- [x] **Step 3: The shape.** In `NotchShape`, add after `bottomCornerRadius`:
 
 ```swift
     /// False for the capsule on a screen without a notch: the top corners round inward like
@@ -835,7 +838,7 @@ and start `path(in:)` with:
         }
 ```
 
-- [ ] **Step 4: The style.** In `PillStyle`, rename the current `style(for:)` to
+- [x] **Step 4: The style.** In `PillStyle`, rename the current `style(for:)` to
   `private static func notchStyle(for state: PillState) -> PillStyle` (body and comments
   unchanged) and add:
 
@@ -867,7 +870,7 @@ and start `path(in:)` with:
     static let capsuleWingInset: CGFloat = 6
 ```
 
-- [ ] **Step 5: The view.** In `PillView.body`, replace the lines from `let state = …` through
+- [x] **Step 5: The view.** In `PillView.body`, replace the lines from `let state = …` through
   `let notchWidth = …` with:
 
 ```swift
@@ -937,7 +940,7 @@ and start `path(in:)` with:
   `.frame(width: artworkSize, height: artworkSize)` for the artwork. Update the
   struct's comment: "…centred in each wing: beside the notch, or at the ends of a capsule."
 
-- [ ] **Step 6: The controller picks its screen.** In `PillController`, add after
+- [x] **Step 6: The controller picks its screen.** In `PillController`, add after
   `openSideRoom`:
 
 ```swift
@@ -953,7 +956,7 @@ and start `path(in:)` with:
   Replace the `geometry = NSScreen.screens…first` statement in `refreshDisplay()` with:
 
 ```swift
-        let screens = NSScreen.screens.map(ScreenInfo.init)
+        let screens = NSScreen.screens.map { ScreenInfo($0) }
         let pointer = ScreenChoice.screen(containing: NSEvent.mouseLocation, among: screens)
         geometry = ScreenChoice.screens(for: .pointerScreen, among: screens, pointerScreen: pointer).first.map {
             NotchGeometry.island(on: $0, openSize: openSize, openSideRoom: openSideRoom, capsuleWidth: capsuleWidth)
@@ -966,7 +969,7 @@ and start `path(in:)` with:
   rearranged." In `AppDelegate+Settings.swift` `applySettings()`, after
   `controller.openSideRoom = …`, add `controller.capsuleWidth = settings.islandWidth`.
 
-- [ ] **Step 7: Run TEST, then BUILD.** Expected: `** TEST SUCCEEDED **`, 3 more tests; both
+- [x] **Step 7: Run TEST, then BUILD.** Expected: `** TEST SUCCEEDED **`, 3 more tests; both
   builds succeed with no warnings.
 
 - [ ] **Step 8: First look (the user, from Xcode).** Quit Ember, put the pointer on the
@@ -1184,7 +1187,7 @@ final class IslandScreens {
     /// Puts an island on each chosen screen, keeping the islands already there and moving
     /// the others (`ScreenChoice.reuse`), and removes the rest.
     private func refresh() {
-        screens = NSScreen.screens.map(ScreenInfo.init)
+        screens = NSScreen.screens.map { ScreenInfo($0) }
         let pointer = ScreenChoice.screen(containing: NSEvent.mouseLocation, among: screens)
         let wanted = ScreenChoice.screens(for: showOn, among: screens, pointerScreen: pointer)
         let reuse = ScreenChoice.reuse(from: islandScreens, to: wanted.map(\.id))
@@ -1360,7 +1363,7 @@ final class IslandScreens {
 
   In the `.onContinuousHover` handler, first line inside the closure:
   `if case .active = phase { isOnShape = true } else { isOnShape = false }`.
-  Right after `.padding(.top, controller.geometry?.topGap ?? 0)`, add the tuck and the reveal
+  Right after `.padding(.top, controller.geometry?.topInset(for: state) ?? 0)`, add the tuck and the reveal
   strip:
 
 ```swift

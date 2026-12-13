@@ -90,7 +90,7 @@ struct SettingsView: View {
     private func detail(for page: SettingsPage) -> some View {
         switch page {
         case .general: GeneralPage(settings: settings, hotKey: hotKey, notchWidth: notchWidth)
-        case .displays: DisplaysPage(settings: settings)
+        case .displays: DisplaysPage(settings: settings, showExample: showExample)
         case .glow: GlowPage(settings: settings)
         case .music: MusicPage(settings: settings, showExample: showExample)
         case .timer: TimerPage(settings: settings, showExample: showExample)

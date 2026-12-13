@@ -23,25 +23,28 @@ struct PillView: View {
         // Concealed (hidden in a full-screen app), the pill is the bare notch: resting, with
         // no glow and no strip.
         let state = controller.shownState
+        let island = controller.geometry?.shape ?? .notch
         let level = controller.isConcealed ? nil : controller.level
         let song = controller.isConcealed || level != nil ? nil : controller.song
         let stripHeight = level != nil ? PillMetrics.levelStripHeight : song != nil ? PillMetrics.songStripHeight : 0
-        let style = PillStyle.style(for: state)
-        let size = controller.geometry?.rect(for: state, stripHeight: stripHeight).size ?? .zero
         // The state's own height: the wings and the panel stay in it, the strip goes below.
         let stateHeight = controller.geometry?.rect(for: state).height ?? 0
+        let style = PillStyle.style(for: state, shape: island, capsuleHeight: stateHeight)
+        let size = controller.geometry?.rect(for: state, stripHeight: stripHeight).size ?? .zero
         let notchHeight = controller.geometry?.notchRect.height ?? 0
         let notchWidth = controller.geometry?.notchRect.width ?? 0
+        // On a capsule, the open panel's content is laid out wider than the shape, as on the notch.
+        let overhang = controller.geometry?.panelOverhang ?? 0
         // How far each wing is from its place while the panel is open: closing, the wings
         // start at the panel's edges and come in with it.
         let wingsSpread = controller.geometry.map { ($0.rect(for: .open).width - $0.rect(for: .active).width) / 2 } ?? 0
         let shape = NotchShape(topCornerRadius: style.topCornerRadius,
-                               bottomCornerRadius: style.bottomCornerRadius)
+                               bottomCornerRadius: style.bottomCornerRadius, flares: island == .notch)
         // The glow for this moment, as set in Settings → Glow: the activity's colour (an
         // activity may have none), the panel content's colour or Ember rose, or none.
         let activityGlow = controller.currentActivity?.glowColor
         let glow = controller.isConcealed ? nil
-            : controller.glow.glow(for: state, activity: controller.currentActivity, panelColor: panelGlow)
+            : controller.glow.glow(for: state, activity: controller.currentActivity, panelColor: panelGlow, shape: island)
         // No glow keeps Ember rose at no strength, so a glow that comes back fades in.
         let glowColor = glow?.color ?? PillStyle.glowColor
         let glowOpacity = glow?.opacity ?? 0
@@ -62,19 +65,24 @@ struct PillView: View {
                 VStack(spacing: 0) {
                     ZStack {
                         if state == .active, let activity = controller.currentActivity {
-                            ActivityWings(activity: activity, inset: style.topCornerRadius, height: notchHeight)
+                            ActivityWings(activity: activity,
+                                          inset: island == .notch ? style.topCornerRadius : PillMetrics.capsuleWingInset,
+                                          wingWidth: island == .notch ? PillMetrics.wingWidth - style.topCornerRadius
+                                                                      : PillMetrics.capsuleWingWidth,
+                                          height: stateHeight)
                                 .transition(controller.previousState == .open
                                             ? PillStyle.wingsFromPanel(spread: wingsSpread, timing: controller.timing)
                                             : PillStyle.contentTransition)
                         }
                         if state == .open {
                             (controller.welcome ?? panelContent)
-                                .environment(\.notchHeight, notchHeight)
+                                .environment(\.notchHeight, island == .notch ? notchHeight : PillMetrics.capsuleTopRowHeight)
                                 .environment(\.notchWidth, notchWidth)
-                                .environment(\.panelWidth, size.width)
+                                .environment(\.panelWidth, size.width + 2 * overhang)
                                 .environment(\.closePanel, ClosePanelAction { controller.send(.closeRequested) })
                                 .environment(\.fileDragPosition, controller.fileDragPosition)
                                 .onPreferenceChange(PanelGlowColorKey.self) { panelGlow = $0 }
+                                .padding(.horizontal, -overhang)
                                 .transition(PillStyle.panelTransition(timing: controller.timing))
                         }
                     }
@@ -110,7 +118,8 @@ struct PillView: View {
                 guard Self.pointerOpensPanel(atY: location.y, state: state, stateHeight: stateHeight) else { return }
                 controller.send(.clicked)
             }
-            .onDrop(of: [.fileURL], delegate: FileDropDelegate(controller: controller, width: size.width))
+            .onDrop(of: [.fileURL], delegate: FileDropDelegate(controller: controller, width: size.width, overhang: overhang))
+            .padding(.top, controller.geometry?.topInset(for: state) ?? 0)
             .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
             .ignoresSafeArea()
             .animation(PillStyle.animation(from: controller.previousState, to: state, timing: controller.timing),
@@ -142,15 +151,25 @@ private struct PillLight: View, Equatable {
 
     var body: some View {
         let outset = lineWidth / 2
-        shape
+        let light = shape
             .fill(.black)
             .overlay {
-                shape
+                // A floating capsule has its line on top too; the notch's top is the screen's edge.
+                // Its corners grow by the outset, so the line stays as round as the black.
+                (shape.flares ? shape : NotchShape(topCornerRadius: shape.topCornerRadius + outset,
+                                                   bottomCornerRadius: shape.bottomCornerRadius + outset,
+                                                   flares: false))
                     .stroke(PillStyle.edgeColor(for: color).opacity(opacity), lineWidth: lineWidth)
-                    .padding(EdgeInsets(top: 0, leading: -outset, bottom: -outset, trailing: -outset))
+                    .padding(EdgeInsets(top: shape.flares ? 0 : -outset, leading: -outset, bottom: -outset,
+                                        trailing: -outset))
             }
             .shadow(color: color.opacity(opacity), radius: radius)
-            .mask(SideFade(fade: fade, height: height))
+        // The notch's light fades in from the top of the screen; a capsule's is even all round.
+        if shape.flares {
+            light.mask(SideFade(fade: fade, height: height))
+        } else {
+            light
+        }
     }
 }
 
@@ -171,24 +190,27 @@ private struct SideFade: View {
     }
 }
 
-/// A live activity's symbol in the left wing and its text in the right wing, centred
-/// in the black part of each wing beside the notch.
+/// A live activity's symbol in the left wing and its text in the right wing, centred in
+/// each wing: beside the notch, or at the ends of a capsule.
 private struct ActivityWings: View {
     let activity: LiveActivity
-    /// The top flare: the black body of each wing starts this far in from the edge.
+    /// How far the wings' content lies in from the island's edges.
     let inset: CGFloat
-    /// The notch height; the wings' content is centred within it.
+    /// The width of each wing's content.
+    let wingWidth: CGFloat
+    /// The island's height with the activity; the wings' content is centred within it.
     let height: CGFloat
 
     var body: some View {
-        let wingWidth = PillMetrics.wingWidth - inset
+        // At most 20 pt, as beside the notch, with 3 pt above and below in a shorter capsule.
+        let artworkSize = min(20, height - 6)
         HStack(spacing: 0) {
             Group {
                 if let artwork = activity.artwork {
                     Image(nsImage: artwork)
                         .resizable()
                         .aspectRatio(contentMode: .fill)
-                        .frame(width: 20, height: 20)
+                        .frame(width: artworkSize, height: artworkSize)
                         .clipShape(RoundedRectangle(cornerRadius: 5))
                 } else {
                     Image(systemName: activity.symbolName)
@@ -257,6 +279,9 @@ extension EnvironmentValues {
 private struct FileDropDelegate: DropDelegate {
     let controller: PillController
     let width: CGFloat
+    /// How far the panel's content reaches past the shape on each side
+    /// (`NotchGeometry.panelOverhang`): positions are across the content's width.
+    let overhang: CGFloat
 
     func validateDrop(info: DropInfo) -> Bool {
         controller.acceptsFileDrags && info.hasItemsConforming(to: [.fileURL])
@@ -296,7 +321,7 @@ private struct FileDropDelegate: DropDelegate {
 
     private func position(of info: DropInfo) -> CGFloat {
         guard width > 0 else { return 0.5 }
-        return min(max(info.location.x / width, 0), 1)
+        return min(max((info.location.x + overhang) / (width + 2 * overhang), 0), 1)
     }
 }
 

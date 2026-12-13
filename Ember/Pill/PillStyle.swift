@@ -70,10 +70,10 @@ nonisolated struct PillStyle: Equatable {
                            removal: AnyTransition(.blurReplace).animation(.smooth(duration: 0.15 / close)))
     }
 
-    /// The look for a state. Its glow opacity, radius and fade are the defaults of Settings →
+    /// The notch's look for a state. Its glow opacity, radius and fade are the defaults of Settings →
     /// Glow's Strength, Spread and Fade (chosen by eye 2026-11-17, again 2026-11-20); `GlowSettings` decides
     /// whether a glow shows and how.
-    static func style(for state: PillState) -> PillStyle {
+    private static func notchStyle(for state: PillState) -> PillStyle {
         switch state {
         case .rest:
             // The resting glow surrounds the notch: centred, and its edge line runs up both
@@ -85,8 +85,34 @@ nonisolated struct PillStyle: Equatable {
             return PillStyle(topCornerRadius: 6, bottomCornerRadius: 14, glowOpacity: 0.7, glowRadius: 6, glowFade: 0.55)
         case .open:
             // The level strip sits further in on the open panel: 48 points from its edge.
-            return PillStyle(topCornerRadius: 19, bottomCornerRadius: 24, glowOpacity: 0.8, glowRadius: 10,
+            return PillStyle(topCornerRadius: PillMetrics.panelFlare, bottomCornerRadius: 24, glowOpacity: 0.8, glowRadius: 10,
                              glowFade: 0.6, levelStripMargin: 29)
+        }
+    }
+}
+
+extension PillStyle {
+    /// The look for a state, on the notch or on a capsule `capsuleHeight` tall. The capsule's
+    /// glows have the notch's defaults; its ends are half circles, whatever the menu bar's
+    /// height (24 pt on most screens, 30 on some), and the open panel's corners are like the
+    /// iPhone's.
+    nonisolated static func style(for state: PillState, shape: IslandShape = .notch,
+                                  capsuleHeight: CGFloat = 0) -> PillStyle {
+        guard shape == .capsule else { return notchStyle(for: state) }
+        let round = capsuleHeight / 2
+        switch state {
+        case .rest:
+            // The notch's resting line is 2 pt to show beside the physical notch; a floating
+            // capsule needs no more than its usual 1 pt (chosen on screen 2026-12-13).
+            return PillStyle(topCornerRadius: round, bottomCornerRadius: round, glowOpacity: 0.75, glowRadius: 6,
+                             glowFade: 0.55, levelStripMargin: 4)
+        case .active:
+            return PillStyle(topCornerRadius: round, bottomCornerRadius: round, glowOpacity: 0.7, glowRadius: 6,
+                             glowFade: 0.55, levelStripMargin: 4)
+        case .open:
+            // The level strip's content 29 pt from the black edge, as on the notch's panel.
+            return PillStyle(topCornerRadius: 22, bottomCornerRadius: 22, glowOpacity: 0.8, glowRadius: 10,
+                             glowFade: 0.6, levelStripMargin: 7)
         }
     }
 }

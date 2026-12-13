@@ -22,6 +22,7 @@ extension AppDelegate {
         battery.alertColors = BatteryAlert.allCases.reduce(into: [:]) { $0[$1] = settings.featureColors[$1.colorSlot] }
         controller.openSize = settings.panelSize
         controller.openSideRoom = settings.openSideRoom
+        controller.capsuleWidth = settings.islandWidth
         panelHotKey.register(settings.panelShortcut)
         controller.hidesInCaptures = settings.hidesInCaptures
         controller.hidesInFullScreen = settings.hidesInFullScreen

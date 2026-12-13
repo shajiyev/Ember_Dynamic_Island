@@ -254,6 +254,6 @@ struct SettingsSearchTests {
     @Test func theDisplaysSettingsAreFound() {
         #expect(SettingsSearch.pages(for: "monitor") == [.displays])
         #expect(SettingsSearch.matches("auto-hide") == [.hidesAutomatically, .activitiesWhileHidden])
-        #expect(SettingsSearch.matches("capsule") == [.islandWidth])
+        #expect(SettingsSearch.matches("capsule") == [.islandWidth, .capsuleGlow])
     }
 }

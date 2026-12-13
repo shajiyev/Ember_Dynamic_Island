@@ -6,6 +6,9 @@ import SwiftUI
 nonisolated struct NotchShape: Shape, Equatable {
     var topCornerRadius: CGFloat
     var bottomCornerRadius: CGFloat
+    /// False for the capsule on a screen without a notch: the top corners round inward like
+    /// the bottom ones, so the shape floats instead of hanging from the top of the screen.
+    var flares = true
 
     var animatableData: AnimatablePair<CGFloat, CGFloat> {
         get { AnimatablePair(topCornerRadius, bottomCornerRadius) }
@@ -16,6 +19,15 @@ nonisolated struct NotchShape: Shape, Equatable {
     }
 
     func path(in rect: CGRect) -> Path {
+        guard flares else {
+            // Radii larger than half the shape would overlap; held to it, the ends are round.
+            // Circular, not continuous: at half the height only circular corners make the
+            // true half-circle ends of the iPhone's island.
+            let limit = min(rect.width, rect.height) / 2
+            let top = min(topCornerRadius, limit), bottom = min(bottomCornerRadius, limit)
+            return Path(roundedRect: rect, cornerRadii: RectangleCornerRadii(
+                topLeading: top, bottomLeading: bottom, bottomTrailing: bottom, topTrailing: top), style: .circular)
+        }
         let top = topCornerRadius
         let bottom = bottomCornerRadius
         var path = Path()

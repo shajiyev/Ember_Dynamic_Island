@@ -25,6 +25,7 @@ nonisolated enum SettingsItem: CaseIterable, Hashable {
     case panelWidth
     case showOn
     case islandWidth
+    case capsuleGlow
     case hidesAutomatically
     case activitiesWhileHidden
     case glowOn
@@ -102,7 +103,7 @@ nonisolated enum SettingsItem: CaseIterable, Hashable {
         case .launchAtLogin, .showsMenuBarIcon, .tapsTrackpadOnOpen, .opensOnHover, .openDelay, .closeDelay, .openSpeed, .closeSpeed, .panelShortcut, .opensOnTab, .tabCooldown,
              .hidesInCaptures, .hidesInFullScreen, .alertsInFullScreen, .lastingPriority, .panelWidth, .tabArrangement, .tabPlacement:
             return .general
-        case .showOn, .islandWidth, .hidesAutomatically, .activitiesWhileHidden: return .displays
+        case .showOn, .islandWidth, .capsuleGlow, .hidesAutomatically, .activitiesWhileHidden: return .displays
         case .glowOn, .glowColor, .alwaysOnGlow, .restGlowStrength, .restGlowSpread, .restGlowFade, .activityGlow, .activityGlowStrength, .activityGlowSpread,
              .activityGlowFade, .panelGlow, .panelGlowStrength, .panelGlowSpread, .panelGlowFade:
             return .glow
@@ -143,6 +144,7 @@ nonisolated enum SettingsItem: CaseIterable, Hashable {
         case .panelWidth: return "Width"
         case .showOn: return "Show on"
         case .islandWidth: return "Island width"
+        case .capsuleGlow: return "Glow"
         case .hidesAutomatically: return "Hide automatically"
         case .activitiesWhileHidden: return "Show live activities while hidden"
         case .tabArrangement: return "Tabs"
@@ -221,6 +223,7 @@ nonisolated enum SettingsItem: CaseIterable, Hashable {
         case .panelWidth: return ["wider", "narrower", "size"]
         case .showOn: return ["screen", "monitor", "display", "external", "pointer", "all screens"]
         case .islandWidth: return ["capsule", "size", "pill"]
+        case .capsuleGlow: return ["light", "capsule glow", "strength", "spread"]
         case .hidesAutomatically: return ["auto-hide", "Dock", "hidden"]
         case .activitiesWhileHidden: return ["auto-hide", "song", "timer", "alert"]
         case .tabArrangement: return ["arrange", "drag", "top row", "side"]
