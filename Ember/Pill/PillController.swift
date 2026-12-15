@@ -81,6 +81,20 @@ final class PillController {
             refreshDisplay()
         }
     }
+    /// A drawn notch's width at rest (Settings → Displays, with Shape set to Notch).
+    @ObservationIgnored var drawnNotchWidth = PillMetrics.drawnNotchDefaultWidth {
+        didSet {
+            guard drawnNotchWidth != oldValue, screen != nil else { return }
+            refreshDisplay()
+        }
+    }
+    /// What the island looks like on a screen without a notch (Settings → Displays → Shape).
+    @ObservationIgnored var drawnShape = DrawnShape.capsule {
+        didSet {
+            guard drawnShape != oldValue, screen != nil else { return }
+            refreshDisplay()
+        }
+    }
     /// Keeps the pill and the panel out of screenshots, recordings and shared screens.
     @ObservationIgnored var hidesInCaptures = true {
         didSet { window?.sharingType = hidesInCaptures ? .none : .readOnly }
@@ -114,7 +128,7 @@ final class PillController {
     @ObservationIgnored private var revealTimer: Timer?
     /// Slid up above the top of the screen (`IslandVisibility`).
     var isTucked: Bool {
-        IslandVisibility.isTucked(autoHide, shape: geometry?.shape ?? .notch, state: state,
+        IslandVisibility.isTucked(autoHide, isDrawn: geometry?.isDrawn == true, state: state,
                                   hasLevel: level != nil, isPointerNear: isPointerNear || isPointerInRevealArea)
     }
 
@@ -126,7 +140,7 @@ final class PillController {
     /// While a capsule hides automatically, looks where the pointer is 10 times a second.
     /// Nothing is put over the menu bar to catch it, so no click there is ever taken.
     private func watchRevealArea() {
-        let watches = autoHide.isOn && geometry?.shape == .capsule
+        let watches = autoHide.isOn && geometry?.isDrawn == true
         guard watches != (revealTimer != nil) else { return }
         revealTimer?.invalidate()
         revealTimer = nil
@@ -426,7 +440,8 @@ final class PillController {
         still.disablesAnimations = true
         withTransaction(still) {
             geometry = screen.map {
-                NotchGeometry.island(on: $0, openSize: openSize, openSideRoom: openSideRoom, capsuleWidth: capsuleWidth)
+                NotchGeometry.island(on: $0, openSize: openSize, openSideRoom: openSideRoom, capsuleWidth: capsuleWidth,
+                                 drawnShape: drawnShape, drawnNotchWidth: drawnNotchWidth)
             }
         }
         watchRevealArea()

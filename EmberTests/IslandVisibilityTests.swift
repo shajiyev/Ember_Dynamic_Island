@@ -4,17 +4,17 @@ import Testing
 struct IslandVisibilityTests {
     private let hiding = AutoHide(isOn: true, showsActivities: true)
 
-    private func tucked(_ autoHide: AutoHide, shape: IslandShape = .capsule, state: PillState = .rest,
+    private func tucked(_ autoHide: AutoHide, isDrawn: Bool = true, state: PillState = .rest,
                         hasLevel: Bool = false, near: Bool = false) -> Bool {
-        IslandVisibility.isTucked(autoHide, shape: shape, state: state, hasLevel: hasLevel, isPointerNear: near)
+        IslandVisibility.isTucked(autoHide, isDrawn: isDrawn, state: state, hasLevel: hasLevel, isPointerNear: near)
     }
 
     @Test func nothingHidesWhileHideAutomaticallyIsOff() {
         #expect(!tucked(AutoHide()))
     }
 
-    @Test func theNotchNeverHides() {
-        #expect(!tucked(hiding, shape: .notch))
+    @Test func aRealNotchNeverHides() {
+        #expect(!tucked(hiding, isDrawn: false))
     }
 
     @Test func aCapsuleAtRestHidesUntilThePointerComesNear() {

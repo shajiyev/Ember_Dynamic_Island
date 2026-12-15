@@ -27,8 +27,16 @@ nonisolated enum PillMetrics {
     static let capsuleActivityWidth: CGFloat = 200
     /// The capsule's width at rest (Settings → Displays → Island width), well short of the
     /// activity width, so an activity always visibly grows out of it.
-    static let capsuleWidthRange: ClosedRange<CGFloat> = 70...130
+    static let capsuleWidthRange: ClosedRange<CGFloat> = 50...100
     static let capsuleDefaultWidth: CGFloat = 90
+    /// A drawn notch's width at rest (Settings → Displays → Island width, with Shape set to
+    /// Notch): 185 pt by default, as a 14" MacBook Pro's notch.
+    static let drawnNotchWidthRange: ClosedRange<CGFloat> = 125...225
+    static let drawnNotchDefaultWidth: CGFloat = 185
+    /// The narrowest a strip below a resting drawn notch is: its symbol (20 pt), percentage
+    /// (38 pt), two 8 pt gaps and 14 pt margins leave the volume bar 83 pt. A narrower drawn
+    /// notch widens to this while a strip shows.
+    static let drawnNotchStripWidth: CGFloat = 185
     /// The open panel's top row on a capsule (`notchHeight` for its content): as tall as a 14"
     /// MacBook's notch, so the battery and the gear sit clear of the panel's rounded corners.
     static let capsuleTopRowHeight: CGFloat = 32
@@ -51,12 +59,21 @@ nonisolated enum IslandShape: Equatable {
     case capsule
 }
 
+/// What the island looks like on a screen without a notch (Settings → Displays → Shape).
+nonisolated enum DrawnShape: String, CaseIterable {
+    case capsule
+    case notch
+}
+
 /// Where the island is on one screen, and the rectangle the pill fills in each state.
 /// Rectangles use AppKit screen coordinates: origin at the bottom left, y pointing up.
 nonisolated struct NotchGeometry: Equatable {
     /// The island at rest: the notch, or the capsule on a screen without one.
     let notchRect: CGRect
     let shape: IslandShape
+    /// Drawn by Ember on a screen without a notch (a capsule or a drawn notch), not a real
+    /// notch: it can hide automatically and glows as Displays → Glow says.
+    let isDrawn: Bool
     /// The open panel's size: the size handed over by the app, made wider when its content
     /// needs more room beside the island (`openSideRoom`).
     let openSize: CGSize
@@ -91,6 +108,7 @@ nonisolated struct NotchGeometry: Equatable {
             height: height
         )
         shape = .notch
+        isDrawn = false
         topGap = 0
         capsuleActivityHeight = 0
         revealBand = .zero
@@ -110,20 +128,52 @@ nonisolated struct NotchGeometry: Equatable {
         notchRect = CGRect(x: screenFrame.midX - width / 2, y: screenFrame.maxY - topGap - height,
                            width: width, height: height)
         shape = .capsule
-        // 1 pt above the screen too: a pointer flicked up rests on the top edge (y == maxY),
-        // which a rectangle ending there does not contain.
-        revealBand = CGRect(x: screenFrame.midX - screenFrame.width / 4, y: screenFrame.maxY - PillMetrics.revealHeight,
-                            width: screenFrame.width / 2, height: PillMetrics.revealHeight + 1)
+        isDrawn = true
+        revealBand = Self.revealBand(on: screenFrame)
         self.openSize = CGSize(width: max(openSize.width, width + 2 * openSideRoom), height: openSize.height)
     }
 
     /// The island for a screen: its notch, or a capsule `capsuleWidth` wide when it has none.
+    /// A notch drawn on a screen without one: as tall as its menu bar, hanging from the top,
+    /// centred, `width` wide (held to `PillMetrics.drawnNotchWidthRange`), with the notch's states.
+    init(drawnNotchOn screenFrame: CGRect, menuBarHeight: CGFloat, width: CGFloat, openSize: CGSize,
+         openSideRoom: CGFloat = 0) {
+        let range = PillMetrics.drawnNotchWidthRange
+        let width = min(max(width, range.lowerBound), range.upperBound)
+        notchRect = CGRect(x: screenFrame.midX - width / 2, y: screenFrame.maxY - menuBarHeight,
+                           width: width, height: menuBarHeight)
+        shape = .notch
+        isDrawn = true
+        topGap = 0
+        capsuleActivityHeight = 0
+        revealBand = Self.revealBand(on: screenFrame)
+        self.openSize = CGSize(width: max(openSize.width, width + 2 * openSideRoom), height: openSize.height)
+    }
+
+    /// The band that brings a hidden island out: the top 3 pt, half the screen wide, centred,
+    /// and 1 pt above the screen too: a pointer flicked up rests on the top edge (y == maxY),
+    /// which a rectangle ending there does not contain.
+    private static func revealBand(on screenFrame: CGRect) -> CGRect {
+        CGRect(x: screenFrame.midX - screenFrame.width / 4, y: screenFrame.maxY - PillMetrics.revealHeight,
+               width: screenFrame.width / 2, height: PillMetrics.revealHeight + 1)
+    }
+
+    /// The island for a screen: its real notch, or else the shape chosen for screens without one.
     static func island(on screen: ScreenInfo, openSize: CGSize, openSideRoom: CGFloat,
-                       capsuleWidth: CGFloat) -> NotchGeometry {
-        NotchGeometry(screenFrame: screen.frame, topLeftArea: screen.topLeftArea, topRightArea: screen.topRightArea,
-                      openSize: openSize, openSideRoom: openSideRoom)
-            ?? NotchGeometry(capsuleOn: screen.frame, menuBarHeight: screen.menuBarHeight, width: capsuleWidth,
-                             openSize: openSize, openSideRoom: openSideRoom)
+                       capsuleWidth: CGFloat, drawnShape: DrawnShape = .capsule,
+                       drawnNotchWidth: CGFloat = PillMetrics.drawnNotchDefaultWidth) -> NotchGeometry {
+        if let notch = NotchGeometry(screenFrame: screen.frame, topLeftArea: screen.topLeftArea,
+                                     topRightArea: screen.topRightArea, openSize: openSize, openSideRoom: openSideRoom) {
+            return notch
+        }
+        switch drawnShape {
+        case .capsule:
+            return NotchGeometry(capsuleOn: screen.frame, menuBarHeight: screen.menuBarHeight, width: capsuleWidth,
+                                 openSize: openSize, openSideRoom: openSideRoom)
+        case .notch:
+            return NotchGeometry(drawnNotchOn: screen.frame, menuBarHeight: screen.menuBarHeight, width: drawnNotchWidth,
+                                 openSize: openSize, openSideRoom: openSideRoom)
+        }
     }
 
     /// Where the pointer brings a hidden capsule out, and keeps it out: from the middle of the
@@ -131,7 +181,7 @@ nonisolated struct NotchGeometry: Equatable {
     /// the capsule's top, so the pointer moving onto it crosses no gap. Empty for the notch.
     func revealArea(isOut: Bool) -> CGRect {
         guard isOut, revealBand != .zero else { return revealBand }
-        let bottom = notchRect.maxY - 1
+        let bottom = min(revealBand.minY, notchRect.maxY - 1)
         return CGRect(x: revealBand.minX, y: bottom, width: revealBand.width, height: revealBand.maxY - bottom)
     }
 
@@ -150,10 +200,14 @@ nonisolated struct NotchGeometry: Equatable {
 
     /// The frame of the pill's shape in the given state, with a strip of `stripHeight` below
     /// it (a level's or a song's). The strip keeps the state's width, except below a resting
-    /// capsule, too narrow for the strip's symbol, bar and text: it takes the activity's width.
+    /// drawn island too narrow for the strip's symbol, bar and text: a capsule takes the
+    /// activity's width, a drawn notch at least `PillMetrics.drawnNotchStripWidth`.
     func rect(for state: PillState, stripHeight: CGFloat = 0) -> CGRect {
         let base = shapeRect(for: state)
-        let width = shape == .capsule && state == .rest && stripHeight > 0 ? PillMetrics.capsuleActivityWidth : base.width
+        var width = base.width
+        if isDrawn && state == .rest && stripHeight > 0 {
+            width = shape == .capsule ? PillMetrics.capsuleActivityWidth : max(width, PillMetrics.drawnNotchStripWidth)
+        }
         return CGRect(x: base.midX - width / 2, y: base.minY - stripHeight, width: width, height: base.height + stripHeight)
     }
 

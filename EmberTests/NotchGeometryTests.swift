@@ -98,7 +98,7 @@ struct NotchGeometryTests {
     // A 2560 × 1440 monitor to the right of the 14" MacBook Pro, with a 24 pt menu bar.
     private let monitor = CGRect(x: 1512, y: 0, width: 2560, height: 1440)
 
-    private func capsule(width: CGFloat = 130, menuBarHeight: CGFloat = 24, openSideRoom: CGFloat = 0) -> NotchGeometry {
+    private func capsule(width: CGFloat = 100, menuBarHeight: CGFloat = 24, openSideRoom: CGFloat = 0) -> NotchGeometry {
         NotchGeometry(capsuleOn: monitor, menuBarHeight: menuBarHeight, width: width,
                       openSize: CGSize(width: 620, height: 200), openSideRoom: openSideRoom)
     }
@@ -106,20 +106,20 @@ struct NotchGeometryTests {
     @Test func theCapsuleFloatsCentredInTheMenuBar() {
         let geometry = capsule()
         #expect(geometry.shape == .capsule)
-        #expect(geometry.notchRect == CGRect(x: 2727, y: 1420, width: 130, height: 16))
+        #expect(geometry.notchRect == CGRect(x: 2742, y: 1420, width: 100, height: 16))
         #expect(geometry.topGap == 4)
     }
 
     @Test func theCapsuleIsTwoThirdsOfAnyMenuBarsHeight() {
         // A 30 pt menu bar, as on some monitors: a 20 pt capsule with 5 pt above and below.
         let geometry = capsule(menuBarHeight: 30)
-        #expect(geometry.notchRect == CGRect(x: 2727, y: 1415, width: 130, height: 20))
+        #expect(geometry.notchRect == CGRect(x: 2742, y: 1415, width: 100, height: 20))
         #expect(geometry.topGap == 5)
     }
 
     @Test func theCapsulesWidthIsHeldToItsRange() {
-        #expect(capsule(width: 300).notchRect.width == 130)
-        #expect(capsule(width: 50).notchRect.width == 70)
+        #expect(capsule(width: 300).notchRect.width == 100)
+        #expect(capsule(width: 30).notchRect.width == 50)
     }
 
     @Test func aLiveActivityWidensTheCapsuleTo200PointsAndMakesItALittleTaller() {
@@ -135,8 +135,8 @@ struct NotchGeometryTests {
         // out on the full width, 19 pt past each side, so everything sits as on the notch.
         #expect(capsule().rect(for: .open) == CGRect(x: 2501, y: 1236, width: 582, height: 200))
         #expect(capsule().panelOverhang == 19)
-        #expect(capsule(openSideRoom: 300).openSize.width == 730)
-        #expect(capsule(openSideRoom: 300).rect(for: .open).width == 692)
+        #expect(capsule(openSideRoom: 300).openSize.width == 700)
+        #expect(capsule(openSideRoom: 300).rect(for: .open).width == 662)
         #expect(try geometry().panelOverhang == 0)
     }
 
@@ -179,6 +179,20 @@ struct NotchGeometryTests {
         #expect(try geometry().revealArea(isOut: false) == .zero)
     }
 
+    @Test func aStripBelowANarrowDrawnNotchWidensItTo185Points() {
+        // A resting notch's strip is as wide as the notch; under 185 pt the volume bar has
+        // too little room, so the strip widens a narrower drawn notch while it shows.
+        let plain = ScreenInfo(id: 2, frame: monitor, topLeftArea: nil, topRightArea: nil, menuBarHeight: 24)
+        let size = CGSize(width: 620, height: 200)
+        func drawn(_ width: CGFloat) -> NotchGeometry {
+            NotchGeometry.island(on: plain, openSize: size, openSideRoom: 0, capsuleWidth: 80,
+                                 drawnShape: .notch, drawnNotchWidth: width)
+        }
+        #expect(drawn(125).rect(for: .rest, stripHeight: 32) == CGRect(x: monitor.midX - 92.5, y: monitor.maxY - 56, width: 185, height: 56))
+        #expect(drawn(125).rect(for: .rest).width == 125)
+        #expect(drawn(205).rect(for: .rest, stripHeight: 32).width == 205)
+    }
+
     @Test func aStripBelowARestingCapsuleWidensItToTheActivityWidth() throws {
         // A level or a new song grows down below the capsule, as below the notch; at rest the
         // capsule is too narrow for the strip's symbol, bar and text, so it takes 200 pt.
@@ -192,6 +206,35 @@ struct NotchGeometryTests {
         let plain = ScreenInfo(id: 2, frame: monitor, topLeftArea: nil, topRightArea: nil, menuBarHeight: 24)
         let size = CGSize(width: 620, height: 200)
         #expect(NotchGeometry.island(on: notched, openSize: size, openSideRoom: 0, capsuleWidth: 130).shape == .notch)
-        #expect(NotchGeometry.island(on: plain, openSize: size, openSideRoom: 0, capsuleWidth: 110).notchRect.width == 110)
+        #expect(NotchGeometry.island(on: plain, openSize: size, openSideRoom: 0, capsuleWidth: 80).notchRect.width == 80)
+    }
+
+    @Test func aScreenWithoutANotchCanHaveADrawnNotchInstead() {
+        // As tall as the menu bar, hanging from the top, Island width wide, with the notch's
+        // states; drawn, so it hides and glows as Displays says. A real notch stays itself.
+        let notched = ScreenInfo(id: 1, frame: builtIn, topLeftArea: left, topRightArea: right, menuBarHeight: 32)
+        let plain = ScreenInfo(id: 2, frame: monitor, topLeftArea: nil, topRightArea: nil, menuBarHeight: 24)
+        let size = CGSize(width: 620, height: 200)
+        let drawn = NotchGeometry.island(on: plain, openSize: size, openSideRoom: 0, capsuleWidth: 110,
+                                         drawnShape: .notch, drawnNotchWidth: 195)
+        #expect(drawn.shape == .notch)
+        #expect(drawn.isDrawn)
+        #expect(drawn.notchRect == CGRect(x: monitor.midX - 97.5, y: monitor.maxY - 24, width: 195, height: 24))
+        // Held to 125–225 pt, its own range, whatever the capsule's width.
+        #expect(NotchGeometry.island(on: plain, openSize: size, openSideRoom: 0, capsuleWidth: 110,
+                                     drawnShape: .notch, drawnNotchWidth: 90).notchRect.width == 125)
+        #expect(NotchGeometry.island(on: plain, openSize: size, openSideRoom: 0, capsuleWidth: 110,
+                                     drawnShape: .notch, drawnNotchWidth: 400).notchRect.width == 225)
+        #expect(drawn.topGap == 0)
+        #expect(drawn.rect(for: .open) == CGRect(x: monitor.midX - 310, y: monitor.maxY - 200, width: 620, height: 200))
+        #expect(drawn.panelOverhang == 0)
+        // Out, the reveal area keeps its 3 pt at the top: the notch touches it, no gap.
+        #expect(drawn.revealArea(isOut: false) == drawn.revealArea(isOut: true))
+        #expect(drawn.revealArea(isOut: false).contains(CGPoint(x: monitor.midX, y: monitor.maxY)))
+        #expect(NotchGeometry.island(on: plain, openSize: size, openSideRoom: 0, capsuleWidth: 110).isDrawn)
+        let real = NotchGeometry.island(on: notched, openSize: size, openSideRoom: 0, capsuleWidth: 110,
+                                        drawnShape: .notch, drawnNotchWidth: 195)
+        #expect(!real.isDrawn)
+        #expect(real.revealArea(isOut: false) == .zero)
     }
 }

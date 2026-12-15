@@ -31,7 +31,7 @@ the app talks to it instead of one controller.
 - Changed after the first looks, 2026-12-13 (the code blocks of Tasks 1–5 show the first
   values): a level no longer shows inside an idle capsule (hovering it opened the panel);
   it grows down below as on the notch, a resting capsule widening to 200 pt for it.
-  Capsule sizes: rest width 90 pt by default (100 until 2026-12-13), 70…130 pt; height two thirds of the
+  Capsule sizes: rest width 90 pt by default (100 until 2026-12-13), 50…100 pt (70…130 until 2026-12-15); drawn notch 185 pt by default, 125…225 pt; height two thirds of the
   menu bar's, centred in it; true half-circle ends; the glow even all round; the open
   panel's top row 32 pt on a capsule.
 - Defaults: Show on = The screen with the pointer; Hide automatically off; Show live
@@ -1424,16 +1424,21 @@ is done (it builds on Task 7's `isTucked`), as the same steps: tests first, then
 `NotchGeometryTests`, `IslandVisibilityTests`, `GlowSettingsTests`, `AppSettingsTests`,
 `SettingsSearchTests`.
 
-- [ ] Tests first: a drawn notch on a screen without one hangs from the top of the screen, as
+- [x] Tests first: a drawn notch on a screen without one hangs from the top of the screen, as
   tall as the menu bar and Island width wide, with the notch's states (wings beside it, the
   panel from the top); `NotchGeometry.isDrawn` is true for a capsule and a drawn notch, false
   for a real notch; tucking and the Displays glow apply to every drawn island (rules keyed on
   `isDrawn`, not on the capsule); Settings keeps Shape (Capsule by default), resets it with
   Displays and finds it by search.
-- [ ] Code: `IslandShape` gains nothing; the geometry gets `isDrawn`, and
+- [x] Code: `IslandShape` gains nothing; the geometry gets `isDrawn`, and
   `NotchGeometry.island(on:…)` takes the chosen shape; `IslandVisibility` and
   `GlowSettings.glow(…shape:)` take `isDrawn`; Displays gets the Shape picker above Island
   width.
+- [x] Width per shape (asked 2026-12-15): capsule 50–100 pt, drawn notch 125–225 pt (185 by
+  default); a strip under a drawn notch narrower than 185 pt widens it to 185.
+- [x] Displays names its screens (asked 2026-12-16): `DisplaysSummary` (tests first in
+  `DisplaysSummaryTests`) gives the "Now: …" line and whether Show on has a choice; the page
+  reads it again on `didChangeScreenParametersNotification`.
 - [ ] The user looks (MacBook and monitor, All screens): the monitor's drawn notch next to
   the real one. Roadmap, commit.
 

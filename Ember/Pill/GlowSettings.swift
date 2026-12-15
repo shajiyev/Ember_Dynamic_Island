@@ -100,12 +100,12 @@ nonisolated struct GlowSettings: Equatable {
     /// The glow for a state, or nil for none. Active: the activity's colour, unless it has
     /// none or its glow is off, with its feature's values (shared or its own). Open: the
     /// colour the panel's content asks for, or `color`.
-    /// On a capsule (`shape`), `capsule` then takes it away (Off) or gives it the capsule's own
-    /// strength and spread (Custom); a glow that is off stays off.
+    /// On a drawn island (a capsule or a drawn notch), `capsule` then takes it away (Off) or
+    /// gives it its own strength and spread (Custom); a glow that is off stays off.
     func glow(for state: PillState, activity: LiveActivity?, panelColor: Color?,
-              shape: IslandShape = .notch) -> PillGlow? {
+              isDrawn: Bool = false) -> PillGlow? {
         let glow = notchGlow(for: state, activity: activity, panelColor: panelColor)
-        guard shape == .capsule else { return glow }
+        guard isDrawn else { return glow }
         switch capsule.mode {
         case .off: return nil
         case .shared: return glow

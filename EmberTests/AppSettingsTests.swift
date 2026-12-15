@@ -643,29 +643,51 @@ struct AppSettingsTests {
         let settings = AppSettings(defaults: defaults)
         #expect(settings.showOn == .pointerScreen)
         #expect(settings.islandWidth == 90)
+        #expect(settings.drawnShape == .capsule)
         #expect(!settings.hidesAutomatically)
         #expect(settings.activitiesWhileHidden)
         settings.showOn = .allScreens
-        settings.islandWidth = 120
+        settings.islandWidth = 80
+        settings.drawnShape = .notch
         settings.hidesAutomatically = true
         settings.activitiesWhileHidden = false
 
         let relaunched = AppSettings(defaults: defaults)
         #expect(relaunched.showOn == .allScreens)
-        #expect(relaunched.islandWidth == 120)
+        #expect(relaunched.islandWidth == 80)
+        #expect(relaunched.drawnShape == .notch)
         #expect(relaunched.autoHide == AutoHide(isOn: true, showsActivities: false))
         relaunched.reset(.displays)
         #expect(relaunched.showOn == .pointerScreen)
         #expect(relaunched.islandWidth == 90)
+        #expect(relaunched.drawnShape == .capsule)
         #expect(relaunched.autoHide == AutoHide())
     }
 
-    @Test func theIslandWidthIsHeldTo70To130() {
+    @Test func theIslandWidthIsHeldTo50To100() {
         let settings = AppSettings(defaults: freshDefaults())
         settings.islandWidth = 400
-        #expect(settings.islandWidth == 130)
+        #expect(settings.islandWidth == 100)
         settings.islandWidth = 20
-        #expect(settings.islandWidth == 70)
+        #expect(settings.islandWidth == 50)
+    }
+
+    @Test func aDrawnNotchHasItsOwnWidthLikeTheMacBooksNotchHeldTo125To225() {
+        // Its own value under the same slider: 185 pt by default, as the MacBook's notch;
+        // from 125 to 225.
+        let defaults = freshDefaults()
+        let settings = AppSettings(defaults: defaults)
+        #expect(settings.drawnNotchWidth == 185)
+        settings.drawnNotchWidth = 400
+        #expect(settings.drawnNotchWidth == 225)
+        settings.drawnNotchWidth = 100
+        #expect(settings.drawnNotchWidth == 125)
+        settings.drawnNotchWidth = 205
+        #expect(settings.islandWidth == 90)
+        let relaunched = AppSettings(defaults: defaults)
+        #expect(relaunched.drawnNotchWidth == 205)
+        relaunched.reset(.displays)
+        #expect(relaunched.drawnNotchWidth == 185)
     }
 
     @Test func theCapsulesGlowIsSharedByDefaultSavedAndResetWithDisplays() {

@@ -13,6 +13,8 @@ extension AppDelegate {
             island.openSize = settings.panelSize
             island.openSideRoom = settings.openSideRoom
             island.capsuleWidth = settings.islandWidth
+            island.drawnShape = settings.drawnShape
+            island.drawnNotchWidth = settings.drawnNotchWidth
             island.autoHide = settings.autoHide
             island.hidesInCaptures = settings.hidesInCaptures
             island.hidesInFullScreen = settings.hidesInFullScreen

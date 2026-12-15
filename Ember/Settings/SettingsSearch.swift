@@ -24,6 +24,7 @@ nonisolated enum SettingsItem: CaseIterable, Hashable {
     case tabArrangement
     case panelWidth
     case showOn
+    case drawnShape
     case islandWidth
     case capsuleGlow
     case hidesAutomatically
@@ -103,7 +104,7 @@ nonisolated enum SettingsItem: CaseIterable, Hashable {
         case .launchAtLogin, .showsMenuBarIcon, .tapsTrackpadOnOpen, .opensOnHover, .openDelay, .closeDelay, .openSpeed, .closeSpeed, .panelShortcut, .opensOnTab, .tabCooldown,
              .hidesInCaptures, .hidesInFullScreen, .alertsInFullScreen, .lastingPriority, .panelWidth, .tabArrangement, .tabPlacement:
             return .general
-        case .showOn, .islandWidth, .capsuleGlow, .hidesAutomatically, .activitiesWhileHidden: return .displays
+        case .showOn, .drawnShape, .islandWidth, .capsuleGlow, .hidesAutomatically, .activitiesWhileHidden: return .displays
         case .glowOn, .glowColor, .alwaysOnGlow, .restGlowStrength, .restGlowSpread, .restGlowFade, .activityGlow, .activityGlowStrength, .activityGlowSpread,
              .activityGlowFade, .panelGlow, .panelGlowStrength, .panelGlowSpread, .panelGlowFade:
             return .glow
@@ -143,6 +144,7 @@ nonisolated enum SettingsItem: CaseIterable, Hashable {
         case .lastingPriority: return "In the notch, show first"
         case .panelWidth: return "Width"
         case .showOn: return "Show on"
+        case .drawnShape: return "Shape"
         case .islandWidth: return "Island width"
         case .capsuleGlow: return "Glow"
         case .hidesAutomatically: return "Hide automatically"
@@ -222,6 +224,7 @@ nonisolated enum SettingsItem: CaseIterable, Hashable {
         case .lastingPriority: return ["priority", "song", "both"]
         case .panelWidth: return ["wider", "narrower", "size"]
         case .showOn: return ["screen", "monitor", "display", "external", "pointer", "all screens"]
+        case .drawnShape: return ["capsule", "drawn notch", "look"]
         case .islandWidth: return ["capsule", "size", "pill"]
         case .capsuleGlow: return ["light", "capsule glow", "strength", "spread"]
         case .hidesAutomatically: return ["auto-hide", "Dock", "hidden"]

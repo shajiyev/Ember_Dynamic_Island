@@ -49,7 +49,8 @@ struct PillView: View {
         // activity may have none), the panel content's colour or Ember rose, or none.
         let activityGlow = controller.currentActivity?.glowColor
         let glow = controller.isConcealed ? nil
-            : controller.glow.glow(for: state, activity: controller.currentActivity, panelColor: panelGlow, shape: island)
+            : controller.glow.glow(for: state, activity: controller.currentActivity, panelColor: panelGlow,
+                                    isDrawn: controller.geometry?.isDrawn == true)
         // No glow keeps Ember rose at no strength, so a glow that comes back fades in.
         let glowColor = glow?.color ?? PillStyle.glowColor
         let glowOpacity = glow?.opacity ?? 0

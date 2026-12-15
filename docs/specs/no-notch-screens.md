@@ -31,7 +31,7 @@ little wider, the cover on its left and the equalizer on its right, inside the c
   height; circular corners, not continuous ones, which look like a rounded rectangle), like
   the iPhone's island. It never reaches below the menu bar, so it never covers a window's
   title bar.
-- Width at rest: **90 pt** by default (100 until 2026-12-13), 70 to 130 pt, set by the user (see Settings →
+- Width at rest: **90 pt** by default (100 until 2026-12-13), 50 to 100 pt (70 to 130 until 2026-12-15), set by the user (see Settings →
   Displays).
 - **Live activity:** the capsule grows to a fixed width of about **200 pt** (tuned on
   screen) and a little taller, to **73% of the menu bar's height** (18 pt in a 24 pt menu
@@ -69,7 +69,7 @@ All sizes live in one place (`NotchGeometry`), next to the notch's.
   every state. The strip is not part of what opens the panel on hover, so it can be dragged.
   (Built first as "inside the capsule while idle", as designed; dropped 2026-12-13 after the
   first look: the level inside was part of the capsule, so hovering it opened the panel.)
-- At rest the capsule (70–130 pt) is too narrow for the strip's symbol, bar and percentage,
+- At rest the capsule (50–100 pt) is too narrow for the strip's symbol, bar and percentage,
   so a strip below a resting capsule widens it to the activity width (200 pt); the new
   song's strip too. With an activity or the open panel it is already wider.
 - The volume shows on any screen. Brightness shows for the Mac's **built-in** screen (with or
@@ -121,12 +121,23 @@ Added 2026-12-13 (asked by the user): on screens without a notch, the island can
 - **Shape:** Capsule (default) or Notch, for every screen without a real notch.
 - The drawn notch looks and behaves like the real one: black, hanging from the top of the
   screen, as tall as the menu bar, with the notch's flared top corners, its wings beside it,
-  its panel and its glow fading in from the top. Its width at rest is the Island width.
+  its panel and its glow fading in from the top. Its width at rest is its own: the Island
+  width slider sets the capsule's width while Shape is Capsule and the drawn notch's while
+  Shape is Notch, each kept apart (asked 2026-12-13). The drawn notch is **185 pt** by
+  default, as a 14" MacBook Pro's notch, from **125 to 225 pt** (chosen 2026-12-15). A
+  resting notch's strip is as wide as the notch, and at 90 pt (the capsule's width, used at
+  first) the volume strip had no room for its bar; so a strip below a drawn notch narrower
+  than 185 pt widens it to 185 while it shows (the bar keeps 83 pt).
 - Unlike a real notch it can be seen at rest (it is black over the menu bar), so everything
   that applies to the capsule applies to it too: Hide automatically, Show live activities
   while hidden, and Displays → Glow.
 - It covers the middle of the menu bar, as the capsule does; macOS does not move menus
   aside for it.
+- Hidden automatically, the pointer flicked to the top centre brings it out and, as on the
+  MacBook, it is then under the pointer, so the panel opens once it is in place.
+- Built as a notch-shaped geometry with `NotchGeometry.isDrawn` set
+  (`init(drawnNotchOn:…)`); hiding, the reveal area and Displays → Glow follow `isDrawn`,
+  the look follows `shape`.
 
 ### Elsewhere in the app
 
@@ -145,11 +156,21 @@ A new sidebar page right after General, with a display symbol. Header line: "Whe
 island shows, and how it looks on screens without a notch." Reset to Defaults as on every
 page. Recorded in docs/specs/settings.md (its page list and a Displays section) when built.
 
+The page names the screens its settings apply to, read again whenever a screen is added or
+removed (added 2026-12-16, asked by the user, who was unsure who the page is for):
+- At the top of "Screens without a notch", a grey line: "Now: G274QPF E2" (the names macOS
+  gives the screens without a notch), "Now: This Mac's screen" for a MacBook without a notch,
+  or "None connected: these apply when you connect a monitor." The settings are kept either
+  way, so they are ready when a monitor is connected.
+- With only one screen connected, Show on is greyed out and its footer starts "Only one
+  screen is connected now, so the island is on it."
+
 | Setting | Default | What it does |
 |---|---|---|
 | Show on | The screen with the pointer | Two-part picker: The screen with the pointer / All screens. |
 | Shape | Capsule | Capsule / Notch: what the island looks like on screens without a notch (see "A drawn notch"). |
-| Island width | 90 pt | Stepped slider (10 pt steps) for the capsule's width at rest, on every screen without a notch, from 70 to 130 pt (chosen 2026-12-13), well short of the 200 pt live-activity width, so an activity always visibly grows out of it. The activity width does not change. |
+| Island width (Notch) | 185 pt | The same slider, while Shape is Notch: the drawn notch's own width, 125 to 225 pt. |
+| Island width | 90 pt | Stepped slider (10 pt steps) for the capsule's width at rest, on every screen without a notch, from 50 to 100 pt (chosen 2026-12-15), well short of the 200 pt live-activity width, so an activity always visibly grows out of it. The activity width does not change. |
 | Glow | Shared | Off / Shared / Custom, like a feature's Live activity glow (asked 2026-12-13). Shared: capsules glow as the notch does (the Glow page's values). Off: no glow around capsules; the notch keeps its own. Custom: the capsule's own Strength and Spread for every glow on a capsule (resting, live activity, open panel), with a Preview; no Fade, as a capsule's glow is even all round. Colours stay as they are, and a glow switched off on the Glow page or on a feature's page stays off. Greyed out while Glow is off. |
 | Hide automatically | off | Described above. |
 | Show live activities while hidden | on | Described above; greyed out while Hide automatically is off. |
@@ -199,6 +220,8 @@ Planned:
 - `Ember/Pill/PillController.swift` — given its screen and shape.
 - The three rule types, in `Ember/Pill/`.
 - `Ember/Settings/DisplaysPage.swift` — the new Settings page.
+- `Ember/Settings/DisplaysSummary.swift` — the screens the page names, and whether Show on
+  has a choice (`DisplaysSummaryTests`).
 
 ## Gotchas
 - The menu bar's height is the screen's frame top minus its `visibleFrame` top; where that is

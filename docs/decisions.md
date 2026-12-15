@@ -2098,3 +2098,10 @@ release. Reproduced by restarting BetterDisplay after Ember; the tap list
   choice, for the same reason as macOS 14: a broader audience. The release run's version
   change, appcast entry and Updates page, and the public "macOS 14 or later" wording, were
   put back, so nothing public promises what the download cannot do yet.
+
+## 2026-12-16 — Settings → Displays stays one page and names its screens
+- **Decision:** one Displays page for every screen without a notch, external monitor or
+  MacBook without a notch alike, with a line naming the screens it applies to now ("Now:
+  G274QPF E2", "This Mac's screen", or none connected); Show on is greyed out with one
+  screen. **Why:** the user was unsure who the page is for; naming the screens answers that
+  without a second set of settings. Settings per screen stay out of scope until asked for.

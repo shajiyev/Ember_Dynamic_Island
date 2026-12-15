@@ -150,12 +150,12 @@ struct GlowSettingsTests {
     @Test func aCapsulesGlowIsSharedOffOrItsOwn() {
         var glow = GlowSettings()
         let shared = glow.glow(for: .rest, activity: nil, panelColor: nil)
-        #expect(glow.glow(for: .rest, activity: nil, panelColor: nil, shape: .capsule) == shared)
+        #expect(glow.glow(for: .rest, activity: nil, panelColor: nil, isDrawn: true) == shared)
         glow.capsule = FeatureGlow(mode: .off)
-        #expect(glow.glow(for: .rest, activity: nil, panelColor: nil, shape: .capsule) == nil)
+        #expect(glow.glow(for: .rest, activity: nil, panelColor: nil, isDrawn: true) == nil)
         #expect(glow.glow(for: .rest, activity: nil, panelColor: nil) == shared)   // the notch keeps its own
         glow.capsule = FeatureGlow(mode: .custom, custom: GlowValues(strength: 0.4, spread: 12, fade: 0.55))
-        let own = glow.glow(for: .open, activity: nil, panelColor: nil, shape: .capsule)
+        let own = glow.glow(for: .open, activity: nil, panelColor: nil, isDrawn: true)
         #expect(own?.opacity == 0.4)
         #expect(own?.radius == 12)
         #expect(own?.color == glow.color)
@@ -165,6 +165,6 @@ struct GlowSettingsTests {
         var glow = GlowSettings()
         glow.resting = false
         glow.capsule = FeatureGlow(mode: .custom, custom: GlowValues(strength: 0.4, spread: 12, fade: 0.55))
-        #expect(glow.glow(for: .rest, activity: nil, panelColor: nil, shape: .capsule) == nil)
+        #expect(glow.glow(for: .rest, activity: nil, panelColor: nil, isDrawn: true) == nil)
     }
 }

@@ -6,6 +6,8 @@ struct DisplaysPage: View {
     @Bindable var settings: AppSettings
     /// Plays an activity on the island (the glow's Preview).
     let showExample: (LiveActivity) -> Void
+    /// The screens connected now, read again whenever one is added or removed.
+    @State private var screens = DisplaysSummary.now
 
     var body: some View {
         Form {
@@ -15,12 +17,26 @@ struct DisplaysPage: View {
                                   options: [(.pointerScreen, "The screen with the pointer"), (.allScreens, "All screens")])
                 }
                 .settingsItem(.showOn)
+                .disabled(!screens.canChooseScreen)
             } footer: {
-                Text("With the pointer, one island moves to the screen the pointer is on. With all screens, every screen has one; the panel opens on the one you use, and the keyboard shortcut opens it on the screen with the pointer.")
+                Text((screens.canChooseScreen ? "" : "Only one screen is connected now, so the island is on it. ")
+                     + "With the pointer, one island moves to the screen the pointer is on. With all screens, every screen has one; the panel opens on the one you use, and the keyboard shortcut opens it on the screen with the pointer.")
                     .settingsFooter()
             }
             Section {
-                IslandWidthRow(width: $settings.islandWidth)
+                Text(screens.withoutNotch)
+                    .foregroundStyle(.secondary)
+                LabeledContent(SettingsItem.drawnShape.title) {
+                    SlidingPicker(title: SettingsItem.drawnShape.title, selection: $settings.drawnShape,
+                                  options: [(.capsule, "Capsule"), (.notch, "Notch")])
+                }
+                .settingsItem(.drawnShape)
+                // One slider, each shape's own width.
+                if settings.drawnShape == .capsule {
+                    IslandWidthRow(width: $settings.islandWidth, range: PillMetrics.capsuleWidthRange)
+                } else {
+                    IslandWidthRow(width: $settings.drawnNotchWidth, range: PillMetrics.drawnNotchWidthRange)
+                }
                 CapsuleGlowRows(settings: settings, showExample: showExample)
                 Toggle(SettingsItem.hidesAutomatically.title, isOn: $settings.hidesAutomatically)
                     .settingsItem(.hidesAutomatically)
@@ -30,21 +46,24 @@ struct DisplaysPage: View {
             } header: {
                 Text("Screens without a notch")
             } footer: {
-                Text("On an external monitor or a MacBook without a notch, the island is a capsule in the menu bar. Its glow is Shared with the notch (the Glow page), Off, or its own (Custom); every glow switched off on the Glow page stays off. Hidden automatically, it comes out when the pointer reaches the top centre of the screen. Volume and brightness always bring it out.")
+                Text("On an external monitor or a MacBook without a notch, the island is a capsule in the menu bar, or a notch drawn at the top of the screen. Its glow is Shared with the notch (the Glow page), Off, or its own (Custom); every glow switched off on the Glow page stays off. Hidden automatically, it comes out when the pointer reaches the top of the screen near its centre. Volume and brightness always bring it out.")
                     .settingsFooter()
             }
             ResetSection(page: .displays, settings: settings)
         }
+        .onReceive(NotificationCenter.default.publisher(for: NSApplication.didChangeScreenParametersNotification)) { _ in
+            screens = DisplaysSummary.now
+        }
     }
 }
 
-/// Displays → Island width: the capsule's width at rest, in 10 pt steps, with the width
-/// beside it.
+/// Displays → Island width: the chosen shape's width at rest, in 10 pt steps, with the
+/// width beside it.
 private struct IslandWidthRow: View {
     @Binding var width: Double
+    let range: ClosedRange<CGFloat>
 
     var body: some View {
-        let range = PillMetrics.capsuleWidthRange
         LabeledContent(SettingsItem.islandWidth.title) {
             HStack(spacing: 8) {
                 SteppedSlider(value: $width, range: Double(range.lowerBound)...Double(range.upperBound), step: 10)

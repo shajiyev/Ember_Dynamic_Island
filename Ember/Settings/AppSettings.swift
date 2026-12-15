@@ -44,12 +44,23 @@ final class AppSettings {
     var alertsInFullScreen: Bool { didSet { save(alertsInFullScreen, Key.alertsInFullScreen) } }
     /// Where the island shows (Settings → Displays → Show on).
     var showOn: ShowOn { didSet { save(showOn.rawValue, Key.showOn) } }
+    /// What the island looks like on a screen without a notch.
+    var drawnShape: DrawnShape { didSet { save(drawnShape.rawValue, Key.drawnShape) } }
     /// The capsule's width at rest on screens without a notch, held to its range.
     var islandWidth: Double {
         didSet {
             let clamped = Self.clampedIslandWidth(islandWidth)
             guard clamped == islandWidth else { islandWidth = clamped; return }
             save(islandWidth, Key.islandWidth)
+        }
+    }
+    /// A drawn notch's width at rest, held to its range; the same slider as `islandWidth`,
+    /// shown while Shape is Notch.
+    var drawnNotchWidth: Double {
+        didSet {
+            let clamped = Self.clamped(drawnNotchWidth, to: PillMetrics.drawnNotchWidthRange)
+            guard clamped == drawnNotchWidth else { drawnNotchWidth = clamped; return }
+            save(drawnNotchWidth, Key.drawnNotchWidth)
         }
     }
     /// The capsule hides at rest and comes out when the pointer reaches the top centre.
@@ -293,6 +304,8 @@ final class AppSettings {
         static let alertsInFullScreen = "alertsInFullScreen"
         static let showOn = "showOn"
         static let islandWidth = "islandWidth"
+        static let drawnShape = "drawnShape"
+        static let drawnNotchWidth = "drawnNotchWidth"
         static let hidesAutomatically = "hidesAutomatically"
         static let activitiesWhileHidden = "activitiesWhileHidden"
         static let capsuleGlow = "capsuleGlow"
@@ -371,6 +384,9 @@ final class AppSettings {
         hidesInFullScreen = defaults.object(forKey: Key.hidesInFullScreen) as? Bool ?? false
         alertsInFullScreen = bool(Key.alertsInFullScreen)
         showOn = defaults.string(forKey: Key.showOn).flatMap(ShowOn.init(rawValue:)) ?? .pointerScreen
+        drawnShape = defaults.string(forKey: Key.drawnShape).flatMap(DrawnShape.init(rawValue:)) ?? .capsule
+        drawnNotchWidth = Self.clamped(defaults.object(forKey: Key.drawnNotchWidth) as? Double
+                                       ?? Double(PillMetrics.drawnNotchDefaultWidth), to: PillMetrics.drawnNotchWidthRange)
         islandWidth = Self.clampedIslandWidth(defaults.object(forKey: Key.islandWidth) as? Double
                                               ?? Double(PillMetrics.capsuleDefaultWidth))
         hidesAutomatically = defaults.object(forKey: Key.hidesAutomatically) as? Bool ?? false
@@ -525,6 +541,8 @@ final class AppSettings {
             panelWidth = fresh.panelWidth
         case .displays:
             showOn = fresh.showOn
+            drawnShape = fresh.drawnShape
+            drawnNotchWidth = fresh.drawnNotchWidth
             islandWidth = fresh.islandWidth
             hidesAutomatically = fresh.hidesAutomatically
             activitiesWhileHidden = fresh.activitiesWhileHidden
@@ -599,7 +617,7 @@ final class AppSettings {
                     Key.showsMenuBarIcon, Key.tapsTrackpadOnOpen,
                     Key.opensOnTab, Key.tabCooldown, Key.lastingPriority, Key.tabsLeft, Key.tabsRight,
                     Key.tabPlacement, Key.tabsRail, Key.panelWidth]
-        case .displays: return [Key.showOn, Key.islandWidth, Key.hidesAutomatically, Key.activitiesWhileHidden,
+        case .displays: return [Key.showOn, Key.drawnShape, Key.islandWidth, Key.drawnNotchWidth, Key.hidesAutomatically, Key.activitiesWhileHidden,
                                 Key.capsuleGlow]
         case .glow:
             return [Key.glowOn, Key.glowColor, Key.alwaysOnGlow, Key.restGlowStrength, Key.restGlowSpread, Key.restGlowFade,
@@ -654,8 +672,11 @@ final class AppSettings {
     }
 
     private static func clampedIslandWidth(_ width: Double) -> Double {
-        let range = PillMetrics.capsuleWidthRange
-        return min(max(width, Double(range.lowerBound)), Double(range.upperBound))
+        clamped(width, to: PillMetrics.capsuleWidthRange)
+    }
+
+    private static func clamped(_ width: Double, to range: ClosedRange<CGFloat>) -> Double {
+        min(max(width, Double(range.lowerBound)), Double(range.upperBound))
     }
 
     private static func clampedWidth(_ width: Double) -> Double {
