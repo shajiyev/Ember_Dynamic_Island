@@ -31,7 +31,7 @@ the app talks to it instead of one controller.
 - Changed after the first looks, 2026-12-13 (the code blocks of Tasks 1–5 show the first
   values): a level no longer shows inside an idle capsule (hovering it opened the panel);
   it grows down below as on the notch, a resting capsule widening to 200 pt for it.
-  Capsule sizes: rest width 90 pt by default (100 until 2026-12-13), 50…100 pt (70…130 until 2026-12-15); drawn notch 185 pt by default, 125…225 pt; height two thirds of the
+  Capsule sizes: rest width 60 pt by default (100 until 2026-12-13, 90 until 2026-12-16), 30…80 pt (70…130 until 2026-12-15, 50…100 until 2026-12-16); drawn notch 185 pt by default, 125…225 pt; height two thirds of the
   menu bar's, centred in it; true half-circle ends; the glow even all round; the open
   panel's top row 32 pt on a capsule.
 - Defaults: Show on = The screen with the pointer; Hide automatically off; Show live
@@ -1450,18 +1450,24 @@ is done (it builds on Task 7's `isTucked`), as the same steps: tests first, then
 - Test: `EmberTests/NotchGeometryTests.swift` (if a size changes, its expected rectangles change
   with it, in the same step)
 
-- [ ] **Step 1: Tune with the user.** On the monitor, go through the capsule's width at rest,
+- [x] **Step 1: Tune with the user.** (2026-12-16: the capsule 60 pt by default, 30–80 pt;
+  the level strip's bar runs 8 pt from the number; the rest kept as it was.) On the monitor, go through the capsule's width at rest,
   its gap, the activity width, the wing content, the open panel's corners and top row, and
   the glow; change the values in `PillMetrics` and `PillStyle.style(for:shape:)` as the user
   says, updating the expected rectangles in `NotchGeometryTests` to match. Run TEST and BUILD
   after each round.
-- [ ] **Step 2: The VMs.** Build a DMG with `scripts/release.sh`'s build step only (no version
+- [x] **Step 2: The VMs.** (2026-12-16: `ember-no-notch-a.dmg`, `x86_64 arm64`. In the
+  macOS 14 and 15 VMs the capsule, the welcome and Settings → Displays work. Volume cannot
+  be checked in a VM: its keys go to the host Mac; checked on the user's monitor instead.) Build a DMG with `scripts/release.sh`'s build step only (no version
   bump or appcast) as `ember-no-notch-a.dmg`, a new name (never overwrite a file a VM has
   seen), into the shared folder. In the macOS 14 and 15 VMs: the capsule shows; the welcome
   plays on it; Settings → Displays works; volume shows sideways at rest. Check the DMG holds
   both architectures: `lipo -archs` on the app's binary prints `x86_64 arm64`; if not, stop and
   report.
-- [ ] **Step 3: The docs.** docs/specs/no-notch-screens.md: status "built", Key files, Gotchas
+- [x] **Step 3: The docs.** (Done 2026-12-16, except the README: by the 2026-12-12
+  decision nothing public promises what the download cannot do yet, so the README's
+  requirements change with the 1.1 content work. #28 is "built" in features.md until the VMs
+  and the tuning are done; the DDC row is #52.) docs/specs/no-notch-screens.md: status "built", Key files, Gotchas
   and Tests as built, the tuned sizes. docs/specs/settings.md: Displays in the page table and a
   `## Displays` section with the four settings (as in the spec's table). docs/architecture.md:
   `IslandScreens`, `ScreenInfo`, `ScreenChoice`, `IslandVisibility` in Modules; Data flow's
@@ -1476,7 +1482,7 @@ is done (it builds on Task 7's `isTucked`), as the same steps: tests first, then
   bar. Settings → Displays chooses the screen with the pointer or all screens, the capsule's
   width, and hiding it automatically."; under Requirements, replace the "A MacBook with a
   notch…" item with "Any Mac with macOS 14 (Sonoma) or later."
-- [ ] **Step 4: Checkpoint.** Roadmap Current status: #28 done, not released; next, the content
+- [x] **Step 4: Checkpoint.** (2026-12-16) Roadmap Current status: #28 done, not released; next, the content
   work for 1.1 (landing page, README, docs, launch video: the website demos must show the
   capsule too, CLAUDE.md hard rule) and the 1.1 release. Give the user the commit command
   for the tuning and the docs.

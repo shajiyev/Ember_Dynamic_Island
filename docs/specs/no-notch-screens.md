@@ -1,6 +1,7 @@
 # Screens without a notch (#28)
 
-Date: 2026-12-13. Status: designed, not built (plan: docs/plans/no-notch-screens.md).
+Date: 2026-12-13. Status: built 2026-12-13 to 2026-12-16, for 1.1, not released yet (plan:
+docs/plans/no-notch-screens.md); checked on macOS 26 and in the macOS 14 and 15 VMs.
 Part of release 1.1.
 
 ## Goal
@@ -31,7 +32,8 @@ little wider, the cover on its left and the equalizer on its right, inside the c
   height; circular corners, not continuous ones, which look like a rounded rectangle), like
   the iPhone's island. It never reaches below the menu bar, so it never covers a window's
   title bar.
-- Width at rest: **90 pt** by default (100 until 2026-12-13), 50 to 100 pt (70 to 130 until 2026-12-15), set by the user (see Settings →
+- Width at rest: **60 pt** by default (100 until 2026-12-13, 90 until 2026-12-16), 30 to 80 pt
+  (70 to 130 until 2026-12-15, 50 to 100 until 2026-12-16), set by the user (see Settings →
   Displays).
 - **Live activity:** the capsule grows to a fixed width of about **200 pt** (tuned on
   screen) and a little taller, to **73% of the menu bar's height** (18 pt in a 24 pt menu
@@ -69,7 +71,7 @@ All sizes live in one place (`NotchGeometry`), next to the notch's.
   every state. The strip is not part of what opens the panel on hover, so it can be dragged.
   (Built first as "inside the capsule while idle", as designed; dropped 2026-12-13 after the
   first look: the level inside was part of the capsule, so hovering it opened the panel.)
-- At rest the capsule (50–100 pt) is too narrow for the strip's symbol, bar and percentage,
+- At rest the capsule (30–80 pt) is too narrow for the strip's symbol, bar and percentage,
   so a strip below a resting capsule widens it to the activity width (200 pt); the new
   song's strip too. With an activity or the open panel it is already wider.
 - The volume shows on any screen. Brightness shows for the Mac's **built-in** screen (with or
@@ -127,7 +129,7 @@ Added 2026-12-13 (asked by the user): on screens without a notch, the island can
   default, as a 14" MacBook Pro's notch, from **125 to 225 pt** (chosen 2026-12-15). A
   resting notch's strip is as wide as the notch, and at 90 pt (the capsule's width, used at
   first) the volume strip had no room for its bar; so a strip below a drawn notch narrower
-  than 185 pt widens it to 185 while it shows (the bar keeps 83 pt).
+  than 185 pt widens it to 185 while it shows.
 - Unlike a real notch it can be seen at rest (it is black over the menu bar), so everything
   that applies to the capsule applies to it too: Hide automatically, Show live activities
   while hidden, and Displays → Glow.
@@ -170,7 +172,7 @@ removed (added 2026-12-16, asked by the user, who was unsure who the page is for
 | Show on | The screen with the pointer | Two-part picker: The screen with the pointer / All screens. |
 | Shape | Capsule | Capsule / Notch: what the island looks like on screens without a notch (see "A drawn notch"). |
 | Island width (Notch) | 185 pt | The same slider, while Shape is Notch: the drawn notch's own width, 125 to 225 pt. |
-| Island width | 90 pt | Stepped slider (10 pt steps) for the capsule's width at rest, on every screen without a notch, from 50 to 100 pt (chosen 2026-12-15), well short of the 200 pt live-activity width, so an activity always visibly grows out of it. The activity width does not change. |
+| Island width | 60 pt | Stepped slider (10 pt steps) for the capsule's width at rest, on every screen without a notch, from 30 to 80 pt (chosen 2026-12-16), well short of the 200 pt live-activity width, so an activity always visibly grows out of it. The activity width does not change. |
 | Glow | Shared | Off / Shared / Custom, like a feature's Live activity glow (asked 2026-12-13). Shared: capsules glow as the notch does (the Glow page's values). Off: no glow around capsules; the notch keeps its own. Custom: the capsule's own Strength and Spread for every glow on a capsule (resting, live activity, open panel), with a Preview; no Fade, as a capsule's glow is even all round. Colours stay as they are, and a glow switched off on the Glow page or on a feature's page stays off. Greyed out while Glow is off. |
 | Hide automatically | off | Described above. |
 | Show live activities while hidden | on | Described above; greyed out while Hide automatically is off. |
@@ -206,20 +208,28 @@ windows, which would share one state and open the panel everywhere at once).
   - *Hidden or not*: from Hide automatically, Show live activities while hidden, the shape,
     whether the pointer is at the top centre, the island's state, and whether an activity
     or a level is showing.
-- **The pointer's screen** comes from a mouse-moved watch (no permission needed) that does
-  nothing until the pointer crosses to another screen. Its cost is measured and recorded in
-  docs/performance.md.
-- **A hidden capsule** keeps its window with a thin hover strip at the top centre, so the
-  pointer can still find it.
+- **The pointer's screen** comes from looking where the pointer is 5 times a second (no
+  permission needed), only while there is something to follow (built so after a mouse-moved
+  watch cost 2–2.5% CPU; docs/performance.md).
+- **A hidden island** is found the same way, 10 times a second, only while Hide
+  automatically is on: nothing is put over the menu bar (see Gotchas).
 
 ## Key files
 <!-- Kept current at every checkpoint: describes the feature AS BUILT. -->
-Planned:
-- `Ember/Pill/NotchGeometry.swift` — the notch and capsule shapes and their sizes.
-- `Ember/Pill/IslandScreens.swift` — the coordinator: one controller per island.
-- `Ember/Pill/PillController.swift` — given its screen and shape.
-- The three rule types, in `Ember/Pill/`.
-- `Ember/Settings/DisplaysPage.swift` — the new Settings page.
+- `Ember/Pill/NotchGeometry.swift` — every island's rectangles: the real notch, the capsule
+  (`init(capsuleOn:…)`) and the drawn notch (`init(drawnNotchOn:…)`), chosen by
+  `NotchGeometry.island(on:…)`; `isDrawn`, the reveal area, and the sizes in `PillMetrics`.
+- `Ember/Pill/ScreenInfo.swift` — a screen as plain values (frame, menu bar, notch or not).
+- `Ember/Pill/ScreenChoice.swift` — Show on (`ShowOn`) and which screens get an island.
+- `Ember/Pill/IslandVisibility.swift` — whether a drawn island is tucked away.
+- `Ember/Pill/IslandScreens.swift` — the coordinator: one `PillController` per island, the
+  pointer's screen, one open panel at a time.
+- `Ember/Pill/PillController.swift` — placed on its screen (`place(on:)`); Hide
+  automatically and the reveal look.
+- `Ember/Pill/PillStyle.swift`, `NotchShape.swift` (`flares`), `PillView.swift` — the
+  capsule's look, sliding in and out.
+- `Ember/Pill/GlowSettings.swift` — Displays → Glow for drawn islands (`isDrawn`).
+- `Ember/Settings/DisplaysPage.swift` — the Settings page.
 - `Ember/Settings/DisplaysSummary.swift` — the screens the page names, and whether Show on
   has a choice (`DisplaysSummaryTests`).
 
@@ -251,12 +261,14 @@ Planned:
   universal (check with `lipo -archs`).
 
 ## Tests
-Planned:
-- Unit tests for the capsule's sizes (rest, activity, open, the width limits) and for the
-  three rule types.
+- `NotchGeometryTests`: the capsule and the drawn notch at rest, with an activity, open,
+  with a strip, their width limits, the reveal area. `ScreenInfoTests`, `ScreenChoiceTests`,
+  `IslandVisibilityTests`, `PillStyleTests` (the capsule's look), `GlowSettingsTests`
+  (Displays → Glow), `AppSettingsTests` (the Displays settings, saved and reset),
+  `SettingsSearchTests`, `DisplaysSummaryTests`, `PillControllerTests`.
 - By hand on macOS 26: the MacBook alone; with the monitor in both Show on modes; lid closed;
   Hide automatically with and without activities; volume and brightness at rest and with a song.
 - In the macOS 14 and 15 VMs (no notch): the capsule, Settings → Displays, the welcome.
 
 ## Last updated
-2026-12-13 — designed in the brainstorm.
+2026-12-16 — as built: the drawn notch, a width per shape, the page naming its screens.

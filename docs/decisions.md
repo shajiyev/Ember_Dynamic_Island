@@ -2105,3 +2105,22 @@ release. Reproduced by restarting BetterDisplay after Ember; the tap list
   G274QPF E2", "This Mac's screen", or none connected); Show on is greyed out with one
   screen. **Why:** the user was unsure who the page is for; naming the screens answers that
   without a second set of settings. Settings per screen stay out of scope until asked for.
+
+## 2026-12-13 — Screens without a notch (#28): how it is built
+- **Decision:** one coordinator (`IslandScreens`) with one `PillController` per screen that
+  has an island. **Why:** one controller drawing several windows would share one state, so
+  the panel would open on every screen at once.
+- **Decision:** on a screen without a notch the island is a black capsule in the menu bar,
+  like the iPhone's island (two thirds of the menu bar tall, half-circle ends), with the
+  activity inside it. **Why:** there is no notch to grow around; the iPhone's look is the
+  one people know. A drawn notch is the other choice (Shape), so a MacBook and a monitor can
+  look alike (asked by the user).
+- **Decision:** a volume or brightness level always brings out a hidden island. **Why:**
+  Ember turns off macOS's own indicator, so the island is the only feedback for the key.
+- **Decision:** Displays is its own Settings page, after General. **Why:** Show on and the
+  look of the screens without a notch are six settings; General was already long.
+- **Decision:** the pointer is found by looking where it is (5 times a second to follow it
+  across screens, 10 while Hide automatically is on), not by watching pointer events or
+  putting a strip over the menu bar. **Why:** watching events cost 2–2.5% CPU while the
+  pointer moved; a strip took the menu bar's clicks (docs/performance.md).
+

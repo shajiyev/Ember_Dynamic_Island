@@ -27,8 +27,8 @@ nonisolated enum PillMetrics {
     static let capsuleActivityWidth: CGFloat = 200
     /// The capsule's width at rest (Settings → Displays → Island width), well short of the
     /// activity width, so an activity always visibly grows out of it.
-    static let capsuleWidthRange: ClosedRange<CGFloat> = 50...100
-    static let capsuleDefaultWidth: CGFloat = 90
+    static let capsuleWidthRange: ClosedRange<CGFloat> = 30...80
+    static let capsuleDefaultWidth: CGFloat = 60
     /// A drawn notch's width at rest (Settings → Displays → Island width, with Shape set to
     /// Notch): 185 pt by default, as a 14" MacBook Pro's notch.
     static let drawnNotchWidthRange: ClosedRange<CGFloat> = 125...225

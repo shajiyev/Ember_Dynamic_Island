@@ -646,7 +646,7 @@ The scene (15.2 s, then again):
   Open 502 × 187, flares 19, bottom 24, the song's colour 80% / 10 / 60%. The flares lie
   inside those widths. Springs: response 0.38, opening damping 0.8, all else 1.
 - **The panel** (`PanelView`, sidebar, the default): the rail 24 from the left, 36 wide,
-  6 from the top and 8 from the bottom, white at 7%, with five large tabs (22, 13 pt icons,
+  6 from the top and 8 from the bottom, no strip behind it (white at 7% until 2026-12-15), with five large tabs (22, 13 pt icons,
   4 apart): Music (chosen, white at 15%), Shelf, Timer, Calendar, Keep awake; "MUSIC" at
   74, level with the first tab; the battery (34) and the gear (22) 24 from the right.
   Style A (`NowPlayingPanelView`): a 96 cover (corners 12), 18 apart from the title (15

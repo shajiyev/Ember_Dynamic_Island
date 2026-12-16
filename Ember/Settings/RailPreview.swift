@@ -37,7 +37,6 @@ struct RailPreview: View {
             }
             .padding(.vertical, RailLayout.padding)
             .frame(width: RailLayout.width, height: railHeight)
-            .background(RoundedRectangle(cornerRadius: RailLayout.width / 2).fill(.white.opacity(0.07)))
             .offset(x: RailLayout.leading, y: RailLayout.topInset)
             if let first = settings.shownTabs.first {
                 // Level with the first tab, as in the panel.

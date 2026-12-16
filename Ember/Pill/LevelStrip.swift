@@ -30,12 +30,13 @@ struct LevelStrip: View {
                        showsKnob: true)
                 // A key press glides to the next dot; a drag follows the pointer at once.
                 .animation(isDragging ? nil : .smooth(duration: 0.15), value: readout.fill)
+            // Its own width, so the bar ends as close to it as it starts after the symbol
+            // (a fixed 38 pt column left a wide gap before "13%"). The bar gives way.
             Text(readout.text)
                 .font(.system(size: 12, weight: .semibold))
                 .monospacedDigit()
                 .lineLimit(1)
-                .minimumScaleFactor(0.7)   // "Muted" and "100%" shrink instead of being cut off
-                .frame(width: 38, alignment: .trailing)
+                .fixedSize()
         }
         .foregroundStyle(.white)
         .padding(.horizontal, margin)

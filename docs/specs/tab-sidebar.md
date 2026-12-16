@@ -11,7 +11,7 @@ the default** (asked by the user before 1.0), and the top row is the other choic
 list), and saw it in another notch app (name unknown; only the idea is borrowed).
 
 When this is done, a user picks Sidebar in Settings → General → Tabs, opens the panel, and
-sees the tabs in a rounded strip down its left side, the battery and the gear alone at the
+sees the tabs in a column down its left side, the battery and the gear alone at the
 top right, and every tab's content exactly as roomy as before.
 
 Mocked up while designing (`.superpowers/brainstorm/`, not committed): the rail's look
@@ -36,10 +36,12 @@ small grey capitals: **10 pt capitals** chosen).
 └────────────────────────────────────────────────────┘
 ```
 
-- A slightly lighter rounded strip (white at about 7%) down the panel's left side, from near
-  the panel's top edge (beside the notch, where the top row's left side was) to near its
-  bottom. About 36 pt wide, 24 pt in from the panel's edge (clear of the top corner's flare, like the top row).
-- The tabs in a column inside it, in the rail's own order (see Settings). Same icons, sizes
+- A column down the panel's left side, from near the panel's top edge (beside the notch,
+  where the top row's left side was) to near its bottom. About 36 pt wide, 24 pt in from the
+  panel's edge (clear of the top corner's flare, like the top row). No strip behind it
+  (until 2026-12-15 a lighter rounded strip, white at about 7%): the tabs sit on the panel's
+  black, as the top row's do.
+- The tabs in that column, in the rail's own order (see Settings). Same icons, sizes
   and behaviour as the top row's tabs: the chosen one in the soft white capsule (white at
   15%), the others at 55% white, brighter on hover; the name on hover and for VoiceOver.
 - The **top row** holds the battery (when on) and the gear on the right, and on the left,

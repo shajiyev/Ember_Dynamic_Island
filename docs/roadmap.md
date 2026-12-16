@@ -467,12 +467,12 @@
   on one item at most, a dragged selection in the order it was made. Plan
   docs/plans/release.md, part 4; docs/plans/file-shelf.md, part 6. The site, README and
   download buttons still say macOS 15 until the release.
-- **In progress (2026-12-13):** #28 screens without a notch, also for 1.1: Tasks 1–8 of 9 done
-  (the capsule's geometry, which screens, when a capsule hides, Settings → Displays, the
-  capsule on screen, one island per screen, Hide automatically, the drawn notch). Next:
-  tuning, the macOS 14 and 15 VMs, the docs. Spec docs/specs/no-notch-screens.md, plan
-  docs/plans/no-notch-screens.md. Then the content for it (landing page, README, docs, launch
-  video) and the 1.1 release (release plan, part 4).
+- **Done (2026-12-16):** #28 screens without a notch, for 1.1, not released yet: a capsule
+  (or a drawn notch) on the pointer's screen or every screen, Hide automatically, Settings →
+  Displays. Checked on macOS 26 and in the macOS 14 and 15 VMs. Spec
+  docs/specs/no-notch-screens.md, plan docs/plans/no-notch-screens.md. Next for 1.1: the
+  content (landing page with the capsule in its demos, README, docs, launch video), then the
+  release (release plan, part 4).
 - **Next:** the macOS 27 check on 1.0.2 (release plan, task 7), then launch (the order
   above). The feature film's final review against the released app, its render and the
   launch post's text (its own session).

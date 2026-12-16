@@ -20,6 +20,7 @@ what each one changes.
 |---|---|
 | The window, search, menu, the panel's gear | Built 2026-11-15 (#0, #26a); the menu's Features section 2026-11-18 |
 | The look | Atoll's style 2026-11-15; Ember's own (Dusk tiles, page headers, the glow, controls in the glow colour) 2026-12-10, for 1.0.2 |
+| Displays | Built 2026-12-13 (#28, docs/specs/no-notch-screens.md); Shape 2026-12-13; a width per shape 2026-12-15; the screens named 2026-12-16 |
 | General | Built: System and Opening the panel 2026-11-15 (open and close speeds 2026-11-17); Privacy and full screen 2026-11-20; Live activities 2026-11-18; Tabs and the width rule 2026-11-17; Panel layout 2026-11-16 (#38); Open the panel on and Stay on the last tab 2026-11-16 (#39). Width 2026-11-18; the keyboard shortcut 2026-11-18 |
 | Glow | Built: Resting glow 2026-11-15 (#29); a switch per glow, a strength, spread and fade for each glow, every glow centred, a softer live activity glow 2026-11-17. the Glow switch (all glows off) and the glow colour 2026-11-17; defaults chosen again 2026-11-20 |
 | Music | Built 2026-11-15; Show shuffle and Show repeat 2026-11-16 (#33) |
@@ -99,6 +100,7 @@ colours change: **the fonts stay**.
 | Page | Line |
 |---|---|
 | General | How Ember opens, where it shows, and what the panel holds. |
+| Displays | Where the island shows, and how it looks on screens without a notch. |
 | Glow | The soft light around the notch when something is happening. |
 | Music | What's playing in Apple Music or Spotify, in the wings and the Music tab. |
 | Timer | A countdown in the wings, with presets and a sound when it ends. |
@@ -417,6 +419,17 @@ the Mac's enabled shortcuts; the reading is pure and tested); `GlobalHotKey` (th
 Carbon `RegisterEventHotKey` code; says whether macOS gave the shortcut to Ember). No
 permission is needed: neither the shortcut nor the click outside needs Accessibility.
 Found by the search ("shortcut", "keyboard", "hotkey").
+
+---
+
+## Displays
+
+After General, with a display symbol (#28). Show on (The screen with the pointer / All
+screens), then "Screens without a notch": a grey line naming them ("Now: G274QPF E2"),
+Shape (Capsule / Notch), Island width (the chosen shape's own), Glow (Off / Shared /
+Custom), Hide automatically, Show live activities while hidden. Defaults, ranges and
+behaviour: docs/specs/no-notch-screens.md, "Settings → Displays". Found by the search
+("display", "monitor", "capsule", "drawn notch", "hide").
 
 ---
 

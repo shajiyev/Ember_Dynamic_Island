@@ -48,6 +48,13 @@
   - `FullScreenCheck.swift`: whether an app is full screen on the notch's screen, from the
     window list (no permission): a window spanning the screen and no Dock window on it.
     `PillController` asks once a second while Hide in full-screen apps is on.
+  - Screens without a notch (#28, docs/specs/no-notch-screens.md): `IslandScreens.swift`
+    keeps one `PillController` per island, on the screens Settings → Displays → Show on
+    chooses (`ScreenChoice.swift`, from `ScreenInfo.swift`'s plain values), and hands each
+    the same activities, levels, settings and panel content; the app talks to it, never to
+    one island. On a screen without a notch `NotchGeometry` draws a capsule or a drawn notch
+    (`isDrawn`); `IslandVisibility.swift` says when a drawn island is tucked away (Hide
+    automatically).
   - `PillView.swift`, `NotchShape.swift`, `PillStyle.swift`: drawing, animation and the look
     (each state's shape and default glow). `PillView` draws the glow behind the black
     shape, masked so the light on the sides fades in from the top.
@@ -334,7 +341,8 @@
 Pointer and click events go from `PillView` to `PillController.send`. The controller
 passes them to `PillModel`, runs any delay the model asks for, and publishes the new
 `state`. `PillView` observes `state` and animates to the matching shape and glow.
-Display changes make the controller recompute `NotchGeometry` and move or hide the window.
+Screen changes and pointer moves make `IslandScreens` place an island on each chosen
+screen; each controller then recomputes its `NotchGeometry` and moves its window.
 
 Battery: IOKit tells `BatteryMonitor` that a power source changed. The monitor reads the
 battery, publishes the reading (the panel's status item shows it) and asks

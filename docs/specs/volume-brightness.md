@@ -78,7 +78,9 @@ symbol, capsule bar and number.
 | Bar | capsule, white fill to the level | capsule, fill dimmed, still at the level | capsule, white fill to the level |
 | Number | `62%` | `Muted` | `62%` |
 
-Symbol and number are the same size as the wings' symbol and text.
+Symbol and number are the same size as the wings' symbol and text. The bar runs 8 pt from
+each: the number takes its own width, and the bar the rest (2026-12-16; a fixed 38 pt column
+for the number used to leave a wide gap before a short one like `13%`).
 
 - **Glow:** unchanged. The pill keeps the glow of its current state; this feature adds
   no colour of its own.

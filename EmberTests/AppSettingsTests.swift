@@ -642,34 +642,34 @@ struct AppSettingsTests {
         let defaults = freshDefaults()
         let settings = AppSettings(defaults: defaults)
         #expect(settings.showOn == .pointerScreen)
-        #expect(settings.islandWidth == 90)
+        #expect(settings.islandWidth == 60)
         #expect(settings.drawnShape == .capsule)
         #expect(!settings.hidesAutomatically)
         #expect(settings.activitiesWhileHidden)
         settings.showOn = .allScreens
-        settings.islandWidth = 80
+        settings.islandWidth = 40
         settings.drawnShape = .notch
         settings.hidesAutomatically = true
         settings.activitiesWhileHidden = false
 
         let relaunched = AppSettings(defaults: defaults)
         #expect(relaunched.showOn == .allScreens)
-        #expect(relaunched.islandWidth == 80)
+        #expect(relaunched.islandWidth == 40)
         #expect(relaunched.drawnShape == .notch)
         #expect(relaunched.autoHide == AutoHide(isOn: true, showsActivities: false))
         relaunched.reset(.displays)
         #expect(relaunched.showOn == .pointerScreen)
-        #expect(relaunched.islandWidth == 90)
+        #expect(relaunched.islandWidth == 60)
         #expect(relaunched.drawnShape == .capsule)
         #expect(relaunched.autoHide == AutoHide())
     }
 
-    @Test func theIslandWidthIsHeldTo50To100() {
+    @Test func theIslandWidthIsHeldTo30To80() {
         let settings = AppSettings(defaults: freshDefaults())
         settings.islandWidth = 400
-        #expect(settings.islandWidth == 100)
-        settings.islandWidth = 20
-        #expect(settings.islandWidth == 50)
+        #expect(settings.islandWidth == 80)
+        settings.islandWidth = 10
+        #expect(settings.islandWidth == 30)
     }
 
     @Test func aDrawnNotchHasItsOwnWidthLikeTheMacBooksNotchHeldTo125To225() {
@@ -683,7 +683,7 @@ struct AppSettingsTests {
         settings.drawnNotchWidth = 100
         #expect(settings.drawnNotchWidth == 125)
         settings.drawnNotchWidth = 205
-        #expect(settings.islandWidth == 90)
+        #expect(settings.islandWidth == 60)
         let relaunched = AppSettings(defaults: defaults)
         #expect(relaunched.drawnNotchWidth == 205)
         relaunched.reset(.displays)

@@ -98,7 +98,7 @@ struct NotchGeometryTests {
     // A 2560 × 1440 monitor to the right of the 14" MacBook Pro, with a 24 pt menu bar.
     private let monitor = CGRect(x: 1512, y: 0, width: 2560, height: 1440)
 
-    private func capsule(width: CGFloat = 100, menuBarHeight: CGFloat = 24, openSideRoom: CGFloat = 0) -> NotchGeometry {
+    private func capsule(width: CGFloat = 60, menuBarHeight: CGFloat = 24, openSideRoom: CGFloat = 0) -> NotchGeometry {
         NotchGeometry(capsuleOn: monitor, menuBarHeight: menuBarHeight, width: width,
                       openSize: CGSize(width: 620, height: 200), openSideRoom: openSideRoom)
     }
@@ -106,20 +106,20 @@ struct NotchGeometryTests {
     @Test func theCapsuleFloatsCentredInTheMenuBar() {
         let geometry = capsule()
         #expect(geometry.shape == .capsule)
-        #expect(geometry.notchRect == CGRect(x: 2742, y: 1420, width: 100, height: 16))
+        #expect(geometry.notchRect == CGRect(x: 2762, y: 1420, width: 60, height: 16))
         #expect(geometry.topGap == 4)
     }
 
     @Test func theCapsuleIsTwoThirdsOfAnyMenuBarsHeight() {
         // A 30 pt menu bar, as on some monitors: a 20 pt capsule with 5 pt above and below.
         let geometry = capsule(menuBarHeight: 30)
-        #expect(geometry.notchRect == CGRect(x: 2742, y: 1415, width: 100, height: 20))
+        #expect(geometry.notchRect == CGRect(x: 2762, y: 1415, width: 60, height: 20))
         #expect(geometry.topGap == 5)
     }
 
     @Test func theCapsulesWidthIsHeldToItsRange() {
-        #expect(capsule(width: 300).notchRect.width == 100)
-        #expect(capsule(width: 30).notchRect.width == 50)
+        #expect(capsule(width: 300).notchRect.width == 80)
+        #expect(capsule(width: 10).notchRect.width == 30)
     }
 
     @Test func aLiveActivityWidensTheCapsuleTo200PointsAndMakesItALittleTaller() {
@@ -135,8 +135,8 @@ struct NotchGeometryTests {
         // out on the full width, 19 pt past each side, so everything sits as on the notch.
         #expect(capsule().rect(for: .open) == CGRect(x: 2501, y: 1236, width: 582, height: 200))
         #expect(capsule().panelOverhang == 19)
-        #expect(capsule(openSideRoom: 300).openSize.width == 700)
-        #expect(capsule(openSideRoom: 300).rect(for: .open).width == 662)
+        #expect(capsule(openSideRoom: 300).openSize.width == 660)
+        #expect(capsule(openSideRoom: 300).rect(for: .open).width == 622)
         #expect(try geometry().panelOverhang == 0)
     }
 
@@ -206,7 +206,7 @@ struct NotchGeometryTests {
         let plain = ScreenInfo(id: 2, frame: monitor, topLeftArea: nil, topRightArea: nil, menuBarHeight: 24)
         let size = CGSize(width: 620, height: 200)
         #expect(NotchGeometry.island(on: notched, openSize: size, openSideRoom: 0, capsuleWidth: 130).shape == .notch)
-        #expect(NotchGeometry.island(on: plain, openSize: size, openSideRoom: 0, capsuleWidth: 80).notchRect.width == 80)
+        #expect(NotchGeometry.island(on: plain, openSize: size, openSideRoom: 0, capsuleWidth: 40).notchRect.width == 40)
     }
 
     @Test func aScreenWithoutANotchCanHaveADrawnNotchInstead() {
