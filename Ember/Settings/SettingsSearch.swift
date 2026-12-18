@@ -72,9 +72,11 @@ nonisolated enum SettingsItem: CaseIterable, Hashable {
     case shelf
     case screenshotsToShelf
     case shelfCooldown
+    case shelfTrashesFiles
     case shelfColor
     case keepAwake
     case keepAwakeTimes
+    case keepAwakeStyle
     case keepAwakeLidClosed
     case keepAwakeWithoutPassword
     case batteryAlerts
@@ -113,12 +115,12 @@ nonisolated enum SettingsItem: CaseIterable, Hashable {
              .timesUpSound, .timesUpExample: return .timer
         case .calendar, .calendarEvents, .reminders, .calendarGlow, .calendarColor, .hidesAllDayEvents,
              .hidesCompletedReminders, .headsUps, .headsUpSound, .headsUpExample: return .calendar
-        case .shelf, .screenshotsToShelf, .shelfCooldown, .shelfColor: return .shelf
+        case .shelf, .screenshotsToShelf, .shelfCooldown, .shelfTrashesFiles, .shelfColor: return .shelf
         case .batteryAlerts, .batteryInPanel, .batteryExample, .batteryGlow, .pluggedInAlert, .unpluggedAlert,
              .lowAlert, .veryLowAlert, .lowBatterySound, .pluggedInColor, .unpluggedColor, .lowColor,
              .veryLowColor: return .battery
         case .volumeInPill, .brightnessInPill: return .levels
-        case .keepAwake, .keepAwakeTimes, .keepAwakeLidClosed, .keepAwakeWithoutPassword: return .keepAwake
+        case .keepAwake, .keepAwakeStyle, .keepAwakeTimes, .keepAwakeLidClosed, .keepAwakeWithoutPassword: return .keepAwake
         case .shareFeedback: return .feedback
         case .aboutEmber, .showWelcome, .checkForUpdates, .checksForUpdates: return .about
         case .permissionsList: return .permissions
@@ -183,6 +185,7 @@ nonisolated enum SettingsItem: CaseIterable, Hashable {
         case .shelf: return "Shelf"
         case .screenshotsToShelf: return "Add screenshots to the shelf"
         case .shelfCooldown: return "Stay on the Shelf tab for"
+        case .shelfTrashesFiles: return "Removing a file moves it to the Trash"
         case .batteryAlerts: return "Battery alerts"
         case .batteryInPanel: return "Battery in the panel"
         case .batteryExample: return "Show an example"
@@ -195,6 +198,7 @@ nonisolated enum SettingsItem: CaseIterable, Hashable {
         case .brightnessInPill: return LevelLook.switchTitle(.brightness)
         case .keepAwake: return "Keep awake"
         case .keepAwakeTimes: return "Times"
+        case .keepAwakeStyle: return "Show in the panel"
         case .keepAwakeLidClosed: return "Also with the lid closed"
         case .keepAwakeWithoutPassword: return "Allow Without Password"
         case .shareFeedback: return "Share Feedback"
@@ -274,6 +278,7 @@ nonisolated enum SettingsItem: CaseIterable, Hashable {
         case .shelf: return ["files", "drop", "drag", "AirDrop"]
         case .screenshotsToShelf: return ["screen capture"]
         case .shelfCooldown: return ["cooldown", "seconds"]
+        case .shelfTrashesFiles: return ["delete", "trash", "bin", "clear all"]
         case .batteryAlerts: return ["charging", "low battery", "plug"]
         case .batteryInPanel: return ["percentage", "charge"]
         case .batteryExample: return ["demo", "try", "preview"]
@@ -288,6 +293,7 @@ nonisolated enum SettingsItem: CaseIterable, Hashable {
         case .brightnessInPill: return ["screen", "display", "Accessibility"]
         case .keepAwake: return ["caffeinate", "sleep", "awake", "cup", "agent"]
         case .keepAwakeTimes: return ["minutes", "hours", "awake"]
+        case .keepAwakeStyle: return ["pop-up", "popup", "menu", "cup", "tab"]
         case .keepAwakeLidClosed: return ["clamshell", "pmset"]
         case .keepAwakeWithoutPassword: return ["sudo", "admin"]
         case .shareFeedback: return ["bug", "report", "idea", "contact"]

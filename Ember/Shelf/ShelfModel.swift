@@ -4,7 +4,8 @@ import Observation
 
 /// The shelf: its items, the selection, where each file is now and its thumbnail. It lives
 /// only while Ember runs: quitting empties it. Removing or clearing only takes items off the
-/// shelf; files are never touched.
+/// shelf, unless the user chose to have the files moved to the Trash as well (Settings →
+/// Shelf); quitting never touches the files.
 @Observable
 final class ShelfModel {
     private(set) var list = ShelfList()
@@ -29,6 +30,12 @@ final class ShelfModel {
     private(set) var isDraggingOut = false
     /// Items whose thumbnail is being made, so no second task starts for them.
     @ObservationIgnored private var pendingThumbnails: Set<UUID> = []
+    /// Moves a file to the Trash; tests stand in for it.
+    @ObservationIgnored private let trash: (URL) -> Void
+
+    init(trash: @escaping (URL) -> Void = ShelfBookmarks.moveToTrash) {
+        self.trash = trash
+    }
 
     var items: [ShelfItem] { list.items }
 
@@ -81,7 +88,10 @@ final class ShelfModel {
         selection = ids
     }
 
-    func remove(_ ids: Set<UUID>) {
+    /// Takes items off the shelf; `trashing`, their files go to the Trash too (a missing file
+    /// only leaves the shelf).
+    func remove(_ ids: Set<UUID>, trashing: Bool = false) {
+        if trashing { trashFiles(of: ids) }
         list.remove(ids)
         selection.subtract(ids)
         for id in ids {
@@ -90,11 +100,19 @@ final class ShelfModel {
         }
     }
 
-    func clear() {
+    func clear(trashing: Bool = false) {
+        if trashing { trashFiles(of: Set(list.items.map(\.id))) }
         list.clear()
         selection = []
         thumbnails = [:]
         locations = [:]
+    }
+
+    private func trashFiles(of ids: Set<UUID>) {
+        refresh()   // where each file is now
+        for id in ids {
+            if let url = locations[id] { trash(url) }
+        }
     }
 
     func open(_ id: UUID) {

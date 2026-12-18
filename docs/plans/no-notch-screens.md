@@ -1500,3 +1500,24 @@ is done (it builds on Task 7's `isTucked`), as the same steps: tests first, then
   performance (T6), docs and release notes (T8).
 - Not in this plan (out of scope in the spec): a monitor's brightness, a width per screen,
   choosing a screen by name, moving the island.
+
+# Part 2: A narrower capsule for a steady activity
+
+Asked 2026-12-16; spec docs/specs/no-notch-screens.md, "A steady activity is narrower" and
+"Toward the ends".
+
+- [x] **Tests first:** `NotchGeometryTests.aSteadyActivityMakesTheCapsuleNarrowerWhileNoStripShows`,
+  `PillControllerTests.onlyAnOngoingActivityWithNoAlertIsSteady`.
+- [x] **Code:** `PillMetrics.capsuleSteadyActivityWidth` (120) and `capsuleEndGap` (10);
+  `NotchGeometry.rect(for:stripHeight:steady:)`; `PillController.showsSteadyActivity`;
+  `PillView` passes it and gives `ActivityWings` the end gap on a capsule. 680 tests passed;
+  Debug and Release built without warnings.
+- [x] **The user looks** (Xcode Run, a screen without a notch): music playing and a running
+  timer at 120 with the cover and equalizer near the ends; volume, a new song, the
+  calendar heads-up and a finished timer at 200.
+- [x] **The open panel's top row further in on a capsule** (asked 2026-12-16: the Music tab's
+  circle almost touched the panel's edge): `TopRowLayout.capsuleRowInset` (30),
+  `fitting(rowInset:)`, the `topRowInset` environment value set by `PillView` and read by
+  `PanelView`; test `onACapsuleTheRowStartsFurtherInClearOfThePanelsRoundCorners`. The
+  site's Any screen card moved its row alike. 685 tests passed; both builds clean.
+- [x] **The user looks** at the capsule's open panel.

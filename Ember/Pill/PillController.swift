@@ -29,6 +29,9 @@ final class PillController {
     private(set) var ongoingActivity: LiveActivity?
     /// What the wings show: the brief activity if there is one, otherwise the ongoing one.
     var currentActivity: LiveActivity? { briefActivity ?? ongoingActivity }
+    /// An ongoing activity with no alert over it (music playing, a timer running): not a
+    /// brief one, nor one that waits to be seen. A capsule shows it narrower.
+    var showsSteadyActivity: Bool { briefActivity == nil && ongoingActivity?.endsWhenSeen == false }
     /// The island on the screen it lives on, or nil when there is no screen.
     private(set) var geometry: NotchGeometry?
     /// The screen the island is on (`place(on:)`).

@@ -25,6 +25,10 @@ nonisolated enum PillMetrics {
     static let capsuleActivityHeightShare: CGFloat = 0.73
     /// The capsule's width while a live activity shows; the activity's content goes inside.
     static let capsuleActivityWidth: CGFloat = 200
+    /// Narrower for a steady activity (music playing, a timer running) while no strip shows
+    /// below: with no notch between the wings, it needs less room. Alerts and strips keep
+    /// `capsuleActivityWidth`.
+    static let capsuleSteadyActivityWidth: CGFloat = 120
     /// The capsule's width at rest (Settings → Displays → Island width), well short of the
     /// activity width, so an activity always visibly grows out of it.
     static let capsuleWidthRange: ClosedRange<CGFloat> = 30...80
@@ -47,6 +51,9 @@ nonisolated enum PillMetrics {
     static let capsuleWingWidth: CGFloat = 40
     /// How far that content lies in from the capsule's ends.
     static let capsuleWingInset: CGFloat = 6
+    /// How far a cover, symbol or equalizer lies from the capsule's end: about as far as a
+    /// timer's countdown, whose text stays centred in its wing.
+    static let capsuleEndGap: CGFloat = 10
     /// The band at the very top of the screen that brings a hidden capsule out: this tall,
     /// and half the screen wide, centred (`NotchGeometry.revealArea`).
     static let revealHeight: CGFloat = 3
@@ -201,12 +208,16 @@ nonisolated struct NotchGeometry: Equatable {
     /// The frame of the pill's shape in the given state, with a strip of `stripHeight` below
     /// it (a level's or a song's). The strip keeps the state's width, except below a resting
     /// drawn island too narrow for the strip's symbol, bar and text: a capsule takes the
-    /// activity's width, a drawn notch at least `PillMetrics.drawnNotchStripWidth`.
-    func rect(for state: PillState, stripHeight: CGFloat = 0) -> CGRect {
+    /// activity's width, a drawn notch at least `PillMetrics.drawnNotchStripWidth`. A
+    /// `steady` activity (no alert) with no strip makes an active capsule narrower.
+    func rect(for state: PillState, stripHeight: CGFloat = 0, steady: Bool = false) -> CGRect {
         let base = shapeRect(for: state)
         var width = base.width
         if isDrawn && state == .rest && stripHeight > 0 {
             width = shape == .capsule ? PillMetrics.capsuleActivityWidth : max(width, PillMetrics.drawnNotchStripWidth)
+        }
+        if shape == .capsule && state == .active && steady && stripHeight == 0 {
+            width = PillMetrics.capsuleSteadyActivityWidth
         }
         return CGRect(x: base.midX - width / 2, y: base.minY - stripHeight, width: width, height: base.height + stripHeight)
     }

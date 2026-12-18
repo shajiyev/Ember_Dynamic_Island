@@ -4,24 +4,24 @@ import Testing
 struct TabArrangementTests {
     private let standard = TabArrangement.standard
 
-    @Test func theFourTabsStartOnTheLeftAndKeepAwakeOnTheRight() {
-        #expect(standard.left == [.music, .shelf, .timer, .calendar])
-        #expect(standard.right == [.keepAwake])
+    @Test func everyTabStartsOnTheLeft() {
+        #expect(standard.left == [.music, .shelf, .timer, .calendar, .keepAwake])
+        #expect(standard.right == [])
         #expect(standard.all == [.music, .shelf, .timer, .calendar, .keepAwake])
     }
 
     @Test func aTabMovesBeforeAnotherOnItsSide() {
-        #expect(standard.moving(.calendar, to: .left, before: .music).left == [.calendar, .music, .shelf, .timer])
+        #expect(standard.moving(.calendar, to: .left, before: .music).left == [.calendar, .music, .shelf, .timer, .keepAwake])
     }
 
     @Test func aTabMovesToTheEndOfItsSide() {
-        #expect(standard.moving(.music, to: .left, before: nil).left == [.shelf, .timer, .calendar, .music])
+        #expect(standard.moving(.music, to: .left, before: nil).left == [.shelf, .timer, .calendar, .keepAwake, .music])
     }
 
     @Test func aTabMovesAcrossTheNotch() {
         let moved = standard.moving(.music, to: .right, before: nil)
-        #expect(moved.left == [.shelf, .timer, .calendar])
-        #expect(moved.right == [.keepAwake, .music])
+        #expect(moved.left == [.shelf, .timer, .calendar, .keepAwake])
+        #expect(moved.right == [.music])
         #expect(moved.side(of: .music) == .right)
         #expect(moved.all == [.shelf, .timer, .calendar, .keepAwake, .music])
     }

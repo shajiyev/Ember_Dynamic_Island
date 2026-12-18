@@ -18,6 +18,7 @@ struct PanelView: View {
     @Environment(\.notchHeight) private var notchHeight
     @Environment(\.notchWidth) private var notchWidth
     @Environment(\.panelWidth) private var panelWidth
+    @Environment(\.topRowInset) private var topRowInset
 
     var body: some View {
         // Shelf while it is held: during a file drag (until the panel closes) and for a few
@@ -28,7 +29,8 @@ struct PanelView: View {
         let rightTabs = isSidebar ? [] : settings.shownTabs(on: .right)
         let row = TopRowLayout.fitting(left: leftTabs.count, right: rightTabs.count,
                                        showsBattery: settings.batteryInPanelOn,
-                                       panelWidth: panelWidth, notchWidth: notchWidth)
+                                       showsKeepAwake: settings.showsKeepAwakeCup,
+                                       panelWidth: panelWidth, notchWidth: notchWidth, rowInset: topRowInset)
         let railSize = RailLayout.tabs(count: settings.shownTabs.count, panelHeight: PanelLayout.height).size
         let tabSelection = Binding(get: { shownTab ?? .music }, set: { selection.choose($0) })
         let activeTabs: Set<PanelTab> = keepAwake.session != nil ? [.keepAwake] : []
@@ -48,16 +50,19 @@ struct PanelView: View {
                 Spacer(minLength: 0)
                 PanelTabRow(tabs: rightTabs, selection: tabSelection, activeTabs: activeTabs,
                             size: row.size, spacing: row.rightSpacing)
+                if settings.showsKeepAwakeCup {
+                    KeepAwakeButton(model: keepAwake, settings: settings, size: row.size)
+                }
                 if settings.batteryInPanelOn, let reading = battery.reading {
                     BatteryStatusView(reading: reading)
                 }
                 PanelSettingsButton(size: row.size) { openSettings(.general) }
             }
-            // Closer to the panel's edges than the content (`TopRowLayout.rowInset`), still
-            // clear of the top corners' curve; with the sidebar the name starts in line with
-            // the content.
-            .padding(.leading, isSidebar ? 0 : TopRowLayout.rowInset - PanelLayout.contentInset)
-            .padding(.trailing, TopRowLayout.rowInset - PanelLayout.contentInset)
+            // Closer to the panel's edges than the content (`TopRowLayout.rowInset`, further in
+            // on a capsule), still clear of the top corners' curve; with the sidebar the name
+            // starts in line with the content.
+            .padding(.leading, isSidebar ? 0 : topRowInset - PanelLayout.contentInset)
+            .padding(.trailing, topRowInset - PanelLayout.contentInset)
             .frame(height: notchHeight)
 
             Group {
@@ -66,6 +71,7 @@ struct PanelView: View {
                 case .timer: TimerPanelView(timer: timer, style: settings.timerStyle)
                 case .calendar: CalendarPanelView(model: calendar)
                 case .shelf: ShelfPanelView(model: shelf, color: settings.featureColors[.shelf] ?? settings.glowColor,
+                                               trashesFiles: settings.shelfTrashesFiles,
                                                contentLeading: isSidebar ? RailLayout.contentLeading : PanelLayout.contentInset)
                 case .keepAwake: KeepAwakePanelView(model: keepAwake, settings: settings)
                 case nil: AllFeaturesOffView { openSettings(.music) }

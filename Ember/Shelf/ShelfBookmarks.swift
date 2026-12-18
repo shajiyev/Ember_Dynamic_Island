@@ -24,4 +24,10 @@ nonisolated enum ShelfBookmarks {
         }
         return (url, updated)
     }
+
+    /// Moves a removed item's file to the Trash (Settings → Shelf), as ⌘⌫ in Finder does. A
+    /// file the Trash cannot take (gone, or on a disk without one) stays where it is.
+    static func moveToTrash(_ url: URL) {
+        try? FileManager.default.trashItem(at: url, resultingItemURL: nil)
+    }
 }

@@ -10,15 +10,22 @@ nonisolated struct TabArrangement: Equatable {
     private(set) var left: [PanelTab]
     private(set) var right: [PanelTab]
 
-    /// Every tab on the left, in the usual order.
+    /// Every tab on the left, in the usual order (Keep awake too, since 2026-12-16); the
+    /// right holds only the battery and the gear.
     static let standard = TabArrangement(left: [], right: [])
 
     /// The right side always holds the gear and the battery, about three tabs' room.
     private static let rightSideFixedTabs = 3
 
     /// Reads saved tab names: unknown names and repeats are dropped, and a tab missing from
-    /// both sides (a new feature) goes to the end of the side with more room.
+    /// both sides (a new feature) goes to the end of the side with more room. Nothing saved
+    /// puts every tab on the left.
     init(left: [String], right: [String]) {
+        guard !left.isEmpty || !right.isEmpty else {
+            self.left = PanelTab.allCases
+            self.right = []
+            return
+        }
         var seen = Set<PanelTab>()
         func tabs(_ names: [String]) -> [PanelTab] {
             names.compactMap(PanelTab.init(rawValue:)).filter { seen.insert($0).inserted }

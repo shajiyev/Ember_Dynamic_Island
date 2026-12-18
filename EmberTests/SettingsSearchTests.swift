@@ -20,12 +20,12 @@ struct SettingsSearchTests {
     @Test func pagesKeepTheirSidebarOrder() {
         // "Still show alerts", "In the notch, show first", "Show shuffle", "Show repeat", "Show the countdown in
         // the notch", "Show Calendar Events", "Show Reminders", "Show an example", "Show
-        // Volume & Brightness in the Pill".
+        // Volume & Brightness in the Pill", Keep awake's "Show in the panel".
         #expect(SettingsSearch.matches("show") == [.showsMenuBarIcon, .alertsInFullScreen, .lastingPriority, .showOn,
                                                    .activitiesWhileHidden, .songOnChange, .timerInWings,
-                                                   .timesUpExample, .calendarEvents, .reminders, .headsUpExample,
+                                                   .timesUpExample, .calendarEvents, .reminders, .headsUpExample, .keepAwakeStyle,
                                                    .batteryExample, .volumeInPill, .brightnessInPill, .showWelcome])
-        #expect(SettingsSearch.pages(for: "show") == [.general, .displays, .music, .timer, .calendar, .battery, .levels, .about])
+        #expect(SettingsSearch.pages(for: "show") == [.general, .displays, .music, .timer, .calendar, .keepAwake, .battery, .levels, .about])
     }
 
     @Test func theLayoutAndThePlayerButtonsAreFound() {
@@ -212,6 +212,10 @@ struct SettingsSearchTests {
     @Test func keepAwakeHasItsOwnPageAmongTheTabsAfterShelf() {
         #expect(SettingsSearch.pages(for: "caffeinate") == [.keepAwake])
         #expect(SettingsSearch.matches("lid closed") == [.keepAwakeLidClosed])
+        #expect(SettingsSearch.matches("pop-up") == [.keepAwakeStyle])
+        #expect(SettingsSearch.matches("trash") == [.shelfTrashesFiles])
+        #expect(SettingsSearch.matches("delete") == [.shelfTrashesFiles])
+        #expect(SettingsItem.keepAwakeStyle.page == .keepAwake)
         #expect(SettingsItem.keepAwakeTimes.page == .keepAwake)
         let pages = SettingsPage.allCases
         #expect(pages[pages.firstIndex(of: .shelf)! + 1] == .keepAwake)

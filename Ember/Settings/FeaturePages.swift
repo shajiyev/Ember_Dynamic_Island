@@ -288,6 +288,14 @@ struct ShelfPage: View {
             }
             .disabled(!settings.shelfOn)
             Section {
+                Toggle(SettingsItem.shelfTrashesFiles.title, isOn: $settings.shelfTrashesFiles)
+                    .settingsItem(.shelfTrashesFiles)
+            } footer: {
+                Text("Turned on, the × on a file, Move to Trash and Trash all take the file itself to the Trash as well, not only off the shelf. Quitting Ember only empties the shelf.")
+                    .settingsFooter()
+            }
+            .disabled(!settings.shelfOn)
+            Section {
                 FeatureColorRow(item: .shelfColor, color: $settings.featureColors[.shelf],
                                 ownName: "The glow colour", ownColor: settings.glowColor)
             } footer: {

@@ -35,14 +35,15 @@ struct PillView: View {
         // The state's own height: the wings and the panel stay in it, the strip goes below.
         let stateHeight = controller.geometry?.rect(for: state).height ?? 0
         let style = PillStyle.style(for: state, shape: island, capsuleHeight: stateHeight)
-        let size = controller.geometry?.rect(for: state, stripHeight: stripHeight).size ?? .zero
+        let steady = controller.showsSteadyActivity
+        let size = controller.geometry?.rect(for: state, stripHeight: stripHeight, steady: steady).size ?? .zero
         let notchHeight = controller.geometry?.notchRect.height ?? 0
         let notchWidth = controller.geometry?.notchRect.width ?? 0
         // On a capsule, the open panel's content is laid out wider than the shape, as on the notch.
         let overhang = controller.geometry?.panelOverhang ?? 0
         // How far each wing is from its place while the panel is open: closing, the wings
         // start at the panel's edges and come in with it.
-        let wingsSpread = controller.geometry.map { ($0.rect(for: .open).width - $0.rect(for: .active).width) / 2 } ?? 0
+        let wingsSpread = controller.geometry.map { ($0.rect(for: .open).width - $0.rect(for: .active, steady: steady).width) / 2 } ?? 0
         let shape = NotchShape(topCornerRadius: style.topCornerRadius,
                                bottomCornerRadius: style.bottomCornerRadius, flares: island == .notch)
         // The glow for this moment, as set in Settings → Glow: the activity's colour (an
@@ -75,6 +76,7 @@ struct PillView: View {
                                           inset: island == .notch ? style.topCornerRadius : PillMetrics.capsuleWingInset,
                                           wingWidth: island == .notch ? PillMetrics.wingWidth - style.topCornerRadius
                                                                       : PillMetrics.capsuleWingWidth,
+                                          endGap: island == .notch ? nil : PillMetrics.capsuleEndGap,
                                           height: stateHeight)
                                 .transition(controller.previousState == .open
                                             ? PillStyle.wingsFromPanel(spread: wingsSpread, timing: controller.timing)
@@ -85,6 +87,7 @@ struct PillView: View {
                                 .environment(\.notchHeight, island == .notch ? notchHeight : PillMetrics.capsuleTopRowHeight)
                                 .environment(\.notchWidth, notchWidth)
                                 .environment(\.panelWidth, size.width + 2 * overhang)
+                                .environment(\.topRowInset, island == .notch ? TopRowLayout.rowInset : TopRowLayout.capsuleRowInset)
                                 .environment(\.closePanel, ClosePanelAction { controller.send(.closeRequested) })
                                 .environment(\.fileDragPosition, controller.fileDragPosition)
                                 .onPreferenceChange(PanelGlowColorKey.self) { panelGlow = $0 }
@@ -212,13 +215,16 @@ private struct SideFade: View {
 }
 
 /// A live activity's symbol in the left wing and its text in the right wing, centred in
-/// each wing: beside the notch, or at the ends of a capsule.
+/// each wing: beside the notch, or at the ends of a capsule. On a capsule the symbol (or
+/// cover) and the equalizer go out towards its ends instead, `endGap` from them.
 private struct ActivityWings: View {
     let activity: LiveActivity
     /// How far the wings' content lies in from the island's edges.
     let inset: CGFloat
     /// The width of each wing's content.
     let wingWidth: CGFloat
+    /// On a capsule, how far the symbol, cover and equalizer lie from its ends; none centres them.
+    let endGap: CGFloat?
     /// The island's height with the activity; the wings' content is centred within it.
     let height: CGFloat
 
@@ -239,11 +245,14 @@ private struct ActivityWings: View {
                         .foregroundStyle(activity.symbolColor)
                 }
             }
-            .frame(width: wingWidth)
+            .padding(.leading, endGap.map { $0 - inset } ?? 0)
+            .frame(width: wingWidth, alignment: endGap == nil ? .center : .leading)
             Spacer(minLength: 0)
             Group {
                 if activity.showsEqualizer {
                     EqualizerView(color: activity.symbolColor)
+                        .padding(.trailing, endGap.map { $0 - inset } ?? 0)
+                        .frame(width: wingWidth, alignment: endGap == nil ? .center : .trailing)
                 } else {
                     Text(activity.text)
                         .font(.system(size: 11, weight: .semibold))   // "23:29" clear of the wing's edge
@@ -284,6 +293,8 @@ extension EnvironmentValues {
     @Entry var notchHeight: CGFloat = 0
     /// The width of the notch, so panel content can stay clear of it.
     @Entry var notchWidth: CGFloat = 0
+    /// How far the panel's top row starts in from its edges (`TopRowLayout`).
+    @Entry var topRowInset: CGFloat = TopRowLayout.rowInset
     /// The open panel's real width: the size handed to the pill, or wider when its content
     /// needs more room beside the notch.
     @Entry var panelWidth: CGFloat = 0

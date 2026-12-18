@@ -221,6 +221,23 @@ struct TopRowLayoutTests {
         TopRowLayout.fitting(left: left, right: right, showsBattery: battery, panelWidth: width, notchWidth: notch)
     }
 
+    @Test func keepAwakesCupAsAPopUpTakesOneTabsRoomOnTheRight() {
+        let without = TopRowLayout.sideRoom(left: 0, right: 0, showsBattery: true)
+        let with = TopRowLayout.sideRoom(left: 0, right: 0, showsBattery: true, showsKeepAwake: true)
+        #expect(with - without == PanelTabSize.regular.tabWidth + TopRowLayout.groupGap)
+    }
+
+    @Test func onACapsuleTheRowStartsFurtherInClearOfThePanelsRoundCorners() {
+        // The capsule's panel is laid out 460 wide over a 422 black body with 22 pt corners:
+        // 6 pt more inset keeps the first tab and the gear off the corners' curve (the user,
+        // 2026-12-16), and the large tabs still fit beside a 60 pt capsule.
+        #expect(TopRowLayout.capsuleRowInset == TopRowLayout.rowInset + 6)
+        let row = TopRowLayout.fitting(left: 5, right: 0, showsBattery: true, panelWidth: 460, notchWidth: 60,
+                                       rowInset: TopRowLayout.capsuleRowInset)
+        #expect(row.size == .large)
+        #expect(row.leftSpacing == TopRowLayout.maxSpacing)
+    }
+
     @Test func theMinimumFollowsTheFullerSide() {
         #expect(minimumWidth(left: 4) == 413)
         #expect(minimumWidth(left: 5) == 457)

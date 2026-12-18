@@ -897,3 +897,43 @@ struct RailPreview: View {
 content's edge; at the user's first look the name moved level with the first tab, scrolling
 was dropped for smaller icons (`RailLayout.tabs(count:panelHeight:)`), and the panel became
 202 pt tall. 599 tests pass; checked on screen by the user on macOS 26.6.2.
+
+## Part 2: The top row is the default again, every tab on its left (2026-12-16)
+
+Spec: docs/specs/tab-sidebar.md, Goal ("Since 2026-12-16…", "The top row's standard
+order"). For 1.1. TEST and BUILD as in docs/plans/no-notch-screens.md.
+
+**Files:** `Ember/Panel/TabArrangement.swift`, `Ember/Settings/AppSettings.swift`,
+`EmberTests/TabArrangementTests.swift`, `EmberTests/AppSettingsTests.swift`,
+`docs/releases/1.1.md`.
+
+- [x] **Tests first.** `TabArrangementTests`:
+  ```swift
+  @Test func everyTabStartsOnTheLeft() {
+      #expect(standard.left == [.music, .shelf, .timer, .calendar, .keepAwake])
+      #expect(standard.right == [])
+  }
+  ```
+  replacing `theFourTabsStartOnTheLeftAndKeepAwakeOnTheRight`; the tests built on the old
+  standard change with it (`aTabMovesAcrossTheNotch`: right `[.music]`, all
+  `[.shelf, .timer, .calendar, .keepAwake, .music]`). `aMissingTabGoesToTheSideWithMoreRoom`
+  stays as it is: with something saved, a missing tab still joins the side with more room.
+  `AppSettingsTests.theTabsAreInTheSidebarUntilTheTopRowIsChosen` becomes
+  `theTabsAreInTheTopRowUntilTheSidebarIsChosen` (default `.topRow`, choose `.sidebar`, Reset
+  brings `.topRow`); `theTabArrangementIsSavedAndListsTheTabsThatAreOn` and
+  `theRoomBesideTheNotchFollowsTheTabsThatAreOnAndTheBattery` (left 5, then 4) follow.
+  Run TEST: these fail.
+- [x] **Code.** `TabArrangement.init(left:right:)`: nothing saved on either side puts every
+  tab on the left, in `PanelTab.allCases` order:
+  ```swift
+  guard !left.isEmpty || !right.isEmpty else {
+      self.left = PanelTab.allCases
+      self.right = []
+      return
+  }
+  ```
+  `AppSettings`: `tabPlacement` falls back to `.topRow`. Run TEST and BUILD.
+- [x] Release notes, Improved: "**Tabs:** the panel's tabs are back in the top row beside the
+  notch by default, all on its left; the sidebar is still in Settings → General → Tabs."
+- [x] The user looks: a fresh panel (Reset to Defaults on General) shows every tab left of
+  the notch.

@@ -1467,3 +1467,25 @@ Added 2026-12-12 (spec: "Working with items"), for 1.1. Built inline, test-first
   panel while drawing (the panel must stay open); dragging a selection out still works.
   All passed on macOS 26.6.2 (2026-12-12), after the fixes above.
 - [x] Release note in docs/releases/1.1.md.
+
+# Part 7: Removing a file moves it to the Trash
+
+Spec: docs/specs/file-shelf.md, "Removing a file moves it to the Trash". Asked and agreed
+2026-12-16 (the Trash, not deleted for good; a setting, off by default).
+
+- [x] **Tests first:** `ShelfModelTests` (new: remove and clear, with and without trashing,
+  a missing file skipped; the Trash stood in for), `AppSettingsTests`
+  (`removingFromTheShelfTrashesTheFileOnlyOnceChosen`), `SettingsSearchTests` ("trash",
+  "delete").
+- [x] **Code:** `AppSettings.shelfTrashesFiles` (saved, reset with the Shelf page);
+  `SettingsSearch.shelfTrashesFiles`; the switch on `ShelfPage`;
+  `ShelfBookmarks.moveToTrash`; `ShelfModel(trash:)`, `remove(_:trashing:)`,
+  `clear(trashing:)`; `ShelfPanelView(trashesFiles:)` with the buttons' words; `PanelView`
+  passes the setting. 684 tests passed; Debug and Release built without warnings.
+- [x] **The user looks** (Xcode Run): with the switch off, × / Remove / Clear all leave the
+  files alone; on, the menu says Move to Trash, the button Trash all, and the files land in
+  the Trash (Put Back works); a missing file only leaves; quitting trashes nothing.
+- [x] **The switch in onboarding** (the user's request, 2026-12-16): a `CardRow` on the
+  Shelf page, under the screenshot thumbnail's switch.
+- [x] **The user looks** at the onboarding's Shelf page.
+- [x] Release note in docs/releases/1.1.md.

@@ -1,6 +1,6 @@
 # Roadmap
 
-## Current status (2026-11-27)
+## Current status (2026-12-16)
 - **Done:** project memory layout created (CLAUDE.md, docs/, .gitignore).
 - **Done:** v1 feature scope agreed — see docs/features.md (v1 / later / dropped).
 - **Done:** license chosen — GPL-3.0 (LICENSE added).
@@ -473,6 +473,20 @@
   docs/specs/no-notch-screens.md, plan docs/plans/no-notch-screens.md. Next for 1.1: the
   content (landing page with the capsule in its demos, README, docs, launch video), then the
   release (release plan, part 4).
+- **Done (2026-12-16):** the 1.1 content. In the app: the top
+  row is the default tab position again, every tab on the left; Keep awake can show as a
+  tab or as a pop-up cup (Settings → Keep awake → Show in the panel). On the site (goes
+  public with 1.1): words for every Mac and macOS 14, the six cards' panels in the top row,
+  a new Any screen card (a monitor with the capsule); README and download buttons say
+  macOS 14. Specs tab-sidebar, keep-awake, landing-page; plans tab-sidebar part 2,
+  keep-awake part 3, landing-page part 39. Checked by the user 2026-12-16 (app and site).
+- **Done (2026-12-16), for 1.1:** the capsule at 120 pt for a steady activity, its cover and
+  equalizer near the ends (no-notch plan part 2); the shelf can move removed files to the
+  Trash (Settings → Shelf, off by default; also in onboarding; file-shelf plan part 7).
+  Checked by the user, with the capsule panel's top row moved clear of its corners.
+- **Next for 1.1:** commit the app now; the site, README and download buttons with the
+  release. Then what is left of the 1.1 checks (release plan, part 4), the release, going
+  public, and the LinkedIn launch post reworked.
 - **Next:** the macOS 27 check on 1.0.2 (release plan, task 7), then launch (the order
   above). The feature film's final review against the released app, its render and the
   launch post's text (its own session).

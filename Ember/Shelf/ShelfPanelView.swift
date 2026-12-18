@@ -9,6 +9,9 @@ struct ShelfPanelView: View {
     let model: ShelfModel
     /// Lights the shelf's area while files are dragged over it (Settings → Shelf → Colour).
     let color: Color
+    /// Removing and Clear all also move the files to the Trash (Settings → Shelf); the
+    /// buttons say so.
+    let trashesFiles: Bool
     @Environment(\.closePanel) private var closePanel
     @Environment(\.fileDragPosition) private var fileDragPosition
     @Environment(\.panelWidth) private var panelWidth
@@ -81,7 +84,7 @@ struct ShelfPanelView: View {
             ScrollView(.horizontal, showsIndicators: false) {
                 HStack(spacing: 10) {
                     ForEach(model.items) { item in
-                        ShelfItemView(item: item, model: model, closePanel: { closePanel() }, hoveredItem: $hoveredItem)
+                        ShelfItemView(item: item, model: model, trashesFiles: trashesFiles, closePanel: { closePanel() }, hoveredItem: $hoveredItem)
                             .onGeometryChange(for: CGRect.self) { $0.frame(in: .named(Self.row)) } action: {
                                 itemFrames[item.id] = $0
                             }
@@ -112,7 +115,7 @@ struct ShelfPanelView: View {
             // Files added or removed move the others under a pointer that may not move.
             .onChange(of: model.items.map(\.id)) { hoveredItem = nil }
             .overlay(alignment: .topTrailing) {
-                ShelfClearButton { model.clear() }
+                ShelfClearButton(trashesFiles: trashesFiles) { model.clear(trashing: trashesFiles) }
                     .padding(6)
             }
         }
@@ -192,6 +195,7 @@ struct ShelfPanelView: View {
 private struct ShelfItemView: View {
     let item: ShelfItem
     let model: ShelfModel
+    let trashesFiles: Bool
     let closePanel: () -> Void
     /// The one item under the pointer, kept by the shelf: only it shows ×.
     @Binding var hoveredItem: UUID?
@@ -270,8 +274,8 @@ private struct ShelfItemView: View {
         }
         .overlay(alignment: .topTrailing) {
             if hoveredItem == item.id {
-                ShelfCornerButton(symbol: "xmark", help: "Remove from the shelf") {
-                    model.remove([item.id])
+                ShelfCornerButton(symbol: "xmark", help: trashesFiles ? "Move to the Trash" : "Remove from the shelf") {
+                    model.remove([item.id], trashing: trashesFiles)
                 }
             }
         }
@@ -289,10 +293,13 @@ private struct ShelfItemView: View {
             model.showInFinder([item.id])
             closePanel()
         }
-        .accessibilityAction(named: "Remove") { model.remove([item.id]) }
+        .accessibilityAction(named: trashesFiles ? "Move to Trash" : "Remove") {
+            model.remove([item.id], trashing: trashesFiles)
+        }
     }
 
-    /// Open, Quick Look, Show in Finder and Remove, for the selection when this item is part of it.
+    /// Open, Quick Look, Show in Finder and Remove (Move to Trash, when removing trashes the
+    /// files), for the selection when this item is part of it.
     private func menu(isMissing: Bool) -> NSMenu {
         let ids = model.selection.contains(item.id) ? model.selection : [item.id]
         let menu = NSMenu()
@@ -308,8 +315,11 @@ private struct ShelfItemView: View {
             })
             menu.addItem(.separator())
         }
-        menu.addItem(ShelfMenuItem(ids.count > 1 ? "Remove \(ids.count) Items" : "Remove") {
-            model.remove(ids)
+        let title = trashesFiles
+            ? (ids.count > 1 ? "Move \(ids.count) Items to Trash" : "Move to Trash")
+            : (ids.count > 1 ? "Remove \(ids.count) Items" : "Remove")
+        menu.addItem(ShelfMenuItem(title) {
+            model.remove(ids, trashing: trashesFiles)
         })
         return menu
     }
@@ -334,15 +344,16 @@ private struct ShelfCornerButton: View {
     }
 }
 
-/// Clear all, small in the shelf area's top-right corner. Only empties the shelf; the files
-/// themselves are never touched.
+/// Clear all, small in the shelf area's top-right corner. Only empties the shelf, unless
+/// removing trashes the files (Settings → Shelf): then it reads Trash all.
 private struct ShelfClearButton: View {
+    let trashesFiles: Bool
     let action: () -> Void
     @State private var isHovering = false
 
     var body: some View {
         Button(action: action) {
-            Text("Clear all")
+            Text(trashesFiles ? "Trash all" : "Clear all")
                 .font(.system(size: 10, weight: .medium))
                 .foregroundStyle(.white.opacity(isHovering ? 1 : 0.7))
                 .padding(.horizontal, 8)
@@ -352,6 +363,6 @@ private struct ShelfClearButton: View {
         }
         .buttonStyle(.plain)
         .onHover { isHovering = $0 }
-        .help("Take every file off the shelf")
+        .help(trashesFiles ? "Move every file on the shelf to the Trash" : "Take every file off the shelf")
     }
 }

@@ -23,6 +23,27 @@ the Mac awake for a chosen time, with the lid open, and on request with the lid 
   ♫  🗂  ⏱  📅  ☕      [ notch ]            73%🔋  ⚙
 ```
 
+## Tab or pop-up (agreed and built 2026-12-16)
+
+Asked by the user for 1.1: Keep awake can show in the panel as a **tab** (as now) or as a
+**pop-up**, the cup and its menu as it was before the tab.
+
+- **Settings → Keep awake → Show in the panel:** a two-part picker, **Tab | Pop-up**. Tab is
+  the default; Reset to Defaults brings it back. Search finds it with "pop-up", "menu",
+  "cup".
+- **Tab:** as described in "The tab" below; by default first on the left of the notch with
+  the other tabs (docs/specs/tab-sidebar.md, "The top row's standard order").
+- **Pop-up:** the cup (`cup.and.saucer`, filled while on) sits in the panel's top row on the
+  right, before the battery and the gear, in either tab position (top row or sidebar).
+  Clicking it opens the same menu as Ember's menu bar menu (the times, Until you stop it,
+  Stop while on) below the cup. Keep awake is then no tab: it leaves the top row's tabs and
+  the rail, and its place in each order is kept for when Tab is chosen again. The panel
+  makes room for the cup on its right side, as for the battery.
+- Settings → General → Tabs: in Pop-up, Keep awake is drawn faded in the tab previews, like
+  a tab whose feature is off, so the order can still be arranged.
+- Both: the menu bar menu's Keep awake item and the running session stay as they are;
+  switching between Tab and Pop-up never stops a session.
+
 ## The tab (built 2026-11-27)
 
 Built like the compact Timer tab (design B of three mocked up: like the Music tab, like the
@@ -130,6 +151,7 @@ is filled, and the menu bar icon has a small dot. Nothing shows on the pill.
 |---|---|---|
 | Keep awake | on | The tab in the panel and the item in the menu bar menu. Off stops a running session and removes both. |
 | Times | 30, 60, 120, 180 min | The four times in the tab and the menu: number boxes with arrows, 5–720 minutes, like the Timer presets. Shown as "30 minutes", "1 hour", "1 hour 30 minutes". |
+| Show in the panel | Tab | Tab \| Pop-up (2026-12-16): see "Tab or pop-up". Greyed out while Keep awake is off. |
 | Also with the lid closed | off | Every start from the menu also keeps the Mac awake with the lid closed (asks for the password). Only here, not in the menu. |
 | Allow Without Password… / Remove… | not installed | (Asked 2026-11-23.) Shown while Also with the lid closed is on. Installs, with the password once, a sudoers rule (`/etc/sudoers.d/ember-keep-awake`, checked by `visudo` first) that lets this account run only `pmset -a disablesleep 1` and `pmset -a disablesleep 0` without a password. Remove deletes it (the password once), stopping a lid-closed session in the same step. |
 
@@ -179,9 +201,14 @@ with its dot is drawn once into a template image.
 - `Ember/Timer/TimerRing.swift` — shared with Timer: `filled`, `symbolName`; the arc is always
   drawn and hidden at zero, so a change of `filled` sweeps.
 - `Ember/Panel/PanelTabs.swift` — `PanelTab.keepAwake`, `activeSymbolName`, `PanelTabButton`,
-  `PanelTabRow(activeTabs:)`; `TopRowLayout` has no room of its own for the cup.
+  `PanelTabRow(activeTabs:)`; `TopRowLayout` makes room for the cup only as a pop-up
+  (`showsKeepAwake`).
 - `Ember/Panel/PanelView.swift` — `activeTabs` and the `.keepAwake` case.
-- `Ember/KeepAwake/KeepAwakeMenu.swift` — the menu bar menu's items and icon only.
+- `Ember/KeepAwake/KeepAwakeMenu.swift` — the menu's items (the menu bar menu and the cup),
+  `KeepAwakeButton` (the cup, as a pop-up) and the menu bar icon.
+- `Ember/KeepAwake/KeepAwakeStyle.swift` — Tab or Pop-up; `AppSettings.keepAwakeStyle`,
+  `showsKeepAwakeCup`; `isOn(.keepAwake)` is false as a pop-up, so it is no tab and its tab
+  is drawn faded in Settings' previews.
 - `Ember/KeepAwake/KeepAwakeScript.swift` — the watcher; `sleepIfLidClosed` sleeps the Mac
   when the watcher ends with the lid closed.
 
@@ -213,6 +240,12 @@ For the tab, written first:
 - `PanelTabsTests`: Keep awake is a tab, shown only while Keep awake is on.
 - `TopRowLayoutTests`: the cup no longer takes room on the right.
 - `AppSettingsTests`: an arrangement saved before the tab existed gets Keep awake at the end.
+
+For tab or pop-up (2026-12-16), written first:
+- `AppSettingsTests.keepAwakeIsATabUntilPopUpIsChosen`: Tab by default, saved, reset with
+  the page; as a pop-up no tab, Keep awake still on, the cup's room on the right.
+- `TopRowLayoutTests.keepAwakesCupAsAPopUpTakesOneTabsRoomOnTheRight`.
+- `SettingsSearchTests`: "pop-up" finds Show in the panel.
 
 For the lid-closed end (2026-12-05), written first:
 - `KeepAwakeScriptTests.theWatcherPutsTheMacToSleepWhenItEndsWithTheLidClosed`: the check

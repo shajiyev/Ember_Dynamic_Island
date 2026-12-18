@@ -130,6 +130,13 @@ struct OnboardingView: View {
                         .labelsHidden()
                         .toggleStyle(.switch)
                 }
+                // So new users learn the shelf can do it (the user's request, 2026-12-16).
+                CardRow(SettingsItem.shelfTrashesFiles.title,
+                        detail: "Then the × and Clear all send the file itself to the Trash, not only off the shelf.") {
+                    Toggle(SettingsItem.shelfTrashesFiles.title, isOn: $settings.shelfTrashesFiles)
+                        .labelsHidden()
+                        .toggleStyle(.switch)
+                }
             }
         case .levels:
             OnboardingCard {

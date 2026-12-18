@@ -2124,3 +2124,27 @@ release. Reproduced by restarting BetterDisplay after Ember; the tap list
   putting a strip over the menu bar. **Why:** watching events cost 2–2.5% CPU while the
   pointer moved; a strip took the menu bar's clicks (docs/performance.md).
 
+## 2026-12-16 — For 1.1: the top row by default, Keep awake as tab or pop-up, the site for every Mac
+- **Decision:** the panel's tabs are in the top row by default again (the sidebar from
+  2026-11-28), with every tab on the left of the notch, Keep awake too. **Why:** the user's
+  choice: the tab's content sits centred under the notch. Nobody used 1.0 yet, so nothing
+  is carried over.
+- **Decision:** Keep awake shows in the panel as a tab (default) or a pop-up (the cup and
+  its menu, as before 2026-11-27). **Why:** asked by the user; some prefer it out of the tabs.
+- **Decision:** the site shows every Mac in words and one new card on a monitor, a short
+  scene; its panels follow the top row. Published with 1.1. **Why:** the user's choice, a
+  monitor so visitors see it works on screens connected to a Mac; the words name MacBooks
+  without a notch.
+
+## 2026-12-16 — The capsule's steady activity at 120 pt; the shelf can trash removed files
+
+- **Capsule:** music playing or a timer running makes the capsule 120 pt wide, not 200,
+  while nothing shows below it; alerts and strips keep 200. Its cover, symbol and equalizer
+  sit 10 pt from the ends, about where a timer's countdown text sits (that text stays
+  centred). Why: with no notch between the wings, a steady activity needs less room, and
+  centred in their wings the small items looked lost in the middle (the user, on screen;
+  134, a third narrower, was tried first).
+- **Shelf:** a setting, off by default, makes removing a file (×, Remove, Clear all) move
+  it to the Trash. The Trash, not deleted for good, so a slip can be undone; the buttons
+  say Move to Trash and Trash all while it is on, so the shelf itself shows the setting is
+  on. Quitting never trashes. Onboarding's Shelf page shows the switch, so new users find it.

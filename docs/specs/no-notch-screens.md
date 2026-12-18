@@ -43,6 +43,24 @@ little wider, the cover on its left and the equalizer on its right, inside the c
   the left end, its right part (equalizer, text) at the right end, like the iPhone. There is
   no dead middle as there is around a notch, so the island grows much less than on a notch
   Mac.
+- **A steady activity is narrower (asked 2026-12-16):** music playing or a timer
+  running (an ongoing activity, `PillController.showsSteadyActivity`) makes the capsule
+  **120 pt** wide, not 200 (a third narrower, 134, was tried first; the user chose 120), while no strip shows below it. Alerts keep 200: a brief
+  activity (the calendar heads-up, the glow example) and one that waits to be seen (a
+  finished timer); so does any strip below (volume, brightness, a new song's name), so a
+  new song widens the capsule to 200 for the song's 2.5 s, then it narrows again. The
+  wings' content keeps its size; only the middle shrinks.
+- **Toward the ends (asked 2026-12-16):** on a capsule, the left wing's cover or symbol and
+  the right wing's equalizer sit **10 pt** from the capsule's ends
+  (`PillMetrics.capsuleEndGap`), about as far as a timer's countdown, whose text stays
+  centred in its 40 pt wing (10–13 pt from the end). Centred in the wing they were 20 pt
+  in, and looked lost in the middle. Beside the notch nothing changes.
+- **The open panel's top row (asked 2026-12-16):** on a capsule it starts **30 pt** in from
+  the panel's edges, not 24 (`TopRowLayout.capsuleRowInset`, passed down as the
+  `topRowInset` environment value). The content is laid out 460 wide over the 422 black
+  body, so at 24 the Music tab's circle was 5 pt from the body's edge, against the 22 pt
+  round corner; now 11, with about 5 pt to the curve. The gear moves in alike. The large
+  tabs still fit beside a 60 pt capsule.
 - **Open panel:** grows out of the capsule downward as a floating panel with all four
   corners rounded, keeping the gap at the top. The panel's content is laid out as on a notch
   Mac, the capsule standing in for the notch (the top row's tabs and buttons beside it). The
@@ -261,8 +279,9 @@ windows, which would share one state and open the panel everywhere at once).
   universal (check with `lipo -archs`).
 
 ## Tests
-- `NotchGeometryTests`: the capsule and the drawn notch at rest, with an activity, open,
-  with a strip, their width limits, the reveal area. `ScreenInfoTests`, `ScreenChoiceTests`,
+- `NotchGeometryTests`: the capsule and the drawn notch at rest, with an activity (the
+  steady one narrower), open, with a strip, their width limits, the reveal area.
+  `PillControllerTests`: which activity counts as steady. `ScreenInfoTests`, `ScreenChoiceTests`,
   `IslandVisibilityTests`, `PillStyleTests` (the capsule's look), `GlowSettingsTests`
   (Displays → Glow), `AppSettingsTests` (the Displays settings, saved and reset),
   `SettingsSearchTests`, `DisplaysSummaryTests`, `PillControllerTests`.

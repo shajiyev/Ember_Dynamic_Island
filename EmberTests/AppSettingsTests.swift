@@ -207,6 +207,17 @@ struct AppSettingsTests {
         #expect(AppSettings(defaults: defaults).opensOnTab == nil)
     }
 
+    @Test func removingFromTheShelfTrashesTheFileOnlyOnceChosen() {
+        let defaults = freshDefaults()
+        let settings = AppSettings(defaults: defaults)
+        #expect(!settings.shelfTrashesFiles)
+        settings.shelfTrashesFiles = true
+        #expect(AppSettings(defaults: defaults).shelfTrashesFiles)
+        settings.reset(.shelf)
+        #expect(!settings.shelfTrashesFiles)
+        #expect(!AppSettings(defaults: defaults).shelfTrashesFiles)
+    }
+
     @Test func screenshotsGoToTheShelfByDefault() {
         let defaults = freshDefaults()
         let settings = AppSettings(defaults: defaults)
@@ -261,25 +272,23 @@ struct AppSettingsTests {
     @Test func theTabArrangementIsSavedAndListsTheTabsThatAreOn() {
         let defaults = freshDefaults()
         let settings = AppSettings(defaults: defaults)
-        settings.tabPlacement = .topRow
         #expect(settings.tabArrangement == .standard)
         settings.tabArrangement = settings.tabArrangement.moving(.music, to: .right, before: nil)
         settings.timerOn = false
 
         let relaunched = AppSettings(defaults: defaults)
-        #expect(relaunched.tabArrangement.right == [.keepAwake, .music])
+        #expect(relaunched.tabArrangement.right == [.music])
         #expect(relaunched.shownTabs == [.shelf, .calendar, .keepAwake, .music])
-        #expect(relaunched.shownTabs(on: .left) == [.shelf, .calendar])
-        #expect(relaunched.shownTabs(on: .right) == [.keepAwake, .music])
+        #expect(relaunched.shownTabs(on: .left) == [.shelf, .calendar, .keepAwake])
+        #expect(relaunched.shownTabs(on: .right) == [.music])
     }
 
     @Test func theRoomBesideTheNotchFollowsTheTabsThatAreOnAndTheBattery() {
         let settings = AppSettings(defaults: freshDefaults())
-        settings.tabPlacement = .topRow
-        #expect(settings.openSideRoom == TopRowLayout.sideRoom(left: 4, right: 0, showsBattery: true))
+        #expect(settings.openSideRoom == TopRowLayout.sideRoom(left: 5, right: 0, showsBattery: true))
         settings.musicOn = false
         settings.batteryInPanelOn = false
-        #expect(settings.openSideRoom == TopRowLayout.sideRoom(left: 3, right: 0, showsBattery: false))
+        #expect(settings.openSideRoom == TopRowLayout.sideRoom(left: 4, right: 0, showsBattery: false))
     }
 
     @Test func theCountdownShowsInTheNotchByDefaultAndTheChoiceIsSaved() {
@@ -568,11 +577,28 @@ struct AppSettingsTests {
         #expect(relaunched.keepAwakeOn && relaunched.keepAwakeTimes == KeepAwakeTimes.standard && !relaunched.keepAwakeLidClosed)
     }
 
+    @Test func keepAwakeIsATabUntilPopUpIsChosen() {
+        let defaults = freshDefaults()
+        let settings = AppSettings(defaults: defaults)
+        #expect(settings.keepAwakeStyle == .tab)
+        settings.keepAwakeStyle = .popUp
+        // The cup on the right instead of the tab; Keep awake itself stays on.
+        #expect(settings.keepAwakeOn && !settings.isOn(.keepAwake))
+        #expect(!settings.shownTabs.contains(.keepAwake))
+        #expect(settings.openSideRoom == TopRowLayout.sideRoom(left: 4, right: 0, showsBattery: true, showsKeepAwake: true))
+        settings.keepAwakeOn = false
+        #expect(settings.openSideRoom == TopRowLayout.sideRoom(left: 4, right: 0, showsBattery: true))
+
+        let relaunched = AppSettings(defaults: defaults)
+        #expect(relaunched.keepAwakeStyle == .popUp)
+        relaunched.reset(.keepAwake)
+        #expect(relaunched.keepAwakeStyle == .tab)
+    }
+
     @Test func theKeepAwakeTabTakesItsRoomOnlyWhileOn() {
         let settings = AppSettings(defaults: freshDefaults())
-        settings.tabPlacement = .topRow
-        #expect(settings.shownTabs(on: .right) == [.keepAwake])
-        #expect(settings.openSideRoom == TopRowLayout.sideRoom(left: 4, right: 1, showsBattery: true))
+        #expect(settings.shownTabs(on: .left).last == .keepAwake)
+        #expect(settings.openSideRoom == TopRowLayout.sideRoom(left: 5, right: 0, showsBattery: true))
         settings.keepAwakeOn = false
         #expect(!settings.shownTabs.contains(.keepAwake))
         #expect(settings.openSideRoom == TopRowLayout.sideRoom(left: 4, right: 0, showsBattery: true))
@@ -602,19 +628,19 @@ struct AppSettingsTests {
         #expect(settings.timerOn && settings.shelfOn && settings.calendarOn)   // need no permission
     }
 
-    @Test func theTabsAreInTheSidebarUntilTheTopRowIsChosen() {
+    @Test func theTabsAreInTheTopRowUntilTheSidebarIsChosen() {
         let defaults = freshDefaults()
         let settings = AppSettings(defaults: defaults)
-        #expect(settings.tabPlacement == .sidebar && settings.railArrangement == .standard)
-        settings.tabPlacement = .topRow
+        #expect(settings.tabPlacement == .topRow && settings.railArrangement == .standard)
+        settings.tabPlacement = .sidebar
         settings.railArrangement = settings.railArrangement.moving(.calendar, before: .music)
 
         let relaunched = AppSettings(defaults: defaults)
-        #expect(relaunched.tabPlacement == .topRow)
+        #expect(relaunched.tabPlacement == .sidebar)
         #expect(relaunched.railArrangement.tabs == [.calendar, .music, .shelf, .timer, .keepAwake])
         #expect(relaunched.tabArrangement == .standard)   // the top row keeps its own order
         relaunched.reset(.general)
-        #expect(relaunched.tabPlacement == .sidebar && relaunched.railArrangement == .standard)
+        #expect(relaunched.tabPlacement == .topRow && relaunched.railArrangement == .standard)
     }
 
     @Test func withTheSidebarTheTabsFollowTheRailsOrder() {

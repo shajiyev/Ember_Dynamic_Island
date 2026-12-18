@@ -568,3 +568,46 @@ private struct TimeChip: View {
   architecture's Keep awake and panel lines, the spec's Key files / Gotchas / Tests,
   decisions: the cup became a tab, why). Give the user one line:
   `git add Ember EmberTests docs && git commit -m "Made Keep awake a tab in the panel" -m $'- A ring with the time left, the status and Stop, and the times in a column\n- The cup is a tab like the others, filled while keeping awake\n- The top row no longer keeps room for the cup' && git push`
+
+## Part 3: Tab or pop-up (2026-12-16)
+
+Spec: docs/specs/keep-awake.md, "Tab or pop-up". For 1.1. The pop-up is the cup and menu
+removed on 2026-11-27 (`git show a124421~1:Ember/KeepAwake/KeepAwakeMenu.swift`,
+`KeepAwakeButton`), brought back as it was.
+
+**Files:** `Ember/KeepAwake/KeepAwakeStyle.swift` (new), `Ember/KeepAwake/KeepAwakeMenu.swift`,
+`Ember/Panel/PanelTabs.swift` (`TopRowLayout`), `Ember/Panel/PanelView.swift`,
+`Ember/Settings/AppSettings.swift`, `Ember/Settings/KeepAwakePage.swift`,
+`Ember/Settings/SettingsSearch.swift`; tests in `AppSettingsTests`, `PanelTabsTests`,
+`SettingsSearchTests`.
+
+- [x] **Tests first.**
+  - `AppSettingsTests`: `keepAwakeStyle` is `.tab` by default, saved, and reset with the
+    Keep awake page; with `.popUp`, `isOn(.keepAwake)` is false and `shownTabs` leaves Keep
+    awake out while `keepAwakeOn` stays true; `openSideRoom` with `.popUp` equals
+    `TopRowLayout.sideRoom(left: 4, right: 0, showsBattery: true, showsKeepAwake: true)`.
+  - `PanelTabsTests`: `TopRowLayout.sideRoom(…, showsKeepAwake: true)` is one tab width plus
+    `groupGap` more than without it.
+  - `SettingsSearchTests`: "pop-up" finds `.keepAwakeStyle`.
+  Run TEST: these fail.
+- [x] **Code.**
+  - `KeepAwakeStyle.swift`: `nonisolated enum KeepAwakeStyle: String, CaseIterable { case tab,
+    popUp }` with `title` "Tab" / "Pop-up".
+  - `AppSettings`: `keepAwakeStyle` (key `keepAwakeStyle`, default `.tab`), in the Keep awake
+    page's reset and keys; `isOn(.keepAwake)` is `keepAwakeOn && keepAwakeStyle == .tab`;
+    `openSideRoom` passes `showsKeepAwake: keepAwakeOn && keepAwakeStyle == .popUp`.
+  - `TopRowLayout.sideRoom`, `fitting` and `fixedRightWidth` get back
+    `showsKeepAwake: Bool = false` (the cup: `size.tabWidth + groupGap`).
+  - `KeepAwakeMenu.swift`: `KeepAwakeButton` back, as it was.
+  - `PanelView`: with `.popUp` and Keep awake on, `KeepAwakeButton` right before the battery,
+    in both tab positions; `TopRowLayout.fitting(…, showsKeepAwake:)`.
+  - `KeepAwakePage`: "Show in the panel", a `SlidingPicker` Tab | Pop-up, under the switch,
+    greyed out while Keep awake is off; footer: "…from the Keep awake tab in the panel (or
+    its cup, as a pop-up)…".
+  - `SettingsSearch`: `.keepAwakeStyle`, title "Show in the panel", keywords ["pop-up",
+    "popup", "menu", "cup", "tab"].
+  Run TEST and BUILD.
+- [x] Spec Key files and Tests; release notes, New: "**Keep awake:** show it as a tab or, as
+  before, a cup in the panel's top row that opens its menu (Settings → Keep awake)."
+- [x] The user looks: Pop-up in both tab positions, a start and Stop from the cup's menu, the
+  faded tab in Settings → General → Tabs, back to Tab.

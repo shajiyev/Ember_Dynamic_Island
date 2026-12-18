@@ -222,6 +222,9 @@ final class AppSettings {
         }
     }
     var screenshotsToShelf: Bool { didSet { save(screenshotsToShelf, Key.screenshotsToShelf) } }
+    /// Removing a file from the shelf, or Clear all, also moves the file to the Trash. Off
+    /// by default: the shelf otherwise never touches the files.
+    var shelfTrashesFiles: Bool { didSet { save(shelfTrashesFiles, Key.shelfTrashesFiles) } }
     var batteryAlertsOn: Bool { didSet { save(batteryAlertsOn, Key.batteryAlertsOn) } }
     var batteryInPanelOn: Bool { didSet { save(batteryInPanelOn, Key.batteryInPanelOn) } }
     /// Onboarding has run (the window was finished or closed). No Reset changes it.
@@ -238,6 +241,8 @@ final class AppSettings {
     }
     /// Keep awake's Also with the lid closed, remembered between starts.
     var keepAwakeLidClosed: Bool { didSet { save(keepAwakeLidClosed, Key.keepAwakeLidClosed) } }
+    /// Keep awake in the panel: a tab, or a cup in the top row that opens its menu.
+    var keepAwakeStyle: KeepAwakeStyle { didSet { save(keepAwakeStyle.rawValue, Key.keepAwakeStyle) } }
     /// The battery alerts switched on, under Battery alerts.
     var shownBatteryAlerts: Set<BatteryAlert> {
         didSet { save(BatteryAlert.allCases.filter(shownBatteryAlerts.contains).map(\.rawValue), Key.shownBatteryAlerts) }
@@ -345,6 +350,7 @@ final class AppSettings {
         static let tabCooldown = "tabCooldown"
         static let shelfCooldown = "shelfCooldown"
         static let screenshotsToShelf = "screenshotsToShelf"
+        static let shelfTrashesFiles = "shelfTrashesFiles"
         static let batteryAlertsOn = "batteryAlertsOn"
         static let batteryInPanelOn = "batteryInPanelOn"
         static let shownBatteryAlerts = "shownBatteryAlerts"
@@ -352,6 +358,7 @@ final class AppSettings {
         static let keepAwakeOn = "keepAwakeOn"
         static let keepAwakeTimes = "keepAwakeTimes"
         static let keepAwakeLidClosed = "keepAwakeLidClosed"
+        static let keepAwakeStyle = "keepAwakeStyle"
         static let lowBatterySound = "lowBatterySound"
         static let panelWidth = "panelWidth"
         static let musicStyle = "musicStyle"
@@ -443,6 +450,7 @@ final class AppSettings {
         tabCooldown = Self.clampedCooldown(defaults.object(forKey: Key.tabCooldown) as? Double ?? 5)
         shelfCooldown = Self.clampedCooldown(defaults.object(forKey: Key.shelfCooldown) as? Double ?? 5)
         screenshotsToShelf = bool(Key.screenshotsToShelf)
+        shelfTrashesFiles = defaults.object(forKey: Key.shelfTrashesFiles) as? Bool ?? false
         batteryAlertsOn = bool(Key.batteryAlertsOn)
         batteryInPanelOn = bool(Key.batteryInPanelOn)
         shownBatteryAlerts = (defaults.stringArray(forKey: Key.shownBatteryAlerts)?.compactMap(BatteryAlert.init(rawValue:)))
@@ -452,12 +460,13 @@ final class AppSettings {
         keepAwakeOn = bool(Key.keepAwakeOn)
         keepAwakeTimes = (defaults.array(forKey: Key.keepAwakeTimes) as? [Int]).map(KeepAwakeTimes.clamped) ?? KeepAwakeTimes.standard
         keepAwakeLidClosed = defaults.object(forKey: Key.keepAwakeLidClosed) as? Bool ?? false
+        keepAwakeStyle = defaults.string(forKey: Key.keepAwakeStyle).flatMap(KeepAwakeStyle.init(rawValue:)) ?? .tab
         panelWidth = Self.clampedWidth(defaults.object(forKey: Key.panelWidth) as? Double ?? PanelLayout.defaultWidth)
         musicStyle = defaults.string(forKey: Key.musicStyle).flatMap(TabStyle.init(rawValue:)) ?? .a
         timerStyle = defaults.string(forKey: Key.timerStyle).flatMap(TabStyle.init(rawValue:)) ?? .a
         tabArrangement = TabArrangement(left: defaults.stringArray(forKey: Key.tabsLeft) ?? [],
                                         right: defaults.stringArray(forKey: Key.tabsRight) ?? [])
-        tabPlacement = defaults.string(forKey: Key.tabPlacement).flatMap(TabPlacement.init(rawValue:)) ?? .sidebar
+        tabPlacement = defaults.string(forKey: Key.tabPlacement).flatMap(TabPlacement.init(rawValue:)) ?? .topRow
         railArrangement = RailArrangement(saved: defaults.stringArray(forKey: Key.tabsRail) ?? [])
         musicButtons = defaults.stringArray(forKey: Key.musicButtons).map(MusicButtonRow.init(saved:)) ?? .standard
         showsSongOnChange = bool(Key.showsSongOnChange)
@@ -476,7 +485,7 @@ final class AppSettings {
         case .timer: return timerOn
         case .calendar: return calendarOn
         case .shelf: return shelfOn
-        case .keepAwake: return keepAwakeOn
+        case .keepAwake: return keepAwakeOn && keepAwakeStyle == .tab   // a pop-up is no tab
         }
     }
 
@@ -591,6 +600,7 @@ final class AppSettings {
             shelfOn = fresh.shelfOn
             screenshotsToShelf = fresh.screenshotsToShelf
             shelfCooldown = fresh.shelfCooldown
+            shelfTrashesFiles = fresh.shelfTrashesFiles
             featureColors[.shelf] = nil
         case .battery:
             batteryAlertsOn = fresh.batteryAlertsOn
@@ -603,6 +613,7 @@ final class AppSettings {
             keepAwakeOn = fresh.keepAwakeOn
             keepAwakeTimes = fresh.keepAwakeTimes
             keepAwakeLidClosed = fresh.keepAwakeLidClosed
+            keepAwakeStyle = fresh.keepAwakeStyle
         case .levels, .permissions, .feedback, .about:
             break
         }
@@ -629,10 +640,10 @@ final class AppSettings {
                              Key.color(.timer), Key.color(.timesUp), Key.timesUpSound]
         case .calendar: return [Key.calendarOn, Key.headsUpMinutes, Key.headsUpSound, Key.hidesAllDayEvents,
                                 Key.hidesCompletedReminders, Key.glow(.calendar), Key.color(.calendar)]
-        case .shelf: return [Key.shelfOn, Key.screenshotsToShelf, Key.shelfCooldown, Key.color(.shelf)]
+        case .shelf: return [Key.shelfOn, Key.screenshotsToShelf, Key.shelfCooldown, Key.shelfTrashesFiles, Key.color(.shelf)]
         case .battery: return [Key.batteryAlertsOn, Key.batteryInPanelOn, Key.shownBatteryAlerts, Key.lowBatterySound,
                                Key.glow(.battery)] + BatteryAlert.allCases.map { Key.color($0.colorSlot) }
-        case .keepAwake: return [Key.keepAwakeOn, Key.keepAwakeTimes, Key.keepAwakeLidClosed]
+        case .keepAwake: return [Key.keepAwakeOn, Key.keepAwakeTimes, Key.keepAwakeLidClosed, Key.keepAwakeStyle]
         case .levels, .permissions, .feedback, .about: return []
         }
     }
@@ -658,13 +669,16 @@ final class AppSettings {
         (side == .left ? tabArrangement.left : tabArrangement.right).filter(isOn)
     }
 
+    /// Keep awake as a pop-up: its cup in the top row, before the battery.
+    var showsKeepAwakeCup: Bool { keepAwakeOn && keepAwakeStyle == .popUp }
+
     /// The room the top row needs on each side of the notch, for the pill (the width rule).
     /// With the sidebar the row holds no tabs, only the battery and the gear.
     var openSideRoom: CGFloat {
         let hasTabs = tabPlacement == .topRow
         return TopRowLayout.sideRoom(left: hasTabs ? shownTabs(on: .left).count : 0,
                                      right: hasTabs ? shownTabs(on: .right).count : 0,
-                                     showsBattery: batteryInPanelOn)
+                                     showsBattery: batteryInPanelOn, showsKeepAwake: showsKeepAwakeCup)
     }
 
     private static func clamped(_ delay: TimeInterval) -> TimeInterval {

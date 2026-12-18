@@ -193,6 +193,16 @@ struct NotchGeometryTests {
         #expect(drawn(205).rect(for: .rest, stripHeight: 32).width == 205)
     }
 
+    @Test func aSteadyActivityMakesTheCapsuleNarrowerWhileNoStripShows() throws {
+        // Music playing or a timer running: 120 pt, centred, as tall as any activity's.
+        // An alert, or a level or song strip below, keeps the 200 (the user's request,
+        // 2026-12-16: no notch in between, so a steady activity needs less room).
+        #expect(capsule().rect(for: .active, steady: true) == CGRect(x: 2732, y: 1419, width: 120, height: 18))
+        #expect(capsule().rect(for: .active, stripHeight: 32, steady: true).width == 200)
+        #expect(capsule().rect(for: .active).width == 200)
+        #expect(try geometry().rect(for: .active, steady: true) == geometry().rect(for: .active))
+    }
+
     @Test func aStripBelowARestingCapsuleWidensItToTheActivityWidth() throws {
         // A level or a new song grows down below the capsule, as below the notch; at rest the
         // capsule is too narrow for the strip's symbol, bar and text, so it takes 200 pt.

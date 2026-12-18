@@ -247,6 +247,28 @@ Who may AirDrop files to this Mac, set from the AirDrop area, as in Control Cent
   Messages, Mail…); the user wanted the receiving mode. Level 1: only the idea of a setting
   in that area.
 
+### Removing a file moves it to the Trash (added 2026-12-16)
+
+The user's request: a setting so that getting rid of a file on the shelf gets rid of the
+file on the Mac too, one by one or with Clear all.
+
+- **Settings → Shelf → "Removing a file moves it to the Trash"**, a switch, **off** by
+  default, in its own section after the screenshots (disabled while the Shelf is off).
+  Footer: "Turned on, the × on a file, Move to Trash and Trash all take the file itself to
+  the Trash as well, not only off the shelf. Quitting Ember only empties the shelf."
+  Reset with the Shelf page; found by "delete", "trash", "bin", "clear all".
+- **The Trash, never deleted for good** (the user's choice): as ⌘⌫ in Finder, so a
+  mis-click can be undone from the Trash.
+- **Turned on,** the × on an item, right-click → Remove and Clear all also move the files to
+  the Trash, and say so: the menu reads **Move to Trash** (**Move 3 Items to Trash**), the
+  button **Trash all**, the ×'s help "Move to the Trash", VoiceOver's action Move to Trash.
+- **Never trashed:** quitting (it only empties the shelf), dragging a file out (it moves or
+  copies as before), a missing file (it only leaves the shelf). A file the Trash cannot
+  take stays where it is; its item leaves the shelf all the same.
+- **In onboarding (asked and built 2026-12-16):** the Shelf page shows this switch under
+  the screenshot thumbnail's, so new users learn the shelf can do it
+  (docs/specs/onboarding.md).
+
 ## How it is built
 
 ### Why these approaches
@@ -267,8 +289,8 @@ New folder `Ember/Shelf/`:
 | File | Job |
 |---|---|
 | `ShelfItems.swift` | The pure rules: the item list (`ShelfItem`: an id, its bookmark and last path), adding (newest first, a file already there moves to the front), removing, clearing; the selection after a click, and after a box (`ShelfBox`: the box between two points kept inside the shelf's area, the items it touches); which items a drag takes (the selection if the dragged item is in it, otherwise the item alone); `ShelfDropTarget`, the area at a drop position (AirDrop left of 0.24, the shelf right of it). |
-| `ShelfBookmarks.swift` | Turning dropped files into bookmarks and bookmarks back into file URLs (following moved files, noticing missing ones). The only file-system code. |
-| `ShelfModel.swift` | The shelf's state while Ember runs: items, selection, where each file is now, thumbnails; add, remove, clear, open, show in Finder, AirDrop. |
+| `ShelfBookmarks.swift` | Turning dropped files into bookmarks and bookmarks back into file URLs (following moved files, noticing missing ones); moving a removed item's file to the Trash. The only file-system code. |
+| `ShelfModel.swift` | The shelf's state while Ember runs: items, selection, where each file is now, thumbnails; add, remove and clear (each optionally trashing the files, through an injected `trash` so tests never reach the real Trash), open, show in Finder, AirDrop. |
 | `ShelfThumbnails.swift` | Thumbnails from Quick Look's thumbnail service, falling back to the Finder icon. |
 | `ShelfPanelView.swift` | The Shelf tab: the AirDrop area, the shelf with its item row or empty line, Clear all, the hover buttons, the selection box drawn from the row's empty space. |
 | `ShelfDropFrame.swift` | The dashed frame of each area, lit while files are over it; `ShelfLook`. |
@@ -310,6 +332,9 @@ Unit tests, written first:
 - `AirDropModeTests` (added 2026-12-09): each stored value gives its mode and back; an
   unknown or missing value gives none; Everyone's menu words and 10 minutes; only Everyone
   turns back to Contacts Only when the time is up.
+- `ShelfModelTests` (added 2026-12-16): removing only takes items off the shelf unless
+  trashing is chosen; removing and clearing with trashing send the files that are there to
+  the Trash (a stand-in), skipping a missing one.
 - `ShelfBookmarksTests`: a dropped file is found again; a moved file is followed; a deleted
   file is missing.
 - `PillModelTests`, `PillControllerTests`: a file drag opens the pill even with hover off;

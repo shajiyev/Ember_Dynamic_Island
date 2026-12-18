@@ -226,6 +226,18 @@ struct PillControllerTests {
                      endsWhenSeen: endsWhenSeen)
     }
 
+    @Test func onlyAnOngoingActivityWithNoAlertIsSteady() {
+        let controller = PillController(timing: fast)
+        #expect(!controller.showsSteadyActivity)
+        controller.setOngoing(ongoing())
+        #expect(controller.showsSteadyActivity)
+        controller.show(activity(duration: 2))
+        #expect(!controller.showsSteadyActivity, "a brief activity is an alert")
+        let alone = PillController(timing: fast)
+        alone.setOngoing(ongoing(endsWhenSeen: true))
+        #expect(!alone.showsSteadyActivity, "a finished timer waits to be seen: an alert")
+    }
+
     @Test func anOngoingActivityStaysUntilCleared() async throws {
         let controller = PillController(timing: fast)
         let shown = ongoing()
