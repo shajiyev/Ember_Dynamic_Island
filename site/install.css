@@ -1,0 +1,276 @@
+/* The install demo (docs/specs/landing-page.md, "The install demo"): the cards' Mac
+   (cards.css), shown closer, above Get started's steps. Everything happens in the middle
+   560 × 420 points a phone shows (x 476-1036 of the 1512 screen, the notch at 756), so the
+   same drawing reads on both. install-card.js plays it. */
+
+.install { position: relative; max-width: 780px; margin: 48px auto 0; }
+/* 1000 points across on computers (mac-stage.js), 600 down; 560 × 420 on phones. */
+.install .mac { aspect-ratio: 5 / 3; text-align: left; }   /* Get started centres its text */
+@media (max-width: 700px) { .install .mac { aspect-ratio: 4 / 3; } }
+
+/* The menu bar's ends sit at the shown edges, so Ember's icon is seen arriving; phones
+   keep the first menus and leave the clock out, for room. */
+.install .menubar { padding-inline: calc((1512px - var(--shown, 1000) * 1px) / 2 + 14px); }
+.install .mac.is-zoomed:not(.is-panned) .menu-items { visibility: visible; }
+.install .menu-items:first-child { overflow: hidden; }
+@media (max-width: 900px) {
+  .install .menu-items:first-child span:nth-of-type(n + 3) { display: none; }
+  .install .menu-clock { display: none; }
+}
+.install-menu-ember { display: none; }
+.install .mac.is-ember .install-menu-ember { display: flex; }
+
+/* Before Ember runs, the notch is just black: no light. */
+.install .pill.is-off .light { opacity: 0; }
+.install .pill .light { transition: opacity 0.6s ease; }
+
+/* The pointer shows once the player has put it somewhere (the still has it on Open Anyway). */
+.install .mac-pointer { opacity: 0; }
+.install.has-pointer .mac-pointer { opacity: 1; }
+
+/* ---- The windows: one or two at a time, faded in and out ---- */
+.install-window { opacity: 0; visibility: hidden; transition: opacity 0.25s, visibility 0s 0.25s; }
+.install-window.is-shown { opacity: 1; visibility: visible; transition: opacity 0.25s; }
+.install .mac.is-clearing .install-window { opacity: 0; visibility: hidden; transition: opacity 0.4s, visibility 0s 0.4s; }
+
+/* Pressed: a moment darker. */
+.install [data-place].is-pressed { filter: brightness(0.75); }
+
+/* The browser: Ember's page, its Download button; the toolbar's download arrow fills. */
+.install-browser { top: 56px; left: 496px; width: 520px; height: 330px; }
+.install-address {
+  width: 210px;
+  padding: 4px 0;
+  border-radius: 7px;
+  background: rgb(255 255 255 / 0.08);
+  font-size: 12px;
+  text-align: center;
+  color: rgb(255 255 255 / 0.8);
+}
+.install-downloads { position: absolute; top: 50%; right: 16px; display: grid; place-items: center; width: 22px; height: 22px; translate: 0 -50%; color: rgb(255 255 255 / 0.7); }
+.install-downloads i { position: absolute; bottom: 0; left: 3px; right: 3px; height: 2px; border-radius: 1px; background: rgb(255 255 255 / 0.15); }
+.install-downloads i::after { content: ""; position: absolute; inset: 0; width: 0; border-radius: inherit; background: #4F8EF7; }
+.install-downloads.is-filling { color: #4F8EF7; }
+.install-downloads.is-filling i::after { width: 100%; transition: width 1s ease-in-out; }
+.install-page { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; height: calc(100% - 38px); background: #161618; }
+.install-page img { border-radius: 14px; }
+.install-page-title { margin: 0; font-size: 26px; font-weight: 700; letter-spacing: -0.01em; }
+.install-page-button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 18px;
+  border-radius: 22px;
+  background: #D9776B;
+  font-size: 15px;
+  font-weight: 600;
+  color: #fff;
+}
+
+/* The Ember disk: Ember → Applications. */
+.install-disk { top: 96px; left: 566px; width: 380px; height: 230px; }
+.install-disk-body { display: flex; align-items: center; justify-content: center; gap: 46px; height: calc(100% - 38px); color: rgb(255 255 255 / 0.55); }
+.install-app { display: flex; flex-direction: column; align-items: center; gap: 6px; font-size: 12px; color: rgb(255 255 255 / 0.85); }
+.install-app img { border-radius: 14px; }
+.install-folder { position: relative; width: 70px; height: 54px; margin: 5px 0; border-radius: 6px; background: linear-gradient(#6CB2F7, #3E8CE8); }
+.install-folder::before { content: ""; position: absolute; top: -6px; left: 0; width: 28px; height: 10px; border-radius: 5px 5px 0 0; background: #6CB2F7; }
+.install-folder::after { content: ""; position: absolute; top: 18px; left: 50%; width: 22px; height: 22px; border: 2.5px solid rgb(255 255 255 / 0.55); border-radius: 6px; translate: -50% 0; }
+.install-disk.is-copied [data-place="disk-applications"] .install-folder { filter: brightness(1.2); }
+
+/* Applications: a grid of apps, Ember among them. */
+.install-apps { top: 66px; left: 506px; width: 500px; height: 300px; }
+.install-apps-grid { display: grid; grid-template-columns: repeat(5, 1fr); align-content: center; gap: 22px 0; height: calc(100% - 38px); padding: 0 14px; }
+.install-tile { width: 56px; height: 56px; border-radius: 13px; background: var(--tile); opacity: 0.85; }
+.install-label { width: 44px; height: 6px; margin-top: 4px; border-radius: 3px; background: rgb(255 255 255 / 0.2); }
+.install-apps-grid [data-place="apps-ember"] > span { padding: 0 5px; border-radius: 4px; }
+.install-apps.is-chosen [data-place="apps-ember"] > span { background: #2f63c9; }
+
+/* System Settings → Privacy & Security, at Security. */
+.install-settings { top: 50px; left: 486px; display: flex; width: 540px; height: 340px; }
+.install-settings-side { flex: none; width: 168px; padding: 14px 10px; background: #2a2a2c; border-right: 1px solid #000; }
+.install-settings-side .window-lights { position: static; translate: none; margin: 0 0 18px 4px; }
+.install-settings-side ul { display: grid; gap: 2px; margin: 0; padding: 0; list-style: none; }
+.install-settings-side li { display: flex; align-items: center; gap: 8px; padding: 5px 6px; border-radius: 6px; font-size: 12px; color: rgb(255 255 255 / 0.85); }
+.install-settings-side li i { flex: none; width: 16px; height: 16px; border-radius: 4px; background: var(--tile); }
+.install-settings-side li.is-chosen { background: #2f63c9; color: #fff; }
+.install-settings-main { flex: 1; min-width: 0; padding: 0 16px; background: #1f1f21; }
+.install-settings-title { margin: 0 -16px 14px; padding: 12px 16px; border-bottom: 1px solid #000; font-size: 14px; font-weight: 700; }
+.install-settings-heading { margin: 0 0 8px 2px; font-size: 13px; font-weight: 700; }
+.install-group { margin-bottom: 10px; border-radius: 9px; background: rgb(255 255 255 / 0.05); box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.06); }
+.install-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 9px 11px; font-size: 12px; line-height: 15px; }
+.install-dim { flex: none; color: rgb(255 255 255 / 0.6); }
+.install-button { flex: none; padding: 3px 10px; border-radius: 6px; background: rgb(255 255 255 / 0.18); font-size: 12px; font-weight: 500; }
+.install-note { margin: 0; padding: 0 11px 10px; font-size: 11px; line-height: 14px; color: rgb(255 255 255 / 0.55); }
+
+/* ---- The prompts: 260 wide, under the notch ---- */
+.install-prompt {
+  position: absolute;
+  top: 92px;
+  left: 626px;
+  z-index: 6;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 260px;
+  padding: 18px 16px 16px;
+  box-sizing: border-box;
+  border-radius: 14px;
+  background: #2b2b2e;
+  box-shadow: 0 0 0 1px rgb(0 0 0 / 0.6), inset 0 0 0 1px rgb(255 255 255 / 0.12), 0 24px 60px rgb(0 0 0 / 0.55);
+  color: #fff;
+  font-family: var(--font);
+  text-align: center;
+  opacity: 0;
+  visibility: hidden;
+  scale: 0.96;
+  transition: opacity 0.15s, scale 0.15s, visibility 0s 0.15s;
+}
+.install-prompt.is-shown { opacity: 1; visibility: visible; scale: 1; transition: opacity 0.2s, scale 0.2s; }
+.install-badge { margin-bottom: 10px; }
+.install-prompt-title { margin: 0 0 6px; font-size: 13px; font-weight: 700; }
+.install-prompt-text { margin: 0 0 6px; font-size: 11px; line-height: 14px; color: rgb(255 255 255 / 0.85); }
+.install-prompt-buttons { display: flex; gap: 8px; align-self: stretch; margin-top: 8px; }
+.install-prompt-buttons > span { flex: 1; padding: 5px 0; border-radius: 7px; background: rgb(255 255 255 / 0.16); font-size: 12px; font-weight: 500; }
+.install-prompt-buttons > .is-default { background: #0A84FF; }
+.install-prompt-buttons.is-stacked { flex-direction: column; gap: 6px; }
+.install-field {
+  align-self: stretch;
+  height: 26px;
+  margin-top: 6px;
+  padding: 0 9px;
+  box-sizing: border-box;
+  border-radius: 6px;
+  background: rgb(255 255 255 / 0.08);
+  font-size: 12px;
+  line-height: 26px;
+  text-align: left;
+}
+.install-password { display: flex; align-items: center; gap: 4px; box-shadow: 0 0 0 2px #0A84FF; }
+.install-password i { width: 6px; height: 6px; border-radius: 50%; background: #fff; opacity: 0; }
+/* Typed: the dots come one after another over the typing's time (--typing). */
+.install-password.is-typed i { opacity: 1; transition: opacity 0s calc(var(--typing, 0.6s) * var(--n) / 8); }
+.install-password i:nth-child(1) { --n: 0; }
+.install-password i:nth-child(2) { --n: 1; }
+.install-password i:nth-child(3) { --n: 2; }
+.install-password i:nth-child(4) { --n: 3; }
+.install-password i:nth-child(5) { --n: 4; }
+.install-password i:nth-child(6) { --n: 5; }
+.install-password i:nth-child(7) { --n: 6; }
+.install-password i:nth-child(8) { --n: 7; }
+
+/* Carried in the drag: Ember's icon, half see-through, under the pointer. */
+.install-carried { display: none; }
+.install-carried.is-carrying { display: block; }
+.install-carried img { position: absolute; translate: -30px -30px; border-radius: 14px; opacity: 0.75; }
+
+/* The controls, on the screen's bottom-right corner, like a video's: the timeline and
+   pause, alike: dark and see-through with a faint edge (under the screen on phones). */
+.install-controls { position: absolute; right: 12px; bottom: 12px; z-index: 30; display: flex; gap: 8px; }
+.install-pause,
+.install-timeline {
+  height: 36px;
+  border: 1px solid rgb(255 255 255 / 0.18);
+  background: rgb(30 30 32 / 0.8);
+  color: #fff;
+}
+.install-pause { width: 36px; }
+/* The timeline: a bar that fills as the demo plays; under the pointer, focused or dragged,
+   a handle shows where it is (install-card.js). */
+.install-timeline {
+  display: flex;
+  align-items: center;
+  box-sizing: border-box;
+  width: 132px;
+  padding: 0 14px;
+  border-radius: 999px;
+  cursor: pointer;
+  touch-action: none;
+}
+.install-timeline:focus-visible { outline: 2px solid var(--link); outline-offset: 3px; }
+.install-track {
+  position: relative;
+  flex: 1;
+  height: 4px;
+  border-radius: 2px;
+  background: linear-gradient(to right, #fff var(--progress, 0%), rgb(255 255 255 / 0.3) var(--progress, 0%));
+}
+.install-track i {
+  position: absolute;
+  top: 50%;
+  left: var(--progress, 0%);
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 1px 3px rgb(0 0 0 / 0.4);
+  translate: -50% -50%;
+  scale: 0;
+  transition: scale 0.15s;
+}
+.install-timeline:hover .install-track i,
+.install-timeline:focus-visible .install-track i,
+.install.is-scrubbing .install-track i { scale: 1; }
+/* On phones the screen is small and a prompt reaches its bottom: the controls sit just
+   under its right corner instead of on it. */
+@media (max-width: 700px) {
+  .install-controls { position: static; justify-content: flex-end; gap: 6px; margin-top: 10px; }
+  .install-pause, .install-timeline { height: 30px; }
+  .install-pause { width: 30px; }
+  .install-timeline { width: 96px; padding: 0 11px; }
+}
+html:not(.js) .install-controls { display: none; }
+@media (prefers-reduced-motion: reduce) { .install-controls { display: none; } }
+
+/* While dragged, the screen and the fuse show each moment as it stands: nothing animates. */
+.install.is-scrubbing *,
+.install.is-scrubbing *::before,
+.install.is-scrubbing *::after,
+.fuse-steps.is-scrubbing *,
+.fuse-steps.is-scrubbing *::before,
+.fuse-steps.is-scrubbing *::after { transition: none !important; }
+
+/* ---- The fuse in step with the demo (install-card.js sets data-fuse) ---- */
+@media (prefers-reduced-motion: no-preference) {
+  .js .cta .fuse-steps.is-driven :is(.fuse-spark, .fuse-burnt, .step-node, h3) { animation: none; }
+  .js .cta .fuse-steps.is-driven .fuse-spark { opacity: 0; transition: left 1s ease-in-out, opacity 0.4s, scale 0.3s; }
+  .js .cta .fuse-steps.is-driven .fuse-burnt { width: 0; transition: width 1s ease-in-out, opacity 0.4s; }
+  .js .cta .fuse-steps.is-driven .step-node {
+    border-color: var(--line);
+    background: var(--surface);
+    color: var(--text-secondary);
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--rose-edge), transparent 100%), 0 0 0 0 color-mix(in srgb, var(--rose-glow), transparent 100%);
+    transition: border-color 0.3s, background 0.3s, color 0.3s, box-shadow 0.6s;
+  }
+  .js .cta .fuse-steps.is-driven .step:last-child h3 { color: var(--text); transition: color 0.4s; }
+
+  .js .cta .fuse-steps.is-driven:is([data-fuse="1"], [data-fuse="2"], [data-fuse="3"]) .fuse-spark { opacity: 1; }
+  .js .cta .fuse-steps.is-driven[data-fuse="2"] .fuse-spark { left: 50%; }
+  .js .cta .fuse-steps.is-driven:is([data-fuse="3"], [data-fuse="lit"]) .fuse-spark { left: 100%; }
+  .js .cta .fuse-steps.is-driven[data-fuse="2"] .fuse-burnt { width: 50%; }
+  .js .cta .fuse-steps.is-driven:is([data-fuse="3"], [data-fuse="lit"]) .fuse-burnt { width: 100%; }
+  .js .cta .fuse-steps.is-driven:is([data-fuse="1"], [data-fuse="2"], [data-fuse="3"], [data-fuse="lit"]) .step:nth-child(1) .step-node,
+  .js .cta .fuse-steps.is-driven:is([data-fuse="2"], [data-fuse="3"], [data-fuse="lit"]) .step:nth-child(2) .step-node,
+  .js .cta .fuse-steps.is-driven[data-fuse="lit"] .step:nth-child(3) .step-node {
+    border-color: var(--clay-rose);
+    background: var(--clay-rose);
+    color: var(--download-text);
+  }
+  /* Ember has started: step 3 flares bright rose, then settles to its glow. */
+  .js .cta .fuse-steps.is-driven[data-fuse="lit"] .step:nth-child(3) .step-node {
+    border-color: var(--rose-edge);
+    animation: install-flare 1.2s ease-out both;
+  }
+  .js .cta .fuse-steps.is-driven[data-fuse="lit"] .step:last-child h3 { color: var(--clay-rose-text); }
+  @keyframes install-flare {
+    0% {
+      box-shadow:
+        0 0 22px 6px color-mix(in srgb, var(--rose-edge), transparent 10%),
+        0 0 44px 10px color-mix(in srgb, var(--rose-glow), transparent 45%);
+    }
+    100% {
+      box-shadow:
+        0 0 14px 3px color-mix(in srgb, var(--rose-edge), transparent 30%),
+        0 0 30px 6px color-mix(in srgb, var(--rose-glow), transparent 65%);
+    }
+  }
+}

@@ -2158,3 +2158,15 @@ release. Reproduced by restarting BetterDisplay after Ember; the tap list
   screen recording and reproduced in the iOS Simulator: Safari drops the pill's height
   animation when a colour fading on the pill itself starts with it. A box-shadow glow
   (cheaper to draw) was tried first and taken back: it did not help.
+
+## 2026-12-18 — An install demo on the site, the real prompts in the real order
+
+- **Decision:** Get started shows the whole install on a drawn Mac under its steps, with the
+  fuse in step: macOS 15 and 26's prompts (most visitors), with a line in step 3 for macOS
+  14's different first warning; the password and the second Open Anyway included. The
+  screen is shown closer than the cards (1000 points across, 560 on phones) so the prompts
+  can be read; the prompts' words are macOS's, their icons our own.
+- **Why:** the first opening of an app that isn't notarized is where people give up; seeing
+  the exact clicks helps more than words. The order was taken from the user's screenshots
+  in the macOS 15 VM, which also showed the README had the password and the second Open
+  Anyway the wrong way round.

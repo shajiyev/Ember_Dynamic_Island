@@ -3903,3 +3903,93 @@ docs/specs/landing-page.md, "Smooth on phones, and as the app does it".
   starts with it. The glow's fades moved to the light (cards.css); reduce motion turns them
   off there too. Checked in the Simulator and Chrome; site tests 80 passed.
 - [x] **The user looked** on the iPhone (2026-12-18): the skip animates.
+
+# Part 42: The install demo
+
+Spec: docs/specs/landing-page.md, "The install demo" (designed with the user 2026-12-18).
+
+**Goal:** a drawn Mac below Get started's three steps plays the whole install (download, drag
+to Applications, the Gatekeeper prompts, Open Anyway, the password, Ember's hello), with the
+fuse in step.
+
+**Architecture:** like the moment cards: a pure scene (`install-scene.js`: steps and times,
+tested with `node --test`) and a player (`install-card.js`) that runs it on the cards' Mac
+(`macStage`, shown closer) with its own clock: it plays while in view, pauses off screen or
+by its pause button, and loops. The fuse follows the scene through a `data-fuse` attribute
+in place of its CSS loop.
+
+**Global constraints:** no Apple images (our own drawings and the site's icon); the prompts'
+words as in the spec; the app's defaults (Ember rose, the hero's hello); Reduce Motion shows
+a still and plays nothing; the user makes every commit.
+
+### Task 1: The scene (test first)
+
+**Files:** create `site/install-scene.js`, `site/tests/install-scene.test.mjs`.
+
+**Produces:** `APP` (`shows: { computer: 1000, phone: 560 }`, `password: 8`), `STEPS` (sorted
+`{ at, action, ... }`), `TOTAL` (21). Actions: `fuse` (`step`: 1, 2, 3 or `'lit'`), `move`
+(`to`, `seconds`), `press` (`button`, `double`), `download`, `window` (`name`: browser, disk,
+apps, settings; `on`), `carry` (`on`), `prompt` (`name`: not-opened, open-ember, password,
+or null), `type`, `windows` (`on`: false fades them all), `ember`, `hello`, `welcome`,
+`curtain` (`on`).
+
+- [x] Tests: steps sorted and inside TOTAL; only known actions; the fuse goes 1, 2, 3, lit;
+  the prompts come in the real order (not-opened, open-ember, password); every press has a
+  move to the same place that ends by then; Ember starts only after the password's OK; the
+  curtain falls after the welcome and before the end.
+- [x] Run `cd site && node --test tests/install-scene.test.mjs`: fails (no module).
+- [x] Write the scene with the spec's times; run again: passes.
+
+### Task 2: The Mac shown closer
+
+**Files:** `site/screen-scale.js` (`shownScale(width, shown)`: the box shows `shown` points
+across, never above 1:1), `site/tests/screen-scale.test.mjs`, `site/mac-stage.js`
+(`macStage(card, { shows })`: with it, the scale is `shownScale` of the computer or phone
+width, by the cards' 900 px breakpoint).
+
+- [x] Test `shownScale` (1000 points in a 500 px box is 0.5; never above 1); fails; write it;
+  passes. The cards are unchanged (no `shows`).
+
+### Task 3: The screen's drawing (the still)
+
+**Files:** `site/index.html` (Get started, under the steps: `.install` with the `.mac`, the pause button),
+create `site/install.css` (linked after cards.css).
+
+- [x] Draw: the menu bar (Ember's icon hidden until Ember starts), the plain notch (a pill
+  with `is-off`: no light), the browser, the disk window, Applications, System Settings
+  (sidebar with Privacy & Security chosen; Security with the blocked row and Open Anyway),
+  the three prompts, the pointer and the carried icon, the hello in the pill, the curtain.
+  The still (what shows without JS motion): Settings with the pointer on Open Anyway.
+- [x] Check in headless Chrome at 1440 and 390 px, light and dark: the still reads, the
+  words fit, nothing spills outside the middle 560 points on phones.
+
+### Task 4: The player and the fuse
+
+**Files:** create `site/install-card.js` (module, loaded from index.html), `site/install.css`,
+`site/styles.css` (the fuse's CSS loop off when `.fuse-steps.is-driven`; spark, burnt length
+and nodes from `data-fuse`).
+
+- [x] The player: reset to the first moment; a clock that runs while ≥ 40% in view, not
+  paused, motion allowed; steps applied as their time comes; at TOTAL, reset and again. The
+  pause button toggles, with its label. Reduce Motion: nothing plays, the fuse stays lit.
+- [x] Check frames in headless Chrome (each scene moment at 1440 and 390 px), frame rate at
+  390 px with the CPU 4× slower, the iPhone Simulator.
+
+### Task 4b: The timeline (asked by the user after their check)
+
+- [x] Beside pause, in its look: a slider that fills as it plays; drag, click, arrow keys,
+  Home/End move through the demo (`seek`: reset, then the steps up to then, animations held,
+  clicks not flashed). On phones under the screen (on it, it covered OK). Checked in
+  headless Chrome at 1440 and 390 px.
+
+### Task 5: The words
+
+- [x] Step 3's text gains the macOS 14 line (index.html, the spec's Get started text).
+- [x] README and `docs/releases/1.1.md`: the first prompt's words on macOS 14 too, and the
+  password after the second Open Anyway. The published 1.1 release on GitHub too
+  (`gh release edit v1.1`, the user's go-ahead 2026-12-18).
+
+### Task 6: Checks and docs
+
+- [ ] Site tests pass; the user looks on the Mac and the iPhone (Safari), light and dark.
+- [ ] Spec Key files / Gotchas / Tests as built; roadmap; decisions; the commit prepared.

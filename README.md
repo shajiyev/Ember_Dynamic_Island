@@ -67,10 +67,10 @@ Ember is coming soon. The download and the steps to install it will be here when
    [latest release](https://github.com/shajiyev/Ember_Dynamic_Island/releases/latest).
 2. Open it and drag **Ember** onto **Applications**.
 3. Open Ember from Applications. macOS says **"Ember" Not Opened**. Click **Done** (not
-   Move to Trash).
+   Move to Trash). On macOS 14 it says **"Ember" can't be opened**: click **OK**.
 4. Open **System Settings → Privacy & Security**, scroll down to **Security**, and next to
-   "Ember" was blocked… click **Open Anyway**. Confirm with your password or Touch ID,
-   then click **Open Anyway** once more.
+   "Ember" was blocked… click **Open Anyway**. macOS asks **Open "Ember"?**: click
+   **Open Anyway** once more, then confirm with your password or Touch ID.
 
 You do this once. Updates install without it.
 

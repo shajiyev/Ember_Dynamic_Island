@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { screenScale } from '../screen-scale.js';
+import { screenScale, shownScale } from '../screen-scale.js';
 
 const near = (actual, expected) => assert.ok(Math.abs(actual - expected) < 1e-3, `${actual} ≠ ${expected}`);
 
@@ -32,4 +32,10 @@ test("with the words beside it, a card's screen shows whole however narrow (no z
   near(screenScale(516, 1512, { zooms: false }), 516 / 1512);   // a 1024 px window
   near(screenScale(2000, 1512, { zooms: false }), 1);
   near(screenScale(358, 1512, { zooms: true }) * 460, 230);     // stacked on a phone: zoomed
+});
+
+test('the install demo shows a set number of points across, never larger than 1:1', () => {
+  near(shownScale(500, 1000), 0.5);
+  near(shownScale(358, 560), 358 / 560);   // a 390 px iPhone
+  near(shownScale(1400, 1000), 1);
 });

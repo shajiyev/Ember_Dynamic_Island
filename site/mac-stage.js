@@ -2,7 +2,7 @@
 // menu bar clock, pointer and pill, shared by every card's scene (glow-card.js,
 // music-card.js, shelf-card.js, timer-card.js, calendar-card.js, keepawake-card.js). The
 // look is in cards.css.
-import { screenScale } from './screen-scale.js';
+import { screenScale, shownScale } from './screen-scale.js';
 import { clockText } from './clock.js';
 
 /** The cards' screen is a 14" MacBook Pro's, 1512 points wide (cards.css). */
@@ -13,7 +13,9 @@ const MAC_WIDTH = 1512;
     given as [x, y] (where its pointer ends). */
 const PLACES = { notch: [756, 14], away: [700, 330] };
 
-export function macStage(card) {
+/** `shows`: for a screen shown closer than the cards (the install demo), how many points it
+    shows across, `{ computer, phone }`, centred on the notch. */
+export function macStage(card, { shows } = {}) {
   const mac = card.querySelector('.mac');
   const stage = mac.querySelector('.mac-stage');
   const pill = stage.querySelector('.pill');
@@ -28,7 +30,9 @@ export function macStage(card) {
 
   // The screen's size, and its menu bar clock in the visitor's own format.
   function fit() {
-    const scale = screenScale(mac.clientWidth, MAC_WIDTH, { zooms: stacked.matches });
+    const scale = shows
+      ? shownScale(mac.clientWidth, stacked.matches ? shows.phone : shows.computer)
+      : screenScale(mac.clientWidth, MAC_WIDTH, { zooms: stacked.matches });
     mac.style.setProperty('--mac-scale', scale);
     // How many screen points the box shows across, for drawings that fit themselves to it.
     mac.style.setProperty('--shown', mac.clientWidth / scale);

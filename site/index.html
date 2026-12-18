@@ -15,6 +15,7 @@
   <link rel="apple-touch-icon" href="assets/icon-180.png">
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="cards.css">
+  <link rel="stylesheet" href="install.css">
   <!-- Before anything is drawn: the mode the visitor chose with the switch (theme.js), so
        the page never flashes the other one. Without a choice it follows the system. -->
   <script>
@@ -33,6 +34,7 @@
   <script defer src="/_vercel/insights/script.js"></script>
   <script type="module" src="screen.js"></script>
   <script type="module" src="cards.js"></script>
+  <script type="module" src="install-card.js"></script>
 </head>
 <body>
   <!-- Icons, drawn for this site. Used with <svg><use href="#icon-…"/></svg>; each <svg> also
@@ -72,6 +74,9 @@
     <symbol id="icon-tab-awake-fill" viewBox="0 0 16 16"><path d="M2.6 6h8.6v3.4a3.6 3.6 0 0 1-3.6 3.6H6.2a3.6 3.6 0 0 1-3.6-3.6z" fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M11.2 7h.9a1.7 1.7 0 0 1 0 3.4h-1.1M1.6 14.6h11" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></symbol>
     <symbol id="icon-tab-awake" viewBox="0 0 16 16"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M2.6 6h8.6v3.4a3.6 3.6 0 0 1-3.6 3.6H6.2a3.6 3.6 0 0 1-3.6-3.6z"/><path d="M11.2 7h.9a1.7 1.7 0 0 1 0 3.4h-1.1M1.6 14.6h11"/></g></symbol>
     <symbol id="icon-gear" viewBox="0 0 16 16"><path fill="currentColor" fill-rule="evenodd" d="M6.8 1h2.4l.4 1.9 1.3.6 1.7-1 1.7 1.7-1 1.7.6 1.3 1.9.4v2.4l-1.9.4-.6 1.3 1 1.7-1.7 1.7-1.7-1-1.3.6-.4 1.9H6.8l-.4-1.9-1.3-.6-1.7 1-1.7-1.7 1-1.7-.6-1.3L.2 9.2V6.8l1.9-.4.6-1.3-1-1.7 1.7-1.7 1.7 1 1.3-.6zM8 5.6a2.4 2.4 0 1 0 0 4.8 2.4 2.4 0 0 0 0-4.8z"/></symbol>
+    <!-- The install demo's prompt icons, our own drawings: a warning badge, a lock. -->
+    <symbol id="install-warning" viewBox="0 0 44 44"><rect x="4" y="4" width="32" height="32" rx="8" fill="#5b5b60"/><circle cx="20" cy="20" r="7" fill="none" stroke="#d6d6da" stroke-width="3"/><path d="M31 23.5 41 41H21z" fill="#FFC53D" stroke="#2b2b2e" stroke-width="1.5" stroke-linejoin="round"/><path d="M31 29.5v5" stroke="#2b2b2e" stroke-width="2.2" stroke-linecap="round"/><circle cx="31" cy="37.6" r="1.3" fill="#2b2b2e"/></symbol>
+    <symbol id="install-lock" viewBox="0 0 44 44"><path d="M13 20v-5a9 9 0 0 1 18 0v5" fill="none" stroke="#d6d6da" stroke-width="3.5"/><rect x="8" y="19" width="28" height="21" rx="5" fill="#F2A33A"/><circle cx="22" cy="28" r="2.6" fill="#7a4a10"/><path d="M22 29.5v4" stroke="#7a4a10" stroke-width="2.4" stroke-linecap="round"/></symbol>
     <symbol id="icon-play" viewBox="0 0 14 14"><path fill="currentColor" d="M3 1.3v11.4c0 .6.6.9 1.1.6l9-5.7c.5-.3.5-.9 0-1.2l-9-5.7C3.6.4 3 .7 3 1.3z"/></symbol>
     <symbol id="icon-pause" viewBox="0 0 14 14"><g fill="currentColor"><rect x="2.5" y="1.2" width="3.4" height="11.6" rx="1.1"/><rect x="8.1" y="1.2" width="3.4" height="11.6" rx="1.1"/></g></symbol>
     <symbol id="icon-previous" viewBox="0 0 17 12"><g fill="currentColor"><rect y=".5" width="2" height="11" rx=".8"/><path d="M9.3 1.2v9.6L2.6 6zM16.6 1.2v9.6L9.9 6z"/></g></symbol>
@@ -1050,8 +1055,146 @@
             <ol class="steps">
               <li class="step"><span class="step-node">1</span><h3>Download</h3><p>Get Ember from this page.</p></li>
               <li class="step"><span class="step-node">2</span><h3>Drag to Applications</h3><p>Like any Mac app.</p></li>
-              <li class="step"><span class="step-node">3</span><h3>Open Anyway</h3><p>The first time only: macOS stops apps that aren't notarized. In System Settings → Privacy &amp; Security, scroll down and click <strong>Open Anyway</strong>.</p></li>
+              <li class="step"><span class="step-node">3</span><h3>Open Anyway</h3><p>The first time only: macOS stops apps that aren't notarized. In System Settings → Privacy &amp; Security, scroll down and click <strong>Open Anyway</strong>. On macOS 14 it says Ember can’t be opened: click OK, then do the same.</p></li>
             </ol>
+          </div>
+          <!-- The install demo (docs/specs/landing-page.md, "The install demo"): Ember is
+               downloaded, dragged to Applications and opened; macOS stops it and it is let
+               through in Privacy & Security, as on macOS 15 and 26; then Ember says hello.
+               install-card.js plays it with the fuse above in step; without motion this is
+               the still: Privacy & Security, with Open Anyway. The windows and prompts are
+               drawn in the site's own simple style, the prompts' icons our own. -->
+          <div class="install">
+            <div class="mac" role="img" aria-label="A MacBook screen showing the install: Ember is downloaded and dragged to Applications, then opened. macOS says Ember Not Opened; click Done. In System Settings, Privacy and Security, next to Ember was blocked, click Open Anyway, click Open Anyway again, and enter your password. Ember starts and says hello in the notch.">
+              <div class="mac-stage">
+                <svg class="mac-waves" aria-hidden="true"><use href="#mac-waves"/></svg>
+                <div class="menubar">
+                  <span class="menu-items"><b>Finder</b><span>File</span><span>Edit</span><span>View</span><span>Go</span><span>Window</span><span>Help</span></span>
+                  <span class="menu-items"><span class="menu-ember install-menu-ember"><svg width="18" height="18"><use href="#icon-ember-mark"/></svg></span><svg width="16" height="12"><use href="#icon-wifi"/></svg><svg class="battery" width="22" height="11"><use href="#icon-battery"/></svg><span class="menu-clock"></span></span>
+                </div>
+                <!-- 1. A browser on Ember's page. -->
+                <div class="window install-window install-browser" data-window="browser">
+                  <div class="window-bar">
+                    <span class="window-lights"><i></i><i></i><i></i></span>
+                    <span class="install-address">getember.online</span>
+                    <span class="install-downloads"><svg width="13" height="13"><use href="#icon-download"/></svg><i></i></span>
+                  </div>
+                  <div class="install-page">
+                    <img src="assets/icon-192.png" width="64" height="64" alt="">
+                    <p class="install-page-title">Light up your notch.</p>
+                    <span class="install-page-button" data-place="download"><svg width="13" height="13"><use href="#icon-download"/></svg>Download for macOS</span>
+                  </div>
+                </div>
+                <!-- 2. The Ember disk: Ember, an arrow, Applications. -->
+                <div class="window install-window install-disk" data-window="disk">
+                  <div class="window-bar"><span class="window-lights"><i></i><i></i><i></i></span><b>Ember</b></div>
+                  <div class="install-disk-body">
+                    <span class="install-app" data-place="disk-ember"><img src="assets/icon-192.png" width="64" height="64" alt=""><span>Ember</span></span>
+                    <svg class="install-arrow" width="70" height="20" viewBox="0 0 70 20"><path d="M2 10h60m-9-7 9 7-9 7" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    <span class="install-app" data-place="disk-applications"><span class="install-folder"></span><span>Applications</span></span>
+                  </div>
+                </div>
+                <!-- 3. Applications in Finder: Ember among the other apps. -->
+                <div class="window install-window install-apps" data-window="apps">
+                  <div class="window-bar"><span class="window-lights"><i></i><i></i><i></i></span><b>Applications</b></div>
+                  <div class="install-apps-grid">
+                    <span class="install-app"><i class="install-tile" style="--tile: #4F8EF7"></i><i class="install-label"></i></span>
+                    <span class="install-app"><i class="install-tile" style="--tile: #8E8E93"></i><i class="install-label"></i></span>
+                    <span class="install-app"><i class="install-tile" style="--tile: #F2A33A"></i><i class="install-label"></i></span>
+                    <span class="install-app"><i class="install-tile" style="--tile: #34C759"></i><i class="install-label"></i></span>
+                    <span class="install-app"><i class="install-tile" style="--tile: #AF7AF2"></i><i class="install-label"></i></span>
+                    <span class="install-app"><i class="install-tile" style="--tile: #5AC8FA"></i><i class="install-label"></i></span>
+                    <span class="install-app" data-place="apps-ember"><img src="assets/icon-192.png" width="56" height="56" alt=""><span>Ember</span></span>
+                    <span class="install-app"><i class="install-tile" style="--tile: #FF6B5E"></i><i class="install-label"></i></span>
+                    <span class="install-app"><i class="install-tile" style="--tile: #8E8E93"></i><i class="install-label"></i></span>
+                    <span class="install-app"><i class="install-tile" style="--tile: #4F8EF7"></i><i class="install-label"></i></span>
+                  </div>
+                </div>
+                <!-- System Settings → Privacy & Security, scrolled to Security. -->
+                <div class="window install-window install-settings is-shown" data-window="settings">
+                  <div class="install-settings-side">
+                    <span class="window-lights"><i></i><i></i><i></i></span>
+                    <ul>
+                      <li><i style="--tile: #8E8E93"></i>Lock Screen</li>
+                      <li class="is-chosen"><i style="--tile: #4F8EF7"></i>Privacy &amp; Security</li>
+                      <li><i style="--tile: #8E8E93"></i>Login Password</li>
+                      <li><i style="--tile: #4F8EF7"></i>Users &amp; Groups</li>
+                      <li><i style="--tile: #4F8EF7"></i>Internet Accounts</li>
+                      <li><i style="--tile: #8E8E93"></i>Keyboard</li>
+                    </ul>
+                  </div>
+                  <div class="install-settings-main">
+                    <p class="install-settings-title">Privacy &amp; Security</p>
+                    <p class="install-settings-heading">Security</p>
+                    <div class="install-group">
+                      <div class="install-row"><span>Allow applications from</span><span class="install-dim">App Store &amp; Known Developers</span></div>
+                    </div>
+                    <div class="install-group">
+                      <div class="install-row"><span>“Ember” was blocked to protect your Mac.</span><span class="install-button" data-place="settings-open">Open Anyway</span></div>
+                      <p class="install-note">Apple could not verify “Ember” is free of malware that may harm your Mac or compromise your privacy.</p>
+                    </div>
+                  </div>
+                </div>
+                <!-- The prompts, as macOS shows them (their icons our own drawings). -->
+                <div class="install-prompt" data-prompt="not-opened">
+                  <svg class="install-badge" width="44" height="44" viewBox="0 0 44 44"><use href="#install-warning"/></svg>
+                  <p class="install-prompt-title">“Ember” Not Opened</p>
+                  <p class="install-prompt-text">Apple could not verify “Ember” is free of malware that may harm your Mac or compromise your privacy.</p>
+                  <div class="install-prompt-buttons"><span data-place="not-opened-done">Done</span><span class="is-default">Move to Trash</span></div>
+                </div>
+                <div class="install-prompt" data-prompt="open-ember">
+                  <svg class="install-badge" width="44" height="44" viewBox="0 0 44 44"><use href="#install-warning"/></svg>
+                  <p class="install-prompt-title">Open “Ember”?</p>
+                  <p class="install-prompt-text">Apple is not able to verify that it is free from malware that could harm your Mac or compromise your privacy.</p>
+                  <div class="install-prompt-buttons is-stacked"><span class="is-default">Move to Trash</span><span data-place="open-ember-open">Open Anyway</span><span>Done</span></div>
+                </div>
+                <div class="install-prompt" data-prompt="password">
+                  <svg class="install-badge" width="44" height="44" viewBox="0 0 44 44"><use href="#install-lock"/></svg>
+                  <p class="install-prompt-title">Privacy &amp; Security</p>
+                  <p class="install-prompt-text">You are attempting to open an app that may cause harm to your Mac or compromise your privacy.</p>
+                  <p class="install-prompt-text">Enter an administrator’s username and password to allow this.</p>
+                  <span class="install-field">you</span>
+                  <span class="install-field install-password"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+                  <div class="install-prompt-buttons"><span>Cancel</span><span class="is-default" data-place="password-ok">OK</span></div>
+                </div>
+                <!-- The notch: plain black until Ember starts; then Ember's glow and its
+                     first-launch hello, as in the hero (site/hello.js). -->
+                <div class="pill is-off" data-state="rest">
+                  <span class="flare flare-left"></span>
+                  <span class="flare flare-right"></span>
+                  <span class="light"></span>
+                  <div class="pill-body">
+                    <div class="hello">
+                      <svg class="hello-word" width="190" height="66" viewBox="2 1 84 32">
+                        <defs>
+                          <linearGradient id="install-hello-ink" gradientUnits="userSpaceOnUse" x1="-2.06" y1="0" x2="88.06" y2="0">
+                            <stop offset="0" stop-color="#D9786B"/>
+                            <stop offset="0.333" stop-color="#ED739E"/>
+                            <stop offset="0.667" stop-color="#A87AF2"/>
+                            <stop offset="1" stop-color="#6B9EFF"/>
+                          </linearGradient>
+                        </defs>
+                        <path class="hello-line" fill="none" stroke="url(#install-hello-ink)" stroke-width="2.42" stroke-linecap="round" stroke-linejoin="round"/>
+                      </svg>
+                      <p class="hello-welcome">Welcome to Ember</p>
+                    </div>
+                  </div>
+                </div>
+                <span class="mac-carried install-carried" aria-hidden="true"><img src="assets/icon-192.png" width="64" height="64" alt=""></span>
+                <svg class="mac-pointer" width="24" height="35" viewBox="0 0 17 25" aria-hidden="true"><path d="M1.5 1.5v19l4.6-4.4 3 7 3-1.3-3-6.8h6.4z" fill="#000" stroke="#fff" stroke-width="1.3" stroke-linejoin="round"/></svg>
+              </div>
+              <span class="mac-curtain" aria-hidden="true"></span>
+            </div>
+            <!-- On the screen's corner, like a video's: the timeline (drag it, or the arrow
+                 keys, to move through the demo) and pause. -->
+            <div class="install-controls">
+              <div class="install-timeline" role="slider" tabindex="0" aria-label="Install demo timeline" aria-valuemin="0" aria-valuemax="21" aria-valuenow="0">
+                <span class="install-track"><i></i></span>
+              </div>
+              <button class="moments-pause install-pause" type="button" aria-label="Pause the install demo">
+                <svg width="14" height="14" aria-hidden="true"><use href="#icon-pause"/></svg>
+              </button>
+            </div>
           </div>
           <p class="cta-outro">Then turn on the features you want, give each one the permission it asks for, and enjoy your notch.</p>
         </div>

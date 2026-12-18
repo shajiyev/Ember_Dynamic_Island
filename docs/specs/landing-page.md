@@ -192,7 +192,8 @@ launch the buttons link to `Ember.dmg`, and the intro says Ember is out and can 
 downloaded here.)
 > 2. **Drag to Applications**: Like any Mac app.
 > 3. **Open Anyway**: The first time only: macOS stops apps that aren't notarized. In
->    System Settings → Privacy & Security, scroll down and click **Open Anyway**.
+>    System Settings → Privacy & Security, scroll down and click **Open Anyway**. On macOS
+>    14 it says Ember can't be opened: click OK, then do the same.
 
 ## Motion
 
@@ -977,6 +978,117 @@ more).
   ember.share.feedback@gmail.com, subject "Ember feedback": the address the app's Share
   Feedback uses (docs/specs/settings.md, Feedback), so all ideas reach one inbox. Unlike
   the app's, the email has no Ember or macOS version in it.
+
+## The install demo (designed 2026-12-18)
+
+Ember isn't notarized, so the first opening is the one hard step: macOS blocks it and the
+visitor has to find **Open Anyway**. Get started gets a drawn Mac below its three steps that
+plays the whole install, in step with the fuse: the spark sits on each step while the
+screen shows it. (Asked by the user 2026-12-18; choices: the whole install, in step with
+the fuse; macOS 15 and 26's prompts, with a line for macOS 14; the password and the second
+Open Anyway included, quickly; the screen under the steps. The published 1.1 release's
+steps were corrected on GitHub too.)
+
+### What plays (21 s, then again)
+
+| s | The screen | The fuse |
+|---|---|---|
+| 0-3 | A browser on Ember's page: the pointer clicks **Download for macOS**, the toolbar's download arrow fills. | the spark on 1 |
+| 3-6.5 | The Ember disk's window: Ember's icon, an arrow, Applications. Ember is dragged onto Applications; the window closes. | runs to 2, which lights |
+| 6.5-8 | Applications in a Finder window: Ember is double-clicked. | runs to 3 |
+| 8-9.6 | **"Ember" Not Opened** (held to be read) → **Done** | |
+| 10-11.4 | System Settings opens on Privacy & Security at *"Ember" was blocked to protect your Mac.* → **Open Anyway** | |
+| 11.6-12.8 | **Open "Ember"?** → **Open Anyway** | |
+| 13-14.4 | The password prompt: the name filled in, dots typed → **OK** | |
+| 15-20.5 | The windows fade; the notch lights up in Ember rose and opens on Ember's first-launch greeting (hello writes itself, then Welcome to Ember, as in the hero); Ember's icon appears in the menu bar. | 3 flares |
+| 21 | Fades, and starts again. | back to unlit |
+
+The order of the prompts is the real one, from the user's screenshots on macOS 15.6.1
+(2026-12-18): Not Opened → Done; Privacy & Security → Open Anyway; Open "Ember"? → Open
+Anyway; the password → OK. Before Ember runs the notch is plain black: no glow, no Ember
+icon in the menu bar; both arrive with Ember.
+
+### The words, as macOS shows them
+
+- **"Ember" Not Opened** · Apple could not verify "Ember" is free of malware that may harm
+  your Mac or compromise your privacy. · **Done** | **Move to Trash** (blue).
+- Privacy & Security, under **Security**: Allow applications from · App Store & Known
+  Developers; then *"Ember" was blocked to protect your Mac.* with **Open Anyway**, and
+  under it Apple could not verify "Ember" is free of malware that may harm your Mac or
+  compromise your privacy.
+- **Open "Ember"?** · Apple is not able to verify that it is free from malware that could
+  harm your Mac or compromise your privacy. (the rest left out, to be readable) ·
+  **Move to Trash** (blue) / **Open Anyway** / **Done**, stacked.
+- **Privacy & Security** · You are attempting to open an app that may cause harm to your
+  Mac or compromise your privacy. Enter an administrator's username and password to allow
+  this. · a name field with **you**, a password field filling with dots · **Cancel** | **OK**
+  (blue). Macs with Touch ID may ask for a fingerprint here; every Mac can show the
+  password prompt, so that is the one drawn.
+
+The prompts' icons are our own simple drawings (a warning badge, a lock), not Apple's.
+Every window is drawn in the site's own simple macOS style, like the cards'.
+
+### The screen
+
+- The cards' Mac (a 1512-point screen, cards.css), but shown closer: 1000 points across on
+  computers, 560 on phones, centred on the notch, so the prompts can be read (about 9 px
+  text on a phone; the cards' zoom would make it 6). Everything happens in that middle.
+- Below the three steps (the user's choice, 2026-12-18: under the fuse animation already
+  there), as wide as they are, then the closing line; full width on phones.
+- Plays while at least 40% of it is on screen and pauses off screen, carrying on from there.
+  On the screen's bottom-right corner, like a video's: a timeline and a pause button
+  (anything moving longer than 5 s needs one), alike, dark and see-through with a faint
+  edge. The timeline fills as the demo plays; dragged or clicked, the screen shows that
+  moment as it stands and plays on from where it is let go (or stays, if paused); the arrow
+  keys move a second, Home and End to the ends; a handle shows under the pointer, focused
+  or dragged (the user's request, 2026-12-18: as the cards' timeline, in the pause's look).
+  On phones they sit just under the screen's right corner: on it they covered the password
+  prompt's OK. (First placed below the screen beside the steps, where it crowded step 3.)
+- **Reduce Motion:** nothing plays. A still: Privacy & Security with the pointer on Open
+  Anyway, the one most useful picture; the steps lit, as now.
+- The screen is one picture to screen readers, its label telling the steps in words.
+
+### The fuse and the steps
+
+With the demo playing, the fuse follows the scene (the spark's place, the burnt length,
+each step lighting, 3's flare) instead of its own 6 s loop; without motion it stays lit as
+now. Step 3's text gains: *On macOS 14 it says Ember can't be opened: click OK, then do the
+same.*
+
+### Also fixed with it
+
+The README's and the 1.1 release notes' install steps had the password before the second
+Open Anyway (it comes after) and gave only macOS 15's words for the first prompt.
+
+### Key files
+
+- `site/install-scene.js` — the scene: its steps and times, pure (tested).
+- `site/install-card.js` — plays it: windows, pointer, prompts, the fuse, pause.
+- `site/install.css` — the demo's look.
+- `site/index.html` — the screen's drawing, in Get started.
+- `site/mac-stage.js` — the cards' Mac; shown closer when asked (`shows`, with
+  `shownScale` in `site/screen-scale.js`).
+
+### Gotchas
+
+- Everything is drawn inside the middle 560 × 420 points (x 476-1036, the notch at 756):
+  a phone shows only that. On computers the menu bar's ends are moved in to the shown
+  edges (`--shown`), so Ember's icon is seen arriving; phones drop the clock and later
+  menus for room. On phones the open hello panel covers Ember's icon.
+- Get started centres its text: the screen sets it back to the left.
+- The fuse is driven only while the demo plays (`.fuse-steps.is-driven`, `data-fuse`);
+  with Reduce Motion it stays lit, and without JavaScript the CSS loop of before runs.
+
+### Tests
+
+`site/tests/install-scene.test.mjs`: the steps in order inside 21 s; the fuse 1, 2, 3,
+lit with the screen; the prompts in macOS 15's order; every click after the pointer gets
+there; the drag; the password before OK and Ember after; the hello read before the fade;
+the pointer's end on a phone's view. `screen-scale.test.mjs`: `shownScale`. The timeline
+checked in headless Chrome at 1440 and 390 px: the arrow keys (3 → 11 s), a drag (to 13 s,
+the moment as it stands), playing on after letting go. Checked in
+headless Chrome at 1440 and 390 px (dark, light, Reduce Motion's still), 60 fps at 390 px
+with the CPU 4× slower, and in Safari in the iOS Simulator (2026-12-18).
 
 ## Look (light mode)
 

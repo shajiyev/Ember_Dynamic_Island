@@ -17,3 +17,9 @@ export function screenScale(width, screenWidth = SCREEN_WIDTH, { zooms = true } 
   const whole = width / screenWidth;
   return Math.min(1, zooms ? Math.max(whole, MIN_PANEL / PANEL_WIDTH) : whole);
 }
+
+/** A screen shown closer, `shown` points across the box (the install demo, so its prompts
+    can be read), never above 1:1. */
+export function shownScale(width, shown) {
+  return Math.min(1, width / shown);
+}

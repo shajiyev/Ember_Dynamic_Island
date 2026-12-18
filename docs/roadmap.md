@@ -493,9 +493,15 @@
   animation that starts with a colour fade on the same element); the glow's fades moved to
   the light. Song time, shelf files and music button hovers as the app; nothing redrawn
   while nothing changes. Landing-page plan part 41. Checked by the user on the iPhone.
-- **Next:** the update on the user's own Mac (1.0.2 → 1.1) and the Gatekeeper warning in
-  the macOS 14 VM (release plan, part 4, task 4); an installation demo for the site
-  (agreed as an idea, to design); going public, and the LinkedIn launch post reworked.
+- **Done (2026-12-18):** the update from 1.0.2 to 1.1 on the user's Mac; macOS 14's first
+  warning differs ("Ember" can't be opened · OK), the way past it the same (release plan,
+  part 4, task 4).
+- **Done (2026-12-18), website:** the install demo under Get started's steps (download,
+  drag to Applications, the Gatekeeper prompts, Open Anyway, the password, Ember's hello),
+  the fuse in step, with a timeline and pause; step 3 names macOS 14's words. README, the
+  1.1 notes and the published 1.1 release corrected (the password comes after the second
+  Open Anyway). Landing-page plan part 42. Checked by the user (before the timeline).
+- **Next:** going public, and the LinkedIn launch post reworked.
 - **Next:** the macOS 27 check on 1.0.2 (release plan, task 7), then launch (the order
   above). The feature film's final review against the released app, its render and the
   launch post's text (its own session).
