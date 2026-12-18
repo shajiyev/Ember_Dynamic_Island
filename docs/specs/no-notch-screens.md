@@ -275,6 +275,12 @@ windows, which would share one state and open the panel everywhere at once).
   screen with the pointer" and more than one screen. Watching pointer events instead cost
   2–2.5% CPU while the pointer moved: macOS sends every movement to the app
   (docs/performance.md).
+- On a 1× screen (most 1080p and 1440p monitors) half a point is half a pixel. The glow's
+  1 pt edge line was drawn on a frame grown by half a point; macOS rounded that frame to
+  whole pixels, so the line slid half under the black on the left and top and looked
+  missing there (seen 2026-12-18 on a 1920 × 1080 monitor; Retina screens were fine). The
+  line is now the outer half of a stroke twice as wide on the shape's own outline, the
+  black in front hiding the inner half (`PillLight`): never draw it on a half-point frame.
 - Ember can only be checked on Intel by someone with an Intel Mac; the release DMG must be
   universal (check with `lipo -archs`).
 
@@ -284,7 +290,9 @@ windows, which would share one state and open the panel everywhere at once).
   `PillControllerTests`: which activity counts as steady. `ScreenInfoTests`, `ScreenChoiceTests`,
   `IslandVisibilityTests`, `PillStyleTests` (the capsule's look), `GlowSettingsTests`
   (Displays → Glow), `AppSettingsTests` (the Displays settings, saved and reset),
-  `SettingsSearchTests`, `DisplaysSummaryTests`, `PillControllerTests`.
+  `SettingsSearchTests`, `DisplaysSummaryTests`, `PillControllerTests`. `PillLightTests`:
+  rendered at 1×, the capsule's edge line is the same left and right and top and bottom,
+  the drawn notch's left and right.
 - By hand on macOS 26: the MacBook alone; with the monitor in both Show on modes; lid closed;
   Hide automatically with and without activities; volume and brightness at rest and with a song.
 - In the macOS 14 and 15 VMs (no notch): the capsule, Settings → Displays, the welcome.

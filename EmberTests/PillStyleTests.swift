@@ -24,15 +24,6 @@ struct PillStyleTests {
         #expect(PillStyle.style(for: .rest).topCornerRadius == 0)
     }
 
-    @Test func theEdgeLineLiesWhollyOutsideTheShapeInEveryState() {
-        // The line is centred on an outline half its width outside the shape, so its inner
-        // edge touches the shape: no hardware covers half of it, and no gap shows.
-        for state in [PillState.rest, .active, .open] {
-            let style = PillStyle.style(for: state)
-            #expect(style.edgeOutset == style.edgeLineWidth / 2, "\(state)")
-        }
-    }
-
     @Test func activeAndOpenEdgeLinesAreOnePointThick() {
         for state in [PillState.active, .open] {
             #expect(PillStyle.style(for: state).edgeLineWidth == 1, "\(state)")

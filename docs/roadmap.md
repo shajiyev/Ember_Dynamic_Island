@@ -501,6 +501,17 @@
   the fuse in step, with a timeline and pause; step 3 names macOS 14's words. README, the
   1.1 notes and the published 1.1 release corrected (the password comes after the second
   Open Anyway). Landing-page plan part 42. Checked by the user (before the timeline).
+- **Done (2026-12-18), app, not released:** on a 1× monitor (a 1920 × 1080 S39C) the
+  capsule's edge line was missing on its left and top: drawn on a frame grown by half a
+  point, which the screen rounded to whole pixels. Now the outer half of a stroke on the
+  shape's own outline; the drawn notch had the same fault. 687 tests pass; checked by the
+  user on the monitor (capsule and drawn notch) and on the MacBook's notch, macOS 26.
+  Notes in docs/releases/1.1.1.md.
+- **In progress (2026-12-18):** the feature film re-cut for the launch post: an Any screen
+  moment (a monitor beside the MacBook, the song in its capsule) before Keep awake, line 01
+  re-recorded ("Meet Ember. It adds a Dynamic Island to your Mac."), a new line 11, the end
+  card's "A Dynamic Island for your Mac". Design being agreed (docs/specs/feature-film.md
+  is updated once it is). Later, separately: the website's tagline still says "MacBook".
 - **Next:** going public, and the LinkedIn launch post reworked.
 - **Next:** the macOS 27 check on 1.0.2 (release plan, task 7), then launch (the order
   above). The feature film's final review against the released app, its render and the

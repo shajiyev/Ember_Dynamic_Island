@@ -156,15 +156,16 @@ struct PillView: View {
     }
 }
 
-/// The light around the pill: a copy of the shape with a thin bright line just outside its
-/// edge (`PillStyle.edgeOutset`) and the glow. Behind the black shape, so only the light is
+/// The light around the pill: a copy of the shape with a thin bright line wholly outside its
+/// edge, touching it (`lineWidth` wide: at rest none of it is hidden by the physical notch,
+/// and no gap shows between the black and the line), and the glow. Behind the black shape, so only the light is
 /// faded on the sides, never the black. It belongs to the shape only: the wings' and the
 /// panel's content cast no glow of their own.
 ///
 /// Equatable, so SwiftUI redraws its costly blur only when the light itself changes, not when
 /// the wings' content does (a running timer's countdown redrew it every second: about 5.7%
 /// CPU, measured 2026-11-23).
-private struct PillLight: View, Equatable {
+struct PillLight: View, Equatable {
     let shape: NotchShape
     let color: Color
     let opacity: Double
@@ -174,18 +175,14 @@ private struct PillLight: View, Equatable {
     let height: CGFloat
 
     var body: some View {
-        let outset = lineWidth / 2
         let light = shape
             .fill(.black)
             .overlay {
-                // A floating capsule has its line on top too; the notch's top is the screen's edge.
-                // Its corners grow by the outset, so the line stays as round as the black.
-                (shape.flares ? shape : NotchShape(topCornerRadius: shape.topCornerRadius + outset,
-                                                   bottomCornerRadius: shape.bottomCornerRadius + outset,
-                                                   flares: false))
-                    .stroke(PillStyle.edgeColor(for: color).opacity(opacity), lineWidth: lineWidth)
-                    .padding(EdgeInsets(top: shape.flares ? 0 : -outset, leading: -outset, bottom: -outset,
-                                        trailing: -outset))
+                // The line is the outer half of a stroke twice as wide on the shape's own
+                // outline; the black shape in front hides the inner half. Drawn on a frame grown
+                // by half a point instead, a 1× screen rounds that frame to whole pixels and the
+                // line slides half under the black on the left and top (seen 2026-12-18).
+                shape.stroke(PillStyle.edgeColor(for: color).opacity(opacity), lineWidth: 2 * lineWidth)
             }
             .shadow(color: color.opacity(opacity), radius: radius)
         // The notch's light fades in from the top of the screen; a capsule's is even all round.

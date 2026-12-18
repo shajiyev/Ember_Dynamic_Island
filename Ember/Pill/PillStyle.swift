@@ -16,12 +16,6 @@ nonisolated struct PillStyle: Equatable {
     /// How far the level strip's symbol and text lie inside the black body, at each side.
     var levelStripMargin: CGFloat = 14
 
-    /// How far the edge line's outline lies outside the shape, at each side and at the
-    /// bottom: half the line's width, so the line lies wholly outside the black and touches
-    /// it. At rest no part of it is then hidden by the physical notch, and on a screen
-    /// without a notch no gap shows between the black and the line.
-    var edgeOutset: CGFloat { edgeLineWidth / 2 }
-
     /// The Ember glow: rose, #D9776B, the same as the logo's glow (docs/specs/logo.md).
     static let glowColor = Color(red: 0xD9 / 255, green: 0x77 / 255, blue: 0x6B / 255)
     /// The brighter line on the pill's bottom edge: the glow colour mixed with white. macOS 14
