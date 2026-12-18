@@ -19,7 +19,11 @@ export function glowCard(card) {
 
   /** The resting glow's strength: the slider's knob and number, and the pill's glow (none
       while Glow is off, even if a drag's last moment comes after: a seek applies it so). */
+  /** The strength last shown: a drag moves in 5% steps, so most frames change nothing. */
+  let shownStrength = null;
   function showStrength(strength) {
+    if (strength === shownStrength) return;
+    shownStrength = strength;
     slider.style.setProperty('--value', (strength - STRENGTH.min) / (STRENGTH.max - STRENGTH.min));
     value.textContent = `${Math.round(strength * 100)}%`;
     pill.style.setProperty('--glow-strength', isGlowOn ? `${Math.round(strength * 100)}%` : '0%');
@@ -41,6 +45,7 @@ export function glowCard(card) {
       drag = null;
       isGlowOn = true;
       pick('emberRose');
+      shownStrength = null;   // the glow may have been off: show the strength again
       showStrength(APP.restStrength);
       settings.classList.remove('is-glow-off');
       menu.classList.remove('is-open');

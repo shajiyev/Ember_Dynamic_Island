@@ -3884,3 +3884,22 @@ Asked 2026-12-18; spec docs/specs/landing-page.md, "For 1.1", the Any screen car
   Macs in `index.html`, their styles in `cards.css` (the old monitor-only rules replaced).
   Site tests 80 passed; checked in headless Chrome at 1440 and 390 px.
 - [ ] **The user looks** on their Mac and phone; committed with the 1.1 release.
+
+# Part 41: Smooth on phones, and as the app does it
+
+Asked 2026-12-18 (the Music card's skip stuttered on the user's iPhone); spec
+docs/specs/landing-page.md, "Smooth on phones, and as the app does it".
+
+- [x] **Measured:** each card's frame times at 390 px with the CPU 4× slower; a trace of the
+  Music card's drawing work; each card's timings read against the app's code.
+- [x] **As the app:** the song's time and bar once a second (music, timer, any screen cards);
+  shelf files appear at once; music buttons white under the pointer at once.
+- [x] **Cheaper to draw:** per-frame updates write only on change (also Keep awake and Glow,
+  with their resets redrawing). Site tests 80 passed; every card at 60 fps in Chrome.
+- [x] **Tried, taken back:** the glow as a box-shadow; the skip still stuttered on the
+  user's iPhone, so the drop-shadow filter stayed.
+- [x] **The iPhone stutter at the skip:** found from the user's screen recording and the iOS
+  Simulator: Safari drops the pill's height animation when a colour fading on the pill
+  starts with it. The glow's fades moved to the light (cards.css); reduce motion turns them
+  off there too. Checked in the Simulator and Chrome; site tests 80 passed.
+- [x] **The user looked** on the iPhone (2026-12-18): the skip animates.

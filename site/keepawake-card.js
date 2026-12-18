@@ -22,7 +22,12 @@ export function keepAwakeCard(card) {
   let isOn = false;
 
   /** The ring for a time left: its arc the share of the hour, the time inside. */
+  /** The seconds last shown: the ring and its time change once a second, and nothing is
+      redrawn in between. */
+  let shownLeft = null;
   function showLeft(seconds) {
+    if (seconds === shownLeft) return;
+    shownLeft = seconds;
     arc.style.strokeDashoffset = ARC * (1 - seconds / (CHOSEN * 60));
     time.textContent = ringText(seconds);
     time.classList.toggle('is-long', time.textContent.length > 5);
@@ -35,7 +40,10 @@ export function keepAwakeCard(card) {
     pill.dataset.awake = on;
     icon.classList.toggle('is-awake', on);
     if (on) until.textContent = untilText(new Date(Date.now() + CHOSEN * 60 * 1000));
-    if (!on) arc.style.strokeDashoffset = ARC;
+    if (!on) {
+      arc.style.strokeDashoffset = ARC;
+      shownLeft = null;   // the ring is empty: the next start sweeps it full again
+    }
   }
 
   // The still drawn in index.html (Reduce Motion) is the hour just started, ending an hour

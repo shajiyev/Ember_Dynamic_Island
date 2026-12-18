@@ -1,6 +1,6 @@
 # Roadmap
 
-## Current status (2026-12-16)
+## Current status (2026-12-18)
 - **Done:** project memory layout created (CLAUDE.md, docs/, .gitignore).
 - **Done:** v1 feature scope agreed — see docs/features.md (v1 / later / dropped).
 - **Done:** license chosen — GPL-3.0 (LICENSE added).
@@ -487,9 +487,15 @@
 - **Done (2026-12-18):** the Any screen card shows two Macs (music on a monitor, a timer on
   a MacBook without a notch, through black); the last changes passed in the macOS 14 and
   15 VMs; `scripts/release.sh 1.1` made 1.1 build 5, all its checks passed.
-- **Next:** the user publishes 1.1 (commit, tag v1.1, push, GitHub Release); then the
-  update checked on the user's Mac and in the VMs (release plan, part 4, task 4), going
-  public, and the LinkedIn launch post reworked.
+- **Done (2026-12-18):** 1.1 published; the update worked in the macOS 14 and 15 VMs.
+- **Done (2026-12-18), website:** the cards' animations checked against the app on every
+  device. On iPhones the Music card's strip jumped open at a skip (Safari drops a size
+  animation that starts with a colour fade on the same element); the glow's fades moved to
+  the light. Song time, shelf files and music button hovers as the app; nothing redrawn
+  while nothing changes. Landing-page plan part 41. Checked by the user on the iPhone.
+- **Next:** the update on the user's own Mac (1.0.2 → 1.1) and the Gatekeeper warning in
+  the macOS 14 VM (release plan, part 4, task 4); an installation demo for the site
+  (agreed as an idea, to design); going public, and the LinkedIn launch post reworked.
 - **Next:** the macOS 27 check on 1.0.2 (release plan, task 7), then launch (the order
   above). The feature film's final review against the released app, its render and the
   launch post's text (its own session).

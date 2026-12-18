@@ -2148,3 +2148,13 @@ release. Reproduced by restarting BetterDisplay after Ember; the tap list
   it to the Trash. The Trash, not deleted for good, so a slip can be undone; the buttons
   say Move to Trash and Trash all while it is on, so the shelf itself shows the setting is
   on. Quitting never trashes. Onboarding's Shelf page shows the switch, so new users find it.
+
+## 2026-12-18 — The site's glow fades on the light, not on the pill
+
+- **Decision:** in the moment cards, the glow's colour, strength and spread fade on the
+  pill's light (`.mac .pill .light`), which works out the edge colour itself; the pill
+  animates only its size, corners and flare.
+- **Why:** on the user's iPhone the Music card's strip jumped open at a skip. Found in their
+  screen recording and reproduced in the iOS Simulator: Safari drops the pill's height
+  animation when a colour fading on the pill itself starts with it. A box-shadow glow
+  (cheaper to draw) was tried first and taken back: it did not help.

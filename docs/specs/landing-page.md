@@ -898,6 +898,41 @@ promises what the download cannot do yet).
     wings, they come in from the panel's edges, (422 − 120) / 2 = 151 out. Phones zoom in
     on each capsule as on the notch. Checked in headless Chrome at 1440 and 390 px.
 
+### Smooth on phones, and as the app does it (2026-12-18)
+
+The user saw the Music card's skip stutter on their iPhone and asked for every card's
+animations to be checked against the app on every device. Measured in headless Chrome at
+390 px with the CPU 4× slower (frame times, and a trace of style, layout, paint and
+raster per half second), and each card's timings read against the app's code:
+
+- **The timings matched the app** (the pill's open and close springs, content sharpening
+  out of a blur, the wings coming in from the panel, the song strip, the glow's colour,
+  the timer and Keep awake rings), except three, now as the app: the song's played time
+  and bar move **once a second** (the app's `TimelineView(.periodic(by: 1))`; the site
+  moved them every frame); new files on the shelf **appear at once** (the site faded them
+  in over 0.25 s); the music buttons turn white under the pointer **at once**
+  (`PlainButton` has no animation; the site faded 0.15 s).
+- **Nothing is redrawn while nothing changes:** every card's per-frame update (song time,
+  timer and Keep awake countdowns, Glow's slider) writes only when its value changes.
+  Rewriting the same text every frame cost a style, layout and paint each frame on every
+  card.
+- **Tried and taken back: the glow as a box-shadow** in place of `filter: drop-shadow`
+  (cheaper to redraw in theory, and it looked the same). The skip still stuttered on the
+  user's iPhone, so the filter stayed.
+- **The cause of the iPhone stutter: Safari dropped the strip's grow.** In the user's screen
+  recording the pill went from its wings to the full strip in one frame, with no
+  animation (everything else on time; opening and closing animated well). Reproduced in
+  the iOS Simulator: Safari starts the pill's height animation but does not apply it
+  when, in the same moment, a colour fading on the pill itself (`--glow`, a registered
+  custom property in the pill's transition list) starts too, which a skip does (the new
+  song's colour, the strip at once). Chrome is not affected. **Fixed:** the glow's colour,
+  strength and spread fade on the light (`.mac .pill .light`), which works out the edge
+  colour from the fading colour itself; the pill transitions only its size, corners and
+  flare. Checked in the Simulator (the strip grows over the 0.45 s, the colour fades with
+  it) and in Chrome (each card's glow the same as before, pixel for pixel).
+- **Measured after:** every card at 60 fps in headless Chrome, and the Music card's
+  layout work from about 22 to 4 ms per half second.
+
 ### Everything Ember does (built 2026-12-07)
 
 Under the dots, as Canopy does: the button **Explore everything Ember does** opens the full

@@ -16,6 +16,10 @@ export function timerCard(card) {
   const skip = card.querySelector('.mac-skip');
   let tab = 'music';
   let isRunning = false;
+  /** What was last shown, so each changes once a second, as in the app, and nothing is
+      redrawn in between. */
+  let shownPlayed = null;
+  let shownLeft = null;
 
   /** The glow the pill asks for: the open tab's (the song's on Music, the timer's orange on
       Timer), or the wings' (the song's, the timer's orange, amber for Time's up). */
@@ -90,11 +94,16 @@ export function timerCard(card) {
     /** Each frame: the song's played time (seen before the skip), and the time left, in the
         wings and in the ring. */
     tick(now) {
-      const seconds = SONG_PLAYED + now;
-      played.textContent = `${Math.floor(seconds / 60)}:${String(Math.floor(seconds % 60)).padStart(2, '0')}`;
-      panel.style.setProperty('--played', `${(seconds / SONG.length) * 100}%`);
+      const seconds = Math.floor(SONG_PLAYED + now);
+      if (seconds !== shownPlayed) {
+        shownPlayed = seconds;
+        played.textContent = `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, '0')}`;
+        panel.style.setProperty('--played', `${(seconds / SONG.length) * 100}%`);
+      }
       if (!isRunning) return;
       const text = wingText(secondsLeftAt(now));
+      if (text === shownLeft) return;
+      shownLeft = text;
       leftTexts.forEach((element) => { element.textContent = text; });
     },
   };

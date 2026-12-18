@@ -19,6 +19,10 @@ export function anyScreenCard(card) {
   const playButton = monitor.find('play');
   const played = monitor.pill.querySelector('.song-played');
   let playingSince = null;
+  /** What was last shown, so each changes once a second, as in the app, and nothing is
+      redrawn in between. */
+  let shownPlayed = null;
+  let shownLeft = null;
 
   // The laptop: the Music tab with nothing played, then the Timer tab.
   const panel = laptop.pill.querySelector('.timer-panel');
@@ -104,11 +108,16 @@ export function anyScreenCard(card) {
     mac: view,
     /** Each frame: the song's played time and bar, and the timer's time left. */
     tick(now) {
-      const seconds = SONG_PLAYED + (playingSince === null ? 0 : now - playingSince);
-      played.textContent = minutesAndSeconds(seconds);
-      monitor.pill.style.setProperty('--played', `${(seconds / SONG.length) * 100}%`);
+      const seconds = Math.floor(SONG_PLAYED + (playingSince === null ? 0 : now - playingSince));
+      if (seconds !== shownPlayed) {
+        shownPlayed = seconds;
+        played.textContent = minutesAndSeconds(seconds);
+        monitor.pill.style.setProperty('--played', `${(seconds / SONG.length) * 100}%`);
+      }
       if (!isRunning) return;
       const text = wingText(secondsLeftAt(now));
+      if (text === shownLeft) return;
+      shownLeft = text;
       leftTexts.forEach((element) => { element.textContent = text; });
     },
   };

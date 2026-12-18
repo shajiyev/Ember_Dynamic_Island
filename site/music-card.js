@@ -13,6 +13,9 @@ export function musicCard(card) {
   const time = (seconds) => `${Math.floor(seconds / 60)}:${String(Math.floor(seconds % 60)).padStart(2, '0')}`;
   let playingSince = 0;
   let isPlaying = false;
+  /** The second last shown: the time and bar change once a second, as in the app (its
+      TimelineView ticks every second), and nothing is redrawn in between. */
+  let shownSecond = null;
 
   function showSong(name) {
     const song = SONGS[name];
@@ -64,11 +67,14 @@ export function musicCard(card) {
     total: TOTAL,
     actions,
     mac: screen.mac,
-    /** Each frame: the song's played time and bar. */
+    /** Each frame: the song's played time and bar, when its second changes. */
     tick(now) {
-      const seconds = isPlaying ? now - playingSince : 0;
-      played.textContent = time(seconds);
-      pill.style.setProperty('--played', `${(seconds / pill.dataset.length) * 100}%`);
+      const second = Math.floor(isPlaying ? now - playingSince : 0);
+      const shown = `${second}/${pill.dataset.length}`;
+      if (shown === shownSecond) return;
+      shownSecond = shown;
+      played.textContent = time(second);
+      pill.style.setProperty('--played', `${(second / pill.dataset.length) * 100}%`);
     },
   };
 }
