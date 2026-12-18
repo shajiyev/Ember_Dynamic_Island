@@ -1,6 +1,6 @@
 // Plays the moment cards (docs/specs/landing-page.md, "The moment cards"): one card at a
 // time in a row that scrolls sideways, each with its scene (glow-card.js, music-card.js,
-// shelf-card.js, timer-card.js, calendar-card.js, keepawake-card.js). A scene plays from its
+// shelf-card.js, timer-card.js, calendar-card.js, keepawake-card.js, anyscreen-card.js). A scene plays from its
 // start while its card is the current one and its Mac screen is on screen; at its end the
 // next card slides in, and after the last, the first. The dots go to a card and the
 // current one fills as its scene plays: drag it (it grows to be held) or use the arrow keys
@@ -13,9 +13,10 @@ import { shelfCard } from './shelf-card.js';
 import { timerCard } from './timer-card.js';
 import { calendarCard } from './calendar-card.js';
 import { keepAwakeCard } from './keepawake-card.js';
+import { anyScreenCard } from './anyscreen-card.js';
 import { stepsDone, secondAt, LAST_MOMENT } from './scene-time.js';
 
-const SCENES = { glow: glowCard, music: musicCard, shelf: shelfCard, timer: timerCard, keepawake: keepAwakeCard, calendar: calendarCard };
+const SCENES = { glow: glowCard, music: musicCard, shelf: shelfCard, timer: timerCard, keepawake: keepAwakeCard, calendar: calendarCard, anyscreen: anyScreenCard };
 
 const track = document.querySelector('.moments');
 const cards = [...track.querySelectorAll('.moment')];

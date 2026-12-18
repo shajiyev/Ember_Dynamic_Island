@@ -87,9 +87,10 @@ sparks). No text, images, code or assets come from that site, and the site never
      420 px, 13 px at 360 px, never below 12 px), and the Get started card slims its
      sides to 16 px, so the two stay side by side from 360 px up (the user found them
      stacked on top of each other). Only on a 320 px phone does the Get started pair wrap.
-   - A row of three small badges: "Free & open source", "macOS 15 or later", "MacBooks
-     with a notch", each with a small clay rose icon (code, a laptop, a screen with a
-     notch). (This replaces the separate Requirements section.)
+   - A row of three small badges: "Free & open source", "macOS 14 or later", "Any Mac,
+     notch or not", each with a small clay rose icon (code, a laptop, a screen with a
+     notch). (This replaces the separate Requirements section. Until 1.1: "macOS 15 or
+     later", "MacBooks with a notch".)
    - The visual, well below the badges (120 px) so the glow doesn't sit behind them: the
      pill saying hello (see "The hero's hello") at the top of a MacBook screen. The glow
      behind it breathes slowly, and a few sparks drift up from the notch.
@@ -150,9 +151,12 @@ Not on the page: a changelog (it has a page of its own, "The Updates page"), scr
 > in your charger or a timer running, it glows and shows it. Hover, and it opens into
 > controls.
 >
-> **Which Macs does it work on?** MacBooks with a notch (MacBook Pro 14" and 16" from 2021,
-> MacBook Air from 2022) running macOS 15 Sequoia or later. External displays and Macs
-> without a notch aren't supported yet.
+> **Which Macs does it work on?** Any Mac with macOS 14 Sonoma or later. On a MacBook with
+> a notch, Ember lives around the notch; on a Mac without one and on external monitors, it
+> draws its own island in the menu bar.
+
+(Until 1.1 it said: MacBooks with a notch, macOS 15 Sequoia or later; external displays
+and Macs without a notch not supported yet.)
 >
 > **How do I install it?** Ember isn't out yet. When it is, you'll download it here, drag
 > it into Applications, and follow the three steps under "Light up your notch.".
@@ -347,12 +351,13 @@ read from the code; when those defaults change, the site follows.
   glow, clear at the top of the shape and full strength `fade` of its height down, so the
   glow never covers the top of the screen.
 
-- **The panel** is the size it has on a fresh install: 502 × 187 (the default width 460
-  plus the sidebar's 42, `AppSettings.panelSize`). It opens with the app's spring (a slight
+- **The panel** is the size it has on a fresh install: 460 × 187 (the default width with
+  the tabs in the top row, `AppSettings.panelSize`; 502 with the sidebar's 42 until
+  2026-12-16). It opens with the app's spring (a slight
   overshoot, damping 0.8) and closes without one (damping 1), at the default speeds; top
   flares 19, bottom corners 24, a 1 pt edge line; the open panel's glow at its defaults:
   strength 80%, spread 10, fade 60%, centred, in Ember rose. The flares lie inside the
-  502 (`NotchShape`), so the black body is 464 wide; until 2026-12-04 the site drew them
+  460 (`NotchShape`), so the black body is 422 wide; until 2026-12-04 the site drew them
   outside a 502 body, 38 too wide.
 - **"hello"** is the app's own line (`HelloPath`: 23 curves in a 100 × 40 box), 190 × 66,
   a 5 pt round line in a left-to-right gradient of Ember rose `#D9786B`, pink `#ED739E`,
@@ -389,7 +394,7 @@ it finishes its round and waits; it says hello again once half the screen is bac
 Agreed 2026-11-13 (option A of two shown side by side; B, a whole MacBook drawn at about
 60%, was not chosen). On the old 736 px strip the 620-wide open panel filled 84% of the
 screen, as if it opened across the whole top of the Mac; on a real 14" MacBook (1512
-points wide) the 502-wide welcome panel fills 33%.
+points wide) the 460-wide welcome panel fills 30%.
 
 - **Up to 1280 px wide**, the nav bar's width, so wider than the page's 960 px text column.
   It sits in its own wide container below the hero's text. At full width the open panel
@@ -643,12 +648,15 @@ The scene (15.2 s, then again):
   bottom corners 14, a 2 pt line, Ember rose 75% / 6 / fade 55%. Wings 281 wide (48 a
   side), flares 6, the song's colour 70% / 6 / 55%: the cover 20 (corners 5) and the
   equalizer (4 bars 2.5 × 12, bouncing from 4, `EqualizerView`), each in its 42-wide wing.
-  Open 502 × 187, flares 19, bottom 24, the song's colour 80% / 10 / 60%. The flares lie
+  Open 460 × 187, flares 19, bottom 24, the song's colour 80% / 10 / 60%. The flares lie
   inside those widths. Springs: response 0.38, opening damping 0.8, all else 1.
-- **The panel** (`PanelView`, sidebar, the default): the rail 24 from the left, 36 wide,
-  6 from the top and 8 from the bottom, no strip behind it (white at 7% until 2026-12-15), with five large tabs (22, 13 pt icons,
-  4 apart): Music (chosen, white at 15%), Shelf, Timer, Calendar, Keep awake; "MUSIC" at
-  74, level with the first tab; the battery (34) and the gear (22) 24 from the right.
+- **The panel** (`PanelView`, the tabs in the top row, the default since 2026-12-16): the
+  five tabs left of the notch, 24 from the left, in the 32 pt top row, at the regular size
+  (20, 11 pt icons; `TopRowLayout` fits no large ones beside a 185 notch in 460), 2.375
+  apart: Music (chosen, white at 15%), Shelf, Timer, Calendar, Keep awake; the battery (34)
+  and the gear (20) 24 from the right. The content from 32 in to 32 from the right
+  (`PanelLayout.contentInset`). Until 2026-12-16 the sidebar: a rail 24 from the left with
+  large tabs, "MUSIC" beside it, the content from 74 in.
   Style A (`NowPlayingPanelView`): a 96 cover (corners 12), 18 apart from the title (15
   semibold), artist (13, 60%), the bar (10 pt times at 50%, a 4 pt track `#4D4D4D`) and
   the standard row (an empty place, ⟲10, previous, play/pause on a 32 white circle, next,
@@ -684,9 +692,8 @@ files are on the shelf, and only then does the email open.
 | 10.7 | Let go in the message: it attaches. | (Mail) |
 | 11.9 → 12.5 | The pointer stays in the message; fade to black; the next card. | |
 
-- **The Shelf tab** (`ShelfPanelView`, `ShelfDropFrame`): the sidebar panel with Shelf
-  chosen and "SHELF"; below the top row, 74 in (the rail's room, `RailLayout`) to 32 from
-  the right (`PanelLayout.contentInset`), 12 from top and bottom: AirDrop on a fifth of
+- **The Shelf tab** (`ShelfPanelView`, `ShelfDropFrame`): the panel with Shelf chosen;
+  below the top row, 32 in to 32 from the right (`PanelLayout.contentInset`), 12 from top and bottom: AirDrop on a fifth of
   the width after the 12 gap (`ShelfLook.airDropShare`), then the shelf. Dashed frames,
   corners 14, 1.5 wide: AirDrop's blue `#0A84FF` at 60% (its symbol 22 and "AirDrop" 12
   medium at 70%; 6 in from its top left the receiving mode, `AirDropModeButton`: a 20 circle
@@ -720,7 +727,7 @@ only silent: drawn sound rings were tried and taken out at the user's request. T
 |---|---|---|
 | 0 | snowfall plays: its wings (the cover, the bars) in blue `#58B5F9`. A TextEdit window, "Essay": "The Industrial Revolution" and two lines. | The song's colour, read from the app's wings in the user's screenshot |
 | 0.6 → 1.6 | The pointer goes to the notch; the panel opens on **Music**: snowfall playing from 0:15 of 2:04, glowing blue. | Open delay 0.1; the tab of what the wings show (`openingTab`) |
-| 2.0 → 2.7 | It clicks the **Timer** tab (the rail's third): `0:00:00`, Reset and Start dimmed; the glow turns orange. | Timer always glows the timer's orange `#FF7A1E` |
+| 2.0 → 2.7 | It clicks the **Timer** tab (the top row's third): `0:00:00`, Reset and Start dimmed; the glow turns orange. | Timer always glows the timer's orange `#FF7A1E` |
 | 3.1 → 3.8 | It clicks **25m**: `0:25:00`, Reset and Start lit. | `TimerLook.presetMinutes` 5, 25, 45 |
 | 4.1 → 4.8 | It clicks **Start**: the ring moves to the middle with `25:00` in it, "Set 25 min" on its left, "Ends at" (the visitor's time + 25 minutes) on its right; ✕, pause, +1. | Style A, the default (`CompactTimerView`) |
 | 5.3 → 5.8 | The pointer goes to the essay; the panel closes onto the orange wings: the timer symbol, the time left ticking. | Close delay 0.2; `TimerLook.running`; with a song too, the last tab used comes first (`LastingChoice`, default `lastTab`): Timer |
@@ -776,14 +783,14 @@ Words (docs/specs/content.md): "Close the lid, keep it working." Agreed with the
 with "Lid closed · 50 minutes later"; Also with the lid closed is taken as already on (the
 tab's "Lid closed too" line; the words say where to turn it on). At the app's defaults:
 the times 30 min, 1 h, 2 h, 3 h and ∞; the ring in the glow colour, Ember rose; and
-nothing on the pill while keeping awake (only the rail's filled cup and the menu bar
+nothing on the pill while keeping awake (only the tab's filled cup and the menu bar
 icon's dot).
 
 | s | What happens |
 |---|---|
 | 0 | An export window, "Exporting “Presentation.mp4”…", 12%, "About 50 minutes left"; the pill at rest; the visitor's clock; Ember's menu bar icon. |
 | 0.6-1.6 | The pointer goes to the notch; the panel opens on Keep awake (the last tab used: no tab click): the cup in the ring, "Keep awake" over "Pick a time". |
-| 2.1-2.8 | It clicks **1 h**: the arc sweeps full (0.5 s) around 1:00:00, "Awake · until …" (an hour from the visitor's now), "Lid closed too" and Stop fade in; 1 h is lit, the rail's cup filled, the menu bar icon gets its dot. |
+| 2.1-2.8 | It clicks **1 h**: the arc sweeps full (0.5 s) around 1:00:00, "Awake · until …" (an hour from the visitor's now), "Lid closed too" and Stop fade in; 1 h is lit, the tab's cup filled, the menu bar icon gets its dot. |
 | 3.4-3.9 | The pointer leaves to the export window's left side; the panel closes 0.2 s after; the pill rests. |
 | 4.35-6.35 | The screen black, "Lid closed · 50 minutes later"; behind it the clock moves on 50 minutes and the export is done ("Presentation.mp4", a full bar, ✓ Done). 50, not 60: after the hour the session would end and the closed Mac sleep. |
 | 6.95-7.95 | The panel opens again: about 9:55 left, the arc nearly empty, counting down. |
@@ -841,6 +848,46 @@ they are off until the user allows access).
   card sets its clock when it is made; playing, the scene starts from 9:54).
 - **The clock** is set by `macStage().setClockAt([h, m])`, today at that time (null goes
   back to the visitor's own time).
+
+### For 1.1: every Mac, and the top row (agreed 2026-12-16)
+
+Published with the 1.1 release, not before (docs/decisions.md, 2026-12-12: nothing public
+promises what the download cannot do yet).
+
+- **The words:** the badges and the FAQ above; the page's description ("Ember turns the
+  notch, or the top of any screen, into a glowing island…"); Everything Ember does gains
+  **Any screen** in Your Mac, before Out of the way: "A capsule in the menu bar on Macs
+  without a notch and on monitors."
+- **Every card's panel in the top row:** the app's default is the top row again
+  (docs/specs/tab-sidebar.md), so each card's panel shows the tabs left of the notch
+  (Music, Shelf, Timer, Calendar, Keep awake) and the battery and the gear on the right,
+  in place of the rail. Each card is checked against the app at its defaults while doing
+  it; a scene that clicked a rail tab clicks the same tab in the top row. Built
+  2026-12-16 (the panel 460 wide, the content 32 in, the hero's welcome panel too; the
+  phones' zoom keeps the panel 230 px wide), checked in headless Chrome at 1440 and 390 px.
+- **A new card, Any screen,** the last card, before Everything Ember does:
+  - **Text:** "**Any Mac, any screen.** No notch? Ember draws its own island in the menu
+    bar, on a MacBook or on your monitor, and can tuck away until you reach for it."
+  - **Scene (short, no story):** the top of an external **monitor**, not a MacBook (so it
+    reads as a monitor): its menu bar with the 60 pt black capsule at the centre and its
+    resting glow. The pointer moves up to the capsule, the panel opens out of it (all four
+    corners rounded, the top row on the Music tab, the capsule's open look from
+    docs/specs/no-notch-screens.md), the pointer leaves, the panel closes back into the
+    capsule. Then it loops. Built from the app's defaults, like every card.
+  - **As built (2026-12-16):** a 16:9 monitor with a thin even bezel and a stand, under
+    the words like the other cards on phones. Its menu bar is 24 tall, unbroken, with
+    Finder's menus and the clock. The capsule (`.pill.is-capsule`): 60 × 16, 4 from the
+    top, half-circle ends, the notch's resting glow but evenly all round (no Fade) with a
+    1 pt line. Open, it grows down from the same 4 pt gap into the notch panel's black
+    body, 422 × 187, all four corners 22; the content keeps the 460 layout under the clip.
+    Beside a 60 pt capsule the top row has room for the large tabs (22 wide, 13 pt icons,
+    6 apart; `TopRowLayout.fitting` with the notch width 60), so this card's row is larger
+    than the notch cards'; it starts 30 in from the panel's edges, not 24, as the app's
+    capsule panel does (`TopRowLayout.capsuleRowInset`, since 2026-12-16). The scene (`site/anyscreen-scene.js`): the pointer reaches the
+    capsule at 1.8 s, the panel opens 0.1 s later, stays 2.4 s, the pointer leaves and the
+    panel closes 0.2 s after it is off it; the pointer ends at (640, 380). Phones zoom in
+    on the capsule as on the notch. Checked in headless Chrome at 1440 (dark and light)
+    and 390 px.
 
 ### Everything Ember does (built 2026-12-07)
 
@@ -1009,10 +1056,10 @@ built at each release and served at its address, just not linked.
   the full list under them ("Everything Ember does").
 - `site/mac-stage.js`: one card's screen (size, clock, pointer, pill), shared by the scenes.
 - `site/glow-card.js`, `site/music-card.js`, `site/shelf-card.js`, `site/timer-card.js`,
-  `site/calendar-card.js`, `site/keepawake-card.js`: each card's scene applied to its
+  `site/calendar-card.js`, `site/keepawake-card.js`, `site/anyscreen-card.js`: each card's scene applied to its
   screen (the Calendar card also draws today's month).
 - `site/glow-scene.js`, `site/music-scene.js`, `site/shelf-scene.js`, `site/timer-scene.js`,
-  `site/calendar-scene.js`, `site/keepawake-scene.js`: each card's timed steps (and the
+  `site/calendar-scene.js`, `site/keepawake-scene.js`, `site/anyscreen-scene.js`: each card's timed steps (and the
   Calendar card's month grid); pure, tested.
 - `site/scene-time.js`: the timeline's sums (steps done by a second, the second a drag
   points at); pure, tested.

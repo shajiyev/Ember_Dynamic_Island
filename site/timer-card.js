@@ -3,14 +3,10 @@
 import { APP, SKIP, SONG, SONG_PLAYED, STEPS, TOTAL, secondsLeftAt, wingText } from './timer-scene.js';
 import { macStage } from './mac-stage.js';
 
-/** The tab's names, as the panel's top row writes them. */
-const TAB_NAMES = { music: 'Music', timer: 'Timer' };
-
 export function timerCard(card) {
   const screen = macStage(card);
   const { stage, pill, find } = screen;
   const panel = pill.querySelector('.timer-panel');
-  const tabName = panel.querySelector('.panel-tab-name');
   const timerTab = panel.querySelector('.timer-tab');
   const minutes = timerTab.querySelector('.timer-minutes');
   const endsAt = timerTab.querySelector('.timer-ends');
@@ -33,8 +29,7 @@ export function timerCard(card) {
   function showTab(name) {
     tab = name;
     panel.dataset.tab = name;
-    tabName.textContent = TAB_NAMES[name];
-    panel.querySelectorAll('.panel-rail [data-tab]').forEach((icon) => icon.classList.toggle('is-chosen', icon.dataset.tab === name));
+    panel.querySelectorAll('.panel-tabs [data-tab]').forEach((icon) => icon.classList.toggle('is-chosen', icon.dataset.tab === name));
     paint();
   }
 

@@ -29,7 +29,7 @@ export function keepAwakeCard(card) {
   }
 
   /** On: the ring sweeps full, "Awake until …", Lid closed too and Stop; the 1 h button
-      lit, the cup in the rail filled, the menu bar icon's dot. Off: back to the cup. */
+      lit, the tab's cup filled, the menu bar icon's dot. Off: back to the cup. */
   function showAwake(on) {
     isOn = on;
     pill.dataset.awake = on;

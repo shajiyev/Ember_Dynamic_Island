@@ -742,7 +742,7 @@ html { scroll-padding-top: 76px; }   /* section links land below the bar */
 
 /* The screen is drawn at 1280 px wide on a stage (bezel and wallpaper) and scaled down
    with it to fit narrower windows (screen.js sets --screen-scale), so the open panel keeps
-   its true share of the width: 502 of 1280, close to a 14" MacBook's 502 of 1512. On
+   its true share of the width: 460 of 1280, close to a 14" MacBook's 460 of 1512. On
    phones it zooms in on the notch instead, so the open panel stays at least 230 px wide
    (screen-scale.js); the sides are cropped. Without JavaScript it shows its middle at 1:1. */
 .screen {
@@ -875,18 +875,18 @@ html { scroll-padding-top: 76px; }   /* section links land below the bar */
 }
 .light, .light::before { transition: border-radius 0.45s ease, box-shadow 0.45s ease, filter 0.45s ease; }
 
-/* Open: the welcome panel at a fresh install's size, 502 × 187 (the default width 460 plus
-   the sidebar's 42, AppSettings.panelSize; height PanelLayout.height). PillStyle open:
+/* Open: the welcome panel at a fresh install's size, 460 × 187 (the default width with the
+   tabs in the top row, AppSettings.panelSize; height PanelLayout.height). PillStyle open:
    flares 19, bottom corners 24; glow strength 80%, spread 10, fade 60%; a 1 pt edge line.
-   In the app the flares lie inside the 502 (NotchShape), so the black body is 502 − 2 × 19
-   = 464 wide; here the flares hang outside the box, so the box is the body. */
+   In the app the flares lie inside the 460 (NotchShape), so the black body is 460 − 2 × 19
+   = 422 wide; here the flares hang outside the box, so the box is the body. */
 .pill[data-state="open"] {
   --flare: 19px;
   --glow-strength: 80%;
   --glow-spread: 10px;
   --glow-fade: 0.6;
   --line: 1px;
-  width: 464px;
+  width: 422px;
   height: 187px;
   border-radius: 0 0 24px 24px;
   transition-timing-function: cubic-bezier(0.3, 1.2, 0.5, 1), cubic-bezier(0.3, 1.2, 0.5, 1), ease, ease;
@@ -908,7 +908,7 @@ html { scroll-padding-top: 76px; }   /* section links land below the bar */
   align-items: center;
   justify-content: center;
   gap: 8px;
-  width: 502px;
+  width: 460px;
   height: 155px;
   /* The app centres "hello", "Welcome to Ember" and Get Started together below the notch
      (HelloView). The site leaves the button out, so its room (4 + 8 spacing + 28 button)

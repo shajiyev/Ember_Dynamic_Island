@@ -7,11 +7,12 @@
 <p>
 A Dynamic Island for the MacBook notch. Ember is a black pill that sits around the
 notch, glows when something is happening, and expands into media controls, live
-activities and quick tools.
+activities and quick tools. On a Mac without a notch and on external monitors it draws
+its own island in the menu bar.
 </p>
 
 <p>
-<!-- The download button is off for now (the user's choice, 2026-12-07). To turn it on: <a href="https://github.com/shajiyev/Ember_Dynamic_Island/releases/latest/download/Ember.dmg"><img src="assets/download-button.svg" width="184" alt="Download Ember for Mac: free, macOS 15 or later"></a> -->
+<!-- The download button is off for now (the user's choice, 2026-12-07). To turn it on: <a href="https://github.com/shajiyev/Ember_Dynamic_Island/releases/latest/download/Ember.dmg"><img src="assets/download-button.svg" width="184" alt="Download Ember for Mac: free, macOS 14 or later"></a> -->
 <img src="assets/download-button-soon.svg" width="196" alt="Download Ember for Mac: coming soon">
 </p>
 
@@ -36,7 +37,13 @@ activities and quick tools.
 - **File shelf**: drag files onto the notch to keep them at hand, then drag them out again,
   AirDrop them, or preview them with Space. New screenshots can land there too, and a
   button beside AirDrop sets who can AirDrop to your Mac.
-- **Keep awake**: keep your Mac from sleeping for a while, even with the lid closed.
+- **Keep awake**: keep your Mac from sleeping for a while, even with the lid closed, from a
+  tab or a pop-up.
+- **Any screen**: on a Mac without a notch and on external monitors, a capsule (or a drawn
+  notch) in the menu bar, on the screen with the pointer or on every screen. It covers the
+  middle of the menu bar, so on a small screen an app's menu can sit under it: turn on
+  Hide automatically (Settings → Displays) and it comes out only when the pointer reaches
+  the top of the screen.
 - **Make it yours**: the glow's colour and strength, each feature's colour, the panel's
   layout and width, which tabs show and where, a keyboard shortcut to open the panel.
 - **Private**: hidden in screenshots and screen sharing, and, if you like, in full-screen
@@ -48,9 +55,7 @@ The full list, including what comes later, is in [docs/features.md](docs/feature
 
 ## Requirements
 
-- A MacBook with a notch: a 14- or 16-inch MacBook Pro (2021 and later) or a MacBook Air
-  with M2 or later
-- macOS 15 (Sequoia) or later
+- Any Mac with macOS 14 (Sonoma) or later
 
 ## Install
 

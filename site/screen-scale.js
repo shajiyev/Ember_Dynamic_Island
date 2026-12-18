@@ -5,7 +5,7 @@
     Pro's 1512 (cards.css). */
 export const SCREEN_WIDTH = 1280;
 /** The open panel on a fresh install (AppSettings.panelSize). */
-const PANEL_WIDTH = 502;
+const PANEL_WIDTH = 460;
 /** On phones the whole screen would make the panel tiny, so the screen zooms in on the
     notch (the sides are cropped) until the open panel is this wide. */
 const MIN_PANEL = 230;

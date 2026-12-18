@@ -3838,3 +3838,35 @@ button still off; every version and its changes on a page of its own, in a new t
   its edge) shown instead, not linked; install step 1 points to the latest release only.
   Previewed on GitHub's light and dark backgrounds.
 - [x] **Checked** in headless Chrome: the line under the button at 1440 px; 73 tests pass.
+
+## Part 39: For 1.1, every Mac and the top row (2026-12-16)
+
+Spec: docs/specs/landing-page.md, "For 1.1: every Mac, and the top row". Built now, published
+with the 1.1 release (nothing pushed before). Checks: `node --test site/tests/`, and every
+card in headless Chrome at desktop and phone widths (memory: site-headless-checks), light
+and dark.
+
+- [x] **Task 1: The words.** `site/index.html`: the badges ("macOS 14 or later", "Any Mac,
+  notch or not"), the meta description, the FAQ's Which Macs answer, Everything Ember does'
+  Any screen line. `README.md`: the description's first lines, Requirements ("Any Mac with
+  macOS 14 (Sonoma) or later"), the hidden download button's alt text; the two download
+  button pictures in `assets/` say "macOS 14 or later" (as made and put back on 2026-12-12:
+  `git log -- assets/` shows them).
+- [x] **Task 2: Every card's panel in the top row.** Read the app's numbers first (one test
+  or a scratch Swift run: `AppSettings.panelSize` and `openSideRoom` at the defaults, the
+  panel's width after `NotchGeometry`'s width rule with a 185 pt notch,
+  `TopRowLayout.fitting` for five left tabs with the battery). `site/cards.css`: the shared
+  panel width; `.panel-rail` and `.panel-tab-name` give way to a `.panel-tabs` row left of
+  the notch (the tabs' size and spacing from `TopRowLayout`, the chosen tab's soft circle as
+  now); each tab's content from the sidebar's 74 in to `PanelLayout.contentInset`.
+  `site/index.html`: the six panels' rail markup becomes the row. `site/timer-card.js` and
+  `site/keepawake-card.js`: tabs looked up in the row. Then each card against the app at
+  its defaults; the scene tables in the spec that name the rail say the top row.
+- [x] **Task 3: The Any screen card.** `site/anyscreen-scene.js` (the steps and the app's
+  values: capsule 60 × (24 × 2/3) in a 24 pt menu bar, open delay 0.1, close delay 0.2, the
+  open panel's 22 pt corners and top gap) with `site/tests/anyscreen-scene.test.mjs`;
+  `site/anyscreen-card.js` playing it like the other cards; the card's markup in
+  `site/index.html` (a monitor's screen, no MacBook bezel or notch), last before Everything
+  Ember does; its styles in `site/cards.css`. The spec gets the card's own section as built.
+- [x] **Task 4: Checkpoint.** Roadmap; the user looks on their Mac and phone (looked 2026-12-16); one commit with
+  the 1.1 release.
