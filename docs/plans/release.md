@@ -212,11 +212,27 @@ sure nothing Ember uses is missing on older releases of 14.
   (with the wording for Macs without a notch).
 - [x] The release checklist (`docs/roadmap.md`, milestone 3): smoke-test on macOS 14 and 15
   before each public release. A dated entry in `docs/decisions.md` replacing the 15.0 minimum.
-- [ ] The release notes: "Ember now runs on macOS 14 Sonoma" under New, and the requirements
-  line.
+- [x] The release notes: "Ember now runs on macOS 14 Sonoma" under New, and the requirements
+  line (docs/releases/1.1.md).
+- [x] The site, README and download buttons redone for 1.1 (2026-12-16 to 12-18: every Mac
+  and macOS 14, the cards' panels in the top row, the Any screen card); uncommitted until
+  the release.
+
+### Task 3b: The last changes in the VMs (the user)
+- [x] `ember-1.1-a.dmg` (2026-12-18, `DRY_RUN=1 scripts/release.sh 1.1`: x86_64 arm64, 14.0
+  minimum; About still says 1.0.2, as every dry run) in the shared folder. In the macOS 14
+  and 15 VMs: the panel opens with every tab in the top row on the left; Keep awake as
+  Pop-up shows the cup and its menu; Settings → Shelf's Trash switch, also on onboarding's
+  Shelf page (Show Welcome Again), and a file removed with it on lands in the Trash; with
+  music or a timer the capsule is 120 wide, the cover and equalizer near its ends; the open
+  panel's tabs and gear clear of its round corners. All passed on both (the user, 2026-12-18).
 
 ### Task 4: Release
-- [ ] 632 tests passed from a clean build. `scripts/release.sh 1.1` on 2026-12-12: 1.1
+- [x] 2026-12-18: 685 tests (and 80 site tests) passed from a clean build; `scripts/release.sh 1.1`
+  made 1.1 build 5, and every check below passed: x86_64 and arm64, 14.0 minimum in the
+  app, the DMG and the appcast entry, signed with Ember Code Signing, the zip's Sparkle
+  signature verified and its length (5345120) matching the feed, `SUPublicEDKey` matching
+  the keychain's key, the DMG's checksum valid. Before that: 632 tests passed from a clean build. `scripts/release.sh 1.1` on 2026-12-12: 1.1
   build 5. Then 1.1 grew (Macs without a notch and external displays, the user's choice), so
   the run's version change, appcast entry and Updates page were put back and the rest
   committed; the script runs again at release. That first run's checks, to repeat then: arm64 and x86_64, macOS 14.0 minimum (app, DMG and the

@@ -484,8 +484,11 @@
   equalizer near the ends (no-notch plan part 2); the shelf can move removed files to the
   Trash (Settings → Shelf, off by default; also in onboarding; file-shelf plan part 7).
   Checked by the user, with the capsule panel's top row moved clear of its corners.
-- **Next for 1.1:** commit the app now; the site, README and download buttons with the
-  release. Then what is left of the 1.1 checks (release plan, part 4), the release, going
+- **Done (2026-12-18):** the Any screen card shows two Macs (music on a monitor, a timer on
+  a MacBook without a notch, through black); the last changes passed in the macOS 14 and
+  15 VMs; `scripts/release.sh 1.1` made 1.1 build 5, all its checks passed.
+- **Next:** the user publishes 1.1 (commit, tag v1.1, push, GitHub Release); then the
+  update checked on the user's Mac and in the VMs (release plan, part 4, task 4), going
   public, and the LinkedIn launch post reworked.
 - **Next:** the macOS 27 check on 1.0.2 (release plan, task 7), then launch (the order
   above). The feature film's final review against the released app, its render and the

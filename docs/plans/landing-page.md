@@ -3870,3 +3870,17 @@ and dark.
   Ember does; its styles in `site/cards.css`. The spec gets the card's own section as built.
 - [x] **Task 4: Checkpoint.** Roadmap; the user looks on their Mac and phone (looked 2026-12-16); one commit with
   the 1.1 release.
+
+# Part 40: The Any screen card, two Macs
+
+Asked 2026-12-18; spec docs/specs/landing-page.md, "For 1.1", the Any screen card's scene.
+
+- [x] **Tests first:** `site/tests/anyscreen-scene.test.mjs` rewritten: the app's values
+  (the capsule at rest, with a steady activity, open), each Mac's open, press and close
+  onto its activity, the laptop's Timer tab, 25m and Start in order, the monitor's fade to
+  black after the song, the laptop in its place, its screen lit before its pointer moves,
+  the countdown (first a sideways camera pan; the user chose the fade, 2026-12-18).
+- [x] **Scene, player, markup, styles:** `anyscreen-scene.js`, `anyscreen-card.js`, the two
+  Macs in `index.html`, their styles in `cards.css` (the old monitor-only rules replaced).
+  Site tests 80 passed; checked in headless Chrome at 1440 and 390 px.
+- [ ] **The user looks** on their Mac and phone; committed with the 1.1 release.

@@ -868,26 +868,35 @@ promises what the download cannot do yet).
 - **A new card, Any screen,** the last card, before Everything Ember does:
   - **Text:** "**Any Mac, any screen.** No notch? Ember draws its own island in the menu
     bar, on a MacBook or on your monitor, and can tuck away until you reach for it."
-  - **Scene (short, no story):** the top of an external **monitor**, not a MacBook (so it
-    reads as a monitor): its menu bar with the 60 pt black capsule at the centre and its
-    resting glow. The pointer moves up to the capsule, the panel opens out of it (all four
-    corners rounded, the top row on the Music tab, the capsule's open look from
-    docs/specs/no-notch-screens.md), the pointer leaves, the panel closes back into the
-    capsule. Then it loops. Built from the app's defaults, like every card.
-  - **As built (2026-12-16):** a 16:9 monitor with a thin even bezel and a stand, under
-    the words like the other cards on phones. Its menu bar is 24 tall, unbroken, with
-    Finder's menus and the clock. The capsule (`.pill.is-capsule`): 60 × 16, 4 from the
-    top, half-circle ends, the notch's resting glow but evenly all round (no Fade) with a
-    1 pt line. Open, it grows down from the same 4 pt gap into the notch panel's black
-    body, 422 × 187, all four corners 22; the content keeps the 460 layout under the clip.
-    Beside a 60 pt capsule the top row has room for the large tabs (22 wide, 13 pt icons,
-    6 apart; `TopRowLayout.fitting` with the notch width 60), so this card's row is larger
-    than the notch cards'; it starts 30 in from the panel's edges, not 24, as the app's
-    capsule panel does (`TopRowLayout.capsuleRowInset`, since 2026-12-16). The scene (`site/anyscreen-scene.js`): the pointer reaches the
-    capsule at 1.8 s, the panel opens 0.1 s later, stays 2.4 s, the pointer leaves and the
-    panel closes 0.2 s after it is off it; the pointer ends at (640, 380). Phones zoom in
-    on the capsule as on the notch. Checked in headless Chrome at 1440 (dark and light)
-    and 390 px.
+  - **Scene (changed 2026-12-18, the user's request):** two Macs without a notch, a
+    **monitor** and then a **MacBook without a notch** in its place, through black (a
+    sideways camera pan was tried first; the user chose the fade). Nothing is on at first. On the monitor the pointer opens the capsule's panel on
+    Music (a song paused, the Timer card's snowfall), presses play and leaves: the capsule
+    closes onto the song, 120 wide, its cover and equalizer near the ends, glowing in the
+    song's blue. The monitor's screen fades to black (0.5 s), the MacBook takes its place
+    (0.4 s) and its screen fades in (0.5 s); there the pointer opens the
+    panel on Music (nothing played yet), clicks the Timer tab, 25m and Start, and leaves:
+    the capsule closes onto the timer's symbol and countdown in its orange. Then the
+    curtain and the next card. (Before: one monitor, the panel opened on Music with nothing
+    playing and closed again, 2026-12-16. Music on the monitor and the timer on the laptop
+    was the user's order; a file on the shelf was dropped for the two live activities.)
+  - **As built (2026-12-18):** `site/anyscreen-scene.js` (each step names its Mac),
+    `site/anyscreen-card.js` (one `macStage` per Mac; the steps of one Mac go to its own),
+    the markup in `site/index.html` (`.devices` > `.devices-track` > `.device-monitor`,
+    `.device-laptop`), the styles at the end of `site/cards.css`. Both Macs share one grid
+    cell; `.devices.on-laptop` fades one out and the other in (no fade when the scene
+    starts over); each screen's own curtain darkens and lights it, the laptop's dark until
+    it is in view.
+    The monitor: 16:9, a thin even bezel, a stand. The MacBook: a 16:10 screen in a black
+    bezel with a camera dot, 88% of the width, on a silver base with a thumb scoop. Both
+    menu bars are 24 tall, unbroken. The capsule (`.pill.is-capsule`): 60 × 16, 4 from the
+    top; with a song or a running timer 120 × 18, 3 from the top, the cover (12) or symbol
+    and the equalizer 10 from its ends, the countdown centred in its 40 wing; open, 422 ×
+    187, corners 22, the content laid out on the full 460 under the clip, the top row's
+    large tabs (22 wide, 13 pt icons, 6 apart; `TopRowLayout.fitting` with the notch width
+    60) 30 in from the panel's edges (`TopRowLayout.capsuleRowInset`). Closing onto the
+    wings, they come in from the panel's edges, (422 − 120) / 2 = 151 out. Phones zoom in
+    on each capsule as on the notch. Checked in headless Chrome at 1440 and 390 px.
 
 ### Everything Ember does (built 2026-12-07)
 

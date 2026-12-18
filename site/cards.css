@@ -152,8 +152,7 @@
 .mac .pill[data-state="open"] .timer-panel,
 .mac .pill[data-state="open"] .calendar-panel,
 .mac .pill[data-state="open"] .awake-panel,
-.mac .pill[data-state="open"] .glow-panel,
-.mac .pill[data-state="open"] .screen-panel {
+.mac .pill[data-state="open"] .glow-panel {
   opacity: 1;
   filter: none;
   transition: opacity 0.3s 0.1s, filter 0.3s 0.1s;
@@ -216,7 +215,7 @@
 .song-strip .song-artist { font-size: 11px; line-height: 13px; color: rgb(255 255 255 / 0.55); }
 
 /* ---- The open panel (PanelView with the tabs in the top row, the default), 460 × 187 ---- */
-.music-panel, .shelf-panel, .timer-panel, .calendar-panel, .awake-panel, .glow-panel, .screen-panel { width: 460px; height: 187px; }
+.music-panel, .shelf-panel, .timer-panel, .calendar-panel, .awake-panel, .glow-panel { width: 460px; height: 187px; }
 :is(.music-panel, .shelf-panel, .timer-panel, .calendar-panel, .awake-panel, .glow-panel) p { margin: 0; }
 /* The top row (TopRowLayout at the defaults: five tabs left of a 185 notch in a 460
    panel): 24 in from the left, as tall as the notch (32), the tabs at the regular size (20,
@@ -1157,23 +1156,40 @@ html:not(.js) .moments-nav { display: none; }
   }
 }
 
-/* ---- The Any screen card: a monitor (docs/specs/landing-page.md, "For 1.1") ----
-   A screen connected to a Mac, not a MacBook: 16:9, a thin even bezel, a stand. Its menu
-   bar is 24 tall, as on most monitors, with no notch: the island is a capsule
-   (NotchGeometry, init(capsuleOn:)) two thirds of it tall, 60 wide (the default), 4 from
-   the top, half-circle ends; its glows have the notch's defaults but go evenly all round,
-   no Fade, a 1 pt line in every state (PillStyle.style(for:shape:)). Open, it grows down
-   from its top into the notch panel's black body, 422 × 187, all four corners 22, the
-   content laid out on the full 460 under the clip; beside a 60 pt capsule the top row
-   takes the large tabs (22, 13 pt icons, 6 apart) and gear, 30 in from the panel's edges
-   rather than 24, clear of the round corners (TopRowLayout.capsuleRowInset). */
-.monitor { display: flex; flex-direction: column; align-items: center; }
-.monitor .mac { width: 100%; }
+/* ---- The Any screen card: two Macs without a notch (docs/specs/landing-page.md, "For 1.1") ----
+   A monitor and a MacBook in the same place, one shown at a time: the monitor's screen
+   fades to black, the MacBook takes its place (0.4 s) and its screen fades in
+   (anyscreen-card.js). The monitor: 16:9, a thin even bezel,
+   a stand. The MacBook: a 16:10 screen in a black bezel with a camera dot, on a silver
+   base a little wider. Both menu bars are 24 tall, as on Macs without a notch, and the
+   island is a capsule (NotchGeometry, init(capsuleOn:)) two thirds of it tall, 60 wide
+   (the default), 4 from the top, half-circle ends; its glows have the notch's defaults but
+   go evenly all round, no Fade, a 1 pt line in every state (PillStyle.style(for:shape:)).
+   With a song or a running timer it is 120 × 18, centred on its rest (capsuleSteadyActivityWidth,
+   73% of the menu bar), the cover or symbol and the equalizer 10 from its ends
+   (capsuleEndGap), the countdown centred in its 40 wing. Open, it grows down from its top
+   into the notch panel's black body, 422 × 187, all four corners 22, the content laid out
+   on the full 460 under the clip; beside a 60 pt capsule the top row takes the large tabs
+   (22, 13 pt icons, 6 apart) and gear, 30 in from the panel's edges rather than 24, clear
+   of the round corners (TopRowLayout.capsuleRowInset). */
+.devices-track { display: grid; align-items: center; }
+.device { grid-area: 1 / 1; display: flex; flex-direction: column; align-items: center; transition: opacity 0.4s ease; }
+.device-laptop, .devices.on-laptop .device-monitor { opacity: 0; }
+.devices.on-laptop .device-laptop { opacity: 1; }
+.devices.is-still .device { transition: none; }
+.device-monitor .mac { width: 100%; }
 .mac.is-monitor { aspect-ratio: 16 / 9; border: 10px solid #0b0b0c; border-radius: 12px; }
 .mac.is-monitor .mac-stage { height: 850px; }
-.mac.is-monitor .menubar { height: 24px; }
+.mac:is(.is-monitor, .is-laptop) .menubar { height: 24px; }
 .monitor-neck { width: 13%; height: clamp(12px, 3.2vw, 40px); background: linear-gradient(#2c2c30, #1d1d20); clip-path: polygon(18% 0, 82% 0, 90% 100%, 10% 100%); }
 .monitor-foot { width: 30%; height: clamp(4px, 0.5vw, 7px); border-radius: 4px; background: #2c2c30; }
+.laptop-lid { position: relative; width: 88%; padding: clamp(6px, 1vw, 13px); border-radius: clamp(8px, 1.3vw, 18px) clamp(8px, 1.3vw, 18px) 0 0; background: #0b0b0c; box-shadow: 0 0 0 1px rgb(255 255 255 / 0.08); }
+.laptop-camera { position: absolute; top: calc(clamp(6px, 1vw, 13px) / 2 - 2px); left: 50%; width: 4px; height: 4px; margin-left: -2px; border-radius: 50%; background: #2a2a2e; }
+.mac.is-laptop { aspect-ratio: 16 / 10; border-radius: 3px; box-shadow: none; }
+.mac.is-laptop .mac-stage { height: 945px; }
+.laptop-base { position: relative; width: 100%; height: clamp(6px, 1.1vw, 15px); border-radius: 0 0 clamp(6px, 1vw, 14px) clamp(6px, 1vw, 14px); background: linear-gradient(#d9dade, #a4a5aa); }
+/* The thumb scoop in the base's front edge. */
+.laptop-base::after { content: ""; position: absolute; top: 0; left: 50%; width: 14%; height: 45%; translate: -50% 0; border-radius: 0 0 8px 8px; background: #8d8e93; }
 .mac .pill.is-capsule {
   --flare: 0px;
   --line: 1px;
@@ -1183,19 +1199,43 @@ html:not(.js) .moments-nav { display: none; }
   width: 60px;
   height: 16px;
   border-radius: 8px;
+  transition: width 0.45s cubic-bezier(0.25, 1, 0.5, 1), height 0.45s cubic-bezier(0.25, 1, 0.5, 1),
+    top 0.45s cubic-bezier(0.25, 1, 0.5, 1), border-radius 0.45s ease, --glow 0.45s ease, --glow-strength 0.45s ease, --glow-spread 0.45s ease;
 }
 .mac .pill.is-capsule .light { border-radius: 8px; -webkit-mask-image: none; mask-image: none; }
+.mac .pill.is-capsule[data-state="active"] {
+  --flare: 0px;
+  --glow-strength: 70%;
+  top: 3px;
+  width: 120px;
+  height: 18px;
+  border-radius: 9px;
+}
+.mac .pill.is-capsule[data-state="active"] .light { border-radius: 9px; }
 .mac .pill.is-capsule[data-state="open"] {
   --flare: 0px;
   --line: 1px;
   --glow-strength: 80%;
   --glow-spread: 10px;
+  top: 4px;
   width: 422px;
   height: 187px;
   border-radius: 22px;
 }
 .mac .pill.is-capsule[data-state="open"] .light { border-radius: 22px; }
-.screen-panel .panel-tabs { left: 30px; gap: 6px; }
-.screen-panel .panel-status { right: 30px; }
-.screen-panel .panel-tabs span { width: 22px; height: 22px; border-radius: 11px; }
-.screen-panel .panel-gear { width: 22px; height: 22px; }
+/* The capsule's wings: each 40 wide, 6 in from its ends; the cover (12, as tall as fits
+   with 3 above and below) or symbol and the equalizer 10 from the ends, the countdown
+   centred in its wing. Closing onto them, they start (422 − 120) / 2 = 151 further out. */
+.capsule-wings { width: 120px; height: 18px; padding: 0 6px; }
+.capsule-wings .wing { width: 40px; height: 18px; }
+.capsule-wings .wing:first-child { justify-content: flex-start; padding-left: 4px; }
+.capsule-wings .wing:last-child:has(.equalizer) { justify-content: flex-end; padding-right: 4px; }
+.capsule-wings .wing-cover { width: 12px; height: 12px; }
+.pill.is-capsule.wings-from-panel .wing:first-child { translate: -151px 0; }
+.pill.is-capsule.wings-from-panel .wing:last-child { translate: 151px 0; }
+.pill.is-capsule .panel-tabs { left: 30px; gap: 6px; }
+.pill.is-capsule .panel-status { right: 30px; }
+.pill.is-capsule .panel-tabs span { width: 22px; height: 22px; border-radius: 11px; }
+.pill.is-capsule .panel-gear { width: 22px; height: 22px; }
+/* The laptop's panel opens on Music with nothing played yet, then shows the Timer tab. */
+.timer-panel[data-tab="timer"] .nothing-playing { display: none; }

@@ -760,23 +760,30 @@
               <p class="moment-name">Any screen</p>
               <p id="moment-anyscreen"><b>Any Mac, any screen.</b> No notch? Ember draws its own island in the menu bar, on a MacBook or on your monitor, and can tuck away until you reach for it.</p>
             </div>
-            <!-- A monitor, not a MacBook, so it reads as a screen connected to a Mac. -->
-            <div class="monitor">
-            <div class="mac is-monitor" role="img" aria-label="A monitor connected to a Mac: Ember's black capsule sits in the middle of its menu bar; the pointer moves up to it, the panel opens out of it on Music, and closes again when the pointer leaves">
+            <!-- Two Macs without a notch in the same place, a monitor and then a MacBook,
+                 through black (anyscreen-card.js). -->
+            <div class="devices" role="img" aria-label="Two Macs without a notch. On a monitor, Ember's black capsule sits in the middle of the menu bar; the pointer opens its panel on Music, plays a song, and the capsule closes onto the song's cover and equalizer. The screen fades to black and a MacBook without a notch takes its place, where the pointer opens the panel, picks the Timer tab, sets 25 minutes and starts it; the capsule closes onto the countdown.">
+            <div class="devices-track">
+            <div class="device device-monitor">
+            <div class="mac is-monitor">
               <div class="mac-stage">
                 <svg class="mac-waves" aria-hidden="true"><use href="#mac-waves"/></svg>
                 <div class="menubar">
                   <span class="menu-items"><b>Finder</b><span>File</span><span>Edit</span><span>View</span><span>Go</span><span>Window</span><span>Help</span></span>
                   <span class="menu-items"><svg width="16" height="12"><use href="#icon-wifi"/></svg><span class="menu-clock"></span></span>
                 </div>
-                <div class="pill is-capsule" data-state="rest">
+                <div class="pill is-capsule" data-state="rest" style="--song: #58B5F9">
                   <span class="flare flare-left"></span>
                   <span class="flare flare-right"></span>
                   <span class="light"></span>
                   <div class="pill-body">
-                    <!-- The panel at a fresh install: Music, nothing played yet. Beside a
-                         60 pt capsule the top row has room for the large tabs. -->
-                    <div class="pill-frame screen-panel">
+                    <div class="pill-frame wings capsule-wings">
+                      <span class="wing"><span class="wing-cover" style="background-image: url('assets/covers/snowfall.jpg')"></span></span>
+                      <span class="wing"><span class="equalizer"><i></i><i></i><i></i><i></i></span></span>
+                    </div>
+                    <!-- The Music tab, Style A, a song paused (the Timer card's). Beside a 60 pt
+                         capsule the top row has room for the large tabs. -->
+                    <div class="pill-frame music-panel">
                       <div class="panel-tabs">
                         <span class="is-chosen"><svg width="13" height="13"><use href="#icon-tab-music"/></svg></span>
                         <span><svg width="13" height="13"><use href="#icon-tab-shelf"/></svg></span>
@@ -788,9 +795,22 @@
                         <span class="panel-battery"><span class="panel-battery-shell"><span class="panel-battery-level"></span><span class="panel-battery-number">82</span></span><span class="panel-battery-nub"></span></span>
                         <span class="panel-gear"><svg width="13" height="13"><use href="#icon-gear"/></svg></span>
                       </div>
-                      <div class="nothing-playing">
-                        <p>Nothing playing</p>
-                        <div><span>Open Music</span><span>Open Spotify</span></div>
+                      <div class="now-playing">
+                        <span class="now-playing-cover" style="background-image: url('assets/covers/snowfall.jpg')"></span>
+                        <div class="now-playing-text">
+                          <p class="song-title">snowfall</p>
+                          <p class="song-artist">Øneheart</p>
+                          <div class="song-bar"><span class="song-played">0:14</span><span class="song-track"><i></i></span><span class="song-length">2:04</span></div>
+                          <div class="song-buttons">
+                            <span></span>
+                            <span class="song-button"><svg width="18" height="18"><use href="#icon-back10"/></svg></span>
+                            <span class="song-button"><svg width="17" height="12"><use href="#icon-previous"/></svg></span>
+                            <span class="song-play" data-place="play"><svg width="14" height="14"><use href="#icon-play"/></svg></span>
+                            <span class="song-button"><svg width="17" height="12"><use href="#icon-next"/></svg></span>
+                            <span class="song-button"><svg width="18" height="18"><use href="#icon-forward10"/></svg></span>
+                            <span></span>
+                          </div>
+                        </div>
                       </div>
                     </div>
                   </div>
@@ -801,6 +821,82 @@
             </div>
             <span class="monitor-neck" aria-hidden="true"></span>
             <span class="monitor-foot" aria-hidden="true"></span>
+            </div>
+            <div class="device device-laptop">
+            <div class="laptop-lid">
+            <span class="laptop-camera" aria-hidden="true"></span>
+            <div class="mac is-laptop">
+              <div class="mac-stage">
+                <svg class="mac-waves" aria-hidden="true"><use href="#mac-waves"/></svg>
+                <div class="menubar">
+                  <span class="menu-items"><b>Finder</b><span>File</span><span>Edit</span><span>View</span><span>Go</span><span>Window</span><span>Help</span></span>
+                  <span class="menu-items"><svg width="16" height="12"><use href="#icon-wifi"/></svg><svg class="battery" width="22" height="11"><use href="#icon-battery"/></svg><span class="menu-clock"></span></span>
+                </div>
+                <div class="pill is-capsule" data-state="rest">
+                  <span class="flare flare-left"></span>
+                  <span class="flare flare-right"></span>
+                  <span class="light"></span>
+                  <div class="pill-body">
+                    <div class="pill-frame wings capsule-wings">
+                      <span class="wing"><svg class="wing-symbol wing-timer" width="13" height="13"><use href="#icon-tab-timer"/></svg></span>
+                      <span class="wing"><span class="wing-text timer-left">25:00</span></span>
+                    </div>
+                    <!-- Opens on Music with nothing played yet; the Timer tab, Style A, the
+                         default (CompactTimerView), as on the Timer card. -->
+                    <div class="pill-frame timer-panel" data-tab="music">
+                      <div class="panel-tabs">
+                        <span class="is-chosen" data-tab="music"><svg width="13" height="13"><use href="#icon-tab-music"/></svg></span>
+                        <span data-tab="shelf"><svg width="13" height="13"><use href="#icon-tab-shelf"/></svg></span>
+                        <span data-tab="timer" data-place="tab-timer"><svg width="13" height="13"><use href="#icon-tab-timer"/></svg></span>
+                        <span data-tab="calendar"><svg width="13" height="13"><use href="#icon-tab-calendar"/></svg></span>
+                        <span data-tab="awake"><svg width="13" height="13"><use href="#icon-tab-awake"/></svg></span>
+                      </div>
+                      <div class="panel-status">
+                        <span class="panel-battery"><span class="panel-battery-shell"><span class="panel-battery-level"></span><span class="panel-battery-number">82</span></span><span class="panel-battery-nub"></span></span>
+                        <span class="panel-gear"><svg width="13" height="13"><use href="#icon-gear"/></svg></span>
+                      </div>
+                      <div class="nothing-playing">
+                        <p>Nothing playing</p>
+                        <div><span>Open Music</span><span>Open Spotify</span></div>
+                      </div>
+                      <div class="timer-tab" data-phase="zero">
+                        <div class="timer-ring">
+                          <svg width="96" height="96" viewBox="0 0 96 96"><circle class="timer-ring-track" cx="48" cy="48" r="35"/></svg>
+                          <svg class="timer-ring-symbol" width="24" height="24"><use href="#icon-tab-timer"/></svg>
+                          <span class="timer-ring-text timer-left">25:00</span>
+                        </div>
+                        <div class="timer-setter">
+                          <span class="timer-unit"><svg width="12" height="8"><use href="#icon-chevron-up"/></svg><b>0</b><svg class="is-down" width="12" height="8"><use href="#icon-chevron-up"/></svg></span>
+                          <span class="timer-colon">:</span>
+                          <span class="timer-unit"><svg width="12" height="8"><use href="#icon-chevron-up"/></svg><b class="timer-minutes">00</b><svg class="is-down" width="12" height="8"><use href="#icon-chevron-up"/></svg></span>
+                          <span class="timer-colon">:</span>
+                          <span class="timer-unit"><svg width="12" height="8"><use href="#icon-chevron-up"/></svg><b>00</b><svg class="is-down" width="12" height="8"><use href="#icon-chevron-up"/></svg></span>
+                        </div>
+                        <div class="timer-presets">
+                          <span class="timer-chip">5m</span>
+                          <span class="timer-chip" data-place="preset-25">25m</span>
+                          <span class="timer-chip">45m</span>
+                        </div>
+                        <div class="timer-side"><small>Set</small>25 min</div>
+                        <div class="timer-side timer-side-end"><small>Ends at</small><span class="timer-ends">14:35</span></div>
+                        <div class="timer-controls">
+                          <span class="timer-button timer-reset"><svg width="17" height="17"><use href="#icon-reset"/></svg></span>
+                          <span class="timer-button timer-cancel"><svg width="13" height="13"><use href="#icon-xmark"/></svg></span>
+                          <span class="timer-start" data-place="start"><svg width="38.4" height="38.4"><use href="#icon-stopwatch"/><use class="timer-start-play" href="#icon-play" x="13.6" y="13.6" width="11.2" height="11.2"/><use class="timer-start-pause" href="#icon-pause" x="13.6" y="13.6" width="11.2" height="11.2"/></svg></span>
+                          <span class="timer-button timer-plus">+1</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <svg class="mac-pointer" width="24" height="35" viewBox="0 0 17 25" aria-hidden="true"><path d="M1.5 1.5v19l4.6-4.4 3 7 3-1.3-3-6.8h6.4z" fill="#000" stroke="#fff" stroke-width="1.3" stroke-linejoin="round"/></svg>
+              </div>
+              <span class="mac-curtain" aria-hidden="true"></span>
+            </div>
+            </div>
+            <span class="laptop-base" aria-hidden="true"></span>
+            </div>
+            </div>
             </div>
           </article>
         </div>
