@@ -888,3 +888,284 @@ Built as planned, with these changes, all agreed with the user or seen in stills
 - **After the first watch:** line 07 re-recorded ("Your notch, your colour."); the
   opening's bloom bigger (its light's margin widened in `card.css`); `HEADROOM` above the
   screen in every view inside it, and the views a little wider.
+
+---
+
+## Part 3: the 1.1 cut (written 2026-12-18)
+
+**Goal:** the film for the launch post after 1.1 (spec, "The 1.1 cut"): an Any screen
+moment before Keep awake (a monitor beside the MacBook, the film's song arriving in its
+capsule), line 01 re-recorded, a new line 11, "A Dynamic Island for your Mac" on the end
+card, a phrase of the track played twice; about 1:15.5.
+
+**Architecture:** unchanged: `frameAt(t)` from `timeline.js` draws every frame; cards play
+in iframes on the film's clock. New: a second screen in the studio (the monitor, its screen
+an iframe of the website's Any screen card showing only its monitor's screen), camera keys
+out to it and back, and a music track in two pieces.
+
+**Starting numbers** (each task's tests hold them; the voice-fit task moves them to the
+measured lines):
+
+| | 1.0.2 cut | 1.1 cut |
+|---|---|---|
+| `MOMENTS` | … calendar 36–42, awake 42–57.5, end 57.5–66.5 | … calendar 36–42, **anyscreen 42–51**, awake 51–66.5, end 66.5–75.5 |
+| `DURATION` | 66.5 | 75.5 |
+| `AT` after Calendar | pullBack 46.5–49 … endCard 57.5, chime 58.7, fadeOut 65.5 | every value + 9 (pullBack 55.5–58, lidClose 58–59.2, shut 59.2–62.4, lidOpen 62.4–63.8, pushIn 63.8–65.8, endCard 66.5, chime 67.7, fadeOut 74.5) |
+| `VOICE` | 11 entries | 12: `11-anyscreen.mp3` at 44.6, length 4.0 (estimate until recorded), between 06 and 08; 08, 09, 09b, 10 + 9; 01's length an estimate (3.3) until recorded |
+| `TITLES` | | `Any Mac, any screen.` 44.4–48.9, line `11-anyscreen.mp3`; those after it + 9 |
+| `MUSIC.fadeOut` | 62.5–65.5 | 71.5–74.5 |
+
+**The track's tempo** (measured 2026-12-18 from the envelope's autocorrelation, 30–90 s):
+about 130 BPM, a beat ≈ 0.4615 s, a bar ≈ 1.846 s; the hit at 30.022 s is a downbeat. The
+track starts fading by itself at about 1:30 (track time). Repeating **one 8-bar phrase
+(≈ 14.77 s)** keeps the film's fade-out (track ≈ 85–88 s after the jump) before the track's
+own; 9 s would not (the 1.0.2 cut's fade already overlapped it).
+
+### Task 10: The timeline of the 1.1 cut
+
+**Files:** Modify `marketing/feature-film/timeline.js`,
+`marketing/feature-film/tests/timeline.test.mjs`.
+
+**Interfaces:** Produces `MOMENTS` with `{ name: 'anyscreen', from: 42, to: 51 }`; the
+`VOICE` entry `{ file: '11-anyscreen.mp3', at, length, text }`; `shotsAt(t)` keeps
+Calendar's card on the MacBook's screen through `anyscreen` (the monitor has its own card,
+Task 12).
+
+- [ ] **Step 1: Change the tests first.** In `timeline.test.mjs`:
+
+```js
+const SPOKEN_IN = ['open', 'glow', 'music', 'volume', 'shelf', 'timer', 'calendar', 'anyscreen', 'awake', 'awake', 'awake', 'end'];
+
+test('60 fps and about a minute and a quarter', () => {
+  assert.equal(FPS, 60);
+  assert.ok(DURATION >= 73 && DURATION <= 80);
+});
+
+test('the moments follow one another, from the start to the end, in the landing page\'s order', () => {
+  assert.deepEqual(MOMENTS.map((moment) => moment.name),
+    ['open', 'glow', 'music', 'volume', 'shelf', 'timer', 'calendar', 'anyscreen', 'awake', 'end']);
+  assert.equal(MOMENTS[0].from, 0);
+  MOMENTS.slice(1).forEach((moment, i) => assert.equal(moment.from, MOMENTS[i].to));
+  assert.equal(MOMENTS.at(-1).to, DURATION);
+});
+```
+
+`assert.equal(VOICE.length, 11)` becomes 12; the Keep awake test's indexes move by one
+(`VOICE[8]` before the pull back, `VOICE[9]`/`VOICE[10]` the halves of 09). Captions: 12
+cues, `'Meet Ember. It adds a Dynamic Island to your Mac.'` and `'No notch? Ember draws its
+own island, on any Mac and any screen.'` included, the old line 01 not. New:
+
+```js
+test('Any screen: its title is on screen while line 11 is spoken', () => {
+  const title = TITLES.find((t) => t.text === 'Any Mac, any screen.');
+  const moment = MOMENTS.find((m) => m.name === 'anyscreen');
+  assert.equal(title.line, '11-anyscreen.mp3');
+  assert.ok(title.from >= moment.from && title.to <= moment.to);
+});
+
+test('through Any screen the MacBook keeps Calendar\'s card; Keep awake\'s fades in after it', () => {
+  const moment = MOMENTS.find((m) => m.name === 'anyscreen');
+  assert.deepEqual(frameAt(moment.from + 3).shots.map((s) => s.moment), ['calendar']);
+  assert.deepEqual(frameAt(moment.to + 0.15).shots.map((s) => s.moment), ['calendar', 'awake']);
+});
+```
+
+The camera's "inside the screen" test checks only the time inside the MacBook's screen:
+from `AT.intoScreen[1]` to the Any screen moment's start, and from its end to `AT.pullBack[0]`.
+
+- [ ] **Step 2: Run, see them fail.** `node --test marketing/feature-film/tests/*.test.mjs`:
+fails on the moments' names, the voice count and the captions.
+
+- [ ] **Step 3: Make them pass** with the numbers in the table above: the moment, `AT`,
+`VOICE` (new 01 text, 11 added), `TITLES`, `MUSIC.fadeOut`, `DURATION`. In `shotsAt`,
+`ON_CARDS` leaves out `anyscreen` as well as `end`. In `cameraIn`, the clamp to the
+MacBook's screen does not apply during `anyscreen` (the camera keys there come in Task 12;
+until then the camera holds `INSIDE`).
+
+- [ ] **Step 4: Run, see them pass,** and the launch film's tests too:
+`node --test marketing/feature-film/tests/*.test.mjs marketing/launch-video/tests/*.test.mjs`.
+
+- [ ] **Step 5: Commit command** (the user commits): `timeline.js`, `timeline.test.mjs`.
+
+### Task 11: A phrase of the track played twice
+
+**Files:** Modify `marketing/feature-film/timeline.js`, `marketing/feature-film/mix.mjs`,
+`marketing/feature-film/tests/timeline.test.mjs`, `marketing/feature-film/tests/mix.test.mjs`.
+
+**Interfaces:** Produces `MUSIC.bar` (seconds), `MUSIC.repeat = { at, back }` (track
+seconds: on reaching `at`, the track goes on from `at − back`) and
+`trackTimeAt(filmSeconds)`.
+
+- [ ] **Step 1: Measure the exact numbers** with a throwaway script in the scratchpad (not
+committed): the track decoded mono at 11 025 Hz (`ffmpeg -ac 1 -ar 11025 -f f32le`), an
+onset envelope every 1 ms; `back` = the lag near 8 bars (14.6–14.95 s) where the envelope
+of 40–75 s best matches itself; `bar` = `back / 8`; `at` = the downbeat
+`30.022 + k × bar` (track 50–70 s) where the 2 s before `at` and before `at − back` match
+best. Write the three numbers and how they were found in a comment by `MUSIC`.
+
+- [ ] **Step 2: The tests first.**
+
+```js
+test('the music jumps back one 8-bar phrase, on a downbeat', () => {
+  const bars = MUSIC.repeat.back / MUSIC.bar;
+  assert.ok(Math.abs(bars - 8) < 1e-6);
+  const fromHit = (MUSIC.repeat.at - 30.022) / MUSIC.bar;
+  assert.ok(Math.abs(fromHit - Math.round(fromHit)) < 0.01, 'a whole number of bars after the hit');
+});
+
+test('the track plays straight up to the jump, then on from a phrase back, and fades before its own end', () => {
+  const jump = MUSIC.repeat.at - MUSIC.from;   // the film's second of the jump
+  assert.ok(Math.abs(trackTimeAt(jump - 1) - (MUSIC.repeat.at - 1)) < 1e-9);
+  assert.ok(Math.abs(trackTimeAt(jump + 1) - (MUSIC.repeat.at - MUSIC.repeat.back + 1)) < 1e-9);
+  assert.ok(trackTimeAt(MUSIC.fadeOut[1]) <= 90, 'before the track starts fading by itself');
+});
+```
+
+`mix.test.mjs`: the music test becomes two pieces, joined:
+
+```js
+test('the music is two pieces of the track, the second a phrase back, joined with a short crossfade', () => {
+  const graph = mixGraph();
+  assert.equal(graph.match(/atrim=start=/g).length, 2);
+  assert.ok(graph.includes(`atrim=start=${MUSIC.from}:end=${MUSIC.repeat.at}`));
+  assert.ok(graph.includes(`atrim=start=${MUSIC.repeat.at - MUSIC.repeat.back}`));
+  assert.ok(graph.includes('acrossfade=d=0.03'));
+  assert.ok(!graph.includes('thud'));
+});
+```
+
+- [ ] **Step 3: Run, see them fail** (`MUSIC.repeat` and `trackTimeAt` missing).
+
+- [ ] **Step 4: Make them pass.** `trackTimeAt(t)` = `MUSIC.from + t` before the jump,
+`MUSIC.from + t − MUSIC.repeat.back` after. In `mix.mjs` the music input is split
+(`asplit=2`), each half trimmed, and joined:
+`[a]atrim=start=FROM:end=AT,asetpts=PTS-STARTPTS[m1];[b]atrim=start=AT−BACK,asetpts=PTS-STARTPTS[m2];[m1][m2]acrossfade=d=0.03:c1=tri:c2=tri,…`
+then the same `aresample`, `atrim` to `DURATION` and level as before.
+
+- [ ] **Step 5: Run, see them pass.** Then, with the user's files in place, the soundtrack
+alone: `marketing/feature-film/make.sh "<assets>" "<assets>/ember-features.mp4" --sound-only`
+writes `ember-features.m4a`. **The user listens** for the jump (it should not be heard) and
+for the end's fade. Until 01 and 11 are recorded, `make.sh` fails on the missing file:
+then the jump is checked with the music alone (a scratch `ffmpeg` of the two pieces).
+
+- [ ] **Step 6: Commit command:** `timeline.js`, `mix.mjs`, both tests.
+
+### Task 12: The monitor, the Any screen moment and the end card's words
+
+Tuned by eye, like Part 2: structure, numbers and checks here; the look against stills.
+
+**Files:** Modify `marketing/feature-film/timeline.js` (`MONITOR`, `CAMERA`),
+`film.js`, `film.css`, `card.js`, `card.css`, `moments.js`, `tests/timeline.test.mjs`.
+
+**Interfaces:** Consumes `MOMENTS.anyscreen` (Task 10). Produces `MONITOR = { left, top,
+width, height, scale }`: the monitor's screen in world units (the MacBook's screen is
+`SCREEN`), `scale` = world units per monitor point.
+
+- **The card:** `card.js` gets `anyscreen: ['/site/anyscreen-card.js', 'anyScreenCard']`.
+  `card.css`, for `?moment=anyscreen`: only the monitor's screen (`.device-monitor .mac`,
+  1512 × 850 points, its stage), edge to edge, no bezel, neck or foot, the laptop hidden.
+  Its song is already the film's: `card.js` sets the Timer card's `SONG`, which
+  `anyscreen-scene.js` re-exports; check the capsule's cover shows "Attention" (if the
+  markup carries the website's cover, set it as `card.js` does for the Timer card).
+- **Its steps** (`moments.js`), no pointer:
+  `anyscreen: { card: 'anyscreen', pointer: false, steps: [ { at: 0, action: 'reset' },
+  { at: 3.4, screen: 'monitor', action: 'play' }, { at: 3.4, screen: 'monitor', action:
+  'state', state: 'active', wings: 'song' } ] }`: the song arrives once the camera is
+  close (Step "camera" below; moved with it).
+- **The monitor** (`film.js`, `film.css`): in `.stage`, beside `.mac`: a graphite body with
+  a thin even bezel, a neck and a foot on the floor, its screen an iframe
+  (`card.html?moment=anyscreen`, 1512 × 850, scaled by `MONITOR.scale`, about 1.35 to
+  start). Left of the MacBook with a gap, its foot on the same floor line, its top above
+  the MacBook's lid; out of frame in the `STUDIO` view (test below). The backdrop moves a
+  little with the camera's x so the wall is not fixed to the frame while the camera
+  travels. The monitor's iframe is drawn every frame at `max(0, t − anyscreen.from)`.
+- **The camera** (`CAMERA` in `timeline.js`), from Calendar's view: pull out and left to
+  `BOTH` (both screens in the frame, zoom about 0.22), push in to `CAPSULE` (the monitor's
+  menu bar, about 420 monitor points across), hold while the song arrives and line 11 is
+  spoken, then glide back into the MacBook's screen at `INSIDE` by `anyscreen.to`. Start
+  with 42 → 44.2 `BOTH` → 45.8 `CAPSULE` → 49.0 hold → 51 `INSIDE`; if the no-jump test
+  fails, the moment is made longer (up to 11 s, moving everything after it), never the
+  test looser.
+- **The end card:** `film.js` sets the subtitle line of the launch film's end card to
+  "A Dynamic Island for your Mac".
+
+- [ ] **Step 1: Tests first** (`timeline.test.mjs`):
+
+```js
+import { MONITOR, STUDIO_VIEW } from '../timeline.js';
+
+test('the monitor is out of frame in the wide MacBook shots (the opening, the lid)', () => {
+  for (const t of [0, AT.pullBack[1], AT.shut[0] + 1]) {
+    const { zoom, x } = frameAt(t).camera;
+    assert.ok(MONITOR.left + MONITOR.width * 1.05 < x - 540 / zoom, `at ${t}`);
+  }
+});
+
+test('Any screen: the camera reaches the capsule and holds it while line 11 is spoken', () => {
+  const line = VOICE.find((l) => l.file === '11-anyscreen.mp3');
+  const capsuleX = MONITOR.left + MONITOR.width / 2;
+  for (const t of [line.at, line.at + line.length]) {
+    const { zoom, x, y } = frameAt(t).camera;
+    assert.ok(Math.abs(x - capsuleX) < 1, `centred on the capsule at ${t}`);
+    assert.ok(y - 540 / zoom < MONITOR.top && 1080 / zoom < 600 * MONITOR.scale, `close on the menu bar at ${t}`);
+  }
+});
+```
+
+`STUDIO_VIEW` is the existing `STUDIO` constant, exported for this test. The existing
+no-jump test covers the new moves.
+
+- [ ] **Step 2: Run, see them fail** (`MONITOR` missing).
+- [ ] **Step 3: Build it**, with stills (`render.mjs` single frames, as in Part 2) shown to
+the user: 43.5 s (leaving the MacBook), 44.2 s (both screens), 46.5 s (the capsule with
+the song), 50.5 s (back at the MacBook), 67.5 s (the end card's words), and one still
+from each other moment at its title (they now show 1.1's look: the tabs in the top row,
+the smaller wing text). Adjust by the user's notes.
+- [ ] **Step 4: Run all tests, see them pass.**
+- [ ] **Step 5: Commit command:** the files above.
+
+### Task 13: The voice, fitted
+
+Once `01-meet.mp3` and `11-anyscreen.mp3` are in `<assets>/voice/` (the old 01 kept as
+`01-meet-1.0.mp3`):
+
+- [ ] Measure both as before (speech length, silence at the end trimmed; `ffmpeg
+silencedetect`), set their `length` in `VOICE`; if 01 is longer than 4.0 s, or 11 longer
+than the hold on the capsule, move the times (and the camera's hold) so every test passes.
+- [ ] `node --test …` passes; the soundtrack again (`--sound-only`), the user listens.
+- [ ] Commit command: `timeline.js` (and any test changed for a moved time).
+
+### Task 14: The full render
+
+- [ ] Rename the 1.0.2 cut's output in `<assets>`: `ember-features.mp4` →
+`ember-features-1.0.mp4`, `ember-features.srt` → `ember-features-1.0.srt`,
+`ember-features-thumbnail.png` → `ember-features-1.0-thumbnail.png`.
+- [ ] `make.sh "<assets>" "<assets>/ember-features.mp4"` (about 13–16 min); ffprobe: 75.5 s,
+60 fps, 2160 × 2160, H.264/AAC; 12 captions. Check the thumbnail (`-ss 15`, the Music
+panel) still makes sense.
+- [ ] The user watches it with sound and muted.
+- [ ] Checkpoint: the spec's Key files, Gotchas, Tests and status; this plan's "Part 3
+result"; roadmap; decisions (the phrase played twice, the monitor's staging); commit
+command.
+
+## Part 3 result (2026-12-19)
+
+Built as tasks 10–14, with these changes from the plan, all in the spec:
+
+- **16 bars played twice, not 8.** Measured again more closely: 129.7 BPM, the hit at
+  30.084 s, a bar 1.8504 s. The music either side of a 16-bar jump matches at 0.98 (8 bars:
+  0.86), and Any screen came out longer than 9 s, so 8 bars were too few anyway. The jump
+  is at 0:38.7 in the film.
+- **Any screen 42–54.3 (12.3 s), the film 1:18.8.** Line 11 measured 5.45 s and 01 3.73 s;
+  each camera move is as long as the no-jump test allows. First built close on the
+  capsule (14.3 s, 1:20.8); after watching it the user asked for the whole monitor
+  instead, which needs shorter moves.
+- **The opening glow:** the website's cards began fading the glow on the pill's light the
+  same day (the iPhone fix), which the film's frame-by-frame glow did not turn off: the
+  glow came in about a second late, after a flash. `card.css` now turns that fade off too.
+- **The view inside the screen zoomed out** (`INSIDE` 1.1, `WIDE` 0.95, `CLOSE` 1.7,
+  `HEADROOM` 150): three framings were shown as stills; the user chose B.
+- The old 01 was overwritten, not kept as `01-meet-1.0.mp3`.
+- Tests: 30 in `marketing/feature-film/tests/` (with the launch film's, 48), all passing.
+  The MP4: 78.8 s, 2160 × 2160, 60 fps, H.264/AAC, 12 captions; the 1.0.2 cut's files
+  renamed `ember-features-1.0*`. Watched and approved by the user.

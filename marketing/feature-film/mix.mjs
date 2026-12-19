@@ -1,5 +1,5 @@
 // Mixes the feature film's sound (docs/specs/feature-film.md) from timeline.js: the music,
-// low in the background throughout; the voice lines; the glow's swell and the chime. With
+// low in the background throughout, one phrase of it played twice; the voice lines; the glow's swell and the chime. With
 // frames it makes the MP4; without, the soundtrack alone.
 //   node mix.mjs <music.mp3> <voice folder> <sounds folder> <out> [frames folder]
 import { spawnSync } from 'node:child_process';
@@ -12,12 +12,20 @@ import { GLOW_HIT } from '../launch-video/sounds.mjs';
 export const INPUTS = { music: 0, voice: 1, glow: 1 + VOICE.length, chime: 2 + VOICE.length, frames: 3 + VOICE.length };
 
 const ms = (seconds) => Math.round(seconds * 1000);
+/** How long the music's two pieces overlap at the jump. */
+const JOIN = 0.03;
 /** The voice files come in about 4 dB quieter than the music: raised to sit over it. */
 const VOICE_GAIN = 1.6;
 
 export function mixGraph() {
+  const { at, back } = MUSIC.repeat;
   const parts = [
-    `[${INPUTS.music}:a]atrim=start=${MUSIC.from}:duration=${DURATION},asetpts=PTS-STARTPTS,aresample=48000,`
+    // The track up to the jump, then on from a phrase back, joined on the beat.
+    `[${INPUTS.music}:a]asplit=2[track1][track2]`,
+    `[track1]atrim=start=${MUSIC.from}:end=${at},asetpts=PTS-STARTPTS[piece1]`,
+    // It starts as early as the crossfade is long, so the overlap blends the same beat twice.
+    `[track2]atrim=start=${(at - back - JOIN).toFixed(3)},asetpts=PTS-STARTPTS[piece2]`,
+    `[piece1][piece2]acrossfade=d=${JOIN}:c1=tri:c2=tri,atrim=0:${DURATION},aresample=48000,`
       + `volume='${musicVolumeExpression()}':eval=frame[music]`,
     // Each line from where it starts in its file (a cut half fades in, so it starts clean).
     ...VOICE.map(({ from = 0, length, at }, i) => `[${INPUTS.voice + i}:a]atrim=${from}:${(from + length).toFixed(2)},`

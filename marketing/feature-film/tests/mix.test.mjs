@@ -13,10 +13,13 @@ test('every voice line is trimmed to its speech and placed at its time', () => {
   });
 });
 
-test('the music plays straight through, in one piece, and the lid makes no sound', () => {
+test('the music is two pieces of the track, the second a phrase back, joined with a short crossfade', () => {
   const graph = mixGraph();
-  assert.ok(graph.includes(`[${INPUTS.music}:a]atrim=start=${MUSIC.from}:duration=${DURATION}`));
-  assert.equal(graph.match(/atrim=start=/g).length, 1);
+  assert.equal(graph.match(/atrim=start=/g).length, 2);
+  assert.ok(graph.includes(`atrim=start=${MUSIC.from}:end=${MUSIC.repeat.at}`));
+  // The second piece starts as early as the crossfade is long, so the two blend the same beat.
+  assert.ok(graph.includes(`atrim=start=${(MUSIC.repeat.at - MUSIC.repeat.back - 0.03).toFixed(3)}`));
+  assert.ok(graph.includes('acrossfade=d=0.03'));
   assert.ok(!graph.includes('thud'));
 });
 

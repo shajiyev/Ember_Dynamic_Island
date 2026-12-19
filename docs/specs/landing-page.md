@@ -592,9 +592,10 @@ your way." The scene (12.1 s, then the next card), at the app's defaults:
   On phones the window's close button sits just outside the zoomed view, and the menu
   works with Settings open, so the window stays, and its page shows Glow going off too.
 - **Settings** (`SettingsView`, `GlowPage`, `GlowColorRow`, `StrengthRow`): 700 × 500, a
-  210 sidebar (Search; General, Glow; Tabs: Music, Timer, Calendar, Shelf, Keep Awake;
-  System: Battery, Volume & Brightness, Permissions, each with its icon square in its Dusk
-  colour, Glow's row tinted Ember rose), then the page's header (the 44 rose tile, **Glow**
+  210 sidebar (Search; General, Displays, Glow; Tabs: Music, Timer, Calendar, Shelf, Keep
+  Awake; System: Battery, Volume & Brightness, Permissions, each with its icon square in its
+  Dusk colour, Glow's row tinted Ember rose; Displays, with the app's 1.1 page, added
+  2026-12-18: a monitor icon, `#icon-display`, on its slate `#6E8CA6`), then the page's header (the 44 rose tile, **Glow**
   and its line "The soft light around the notch when something is happening."), with the
   chosen glow colour glowing from the page's top (rose, then blue, then white, following
   the picks; blue without JavaScript), switches and sliders in the glow colour too (blue,

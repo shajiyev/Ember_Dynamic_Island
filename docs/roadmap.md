@@ -1,6 +1,6 @@
 # Roadmap
 
-## Current status (2026-12-18)
+## Current status (2026-12-19)
 - **Done:** project memory layout created (CLAUDE.md, docs/, .gitignore).
 - **Done:** v1 feature scope agreed — see docs/features.md (v1 / later / dropped).
 - **Done:** license chosen — GPL-3.0 (LICENSE added).
@@ -507,12 +507,18 @@
   shape's own outline; the drawn notch had the same fault. 687 tests pass; checked by the
   user on the monitor (capsule and drawn notch) and on the MacBook's notch, macOS 26.
   Notes in docs/releases/1.1.1.md.
-- **In progress (2026-12-18):** the feature film re-cut for the launch post: an Any screen
-  moment (a monitor beside the MacBook, the song in its capsule) before Keep awake, line 01
-  re-recorded ("Meet Ember. It adds a Dynamic Island to your Mac."), a new line 11, the end
-  card's "A Dynamic Island for your Mac". Design being agreed (docs/specs/feature-film.md
-  is updated once it is). Later, separately: the website's tagline still says "MacBook".
-- **Next:** going public, and the LinkedIn launch post reworked.
+- **Done (2026-12-19, marketing):** the feature film's 1.1 cut for the launch post, 1:18.8:
+  an Any screen moment before Keep awake (a monitor beside the MacBook, held whole while
+  the song arrives in its capsule), line 01 re-recorded ("Meet Ember. It adds a Dynamic
+  Island to your Mac."), a new line 11, the end card's "A Dynamic Island for your Mac",
+  16 bars of the track played twice, and a wider view inside the screen. Spec
+  docs/specs/feature-film.md, plan part 3. In the Ember Assets folder as
+  `ember-features.mp4`; the 1.0.2 cut kept as `ember-features-1.0.mp4`. Approved by the
+  user.
+- **Done (2026-12-19, website):** the Glow card's Settings sidebar shows the Displays row
+  under General, as the app's has since 1.1. Checked by the user locally.
+- **Next:** going public, and the LinkedIn launch post's text. Later, separately: the
+  website's tagline still says "MacBook".
 - **Next:** the macOS 27 check on 1.0.2 (release plan, task 7), then launch (the order
   above). The feature film's final review against the released app, its render and the
   launch post's text (its own session).

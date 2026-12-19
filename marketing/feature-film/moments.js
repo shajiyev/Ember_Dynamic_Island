@@ -106,6 +106,15 @@ export const MOMENT_STEPS = {
   // Calendar: the website's scene while the moment lasts: the class's heads-up in the
   // wings, the panel opened on Calendar, a reminder ticked and moved to the end.
   calendar: { card: 'calendar', steps: aside(CALENDAR_STEPS.filter((step) => step.at < 6), NOTCH_RIGHT) },
+  // Any screen (the 1.1 cut): on the monitor beside the MacBook, the capsule at rest; once
+  // the camera has the whole monitor (3.1 s, timeline.js), the film's song arrives and the
+  // capsule grows onto its cover and equalizer. No pointer, no panel: only the song (the
+  // user's choice).
+  anyscreen: { card: 'anyscreen', pointer: false, steps: [
+    { at: 0, action: 'reset' },
+    { at: 3.2, screen: 'monitor', action: 'play' },
+    { at: 3.2, screen: 'monitor', action: 'state', state: 'active', wings: 'song' },
+  ] },
   // Keep awake: an export running ("About 50 minutes left"); the panel opens on Keep awake
   // and 1 h is pressed at 2.8 s, the website's own second for it, so the card's ring counts
   // right. The lid shuts (film.js); while it is shut, at `jumpAt`, 50 minutes go by: the

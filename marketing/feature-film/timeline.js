@@ -4,26 +4,27 @@
 import { progress, easeInOut, easeOut, cameraAt } from '../launch-video/timeline.js';
 
 export const FPS = 60;
-export const DURATION = 66.5;
+export const DURATION = 78.8;
 
 /** The story's turns, in seconds. Pairs are [start, end]. The glow lights on the music's
     hit; `shut` is while the lid is shut, the 50 minutes going by. */
 export const AT = {
   glow: 1.6,
   intoScreen: [0, 6.5],   // one push, from the first frame into the screen
-  pullBack: [46.5, 49],
-  lidClose: [49, 50.2],
-  shut: [50.2, 53.4],
-  lidOpen: [53.4, 54.8],
-  pushIn: [54.8, 56.8],
-  endCard: 57.5,   // a second after the camera is back in the screen
-  chime: 58.7,
-  fadeOut: 65.5,
+  pullBack: [58.8, 61.3],
+  lidClose: [61.3, 62.5],
+  shut: [62.5, 65.7],
+  lidOpen: [65.7, 67.1],
+  pushIn: [67.1, 69.1],
+  endCard: 69.8,   // a second after the camera is back in the screen
+  chime: 71.0,
+  fadeOut: 77.8,
 };
 
 /** One after another, the whole film: the landing page's features in its order (Glow,
-    Music, Shelf, Timer, Calendar), Volume after Music, and Keep awake last, as the finale
-    (the user's choice, 2026-12-10). */
+    Music, Shelf, Timer, Calendar, Any screen), Volume after Music, and Keep awake last, as
+    the finale (the user's choice, 2026-12-10; Any screen, on a monitor beside the MacBook,
+    added for the 1.1 cut, 2026-12-18). */
 export const MOMENTS = [
   { name: 'open', from: 0, to: 6.5 },
   { name: 'glow', from: 6.5, to: 11 },
@@ -32,26 +33,29 @@ export const MOMENTS = [
   { name: 'shelf', from: 22.5, to: 30 },
   { name: 'timer', from: 30, to: 36 },
   { name: 'calendar', from: 36, to: 42 },
-  { name: 'awake', from: 42, to: 57.5 },
-  { name: 'end', from: 57.5, to: DURATION },
+  { name: 'anyscreen', from: 42, to: 54.3 },
+  { name: 'awake', from: 54.3, to: 69.8 },
+  { name: 'end', from: 69.8, to: DURATION },
 ];
 
-/** The voice (recorded 2026-12-09 in ElevenLabs), in the order it is heard: each file,
+/** The voice (recorded 2026-12-09 in ElevenLabs; 01 again and 11 for the 1.1 cut,
+    2026-12-18), in the order it is heard: each file,
     when its speech starts, and its speech's length in seconds, measured with the silence at
     its end trimmed; `from`, where in the file it starts, when not at 0; the text is the
     caption. Line 09 is cut at its pause: its halves go with the lid closing and opening. */
 export const VOICE = [
-  { file: '01-meet.mp3', at: 2.0, length: 3.54, text: 'Meet Ember. It makes the notch on your MacBook useful.' },
+  { file: '01-meet.mp3', at: 2.0, length: 3.73, text: 'Meet Ember. It adds a Dynamic Island to your Mac.' },
   { file: '07-glow.mp3', at: 7.3, length: 1.98, text: 'Your notch, your colour.' },
   { file: '02-music.mp3', at: 11.8, length: 5.15, text: 'Your music lives right in the notch. The cover, the controls, even the colour.' },
   { file: '03-volume.mp3', at: 18.5, length: 2.28, text: 'Volume and brightness show up here too.' },
   { file: '04-shelf.mp3', at: 23.1, length: 5.24, text: 'Drag a file to the notch to keep it close. Then drop it anywhere, or AirDrop it.' },
   { file: '05-timer.mp3', at: 30.6, length: 3.96, text: 'Set a timer right from the notch. The countdown stays in sight.' },
   { file: '06-calendar.mp3', at: 36.6, length: 4.16, text: 'Ember reminds you before your next meeting, and shows your whole day.' },
-  { file: '08-awake-before.mp3', at: 42.5, length: 3.23, text: 'Got something that takes a while? Keep your Mac awake.' },
-  { file: '09-awake-after.mp3', at: 48.9, length: 1.9, text: 'Close the lid, walk away.' },
-  { file: '09-awake-after.mp3', from: 2.29, at: 53.5, length: 1.45, text: "When you're back, it's done." },
-  { file: '10-end.mp3', at: 58.9, length: 4.6, text: 'Ember. Free, and available now at getember.online.' },
+  { file: '11-anyscreen.mp3', at: 45.4, length: 5.45, text: 'No notch? Ember draws its own island, on any Mac and any screen.' },
+  { file: '08-awake-before.mp3', at: 54.8, length: 3.23, text: 'Got something that takes a while? Keep your Mac awake.' },
+  { file: '09-awake-after.mp3', at: 61.2, length: 1.9, text: 'Close the lid, walk away.' },
+  { file: '09-awake-after.mp3', from: 2.29, at: 65.8, length: 1.45, text: "When you're back, it's done." },
+  { file: '10-end.mp3', at: 71.2, length: 4.6, text: 'Ember. Free, and available now at getember.online.' },
 ];
 
 /** The short lines on screen, each with the voice line it goes with; "50 minutes later" is
@@ -63,8 +67,9 @@ export const TITLES = [
   { text: 'A shelf for your files.', from: 22.9, to: 29.7, line: '04-shelf.mp3' },
   { text: 'Timers at a glance.', from: 30.4, to: 35.7, line: '05-timer.mp3' },
   { text: 'Your day, one hover away.', from: 36.4, to: 41.7, line: '06-calendar.mp3' },
-  { text: '50 minutes later', from: 50.8, to: 52.8, quiet: true },
-  { text: 'Close the lid. Keep working.', from: 55.4, to: 57.4 },   // once back on the screen
+  { text: 'Any Mac, any screen.', from: 45.2, to: 51.1, line: '11-anyscreen.mp3' },
+  { text: '50 minutes later', from: 63.1, to: 65.1, quiet: true },
+  { text: 'Close the lid. Keep working.', from: 67.7, to: 69.7 },   // once back on the screen
 ];
 
 /** The music: the first film's Pixabay track (96.5 s), in the background the whole film,
@@ -76,8 +81,25 @@ export const MUSIC = {
   length: 96.49,
   from: 30 - AT.glow,
   level: 0.16,
-  fadeOut: [62.5, 65.5],
+  fadeOut: [74.8, 77.8],
+  // The 1.1 cut is 12 s longer than the track allows (it fades by itself from about 1:30),
+  // so 16 bars of it play twice (the user's choice, 2026-12-18: a few bars repeated; 8
+  // bars were too few once Any screen took 12 s). Measured from the track's loudness every
+  // millisecond: the hit's downbeat; the 16 bars, the lag near 29.6 s at which 32–56 s best
+  // matches itself (129.7 BPM); the jump, the downbeat 62–76 s where the 2 s around it best
+  // match the 2 s 16 bars earlier (bar 20 after the hit, 0.98 alike, under the Calendar
+  // line). The track repeats in 16-bar sections: 8 bars back matched only 0.86.
+  downbeat: 30.084,
+  bar: 29.606 / 16,
+  repeat: { at: 30.084 + 20 * (29.606 / 16), back: 29.606 },
 };
+
+/** Where in the track the music is at the film's second `t`: straight on from
+    MUSIC.from, then, past the jump, a phrase back. */
+export function trackTimeAt(t) {
+  const track = MUSIC.from + t;
+  return track < MUSIC.repeat.at ? track : track - MUSIC.repeat.back;
+}
 
 /** The music's level over the film as ffmpeg's `volume` expression of `t`: one level, faded
     out at the end. The same text gives musicLevelAt. */
@@ -113,21 +135,37 @@ export const SCREEN = { left: 24, top: 24, width: 1512, height: 982 };
 /** Inside the screen, the frame keeps this much room (of its 1080) above the screen's top,
     showing the bezel and the lid's edge, so a platform that trims or rounds the frame's
     edges never cuts the notch. */
-export const HEADROOM = 100;
+export const HEADROOM = 150;
 /** A view inside the screen at `zoom`, the notch at the top middle, HEADROOM above it.
     The frame is 1080 square, so 1080 / zoom points show across. */
 const inside = (zoom) => ({ zoom, x: 780, y: SCREEN.top + (540 - HEADROOM) / zoom });
-/** Close enough for a panel to fill most of the frame's width. */
-const INSIDE = inside(1.55);
+/** For the panels: about two thirds of the screen across, its menu bar's ends in view, so
+    the frame reads as a Mac's screen and not only a panel (the user's choice, 2026-12-19:
+    the closer view put the notch too high and showed too little). */
+const INSIDE = inside(1.1);
 /** A little wider, for a window as big as Settings, with the title below it. */
-const WIDE = inside(1.32);
+const WIDE = inside(0.95);
 
 /** The whole MacBook in the studio, straight on: the opening's first view. */
 const STUDIO = { zoom: 0.5, x: 780, y: 760 };
+export const STUDIO_VIEW = STUDIO;
 
-/** Close on the notch, for what happens in the pill alone (the volume strip): 460 points
+/** The monitor's screen in world units, left of the MacBook (Any screen, the 1.1 cut): the
+    website's Any screen card's monitor screen, 1512 × 850 points, drawn at `scale` world
+    units a point, a little smaller than true, as if it stood further back. Out of frame in
+    the STUDIO view. */
+export const MONITOR = { left: -2260, top: -300, width: 1512 * 1.2, height: 850 * 1.2, scale: 1.2 };
+/** Both screens in the frame: the monitor and the MacBook. */
+const BOTH = { zoom: 0.258, x: -360, y: 420 };
+/** The line the MacBook and the monitor stand on (the launch film's base), in world units. */
+export const MONITOR_FLOOR = 1046;
+/** The whole monitor, stand and all, with a little room round it (the user's choice,
+    2026-12-18: not close on the capsule); a little low, so the title falls on its stand. */
+const WHOLE_MONITOR = { zoom: 1080 / (MONITOR.width * 1.12), x: MONITOR.left + MONITOR.width / 2, y: 400 };
+
+/** Closer on the notch, for what happens in the pill alone (the volume strip): 635 points
     of the screen across. */
-const CLOSE = inside(2.35);
+const CLOSE = inside(1.7);
 
 /** The moment named, from the timeline. */
 const moment = (name) => MOMENTS.find((m) => m.name === name);
@@ -143,6 +181,15 @@ export const CAMERA = [
   { at: moment('volume').from + 0.6, ...CLOSE, ease: 'inOut' }, // close on the pill for the strip
   { at: moment('volume').to - 0.6, ...CLOSE, ease: 'linear' },
   { at: moment('volume').to, ...INSIDE, ease: 'inOut' },        // back out for the Shelf
+  // Any screen: out of the MacBook to both screens, in to the whole monitor, held while the
+  // song arrives and line 11 is spoken, and back the same way into the MacBook's screen.
+  // Each move as long as the no-jump test allows (the ease peaks at 3× its average speed).
+  { at: moment('anyscreen').from, ...INSIDE, ease: 'linear' },
+  { at: moment('anyscreen').from + 1.9, ...BOTH, ease: 'inOut' },
+  { at: moment('anyscreen').from + 3.1, ...WHOLE_MONITOR, ease: 'inOut' },
+  { at: moment('anyscreen').from + 9.2, ...WHOLE_MONITOR, ease: 'linear' },
+  { at: moment('anyscreen').from + 10.4, ...BOTH, ease: 'inOut' },
+  { at: moment('anyscreen').from + 12.3, ...INSIDE, ease: 'inOut' },
   { at: AT.pullBack[0], ...INSIDE, ease: 'linear' },
   { at: AT.pullBack[1], ...STUDIO, ease: 'inOut' },            // back to the MacBook for the lid
   { at: AT.pushIn[0], ...STUDIO, ease: 'linear' },
@@ -150,12 +197,13 @@ export const CAMERA = [
   { at: DURATION, ...INSIDE, ease: 'linear' },
 ];
 
-/** The camera at `t`; while inside the screen, kept within its sides and bottom, and no
-    higher than HEADROOM above its top, so a push from one view to another never shows more
-    of the bezel. */
+/** The camera at `t`; while inside the MacBook's screen, kept within its sides and bottom,
+    and no higher than HEADROOM above its top, so a push from one view to another never
+    shows more of the bezel. Not while it is away at the monitor (Any screen). */
 function cameraIn(t) {
   const camera = cameraAt(t, CAMERA);
-  if (t < AT.intoScreen[1] || t > AT.pullBack[0]) return camera;
+  const away = moment('anyscreen');
+  if (t < AT.intoScreen[1] || t > AT.pullBack[0] || (t > away.from && t < away.to)) return camera;
   const half = 540 / camera.zoom;
   const within = (value, from, to) => Math.min(Math.max(value, from + half), to - half);
   return {
@@ -165,8 +213,9 @@ function cameraIn(t) {
   };
 }
 
-/** The moments shown on a card (all but the end card). */
-const ON_CARDS = MOMENTS.filter((moment) => moment.name !== 'end');
+/** The moments shown on a card in the MacBook's screen: not the end card, and not Any
+    screen, whose card is on the monitor; through it the MacBook keeps Calendar's. */
+const ON_CARDS = MOMENTS.filter((moment) => !['end', 'anyscreen'].includes(moment.name));
 /** How long the next card takes to fade in over the last. */
 const CROSSFADE = 0.3;
 

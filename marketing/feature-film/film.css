@@ -28,3 +28,28 @@
 
 /* The end card's address, under "Free · Available now". */
 .address { margin-top: 10px; color: #BDB4AB; font-weight: 500; }
+
+/* The monitor (the 1.1 cut's Any screen), left of the MacBook: the film's own drawing, not
+   a real product's. Graphite, a thin even bezel round its screen (the Any screen card, 1512
+   × 850 points drawn at --scale world units a point, timeline.js MONITOR), a neck and a foot
+   standing on the MacBook's floor line (--floor, from film.js). film.js places it. */
+.monitor {
+  position: absolute;
+  border-radius: 6px;
+  box-shadow: 0 0 0 16px #0b0b0c, 0 0 0 17px #2a2b2f, 0 40px 120px 20px rgb(0 0 0 / 0.55);
+  background: #000;
+}
+.monitor-card {
+  position: absolute; left: 0; top: 0; width: 1512px; height: 850px; border: 0;
+  transform: scale(var(--scale)); transform-origin: 0 0;
+}
+.monitor-neck {
+  position: absolute; left: calc(50% - 90px); top: calc(100% + 17px); width: 180px; height: calc(var(--floor) - 100% - 17px - 24px);
+  background: linear-gradient(90deg, #1d1d20, #2c2c30 50%, #1d1d20);
+  clip-path: polygon(14% 0, 86% 0, 94% 100%, 6% 100%);
+}
+.monitor-foot {
+  position: absolute; left: calc(50% - 300px); width: 600px; height: 24px;
+  top: calc(var(--floor) - 24px); border-radius: 6px 6px 3px 3px;
+  background: linear-gradient(#34353a, #1c1c1f);
+}

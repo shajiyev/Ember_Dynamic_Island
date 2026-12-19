@@ -2170,3 +2170,17 @@ release. Reproduced by restarting BetterDisplay after Ember; the tap list
   the exact clicks helps more than words. The order was taken from the user's screenshots
   in the macOS 15 VM, which also showed the README had the password and the second Open
   Anyway the wrong way round.
+
+## 2026-12-19 — The feature film's 1.1 cut: a monitor held whole, a wider view, 16 bars twice
+
+- **Decision:** the film shows 1.1's new screens with one moment, Any screen, before Keep
+  awake: a monitor of the film's own drawing beside the MacBook, the camera holding the
+  whole monitor while the song arrives in its capsule (no pointer, no panel). Every view
+  inside the MacBook's screen is wider than in the 1.0.2 cut (the panels 982 points
+  across, 150 px above the screen). The track jumps back 16 bars in its loud middle so it
+  lasts the longer film.
+- **Why:** the user chose just the song and the monitor beside the MacBook; after watching
+  the first render they found the close-up on the capsule too close and the notch too
+  high in every view, and chose the wider framing from three shown as stills. A jump of 16
+  bars, not 8, because the music either side of it matches far better a phrase apart, so
+  it cannot be heard; a new track or an early ending would have changed the film's sound.

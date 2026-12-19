@@ -14,6 +14,7 @@ const CARDS = {
   calendar: ['/site/calendar-card.js', 'calendarCard'],
   glow: ['/site/glow-card.js', 'glowCard'],
   keepawake: ['/site/keepawake-card.js', 'keepAwakeCard'],
+  anyscreen: ['/site/anyscreen-card.js', 'anyScreenCard'],
 };
 const STEP = 1000 / 60;
 
@@ -33,9 +34,11 @@ element.classList.toggle('is-playing', pointer);   // cards.css shows the pointe
 if (trip) (await import('./trip-photos.js')).dressShelfAsTrip(element);
 // The Glow moment ends on Ember rose: its circle, a place the pointer can go.
 if (name === 'glow') element.querySelector('[data-color="emberRose"]').dataset.place = 'color-rose';
-// The Timer card draws its song in its markup: the film's song there too (cover, title,
-// artist, length), so the website's real song never shows.
-if (name === 'timer') {
+// The Timer and Any screen cards draw their song in their markup: the film's song there
+// too (cover, title, artist, length, and on the capsule its glow), so the website's real
+// song never shows.
+if (name === 'anyscreen') element.querySelector('.device-monitor .pill').style.setProperty('--song', FILM_SONG.glow);
+if (name === 'timer' || name === 'anyscreen') {
   element.querySelectorAll('.wing-cover, .now-playing-cover')
     .forEach((cover) => { cover.style.backgroundImage = `url('${FILM_SONG.cover}')`; });
   element.querySelector('.song-title').textContent = FILM_SONG.title;

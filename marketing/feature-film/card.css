@@ -5,8 +5,16 @@ html, body { margin: 0; background: #000; overflow: hidden; }
 .screen .moment { display: block; width: 1512px; padding: 0; border: 0; border-radius: 0; background: none; }
 .screen .moment-words { display: none; }
 .screen .mac { border-radius: 0; box-shadow: none; }
-/* The film sets the glow itself in the opening (card.js), frame by frame. */
-.screen .pill.film-glow { transition: none; }
+/* The Any screen card (the 1.1 cut), on the film's monitor: only its monitor's screen,
+   1512 × 850, edge to edge; no bezel, stand or laptop. */
+.screen:has(.devices) { height: 850px; }
+.screen .devices .device-laptop, .screen .devices :is(.monitor-neck, .monitor-foot) { display: none; }
+.screen .device-monitor .mac.is-monitor { width: 1512px; border: 0; border-radius: 0; }
+
+/* The film sets the glow itself in the opening (card.js), frame by frame: no fades, on the
+   pill or on its light (where the website's cards fade the glow since 2026-12-18; missed,
+   the glow lagged the music's hit by about a second and flashed at the start). */
+.screen .pill.film-glow, .screen .pill.film-glow .light { transition: none; }
 
 /* The volume strip (volume-strip.js), as the app draws it (LevelStrip, CapsuleBar): 32
    below the wings at their width, the black growing down with it; a speaker 20 wide, the
