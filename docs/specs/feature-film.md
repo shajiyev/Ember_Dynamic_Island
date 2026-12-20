@@ -111,8 +111,8 @@ No moment for tabs in a sidebar (dropped by the user). No charger alert.
 
 Made by the user in ElevenLabs (Starter plan, so the audio may be used in a promo; the
 licence covers audio made while the plan is paid). One voice and the same settings for
-every line; one file per line, kept in `~/Documents/Ember Assets/LinkedIn/voice/`, not in
-the repo.
+every line; one file per line, kept in `~/Documents/Ember Assets/LinkedIn/Film sources/voice/`,
+not in the repo.
 
 | File | Line |
 |---|---|
@@ -195,8 +195,6 @@ demo, so it is not re-rendered when the app's look changes.
 - In the Any screen moment: the pointer, the panel, a timer, or a MacBook without a notch
   (the website card shows them; the film has shown music and a timer already).
 - The website's own tagline, still "A Dynamic Island for your MacBook": a separate change.
-- A new 1080p copy for WhatsApp, unless asked (the 1.0.2 cut's is kept as
-  `ember-features-1.0-whatsapp-1080.mp4`).
 
 ## Design
 
@@ -216,8 +214,12 @@ demo, so it is not re-rendered when the app's look changes.
 - ffmpeg joins the frames with the voice files (a line cut in two where `timeline.js`
   says), the music (at its one level, from times in `timeline.js`) and the effects into an H.264/AAC
   MP4, and writes the `.srt`.
-- Output, not committed, in `~/Documents/Ember Assets/LinkedIn/`: `ember-features.mp4`,
-  `ember-features.srt` and a thumbnail.
+- Kept, not committed, in `~/Documents/Ember Assets/LinkedIn/` (tidied 2026-12-19): the film
+  in `Feature film/` (`ember-features.mp4`, `.srt`, `-thumbnail.png`, and
+  `ember-features-whatsapp-1080.mp4`, 1080 square at 30 fps, shrunk carefully so WhatsApp
+  changes it less); what `make.sh` reads in `Film sources/` (the music, `song-cover.png`,
+  `voice/`), passed as its assets folder. make.sh writes to a scratch folder; the result
+  is copied into `Feature film/`.
 - Order of work: key stills (the glow, the Music moment, the lid in the dark, the end card)
   are shown to the user first; then the voice files are measured and the timeline fitted
   to them; then the full render.
@@ -230,9 +232,9 @@ demo, so it is not re-rendered when the app's look changes.
   `mix.mjs`. Order of work: the user records 01 and 11 while the tempo is measured and the
   jump built; the soundtrack heard alone; key stills (the wide shot, the monitor with the
   song, one still from each other moment in 1.1's look); then the full render.
-  Output: the 1.0.2 cut's files renamed `ember-features-1.0.*` (its MP4, `.srt`, `.m4a`,
-  thumbnail and WhatsApp copy), the 1.1 cut taking `ember-features.mp4`, `.srt`,
-  `-thumbnail.png` and `.m4a` (the MP4's sound, copied out).
+  Output: the 1.1 cut took `ember-features.mp4`, `.srt` and `-thumbnail.png`, and a new
+  WhatsApp copy was made from it. The 1.0.2 cut's files were first kept as
+  `ember-features-1.0.*`, then deleted by the user when the folder was tidied.
 
 ## Key files
 <!-- Kept current at every checkpoint: describes the feature AS BUILT. -->

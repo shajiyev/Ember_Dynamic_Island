@@ -91,8 +91,8 @@ re-rendered when the app's look changes.
   connection (no npm packages) and saves the frames.
 - ffmpeg (installed on the Mac with Homebrew, not part of the project) joins the frames
   and mixes the music and sounds into an H.264/AAC MP4.
-- Output, not committed: `~/Documents/Ember Assets/LinkedIn/ember-launch.mp4` and a
-  thumbnail still. Frames and sound files are written to a temporary folder.
+- Output, not committed: `~/Documents/Ember Assets/LinkedIn/Launch film/ember-launch.mp4` and
+  a thumbnail still. Frames and sound files are written to a temporary folder.
 - Key stills (lid half open, the glow, "hello" mid-write, the end card) are shown to the
   user before the full render.
 
@@ -114,8 +114,8 @@ re-rendered when the app's look changes.
 - `marketing/launch-video/make.sh <music.mp3> <out.mp4>`: frames, sounds and music into
   one MP4 (H.264, AAC) and a thumbnail. Reads its sound times from `timeline.js`. Needs
   Chrome, Node and ffmpeg (`brew install ffmpeg`). About 35 minutes at 4K, 60 fps.
-- Output, not committed: `~/Documents/Ember Assets/LinkedIn/ember-launch.mp4` and
-  `ember-launch-thumbnail.png`.
+- Output, not committed: `~/Documents/Ember Assets/LinkedIn/Launch film/ember-launch.mp4` and
+  its thumbnails. The music is in `~/Documents/Ember Assets/LinkedIn/Film sources/`.
 
 ## Gotchas
 - The hello path is imported from `site/hello.js`, so the page must be served from the
