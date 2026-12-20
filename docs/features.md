@@ -30,8 +30,8 @@ explicitly decide to revive something.
 | 5 | Live activity | Focus / Do Not Disturb | later | No public API |
 | 7 | Live activity | Screen recording indicator | later | |
 | 10 | Live activity | Network connectivity changes | later | |
-| 16 | Productivity | Clipboard history | later | Privacy-sensitive. 2026-11-17: gets a panel tab. 2026-11-28: planned for the first update after 1.0 (1.1). |
-| 17 | Productivity | Color picker | later | 2026-11-17: gets a panel tab. 2026-11-28: planned for the first update after 1.0 (1.1). |
+| 16 | Productivity | Clipboard history | later | Privacy-sensitive. 2026-11-17: gets a panel tab. 2026-11-28: planned for the first update after 1.0 (1.1). 1.1 shipped without it; still planned, marked Soon on the website (2026-12-20). |
+| 17 | Productivity | Color picker | later | 2026-11-17: gets a panel tab. 2026-11-28: planned for the first update after 1.0 (1.1). 1.1 shipped without it; still planned, marked Soon on the website (2026-12-20). |
 | 19 | Productivity | Webcam mirror | later | Needs Camera permission. 2026-11-17: gets a panel tab (tap to see the camera). |
 | 21 | System | Stats: CPU, GPU, memory, network, disk, temperatures | later | Temps need SMC access. 2026-11-17: lives in the menu bar, not as a panel tab. |
 | 24 | Productivity | Claude Code usage limits: plan name; 5-hour, weekly (all models) and weekly per-model limits, each with a percentage bar and reset time; Refresh button with an "Updated …" label; "Usage settings…" button | later | Revived 2026-11-11, narrowed from "LLM usage tracking". Modelled on the usage panel in Claude's own menu bar app. Where the numbers come from is undecided — settle it at design time 2026-11-17: gets a panel tab (one of the 8 the top row is designed for). |

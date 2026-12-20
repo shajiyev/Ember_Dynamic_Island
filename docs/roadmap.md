@@ -536,8 +536,8 @@
   signature and size updated, the fix added to 1.1's notes, the tag `v1.1` moved to the
   rebuilt code. Whoever already had 1.1 keeps the old build until the next update (or a
   fresh download).
-- **Next (the user, on GitHub):** show Releases in the repo's sidebar again (the gear
-  beside About → tick Releases; unticked 2026-12-07).
+- **Done (2026-12-20, GitHub):** Releases shows in the repo's sidebar again. The feature
+  list's Soon tags (Clipboard history, Color picker) stay: they are still coming.
 - **Next:** the LinkedIn launch post's text (the repo is already public). Before it:
   the macOS 27 check, the user's call.
 - **Next:** the macOS 27 check on 1.0.2 (release plan, task 7), then launch (the order

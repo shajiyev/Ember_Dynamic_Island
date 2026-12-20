@@ -977,10 +977,11 @@ more).
     shortcut (⌃⌥N opens the panel from anywhere) · Where you left it (the panel opens on
     the tab you last used) · Updates itself (checks for new versions daily; one click
     installs them).
-- **Soon:** only what is planned for the next update (1.1, docs/features.md #16 and #17),
-  a small tag in the badge's colours by the name (the user wanted the planned items shown,
+- **Soon:** only what is planned for an update soon (docs/features.md #16 and #17), a small
+  tag in the Soon tags' colours by the name (the user wanted the planned items shown,
   2026-12-07). Features "later" without a date are left out: "Soon" would promise them.
-  When 1.1 ships the tags come off.
+  First planned for 1.1, which shipped without them; the user kept the tags at launch
+  (2026-12-20): they are still coming. A tag comes off when its feature ships.
 - **Feedback, under the button:** "**Missing something?** Ideas and suggestions are
   welcome. **Send feedback**", always shown under the button (and under the list when it
   is open), so feedback is found before the footer (the user's request, 2026-12-07; it was
