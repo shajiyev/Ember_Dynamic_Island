@@ -61,10 +61,10 @@
   gap: 8px;
   padding: 10px 18px;
   border-radius: 22px;
-  background: #D9776B;
+  background: var(--download-bg);
   font-size: 15px;
   font-weight: 600;
-  color: #fff;
+  color: var(--download-text);
 }
 
 /* The Ember disk: Ember → Applications. */
@@ -185,28 +185,39 @@
   border-radius: 999px;
   cursor: pointer;
   touch-action: none;
+  transition: width 0.25s;
 }
-.install-timeline:focus-visible { outline: 2px solid var(--link); outline-offset: 3px; }
+.install-timeline:focus-visible { outline: 3px solid var(--clay-rose); outline-offset: 3px; }
 .install-track {
   position: relative;
   flex: 1;
   height: 4px;
   border-radius: 2px;
   background: linear-gradient(to right, #fff var(--progress, 0%), rgb(255 255 255 / 0.3) var(--progress, 0%));
+  transition: height 0.25s, border-radius 0.25s;
 }
 .install-track i {
   position: absolute;
   top: 50%;
-  left: var(--progress, 0%);
-  width: 12px;
-  height: 12px;
+  /* Kept inside the bar, as on the cards' timeline. */
+  left: clamp(11px, var(--progress, 0%), calc(100% - 11px));
+  width: 22px;
+  height: 22px;
   border-radius: 50%;
   background: #fff;
   box-shadow: 0 1px 3px rgb(0 0 0 / 0.4);
   translate: -50% -50%;
   scale: 0;
-  transition: scale 0.15s;
+  transition: scale 0.2s;
 }
+/* Under the pointer, focused or dragged, it grows as the cards' timeline does: wider, a
+   thicker bar, and the handle where the demo is. */
+.install-timeline:hover,
+.install-timeline:focus-visible,
+.install.is-scrubbing .install-timeline { width: 200px; }
+.install-timeline:hover .install-track,
+.install-timeline:focus-visible .install-track,
+.install.is-scrubbing .install-track { height: 14px; border-radius: 7px; }
 .install-timeline:hover .install-track i,
 .install-timeline:focus-visible .install-track i,
 .install.is-scrubbing .install-track i { scale: 1; }
@@ -216,7 +227,18 @@
   .install-controls { position: static; justify-content: flex-end; gap: 6px; margin-top: 10px; }
   .install-pause, .install-timeline { height: 30px; }
   .install-pause { width: 30px; }
-  .install-timeline { width: 96px; padding: 0 11px; }
+  .install-timeline { padding: 0 11px; }
+}
+/* Phones and touch screens: no growing, which would move the bar under the finger as a drag
+   starts; the timeline is wider all the time instead. */
+@media (max-width: 700px), (hover: none) {
+  .install-timeline,
+  .install-timeline:hover,
+  .install-timeline:focus-visible,
+  .install.is-scrubbing .install-timeline { width: 180px; transition: none; }
+  .install-timeline:hover .install-track,
+  .install-timeline:focus-visible .install-track,
+  .install.is-scrubbing .install-track { height: 4px; border-radius: 2px; }
 }
 html:not(.js) .install-controls { display: none; }
 @media (prefers-reduced-motion: reduce) { .install-controls { display: none; } }

@@ -17,28 +17,33 @@ test('nothing on the site or in the README says Ember is coming soon', () => {
   assert.doesNotMatch(readme, /download-button-soon/);
 });
 
-test("the hero's Download leads to Get started, whose Download for macOS gets the DMG", () => {
-  // The user's choice (2026-12-20): everyone passes the install steps and demo before the
-  // download, since macOS's first warning is where people give up.
-  const button = (label) => home.match(new RegExp(`<a class="button button-ember" href="([^"]+)">\\s*<svg[^>]*><use href="#icon-download"/></svg>\\s*<span>${label}</span>\\s*</a>`, 'g')) ?? [];
-  assert.equal(button('Download').length, 1);
-  assert.ok(button('Download')[0].includes('href="#download"'));
-  assert.equal(button('Download for macOS').length, 1);
-  assert.ok(button('Download for macOS')[0].includes(`href="${DMG}"`));
+test('both Download for macOS buttons, in the hero and in Get started, get the DMG', () => {
+  // The user's choice (2026-12-21): the hero's button downloads, as its label says; the top
+  // bar's Get Ember leads to the install steps for those who want them first.
+  const buttons = home.match(/<a class="button button-ember" href="([^"]+)">\s*<svg[^>]*><use href="#icon-download"\/><\/svg>\s*<span>Download for macOS<\/span>\s*<\/a>/g) ?? [];
+  assert.equal(buttons.length, 2);
+  for (const button of buttons) assert.ok(button.includes(`href="${DMG}"`));
   const hero = home.slice(home.indexOf('<header class="hero"'), home.indexOf('</header>'));
-  assert.ok(hero.includes('<span>Download</span>'));
+  assert.ok(hero.includes('<span>Download for macOS</span>'));
+  assert.doesNotMatch(home, /<span>Download<\/span>/);
 });
 
-test('the top bar has no Download button', () => {
+test("the top bars' Get Ember, with no icon, leads to Get started", () => {
   const nav = home.slice(home.indexOf('<nav class="nav"'), home.indexOf('</nav>'));
-  assert.doesNotMatch(nav, /Download/);
+  assert.ok(nav.includes('<a class="button button-small button-ember" href="#download">Get Ember</a>'));
+  assert.doesNotMatch(nav, /Download|icon-download/);
+  const updates = read('../updates/index.html');
+  const updatesNav = updates.slice(updates.indexOf('<nav class="nav"'), updates.indexOf('</nav>'));
+  assert.ok(updatesNav.includes('<a class="button button-small button-ember" href="/#download">Get Ember</a>'));
+  assert.doesNotMatch(updatesNav, /Download/);
 });
 
 test('Get started says Ember is out, and its first step and the install answer point to the DMG', () => {
   assert.match(home, /<p class="section-intro">Ember is out\./);
   assert.match(home, /<h3>Download<\/h3><p>Get Ember\.dmg with the button above\.<\/p>/);
   const faq = home.match(/<summary>How do I install it\?<\/summary>\s*<p>(.*?)<\/p>/s)[1];
-  assert.ok(faq.includes(`<a href="${DMG}">here</a>`));
+  assert.ok(faq.includes(`Download <a href="${DMG}">Ember.dmg</a>,`));
+  assert.doesNotMatch(faq, />here</);
   assert.ok(faq.includes('<a class="section-link" href="#download">Light up your notch</a>'));
 });
 
@@ -51,4 +56,26 @@ test('the README has the download button, the release notes link and the install
   assert.ok(readme.includes('<a href="https://github.com/shajiyev/Ember_Dynamic_Island/releases/latest">Release notes and all versions</a>'));
   assert.match(readme, /^1\. Download \*\*Ember\.dmg\*\* from the$/m);
   assert.doesNotMatch(readme, /Hidden until launch|off for now/);
+});
+
+test('What is Ember? names Macs without a notch too, as the page description does', () => {
+  const answer = home.match(/<summary>What is Ember\?<\/summary>\s*<p>(.*?)<\/p>/s)[1];
+  assert.ok(answer.includes('turns the notch, or the top of any screen, into'));
+});
+
+test('the headline says Mac, with its Spark, and so does the shared title', () => {
+  // The user's choice (2026-12-21): Ember is for every Mac now, notch or not; Spark capitalised.
+  assert.match(home, /<h1 class="hero-title" data-reveal>Every Mac needs a <span class="sheen">Spark</);
+  assert.ok(home.includes('<meta property="og:title" content="Ember: every Mac needs a Spark">'));
+  assert.doesNotMatch(home, /every notch needs/i);
+});
+
+test('Explore everything says what waits for the user to allow it', () => {
+  assert.ok(home.includes('<span>Files one drop away. New screenshots can land there too.</span>'));
+  assert.ok(home.includes('<span>Checks for new versions daily if you let it; one click installs them.</span>'));
+});
+
+test("the Timer demo's essay title is not one of the page's headings", () => {
+  assert.doesNotMatch(home, /<h4>/);
+  assert.ok(home.includes('<p class="essay-title">The Industrial Revolution</p>'));
 });

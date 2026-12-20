@@ -29,10 +29,10 @@ export function helloPath() {
     `welcome` from the panel opening, as in HelloView.play(). The app's Get Started button
     is left out: in a picture it would only invite a click that does nothing. */
 export const LOOP = {
-  open: 2.5,          // rest first
+  open: 2,            // rest first
   writeDelay: 0.3,    // a moment for the panel to open
   writing: 2.5,       // HelloView.writingTime
   welcome: 2.5,       // "Welcome to Ember" fades in
-  close: 9,           // after a pause to read it
-  total: 9.45,        // the panel has closed; again from rest
+  close: 8.5,         // after a pause to read it
+  total: 8.95,        // the panel has closed; again from rest
 };

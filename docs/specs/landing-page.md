@@ -55,10 +55,11 @@ sparks). No text, images, code or assets come from that site, and the site never
    added 2026-12-07, hidden for the "coming soon" weeks, back at launch 2026-12-20); on
    hover or keyboard focus the text turns
    clay rose (a touch deeper, `#9A4C44`, 4.8:1) and a short glowing clay rose line grows from the centre beneath it, like the
-   pill's edge line. Right: the light/dark switch. (Until 2026-12-20 a small **Download**
-   button sat beside it; the user took it out at launch, so the hero's Download is the way
-   in. The Updates page's top bar keeps it, as below.) The Updates page's **Download**
-   jumps to the landing page's Get started, in
+   pill's edge line. Right: the light/dark switch and **Get Ember**, a small button with no
+   icon (it doesn't download) that jumps to Get started and its install steps; the Updates
+   page's top bar has the same one, to the landing page's Get started. (It was a Download
+   button until 2026-12-20, when the user took it out at launch; brought back as Get Ember
+   on 2026-12-21, so a way to the steps stays on screen while scrolling.) Get Ember is
    **clay rose** `#A8524A` with the label in the logo E's warm white `#FFF1E2` (4.8:1),
    like the reference site's one distinct Download colour. At rest it has the pill's
    resting glow, always on: a soft Ember rose light around it and a thin pale-rose line on
@@ -67,11 +68,15 @@ sparks). No text, images, code or assets come from that site, and the site never
    0.25 s, and rises 2 px (not with Reduce Motion); the blinking pauses while hovered.
    Pressing sets it back down and dims it slightly. The
    light/dark switch sits just before it (see Dark mode). A thin line under the bar
-   fades in once the page scrolls. On phones (600 px and narrower) the section links are
-   hidden. The brand glow sits on the page background, so it shows through the bar.
+   fades in once the page scrolls. At 760 px and narrower the section links are hidden
+   (600 until 2026-12-21: with Get Ember back, from 601 to 760 px the links touched the
+   switch and Get Ember broke onto two lines); from 961 px down they are 24 px apart, not 40.
+   Get Ember never breaks. The brand glow sits on the page background, so it shows through the bar.
 1. **Hero**, text first, then the visual:
-   - Headline: **"Every notch needs a spark."** A warm sheen passes across "spark" every
-     few seconds.
+   - Headline: **"Every Mac needs a Spark."** A warm sheen passes across "Spark" every
+     few seconds. ("Every notch needs a spark." until 2026-12-21: since 1.1 Ember works on
+     any Mac. "A Dynamic Island for your Mac." was tried the same day, with the sheen on
+     "Dynamic Island", and dropped by the user; the user capitalised Spark.)
    - Below it: "A free, open-source Dynamic Island for your Mac." ("…for your MacBook" until
      2026-12-20: since 1.1 Ember works on every Mac; the page title, the link preview and
      the updates page say "Mac" too, as the feature film's end card does.)
@@ -85,18 +90,19 @@ sparks). No text, images, code or assets come from that site, and the site never
        though the two are one size, so the user chose the full look always. Chosen so it
        stands apart from the fact chips (it was a see-through ghost button that looked
        like them). Opens the repo in a new tab. (Same in Get started.)
-     - **Download:** clay rose with a warm-white label and the resting glow (`button-ember`,
-       as the Updates page's top-bar Download; it does not blink). It jumps to Get started,
-       not to the DMG: the visitor passes the install steps and demo on the way, since
-       macOS's first warning is where people give up (the user's choice, 2026-12-20).
-     - The two are one width, the wider one's, their labels centred (a two-column grid,
-       2026-12-20: GitHub was 22 px narrower and the pair looked lopsided to the user).
-     - **Get started's Download for macOS** (the same look) gets the DMG: GitHub's
+     - **Download for macOS:** clay rose with a warm-white label and the resting glow
+       (`button-ember`, as Get Ember; it does not blink). It downloads, as its label says
+       (the user's choice, 2026-12-21); Get Ember in the top bar leads to the install steps.
+       From 2026-12-20 to 2026-12-21 it read just "Download" and jumped to Get started.
+     - Each button is its own width, GitHub the narrower, as in Get started (the user's
+       choice, 2026-12-21; from 2026-12-20 they were one width, which broke "Download for
+       macOS" onto two lines on phones).
+     - **Both Download for macOS buttons** (the hero's and Get started's) get GitHub's
        `Ember.dmg` in the latest release (`releases/latest/download/Ember.dmg`), as the
        README's button, so GitHub counts every download in one number; never a DMG on this
        site. Until launch (2026-12-20) both were outlined and faded, not links, with a
-       pulsing "Coming soon" badge, and the hero's read "Download for macOS".
-   - On phones (480 px and narrower) Get started's second button still reads **"Download
+       pulsing "Coming soon" badge.
+   - On phones (480 px and narrower) both pairs' second button still reads **"Download
      for macOS"**: both buttons' text and padding shrink with the screen (15 px text at
      420 px, 13 px at 360 px, never below 12 px), and the Get started card slims its
      sides to 16 px, so the two stay side by side from 360 px up (the user found them
@@ -121,7 +127,9 @@ sparks). No text, images, code or assets come from that site, and the site never
    for a day; removed 2026-11-13 at the user's request: the full list lives in
    `docs/features.md`.)
 3. **Safe to open. Private by design.** (`#privacy`): text below. Placed after Features,
-   where someone who is interested is deciding whether to install.
+   where someone who is interested is deciding whether to install. Its three cards sit in a
+   row from 861 px, one under another below (2026-12-21: at tablet widths two sat in a row
+   with the third alone under them).
 4. **FAQ** (`#faq`): small label "FAQ", heading "Questions, answered", six questions that
    open one at a time when clicked (text below).
 5. **Get started** (`#download`): a plain cream card with a glow around it (a thin clay
@@ -142,7 +150,8 @@ sparks). No text, images, code or assets come from that site, and the site never
    wanted one link for bugs and ideas alike),
    Privacy, FAQ (Updates, in a new tab, between GitHub and Send feedback comes back at
    launch); right, "© 2026 Ember contributors. GPL-3.0 licence." and "Not
-   affiliated with Apple."
+   affiliated with Apple.", each kept on one line. On phones the links wrap three and two
+   (a 300 px row), never one alone (2026-12-21).
 
 Removed after the user saw them: a "Built in the open" section, and the logo, name and
 tagline ("Your notch, glowing.") in the hero; the GitHub icon in the nav.
@@ -160,7 +169,7 @@ Not on the page: a changelog (it has a page of its own, "The Updates page"), scr
 
 ## FAQ text
 
-> **What is Ember?** A free Mac app that turns the notch into a small, living status
+> **What is Ember?** A free Mac app that turns the notch, or the top of any screen, into a small, living status
 > area. At rest it's a black pill that blends in. When something happens, like plugging
 > in your charger or a timer running, it glows and shows it. Hover, and it opens into
 > controls.
@@ -172,11 +181,11 @@ Not on the page: a changelog (it has a page of its own, "The Updates page"), scr
 (Until 1.1 it said: MacBooks with a notch, macOS 15 Sequoia or later; external displays
 and Macs without a notch not supported yet.)
 >
-> **How do I install it?** Download Ember here (Ember.dmg), drag it into Applications, and
+> **How do I install it?** Download Ember.dmg, drag it into Applications, and
 > open it. The first time, macOS asks you to confirm: the three steps under Light up your
 > notch show how.
 
-("here" links to the DMG, "Light up your notch" to the section. Until launch, 2026-12-20,
+("Ember.dmg" links to the DMG (the link read "here" until 2026-12-21), "Light up your notch" to the section. Until launch, 2026-12-20,
 it said Ember wasn't out yet.)
 >
 > **Does it cost anything?** No. Ember is free and open source under the GPL-3.0 licence:
@@ -263,8 +272,8 @@ view; the moment card's scene plays only while most (60%) of its Mac screen is i
    spark a little. It loops every 6 s: the run takes 3.6 s, everything stays lit until
    5.4 s, then fades back to unlit and the spark starts again (the user asked for it to
    repeat). Without motion, the steps are shown fully lit.
-9. **The Updates page's top-bar Download blinks softly** (the landing page's top bar has
-   no Download since 2026-12-20): every 4 seconds it brightens and flares with a
+9. **The top bar's Get Ember blinks softly** (on both pages; a Download until 2026-12-20,
+   none on the landing page until 2026-12-21): every 4 seconds it brightens and flares with a
    rose glow (to 112% with a 14 px rose glow), then settles, on top of its resting glow.
    It only blinks towards brightness, never darker (the user removed the dim step). Based
    on the flare "spark" once had when the page opened; a fifth of its strength was tried
@@ -381,19 +390,20 @@ read from the code; when those defaults change, the site follows.
   as padding below: the app centres all three together, so without it the greeting sat
   20 pt lower than in the app and looked stuck to the panel's bottom.
 
-### The loop (9.45 s)
+### The loop (8.95 s)
 
 | Time | What happens |
 |---|---|
 | 0 s | Rest: the pill around the notch with its resting glow |
-| 2.5 s | The panel opens; its content sharpens out of a blur (0.3 s, after 0.1 s) |
-| 2.8 s | "hello" writes itself, left to right, 2.5 s, ease in and out |
-| 5.0 s | "Welcome to Ember" fades in (0.5 s) |
-| 9.0 s | The panel closes; its content leaves quickly (0.15 s) |
-| 9.45 s | Rest again, and the loop starts over |
+| 2.0 s | The panel opens; its content sharpens out of a blur (0.3 s, after 0.1 s) |
+| 2.3 s | "hello" writes itself, left to right, 2.5 s, ease in and out |
+| 4.5 s | "Welcome to Ember" fades in (0.5 s) |
+| 8.5 s | The panel closes; its content leaves quickly (0.15 s) |
+| 8.95 s | Rest again, and the loop starts over |
 
 The times after opening are the app's (`HelloView.play()`); the hold before closing (3.5 s
 after "Welcome to Ember") and the rest before opening are the site's, so it can be read.
+The rest is 2 s (2.5 s until 2026-12-21: the user wanted the hello to come sooner).
 
 **Starts when seen:** the loop starts once half of the screen is in view, so on phones,
 where the screen begins below the first screenful, it is seen from the start. Off screen
@@ -539,7 +549,8 @@ yet, so an unfinished section costs nothing).
   leaves the dots' box (2026-12-06, the user's request: hovering another dot no longer
   grows it, but once grown, moving to another dot or between them keeps it held), focused
   from the keyboard, or pressed by a finger, it grows from 52 × 8 to 160 × 14 with a round handle where the scene is;
-  each dot is a button 28 tall, so it is easy to press. Dragging shows that moment as it
+  each dot is a button 28 tall, pressable 8 px either side of the dot (24 wide, the
+  dots 16 apart: the 24 px a finger needs, 2026-12-21), so it is easy to press. Dragging shows that moment as it
   stands: the scene goes back to its start and every step up to then is applied at once,
   with the screen's animations held (`.is-scrubbing`); a step's own animation shows from
   before or after it, not between. Letting go plays on from there (or stays, if paused).
@@ -953,7 +964,8 @@ choice, 2026-12-07: a card with words only would have no scene to play, and the 
 more).
 
 - **The button:** a pill like the dots' box (the surface colour, a 1 px line), 15 px
-  semibold, with the FAQ's chevron, down when shut, up when open.
+  semibold, with the FAQ's chevron, down when shut, up when open. No hover (2026-12-21: a
+  darker border on hover looked uneven to the user, and vanished in dark mode).
 - **Opening:** a native `<details>`: a click slides the list open under the button, a
   second slides it shut (the FAQ's recipe: CSS where the browser can animate to "auto",
   `motion.js` in Safari). With Reduce Motion it opens and shuts without the slide; without
@@ -968,15 +980,16 @@ more).
     brightness (shown in the notch, not over your work) · Keep awake (for a while or until
     you stop it, even with the lid closed) · Out of the way (hidden in screenshots and
     screen sharing, and in full-screen apps if you like).
-  - **Tools:** File shelf (files one drop away; new screenshots land there too) · AirDrop
+  - **Tools:** File shelf (files one drop away; new screenshots can land there too) · AirDrop
     (send files from the shelf, and choose who can send to you) · Timer (a countdown by the
     notch, with a chime when time's up) · Calendar (today's events and reminders, and a
     heads-up before each event) · Clipboard history **Soon** (what you copied lately, one
     click away) · Color picker **Soon** (pick any colour on your screen).
   - **Extras:** Glow (rose, blue or any colour, as soft as you like; or none) · The
     shortcut (⌃⌥N opens the panel from anywhere) · Where you left it (the panel opens on
-    the tab you last used) · Updates itself (checks for new versions daily; one click
-    installs them).
+    the tab you last used) · Updates itself (checks for new versions daily if you let it;
+    one click installs them). (Before 2026-12-21 the two said the screenshots and the checks
+    happen, though both wait for the user to allow them.)
 - **Soon:** only what is planned for an update soon (docs/features.md #16 and #17), a small
   tag in the Soon tags' colours by the name (the user wanted the planned items shown,
   2026-12-07). Features "later" without a date are left out: "Soon" would promise them.
@@ -1054,6 +1067,11 @@ Every window is drawn in the site's own simple macOS style, like the cards'.
   moment as it stands and plays on from where it is let go (or stays, if paused); the arrow
   keys move a second, Home and End to the ends; a handle shows under the pointer, focused
   or dragged (the user's request, 2026-12-18: as the cards' timeline, in the pause's look).
+  Under a mouse, focused or dragged, it also grows as the cards' timeline does (2026-12-21):
+  132 → 200 px wide (to the left), the bar 4 → 14 px, a 22 px handle. On phones and touch
+  screens it doesn't grow, which moved the bar under the finger as a drag began; it is
+  180 px wide all the time instead (96 before). Its drawn site's Download button has the
+  real one's colours (clay rose, warm white; it was Ember rose with white, 3.1:1).
   On phones they sit just under the screen's right corner: on it they covered the password
   prompt's OK. (First placed below the screen beside the steps, where it crowded step 3.)
 - **Reduce Motion:** nothing plays. A still: Privacy & Security with the pointer on Open
@@ -1110,7 +1128,7 @@ palette so the two modes share a base.
 | Colour | Hex | Job |
 |---|---|---|
 | Cream | `#EEE4D7` | Page background |
-| Clay rose | `#A8524A` | The page's one accent colour, chosen by the user (over orange, dark reds, black, gold, copper, dusty plum and honey): large headings and "spark" (4.2:1 on cream), the nav hover line, and Download buttons (the nav's now; the hero and Get started ones when v1 ships) with the label in the logo E's warm white `#FFF1E2` (4.8:1) |
+| Clay rose | `#A8524A` | The page's one accent colour, chosen by the user (over orange, dark reds, black, gold, copper, dusty plum and honey): large headings and "spark" (4.2:1 on cream), the nav hover line, Get Ember and the Download buttons with the label in the logo E's warm white `#FFF1E2` (4.8:1) |
 | Deep rust | `#9A2D19` | Links and small accent text (6:1 on cream) |
 | Ember rose | `#D9776B` | Every glow on the page (the wide light): the same as the logo's glow and the app's (`PillStyle.glowColor`). Changed from gold/amber/orange with the logo's rose redesign (2026-11-12) |
 | Pale rose | `#F2A496` | The close, paler edge of every glow, like the logo's E; also the feature list's Soon tags (dark brown text 7.1:1) |
@@ -1118,7 +1136,10 @@ palette so the two modes share a base.
 | Dark brown | `#42240F` | Secondary text |
 
 - **Glow:** a radial gradient from pale rose through Ember rose to clay rose, spreading
-  from behind the pill, like the light around the logo's E. Focus rings are clay rose. The pill itself stays black, as on a real Mac.
+  from behind the pill, like the light around the logo's E. Focus rings are clay rose, 3 px, on everything the keyboard reaches (links, the dots, the pauses, both timelines and the card row too, 2026-12-21; some were 2 px rust or the browser's own). The pill itself stays black, as on a real Mac.
+- **Lines:** headings (the cards' titles too), the hero's line and the intros are balanced, and paragraphs never end
+  on a lone word (`text-wrap`, 2026-12-21). The moment cards' words are 21-26 px, scaling
+  with the window (26 at 1444 px and wider), so mid-size windows don't get a 9-line column.
 - **Alignment:** every section is centred on the page, like the hero and Get started: its
   small label, heading and intro line are centred, the FAQ's 760 px column sits in the
   middle. Text inside cards and FAQ answers stays left-aligned. The footer has three columns like the nav, so its links sit in
@@ -1194,13 +1215,13 @@ from 2026-12-07 until the launch, 2026-12-20, while the page said Ember was comi
   `scripts/release.sh` runs it after adding a version to the appcast; after a fix to the
   notes, run `node scripts/updates-page.mjs` by hand. Never edit the page itself.
 - **What it shows:** the main page's top bar (Ember back home, the light/dark switch,
-  Download to Get started) and footer; label "Updates", heading "What's new in Ember", one
+  Get Ember to Get started) and footer; label "Updates", heading "What's new in Ember", one
   line ("Every version, newest first. Ember checks for new ones once a day if you let it,
   and installs nothing until you click. Found a bug or have an idea? **Send feedback**",
   the link the same email as the main page's); then each version newest first, all open:
   "Ember 1.0.1" and its date in words ("7 December 2026", UTC) on one line, its first
   paragraph as the summary, then its headings (Fixed, Improved, What's in 1.0…) as small
-  clay rose capitals over their lists. A 720 px column; each version under a thin line.
+  clay rose capitals over their lists. A 640 px column (720 until 2026-12-21: lines ran to about 100 characters); each version under a thin line.
 - **Left out:** each release's Requirements, Install and Feedback: the notes stop at the
   first of those headings (they are for the GitHub Release page).
 - **The notes' Markdown:** only what they use: paragraphs, `##` headings, `- ` lists (an
@@ -1244,10 +1265,12 @@ from 2026-12-07 until the launch, 2026-12-20, while the page said Ember was comi
 - `site/updates/index.html`: the Updates page, built by `scripts/updates-page.mjs` (tested
   in `site/tests/updates-page.test.mjs`); its look is at the end of `styles.css`'s
   sections, before Get started.
-- `site/tests/launch.test.mjs`: Ember shown as out: no "coming soon", the hero's Download
-  to Get started and no Download in the top bar, Get started's Download for macOS and the
-  install answer linking to `Ember.dmg`, the Updates links, and the
-  README's button, release notes link and install steps.
+- `site/tests/launch.test.mjs`: Ember shown as out: no "coming soon", both Download for
+  macOS buttons and the install answer linking to `Ember.dmg`, Get Ember (no icon) in both
+  top bars, the Updates links, the headline and shared title ("Every Mac needs a Spark"),
+  What is Ember? naming any screen, Explore everything's two "if you let it" lines, no
+  `<h4>` in the Timer demo, and the README's button, release notes link and install steps.
+- `site/tests/hello.test.mjs`: the hero's hello loop times (rest 2 s, 8.95 s in all).
 - `site/tests/wording.test.mjs`: the lines that say what Ember is (the page title, the
   link preview, the hero's line, the Updates page) say "for your Mac", not "MacBook".
 - `.gitattributes` (repo root): hides `site/` from GitHub's language statistics.

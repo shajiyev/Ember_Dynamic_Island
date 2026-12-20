@@ -2205,3 +2205,24 @@ release. Reproduced by restarting BetterDisplay after Ember; the tap list
 - **Why:** the user's choice: Ember has almost no users before the launch post, so a version
   for one cosmetic fix was not worth it. The one person on 1.1 keeps the old build until the
   next update, which carries the fix; the updater never offers the same build twice.
+
+## 2026-12-21 — After the site audit: Download downloads, Get Ember back, "Every Mac needs a Spark."
+- **Decision:** the hero's button reads **Download for macOS** again and downloads GitHub's
+  `Ember.dmg`; the top bar gets back a button, **Get Ember** with no icon, that jumps to the
+  install steps (both pages). The hero's two buttons are each their own width again, as in
+  Get started. The headline is **"Every Mac needs a Spark."**; "A Dynamic Island for your
+  Mac." with the sheen on "Dynamic Island" was tried and dropped. From the audit the user
+  also took: the hello opens after 2 s (not 2.5), even line breaks, the Privacy cards never
+  two-and-one, wider tap areas for the card dots, one 3 px clay rose focus ring everywhere,
+  no hover on Explore everything, the install timeline growing like the cards' (not on
+  touch screens, where it is wider instead), and wording that says what waits for the user's
+  permission. A second review the same day found the top bar cramped from 601 to 760 px
+  once Get Ember was back: its section links now hide up to 760 px (600 before). Skipped:
+  removing the small section labels, the FAQ and Privacy wording, a
+  version line by the button, settling the loops after a few rounds.
+- **Why:** a button that says Download should download; Get Ember keeps a way to the steps
+  on screen while scrolling, as the 2026-12-20 decision wanted, without promising a file.
+  "Notch" left out every Mac without one since 1.1; the user kept the line and its spark
+  for its voice. The loops already pause off screen, which is what the user wants, so
+  they keep playing while seen. On touch screens the growing timeline moved under the
+  finger as a drag began.

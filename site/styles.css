@@ -98,6 +98,8 @@ body {
   font: 17px/1.55 var(--font);
   -webkit-font-smoothing: antialiased;
 }
+/* No word left alone on a paragraph's last line; short lines below are balanced instead. */
+p, li { text-wrap: pretty; }
 
 a { color: var(--link); }
 h1, h2, h3 { margin: 0; line-height: 1.15; }
@@ -142,6 +144,7 @@ html { scroll-padding-top: 76px; }   /* section links land below the bar */
   max-width: 1280px;
   height: 76px;
   padding: 0 24px;
+  column-gap: 24px;   /* the links never touch the name or the switch */
 }
 
 .nav-brand {
@@ -192,6 +195,12 @@ html { scroll-padding-top: 76px; }   /* section links land below the bar */
 }
 
 .nav-actions { display: flex; align-items: center; gap: 12px; justify-self: end; }
+.nav-actions .button { white-space: nowrap; }   /* "Get Ember" on one line */
+/* Tablets and narrow windows: the links closer together, so they fit between the name and
+   the switch. */
+@media (max-width: 960px) {
+  .nav-links { gap: 24px; }
+}
 
 /* The light/dark switch: a sun and a moon; a clay rose dot with the pill's soft glow sits
    under the one that is on and slides across. Hidden until theme.js runs. */
@@ -236,7 +245,7 @@ html { scroll-padding-top: 76px; }   /* section links land below the bar */
   .theme-switch::before, .theme-switch svg { transition: none; }
 }
 
-/* Phones up to 400 px: the bar tightens so the switch fits beside Download. */
+/* Phones up to 400 px: the bar tightens so the switch fits beside Get Ember. */
 @media (max-width: 400px) {
   .nav-inner { padding: 0 16px; }
   .nav-brand { font-size: 20px; }
@@ -245,8 +254,9 @@ html { scroll-padding-top: 76px; }   /* section links land below the bar */
   .nav-actions .button-small { padding: 0 14px; }
 }
 
-/* On phones the section links go; the name and Download stay. */
-@media (max-width: 600px) {
+/* Up to 760 px the section links go (with Get Ember beside the switch they no longer fit
+   between the name and the switch); the name, the switch and Get Ember stay. */
+@media (max-width: 760px) {
   .nav-links { display: none; }
   .nav-inner { grid-template-columns: 1fr auto; }
 }
@@ -266,6 +276,9 @@ html { scroll-padding-top: 76px; }   /* section links land below the bar */
   text-decoration: none;
 }
 .button:focus-visible { outline: 3px solid var(--clay-rose); outline-offset: 3px; }
+/* Every other link, from the keyboard: the same clay rose ring (the nav's links keep their
+   underline instead). */
+a:focus-visible { outline: 3px solid var(--clay-rose); outline-offset: 3px; border-radius: 4px; }
 
 .button-small { min-height: 40px; padding: 0 20px; font-size: 15px; }
 
@@ -293,7 +306,7 @@ html { scroll-padding-top: 76px; }   /* section links land below the bar */
   .button-github:hover { translate: none; }
 }
 
-/* The nav's Download: clay rose with a warm-white label, and the pill's resting glow
+/* Get Ember and the Download buttons: clay rose with a warm-white label, and the pill's resting glow
    (PillStyle rest): a soft Ember rose light around it, always on, and a thin pale-rose
    line on its lower edge that fades out towards the top. */
 .button-ember {
@@ -341,16 +354,6 @@ html { scroll-padding-top: 76px; }   /* section links land below the bar */
   .actions { gap: 20px 8px; }
   .actions .button { gap: 6px; padding: 0 clamp(12px, 3.6vw, 16px); font-size: clamp(12px, 3.6vw, 15px); }
 }
-/* The hero's two buttons are one width, the wider one's, their labels centred: GitHub was
-   narrower than Download and the pair looked lopsided (the user, 2026-12-20). */
-.hero .actions {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  width: fit-content;
-  margin-inline: auto;
-}
-.hero .actions .button { justify-content: center; }
-
 /* Hero: text first, then the screen with the pill saying hello. */
 
 .hero {
@@ -382,6 +385,7 @@ html { scroll-padding-top: 76px; }   /* section links land below the bar */
   margin: 20px auto 0;
   font-size: clamp(18px, 2.2vw, 21px);
   color: var(--text-secondary);
+  text-wrap: balance;
 }
 
 .facts {
@@ -465,17 +469,21 @@ html { scroll-padding-top: 76px; }   /* section links land below the bar */
   font-weight: 800;
   letter-spacing: -0.02em;
   color: var(--heading-accent);
+  text-wrap: balance;
 }
 
 /* Sections are centred like the hero and Get started: their label, heading and intro. */
 .eyebrow, .section h2 { text-align: center; }
-.section-intro { max-width: 620px; margin: 14px auto 0; color: var(--text-secondary); text-align: center; }
+.section-intro { text-wrap: balance; max-width: 620px; margin: 14px auto 0; color: var(--text-secondary); text-align: center; }
 
 .grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
   gap: 16px;
   margin-top: 36px;
+}
+/* Three in a row, or one under another: never two with the third alone below. */
+@media (min-width: 861px) {
+  .grid { grid-template-columns: repeat(3, 1fr); }
 }
 
 .card {
@@ -488,8 +496,9 @@ html { scroll-padding-top: 76px; }   /* section links land below the bar */
   background: var(--surface);
 }
 
-/* A "Planned" tag sits on its own line under the card's title. */
+/* A card's title: a column, so a tag could sit on its own line under it (none does now). */
 .card h3 {
+  text-wrap: balance;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
@@ -552,7 +561,7 @@ html { scroll-padding-top: 76px; }   /* section links land below the bar */
   text-align: center;
   color: var(--heading-accent);
 }
-.releases { max-width: 720px; margin: 48px auto 0; }
+.releases { max-width: 640px; margin: 48px auto 0; }
 .release { padding: 36px 0; border-top: 1px solid var(--line); }
 .release-header { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 16px; }
 .section .release h2 { margin: 0; font-size: 26px; font-weight: 800; letter-spacing: -0.01em; color: var(--text); text-align: left; }
@@ -706,11 +715,12 @@ html { scroll-padding-top: 76px; }   /* section links land below the bar */
 .footer-links svg { width: 16px; height: 16px; fill: currentColor; }
 
 .footer-legal { justify-self: end; text-align: right; }
-.footer-legal p { margin: 0; font-size: 13px; }
+.footer-legal p { margin: 0; font-size: 13px; white-space: nowrap; }
 
 @media (max-width: 760px) {
   .footer-inner { display: flex; flex-direction: column; text-align: center; }
   .footer-legal { text-align: center; }
+  .footer-links { gap: 12px 20px; max-width: 300px; }   /* three links, then two: never one alone */
 }
 
 /* The hero's pill, which says hello. Sizes are the app's, 1 CSS px = 1 point: a 14"
@@ -1010,7 +1020,7 @@ html { scroll-padding-top: 76px; }   /* section links land below the bar */
     100% { opacity: 0; translate: var(--drift) -70px; }
   }
 
-  /* 5. A warm sheen sweeps across "spark" every 6 seconds. */
+  /* 5. A warm sheen sweeps across "spark" every 3 seconds. */
   @supports (background-clip: text) or (-webkit-background-clip: text) {
     .sheen {
       background: linear-gradient(100deg, var(--heading-accent) 40%, var(--rose-glow) 50%, var(--heading-accent) 60%)
@@ -1130,7 +1140,7 @@ html { scroll-padding-top: 76px; }   /* section links land below the bar */
     56%, 90%           { color: var(--clay-rose-text); }
   }
 
-  /* 9. The nav's Download blinks softly every 4 s: it brightens and flares with a rose glow,
+  /* 9. The nav's Get Ember blinks softly every 4 s: it brightens and flares with a rose glow,
      then settles, on top of its resting glow. It only ever gets brighter, never darker. The same blink "spark" once had when the
      page opened, at about half its strength (a fifth was too faint to notice). (Starts from transparent rose, not
      "transparent", which would fade through grey.) */

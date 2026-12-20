@@ -1,6 +1,6 @@
 # Roadmap
 
-## Current status (2026-12-20)
+## Current status (2026-12-21)
 - **Done:** project memory layout created (CLAUDE.md, docs/, .gitignore).
 - **Done:** v1 feature scope agreed — see docs/features.md (v1 / later / dropped).
 - **Done:** license chosen — GPL-3.0 (LICENSE added).
@@ -538,6 +538,11 @@
   fresh download).
 - **Done (2026-12-20, GitHub):** Releases shows in the repo's sidebar again. The feature
   list's Soon tags (Clipboard history, Color picker) stay: they are still coming.
+- **Done (2026-12-21, website):** a design audit of the landing page (three design skills,
+  headless Chrome at four widths, light and dark, keyboard, Reduce Motion), then the user's
+  picks from it: Download for macOS downloads, Get Ember back in the top bar, the headline
+  "Every Mac needs a Spark.", the hello sooner, layout, focus and wording fixes (decisions
+  2026-12-21). Checked in headless Chrome from 320 to 1440 px; by the user in the browser.
 - **Next:** the LinkedIn launch post's text (the repo is already public). Before it:
   the macOS 27 check, the user's call.
 - **Next:** the macOS 27 check on 1.0.2 (release plan, task 7), then launch (the order

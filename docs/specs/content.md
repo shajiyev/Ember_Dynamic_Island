@@ -52,7 +52,8 @@ comes back here first.
 
 ### Hero (agreed)
 
-- **Headline:** "Every notch needs a spark." Kept, with its spark animation (the user's
+- **Headline:** "Every Mac needs a Spark." (2026-12-21: "notch" became "Mac" now that Ember
+  works on any Mac, and the user capitalised Spark.) Before: "Every notch needs a spark." Kept, with its spark animation (the user's
   choice over "Your notch can do more." and "Meet your MacBook's Dynamic Island.").
 - **Subline** (it has to say what Ember is): "Ember is a free Dynamic Island for your
   MacBook. The black notch lights up when something happens, and opens into quick tools

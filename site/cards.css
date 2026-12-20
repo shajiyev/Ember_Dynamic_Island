@@ -21,6 +21,8 @@
   scrollbar-width: none;
 }
 .moments::-webkit-scrollbar { display: none; }
+/* From the keyboard (Chrome stops on the row so its arrow keys scroll it): the page's ring. */
+.moments:focus-visible { outline: 3px solid var(--clay-rose); outline-offset: 4px; border-radius: 24px; }   /* no rounder than any card, so it never clips one */
 
 .moment {
   flex: 0 0 calc(100% - 64px);
@@ -45,7 +47,7 @@
 }
 .moment-words p:last-child {
   margin: 0;
-  font-size: 26px;
+  font-size: clamp(21px, 1.8vw, 26px);   /* 26 from 1444 px wide; smaller below, so the column stays short */
   font-weight: 600;
   line-height: 1.28;
   letter-spacing: -0.01em;
@@ -715,7 +717,7 @@
 .essay { top: 200px; left: 506px; width: 500px; height: 268px; }
 .mac:not(.is-zoomed) .essay { top: 236px; left: 406px; scale: 1.4; transform-origin: top left; }
 .essay-text { padding: 16px 22px; }
-.essay-text h4 { margin: 0 0 8px; font-size: 15px; font-weight: 700; line-height: 18px; color: rgb(255 255 255 / 0.92); }
+.essay-text .essay-title { margin: 0 0 8px; font-size: 15px; font-weight: 700; line-height: 18px; color: rgb(255 255 255 / 0.92); }
 .essay-text p { margin: 0 0 8px; font-size: 12.5px; line-height: 18px; color: rgb(255 255 255 / 0.82); }
 .essay-more { display: none; }
 .essay.has-more .essay-more { display: block; }
@@ -822,7 +824,7 @@
 .moments-dots {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 16px;
   padding: 0 24px;
   border: 1px solid var(--line);
   border-radius: 999px;
@@ -853,8 +855,10 @@
   translate: 0 -50%;
   transition: height 0.25s;
 }
-.moments-dots button::before { right: 0; --rest: color-mix(in srgb, var(--text-secondary), transparent 50%); background: var(--rest); }
-.moments-dots button:focus-visible { outline: 2px solid var(--link); outline-offset: 3px; border-radius: 999px; }
+.moments-dots button::before { right: 0; --rest: color-mix(in srgb, var(--text-secondary), transparent 40%); background: var(--rest); }
+/* What a finger can press: 8 more on each side, so each dot is 24 wide to press, as phones need. */
+.moments-dots button::after { content: ""; position: absolute; inset: 0 -8px; }
+.moments-dots button:focus-visible { outline: 3px solid var(--clay-rose); outline-offset: 3px; border-radius: 999px; }
 .moments-dots .is-current { width: 52px; }
 .moments-dots .is-current::before {
   background: linear-gradient(to right, var(--text) var(--progress, 0%), var(--rest) var(--progress, 0%));
@@ -1032,7 +1036,7 @@
   color: var(--text);
   cursor: pointer;
 }
-.moments-pause:focus-visible { outline: 2px solid var(--link); outline-offset: 3px; }
+.moments-pause:focus-visible { outline: 3px solid var(--clay-rose); outline-offset: 3px; }
 /* Paused, the bars stand still too. */
 .moment.is-paused .equalizer i { animation-play-state: paused; }
 
@@ -1096,7 +1100,6 @@ html:not(.js) .moments-nav { display: none; }
   font-weight: 600;
 }
 .everything summary::-webkit-details-marker { display: none; }
-.everything summary:hover { border-color: color-mix(in srgb, var(--brown), transparent 60%); }
 .everything summary:focus-visible { outline: 3px solid var(--clay-rose); outline-offset: 4px; }
 /* The chevron, as the FAQ's: down when shut, up when open. */
 .everything summary::after {

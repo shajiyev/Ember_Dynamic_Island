@@ -13,12 +13,12 @@ test('the path ends in the o\'s flourish', () => {
 });
 
 test('the loop: rest, open, write, welcome, close', () => {
-  assert.equal(LOOP.open, 2.5);
+  assert.equal(LOOP.open, 2);
   assert.equal(LOOP.writeDelay, 0.3);
   assert.equal(LOOP.writing, 2.5);
   assert.equal(LOOP.welcome, 2.5);
-  assert.equal(LOOP.close, 9);
-  assert.equal(LOOP.total, 9.45);
+  assert.equal(LOOP.close, 8.5);
+  assert.equal(LOOP.total, 8.95);
 });
 
 test('no Get Started in the demo: only hello and the welcome line', () => {
