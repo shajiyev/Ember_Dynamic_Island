@@ -9,7 +9,7 @@
   /* Ember rose: every glow on the page, the same as the logo's glow and the pill's
      (docs/specs/logo.md, PillStyle.glowColor). */
   --rose-glow: #D9776B;   /* the wide light */
-  --rose-edge: #F2A496;   /* the close, paler edge; also the "Coming soon" badge (brown text 7.1:1) */
+  --rose-edge: #F2A496;   /* the close, paler edge; also the Soon tags (brown text 7.1:1) */
 
   /* Jobs */
   --bg: var(--cream);
@@ -34,7 +34,7 @@
   --download-text: #FFF1E2;
   --line: color-mix(in srgb, var(--brown), transparent 82%);
   --screen-shadow: var(--brown);
-  --badge-bg: var(--rose-edge);
+  --badge-bg: var(--rose-edge);   /* the feature list's Soon tags (cards.css) */
   --badge-text: var(--brown);
   --halo-1: color-mix(in srgb, var(--rose-edge), transparent 45%);
   --halo-2: color-mix(in srgb, var(--rose-glow), transparent 70%);
@@ -272,32 +272,25 @@ html { scroll-padding-top: 76px; }   /* section links land below the bar */
 .button-icon { width: 18px; height: 18px; fill: currentColor; }
 
 .button-github {
-  isolation: isolate;
   background: linear-gradient(180deg, var(--github-ground-top), var(--github-ground-bottom));
   color: var(--github-text);
-  /* At rest: darker, with a softer rose edge and glow. */
-  box-shadow:
-    0 0 0 1px color-mix(in srgb, var(--rose-edge), transparent 80%),
-    0 0 12px 0 color-mix(in srgb, var(--rose-glow), transparent 80%);
-  transition: box-shadow 0.25s ease-out;
-}
-/* The darkening is a layer over the graphite (a gradient can't fade by itself); it sits
-   under the label and icon. */
-.button-github::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  border-radius: inherit;
-  background: rgb(0 0 0 / 0.4);
-  transition: opacity 0.25s ease-out;
-}
-/* Hover brightens it to the full graphite, with the rose edge and glow at full strength. */
-.button-github:hover::before { opacity: 0; }
-.button-github:hover {
+  /* The full graphite with a clear rose edge and glow, always (was darker at rest until
+     2026-12-20: beside the bright Download it looked smaller, though the two are one size). */
   box-shadow:
     0 0 0 1px color-mix(in srgb, var(--rose-edge), transparent 65%),
     0 0 14px 0 color-mix(in srgb, var(--rose-glow), transparent 65%);
+  transition: box-shadow 0.25s ease-out, translate 0.2s ease-out;
+}
+/* Hover lifts it 2 px, as Download, and its edge and glow brighten a little. */
+.button-github:hover {
+  translate: 0 -2px;
+  box-shadow:
+    0 0 0 1px color-mix(in srgb, var(--rose-edge), transparent 50%),
+    0 0 16px 0 color-mix(in srgb, var(--rose-glow), transparent 55%);
+}
+.button-github:active { translate: 0 0; }
+@media (prefers-reduced-motion: reduce) {
+  .button-github:hover { translate: none; }
 }
 
 /* The nav's Download: clay rose with a warm-white label, and the pill's resting glow
@@ -335,27 +328,6 @@ html { scroll-padding-top: 76px; }   /* section links land below the bar */
   .button-ember:hover { translate: none; }
 }
 
-.button-disabled {
-  border: 1.5px solid var(--line);
-  color: color-mix(in srgb, var(--text-secondary), transparent 45%);
-  cursor: not-allowed;
-  user-select: none;
-}
-
-.badge {
-  position: absolute;
-  top: -11px;
-  right: -12px;
-  padding: 3px 9px;
-  border-radius: 999px;
-  background: var(--badge-bg);
-  color: var(--badge-text);
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 0.02em;
-  white-space: nowrap;
-}
-
 .actions {
   display: flex;
   flex-wrap: wrap;
@@ -369,6 +341,15 @@ html { scroll-padding-top: 76px; }   /* section links land below the bar */
   .actions { gap: 20px 8px; }
   .actions .button { gap: 6px; padding: 0 clamp(12px, 3.6vw, 16px); font-size: clamp(12px, 3.6vw, 15px); }
 }
+/* The hero's two buttons are one width, the wider one's, their labels centred: GitHub was
+   narrower than Download and the pair looked lopsided (the user, 2026-12-20). */
+.hero .actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  width: fit-content;
+  margin-inline: auto;
+}
+.hero .actions .button { justify-content: center; }
 
 /* Hero: text first, then the screen with the pill saying hello. */
 
@@ -1150,20 +1131,11 @@ html { scroll-padding-top: 76px; }   /* section links land below the bar */
      then settles, on top of its resting glow. It only ever gets brighter, never darker. The same blink "spark" once had when the
      page opened, at about half its strength (a fifth was too faint to notice). (Starts from transparent rose, not
      "transparent", which would fade through grey.) */
-  .button-ember { animation: download-blink 4s ease-in-out 1s infinite; }
-  .button-ember:hover, .button-ember:active { animation: none; }   /* hover holds the lit state */
+  .nav .button-ember { animation: download-blink 4s ease-in-out 1s infinite; }
+  .nav .button-ember:hover, .nav .button-ember:active { animation: none; }   /* hover holds the lit state */
   @keyframes download-blink {
     0%, 40%, 100% { filter: brightness(1) saturate(1) drop-shadow(0 0 0 color-mix(in srgb, var(--rose-glow), transparent 100%)); }
     22%           { filter: brightness(1.12) saturate(1.1) drop-shadow(0 0 14px color-mix(in srgb, var(--rose-glow), transparent 35%)); }
-  }
-
-  /* 6. The "Coming soon" badge pulses softly with an Ember rose glow, which shows on cream
-     (a pale glow and a cream ring around the badge read as white-on-white). Starts from
-     transparent rose, not "transparent", which would fade through grey. */
-  .badge { animation: badge-pulse 2.4s ease-in-out infinite; }
-  @keyframes badge-pulse {
-    0%, 100% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--rose-glow), transparent 100%); }
-    50%      { box-shadow: 0 0 12px 2px color-mix(in srgb, var(--rose-glow), transparent 40%); }
   }
 
   /* "Light up your notch." on fire (spec: Motion item 10), once the heading is reached, like

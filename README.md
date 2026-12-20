@@ -12,13 +12,11 @@ its own island in the menu bar.
 </p>
 
 <p>
-<!-- The download button is off for now (the user's choice, 2026-12-07). To turn it on: <a href="https://github.com/shajiyev/Ember_Dynamic_Island/releases/latest/download/Ember.dmg"><img src="assets/download-button.svg" width="184" alt="Download Ember for Mac: free, macOS 14 or later"></a> -->
-<img src="assets/download-button-soon.svg" width="196" alt="Download Ember for Mac: coming soon">
+<a href="https://github.com/shajiyev/Ember_Dynamic_Island/releases/latest/download/Ember.dmg"><img src="assets/download-button.svg" width="184" alt="Download Ember for Mac: free, macOS 14 or later"></a>
 </p>
 
 <p>
-<!-- Hidden until launch (the user's choice, 2026-12-07). At launch, add after "Open source": · <a href="https://github.com/shajiyev/Ember_Dynamic_Island/releases/latest">Release notes and all versions</a> -->
-<sub>Open source</sub>
+<sub>Open source · <a href="https://github.com/shajiyev/Ember_Dynamic_Island/releases/latest">Release notes and all versions</a></sub>
 </p>
 
 </div>
@@ -59,10 +57,6 @@ The full list, including what comes later, is in [docs/features.md](docs/feature
 
 ## Install
 
-Ember is coming soon. The download and the steps to install it will be here when it's out.
-
-<!-- Hidden until launch (the user's choice, 2026-12-07). At launch, replace the line above with:
-
 1. Download **Ember.dmg** from the
    [latest release](https://github.com/shajiyev/Ember_Dynamic_Island/releases/latest).
 2. Open it and drag **Ember** onto **Applications**.
@@ -88,7 +82,6 @@ Instead of steps 3 and 4, this removes the "downloaded from the internet" mark m
 xattr -dr com.apple.quarantine /Applications/Ember.app
 ```
 </details>
--->
 
 ## The first launch
 

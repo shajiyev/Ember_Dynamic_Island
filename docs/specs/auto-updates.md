@@ -55,8 +55,7 @@ for an update, what changed comes first, since that is what the update window sh
 2. makes `Ember-<version>.zip` (for Sparkle) and `Ember.dmg` (for first downloads) in
    `build/release/` (ignored by git). The DMG keeps one name in every release, so the
    README's download button (`releases/latest/download/Ember.dmg`) always gets the newest
-   (the button is off for now, 2026-12-07: the README shows `assets/download-button-soon.svg`,
-   "Coming soon", not a link, with the live button kept in a comment beside it);
+   (live since the launch, 2026-12-20; until then a "Coming soon" picture, not a link);
 3. signs the zip with Sparkle's `sign_update` (the key from the keychain);
 4. adds the version to `site/appcast.xml` with its signature, size, the download address
    and a link to its notes file on `main` (raw.githubusercontent.com). A link ending in

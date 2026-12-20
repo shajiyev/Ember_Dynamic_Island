@@ -51,11 +51,14 @@ sparks). No text, images, code or assets come from that site, and the site never
    (wider than the page's 960 px content), pinned to the top; cream, slightly see-through
    and blurred, like macOS menus. Left: the app icon (52 px) and "Ember" (23 px). Links
    16 px, 40 px apart; Download button 40 px tall.
-   Middle: links to Features, Privacy and FAQ (an Updates link, opening the Updates page in
-   a new tab, was added 2026-12-07 and taken out the same day until launch: it shows the
-   released versions); on hover or keyboard focus the text turns
+   Middle: links to Features, Privacy, FAQ and Updates (the Updates page, in a new tab;
+   added 2026-12-07, hidden for the "coming soon" weeks, back at launch 2026-12-20); on
+   hover or keyboard focus the text turns
    clay rose (a touch deeper, `#9A4C44`, 4.8:1) and a short glowing clay rose line grows from the centre beneath it, like the
-   pill's edge line. Right: a small **Download** button that jumps to Get started, in
+   pill's edge line. Right: the light/dark switch. (Until 2026-12-20 a small **Download**
+   button sat beside it; the user took it out at launch, so the hero's Download is the way
+   in. The Updates page's top bar keeps it, as below.) The Updates page's **Download**
+   jumps to the landing page's Get started, in
    **clay rose** `#A8524A` with the label in the logo E's warm white `#FFF1E2` (4.8:1),
    like the reference site's one distinct Download colour. At rest it has the pill's
    resting glow, always on: a soft Ember rose light around it and a thin pale-rose line on
@@ -75,17 +78,26 @@ sparks). No text, images, code or assets come from that site, and the site never
    - Two buttons side by side:
      - **GitHub:** a small piece of the logo: the logo's graphite ground (`#26262A` →
        `#111114`), warm-white text and mark (`#FFF1E2`, about 16:1), a thin pale-rose edge
-       and a soft rose glow. At rest it is darker (40% deeper, softer edge and glow); hover
-       brightens it to the full graphite with the edge and glow at full strength (the
-       user asked for the earlier resting look to become the hover). Chosen so it
+       and a soft rose glow, always at full graphite with its edge and glow at full
+       strength; hover lifts it 2 px (not with Reduce Motion) and brightens the edge and
+       glow a little. Until 2026-12-20 it was darker at rest (40% deeper, softer edge and
+       glow), brightening on hover; beside the bright Download that made it look smaller,
+       though the two are one size, so the user chose the full look always. Chosen so it
        stands apart from the fact chips (it was a see-through ghost button that looked
        like them). Opens the repo in a new tab. (Same in Get started.)
-     - **Download for macOS:** outlined with faded text and a "not allowed" cursor; cannot
-       be clicked or reached with Tab (`aria-disabled="true"`, no link). A small pale-rose
-       "Coming soon" badge overlaps its top-right corner and pulses softly. When v1 ships
-       it becomes a solid button linking to the release, and the badge goes.
-   - On phones (480 px and narrower) the second button still reads **"Download for
-     macOS"**: both buttons' text and padding shrink with the screen (15 px text at
+     - **Download:** clay rose with a warm-white label and the resting glow (`button-ember`,
+       as the Updates page's top-bar Download; it does not blink). It jumps to Get started,
+       not to the DMG: the visitor passes the install steps and demo on the way, since
+       macOS's first warning is where people give up (the user's choice, 2026-12-20).
+     - The two are one width, the wider one's, their labels centred (a two-column grid,
+       2026-12-20: GitHub was 22 px narrower and the pair looked lopsided to the user).
+     - **Get started's Download for macOS** (the same look) gets the DMG: GitHub's
+       `Ember.dmg` in the latest release (`releases/latest/download/Ember.dmg`), as the
+       README's button, so GitHub counts every download in one number; never a DMG on this
+       site. Until launch (2026-12-20) both were outlined and faded, not links, with a
+       pulsing "Coming soon" badge, and the hero's read "Download for macOS".
+   - On phones (480 px and narrower) Get started's second button still reads **"Download
+     for macOS"**: both buttons' text and padding shrink with the screen (15 px text at
      420 px, 13 px at 360 px, never below 12 px), and the Get started card slims its
      sides to 16 px, so the two stay side by side from 360 px up (the user found them
      stacked on top of each other). Only on a 320 px phone does the Get started pair wrap.
@@ -160,14 +172,12 @@ Not on the page: a changelog (it has a page of its own, "The Updates page"), scr
 (Until 1.1 it said: MacBooks with a notch, macOS 15 Sequoia or later; external displays
 and Macs without a notch not supported yet.)
 >
-> **How do I install it?** Ember isn't out yet. When it is, you'll download it here, drag
-> it into Applications, and follow the three steps under "Light up your notch.".
+> **How do I install it?** Download Ember here (Ember.dmg), drag it into Applications, and
+> open it. The first time, macOS asks you to confirm: the three steps under Light up your
+> notch show how.
 
-(Until launch, the user's choice 2026-12-07: 1.0.1 is on GitHub Releases, but the site does
-not point there before the launch post. At launch it says: "Download Ember here (Ember.dmg),
-drag it into Applications, and open it. The first time, macOS asks you to confirm: the three
-steps under Light up your notch show how.", "here" linking to the DMG and "Light up your
-notch" to the section.)
+("here" links to the DMG, "Light up your notch" to the section. Until launch, 2026-12-20,
+it said Ember wasn't out yet.)
 >
 > **Does it cost anything?** No. Ember is free and open source under the GPL-3.0 licence:
 > no ads, no account, no in-app purchases.
@@ -183,15 +193,13 @@ notch" to the section.)
 
 ## Get started text
 
-> **Light up your notch.** Ember is almost ready. Star it on GitHub to follow along, and
-> download it here the day it ships.
+> **Light up your notch.** Ember is out. Download it free for any Mac with macOS 14 or
+> later, then follow the three steps below.
 >
-> 1. **Download**: Get Ember from this page.
+> 1. **Download**: Get Ember.dmg with the button above.
 
-(Until launch, the user's choice 2026-12-07: the site's Download buttons stay off, with
-their "Coming soon" badge, and nothing points to GitHub Releases, though 1.0.1 is there. At
-launch the buttons link to `Ember.dmg`, and the intro says Ember is out and can be
-downloaded here.)
+(Until launch, 2026-12-20: "Ember is almost ready. Star it on GitHub to follow along, and
+download it here the day it ships.", the Download buttons off with a "Coming soon" badge.)
 > 2. **Drag to Applications**: Like any Mac app.
 > 3. **Open Anyway**: The first time only: macOS stops apps that aren't notarized. In
 >    System Settings → Privacy & Security, scroll down and click **Open Anyway**. On macOS
@@ -224,8 +232,8 @@ were animating before they were reached). Something is *reached* once its top is
 the window's bottom fifth: far enough up to be looked at, not just peeking in at the
 bottom edge (it used to be 15% of it on screen, which for a heading was its first few
 pixels, so it had finished appearing before the eye got there). Reveals happen then, and
-**loops start then**: the hero's glow, sparks, "spark" and its badge; the fire on "Light
-up your notch."; Get started's badge; the fuse (each part marked `data-loops`). A loop
+**loops start then**: the hero's glow, sparks and "spark"; the fire on "Light
+up your notch."; the fuse (each part marked `data-loops`). A loop
 waits at its start until reached, pauses when its part leaves the screen, and carries on
 from there when the visitor comes back (the user's choice over starting again). The nav's
 Download blink is always on screen and always runs. The hero's hello finishes its round
@@ -246,8 +254,7 @@ view; the moment card's scene plays only while most (60%) of its Mac screen is i
    around the letters breathes (4 s), and every 3 seconds (was 5, made more frequent at the
    user's request) three tiny rose sparks pop off the top of the "k" and fade. (A one-time flare when the page opened was moved to the
    nav's Download button, at the user's request.)
-6. **The "Coming soon" badge pulses softly** with an Ember rose glow (no cream ring:
-   it read as a white outline on the cream page).
+6. *(The "Coming soon" badge's soft pulse, until launch, 2026-12-20.)*
 7. **FAQ answers open smoothly** when clicked (instantly where the browser can't animate
    it).
 8. **Light the fuse:** when the steps are reached, a spark appears at step 1 and
@@ -256,7 +263,8 @@ view; the moment card's scene plays only while most (60%) of its Mac screen is i
    spark a little. It loops every 6 s: the run takes 3.6 s, everything stays lit until
    5.4 s, then fades back to unlit and the spark starts again (the user asked for it to
    repeat). Without motion, the steps are shown fully lit.
-9. **The nav's Download blinks softly:** every 4 seconds it brightens and flares with a
+9. **The Updates page's top-bar Download blinks softly** (the landing page's top bar has
+   no Download since 2026-12-20): every 4 seconds it brightens and flares with a
    rose glow (to 112% with a 14 px rose glow), then settles, on top of its resting glow.
    It only blinks towards brightness, never darker (the user removed the dim step). Based
    on the flare "spark" once had when the page opened; a fifth of its strength was tried
@@ -1104,7 +1112,7 @@ palette so the two modes share a base.
 | Clay rose | `#A8524A` | The page's one accent colour, chosen by the user (over orange, dark reds, black, gold, copper, dusty plum and honey): large headings and "spark" (4.2:1 on cream), the nav hover line, and Download buttons (the nav's now; the hero and Get started ones when v1 ships) with the label in the logo E's warm white `#FFF1E2` (4.8:1) |
 | Deep rust | `#9A2D19` | Links and small accent text (6:1 on cream) |
 | Ember rose | `#D9776B` | Every glow on the page (the wide light): the same as the logo's glow and the app's (`PillStyle.glowColor`). Changed from gold/amber/orange with the logo's rose redesign (2026-11-12) |
-| Pale rose | `#F2A496` | The close, paler edge of every glow, like the logo's E; also the "Coming soon" badge (dark brown text 7.1:1) |
+| Pale rose | `#F2A496` | The close, paler edge of every glow, like the logo's E; also the feature list's Soon tags (dark brown text 7.1:1) |
 | Near-black | `#1A190B` | Body text, and the GitHub button (white text, 17.7:1) |
 | Dark brown | `#42240F` | Secondary text |
 
@@ -1159,7 +1167,7 @@ replaced: the site moved to Ember rose with the new logo.)
 
   The same in both modes: the black pill, the mock screen and its panel, every rose glow,
   the graphite GitHub buttons, the clay rose Download buttons, step circles and focus rings
-  (3.5:1 on the dark page, above the 3:1 rings need), and the "Coming soon" badge.
+  (3.5:1 on the dark page, above the 3:1 rings need), and the Soon tags.
 - **The switch:** in the top bar just before Download, on phones too. A pill holding a sun
   and a moon, both always shown; a clay rose dot with a soft rose glow sits under the one
   that is on and slides across (0.25 s; instant with Reduce Motion). The icon on the dot is
@@ -1174,9 +1182,8 @@ replaced: the site moved to Ember rose with the new logo.)
 ## The Updates page (built 2026-12-07)
 
 The user's request: every version and what changed in it, on a page of its own, not on
-the landing page, opened in a new tab from the nav's and the footer's Updates link. Until
-launch (2026-12-07) those links are out: the page lists the released versions. It is still
-built at each release and served at its address, just not linked.
+the landing page, opened in a new tab from the nav's and the footer's Updates link (hidden
+from 2026-12-07 until the launch, 2026-12-20, while the page said Ember was coming soon).
 
 - **Where:** `site/updates/index.html`, so `getember.online/updates/`.
 - **Built, not written:** `scripts/updates-page.mjs` makes it from what each release
@@ -1235,6 +1242,10 @@ built at each release and served at its address, just not linked.
 - `site/updates/index.html`: the Updates page, built by `scripts/updates-page.mjs` (tested
   in `site/tests/updates-page.test.mjs`); its look is at the end of `styles.css`'s
   sections, before Get started.
+- `site/tests/launch.test.mjs`: Ember shown as out: no "coming soon", the hero's Download
+  to Get started and no Download in the top bar, Get started's Download for macOS and the
+  install answer linking to `Ember.dmg`, the Updates links, and the
+  README's button, release notes link and install steps.
 - `site/tests/wording.test.mjs`: the lines that say what Ember is (the page title, the
   link preview, the hero's line, the Updates page) say "for your Mac", not "MacBook".
 - `.gitattributes` (repo root): hides `site/` from GitHub's language statistics.
@@ -1255,10 +1266,8 @@ carry no per-file header (see the 2026-11-10 credit decision).
 - With Reduce Motion on, the hero shows the panel open with hello written, nothing moves, and all
   content is visible.
 - With JavaScript off, all content is visible.
-- The download buttons cannot be clicked or focused; the GitHub buttons open the repo in a
-  new tab; the nav's Download button jumps to Get started.
-- Every text colour pair meets 4.5:1 (3:1 for large text), in both modes. The disabled button's faded
-  text is the one exception (contrast rules exempt disabled controls), but it stays
-  readable.
+- The hero's Download jumps to Get started, whose Download for macOS gets `Ember.dmg`; the
+  GitHub buttons open the repo in a new tab.
+- Every text colour pair meets 4.5:1 (3:1 for large text), in both modes.
 - No personal paths, secrets or email addresses in any file, apart from Ember's own
   feedback address (ember.share.feedback@gmail.com, already public in the app).

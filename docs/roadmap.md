@@ -524,6 +524,14 @@
   README's opening line too, and the GitHub repo's description: "A free, open-source
   Dynamic Island for your Mac: media controls, live activities and quick tools, around the
   notch or in the menu bar."
+- **Done (2026-12-20, website and README):** ready for the launch post: what was hidden for
+  the "coming soon" post (2026-12-07) is back. The hero's Download leads to Get started,
+  whose Download for macOS gets GitHub's `Ember.dmg`; the top bar's Download is gone (the
+  user's choice: everyone sees the install steps first). Get started and the install
+  answer say Ember is out, the top bar and footer link to Updates; the README has its download
+  button, the release notes link and the install steps. Tested in `site/tests/launch.test.mjs`.
+- **Next (the user, on GitHub):** show Releases in the repo's sidebar again (the gear
+  beside About → tick Releases; unticked 2026-12-07).
 - **Next:** the LinkedIn launch post's text (the repo is already public). Before it:
   1.1.1 with the capsule outline fix; the macOS 27 check, the user's call.
 - **Next:** the macOS 27 check on 1.0.2 (release plan, task 7), then launch (the order

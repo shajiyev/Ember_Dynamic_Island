@@ -2184,3 +2184,14 @@ release. Reproduced by restarting BetterDisplay after Ember; the tap list
   high in every view, and chose the wider framing from three shown as stills. A jump of 16
   bars, not 8, because the music either side of it matches far better a phrase apart, so
   it cannot be heard; a new track or an early ending would have changed the film's sound.
+
+## 2026-12-20 — Ember shown as out, ready for the launch post; one way in to the download
+- **Decision:** the site and the README say Ember is out before the launch post goes up:
+  Get started's Download for macOS links to GitHub's `Ember.dmg`, the Updates links and the
+  README's install steps are back. This ends the "coming soon" decision of 2026-12-07. The
+  hero's button reads just **Download** and jumps to Get started instead of downloading,
+  and the top bar's Download is gone (the Updates page keeps its own, to get back).
+- **Why:** the user wants everything ready before the film is posted. Sending everyone
+  through Get started means they see the install steps and demo before macOS's first
+  warning, where people who don't know it give up (the user's idea). The cost: no Download
+  stays on screen while scrolling the features; Get started is where they should go anyway.
