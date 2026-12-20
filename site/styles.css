@@ -436,7 +436,10 @@ html { scroll-padding-top: 76px; }   /* section links land below the bar */
   /* Never wider than the screen, even at its 5% breathing scale: a wider glow made phones
      zoom out to fit the page. */
   width: min(656px, 74vw);    /* 20% smaller than the first 820 × 460, at the user's request */
-  height: min(368px, 72vw);
+  /* Flat, so it stays below the badges: 45% of it shows above the screen, about 85 px
+     (45 on phones), inside the 96 px (56) gap. It was 368 tall and ran up behind them
+     (the user, 2026-12-20). */
+  height: min(180px, 26vw);
   translate: -50% -45%;
   background: radial-gradient(closest-side, var(--halo-1), var(--halo-2) 50%, var(--halo-3) 75%, transparent);
   pointer-events: none;

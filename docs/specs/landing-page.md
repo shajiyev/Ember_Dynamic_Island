@@ -1129,8 +1129,9 @@ palette so the two modes share a base.
 - **Colours are defined once,** as CSS variables at the top of `styles.css`, so dark mode
   is a second set of values.
 - **Works on phones:** the layout holds from phone width up; no sideways scrolling. Nothing may be
-  wider than the screen, not even decoration: the hero glow (656 × 368 px, made 20% smaller
-  at the user's request) is capped at 74% of the screen width (with room for its breathing scale), because a wider glow made phones zoom out to
+  wider than the screen, not even decoration: the hero glow (656 × 180 px, at most 26% of
+  the screen width tall; made 20% smaller at the user's request, then flat on 2026-12-20 so
+  it stays below the badges: it was 368 tall and ran up behind them) is capped at 74% of the screen width (with room for its breathing scale), because a wider glow made phones zoom out to
   fit the page and the pinned nav misbehave.
 
 ## Dark mode
