@@ -520,7 +520,10 @@
   under General, as the app's has since 1.1. Checked by the user locally.
 - **Done (2026-12-20, website):** the lines that say what Ember is say "a Dynamic Island
   for your Mac", not "MacBook": the page title, the link preview, the hero's line and the
-  Updates page, as the feature film's end card does (1.1 works on every Mac).
+  Updates page, as the feature film's end card does (1.1 works on every Mac). The
+  README's opening line too, and the GitHub repo's description: "A free, open-source
+  Dynamic Island for your Mac: media controls, live activities and quick tools, around the
+  notch or in the menu bar."
 - **Next:** the LinkedIn launch post's text (the repo is already public). Before it:
   1.1.1 with the capsule outline fix; the macOS 27 check, the user's call.
 - **Next:** the macOS 27 check on 1.0.2 (release plan, task 7), then launch (the order

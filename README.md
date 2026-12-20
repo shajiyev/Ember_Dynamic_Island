@@ -5,7 +5,7 @@
 <h1>Ember</h1>
 
 <p>
-A Dynamic Island for the MacBook notch. Ember is a black pill that sits around the
+A Dynamic Island for your Mac. Ember is a black pill that sits around the MacBook's
 notch, glows when something is happening, and expands into media controls, live
 activities and quick tools. On a Mac without a notch and on external monitors it draws
 its own island in the menu bar.
