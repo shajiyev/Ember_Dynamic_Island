@@ -2195,3 +2195,13 @@ release. Reproduced by restarting BetterDisplay after Ember; the tap list
   through Get started means they see the install steps and demo before macOS's first
   warning, where people who don't know it give up (the user's idea). The cost: no Download
   stays on screen while scrolling the features; Get started is where they should go anyway.
+
+## 2026-12-20 — The outline fix shipped inside 1.1, not as 1.1.1
+- **Decision:** 1.1 was rebuilt from main with the capsule outline fix (the only app change
+  since its release) and its files on GitHub replaced, keeping version 1.1 and build 5. The
+  appcast entry got the new zip's signature and size; the tag `v1.1` moved to the rebuilt
+  code. A one-off exception to never replacing release files (the download count restarts
+  for them: 5 and 3 downloads, the user's and testers').
+- **Why:** the user's choice: Ember has almost no users before the launch post, so a version
+  for one cosmetic fix was not worth it. The one person on 1.1 keeps the old build until the
+  next update, which carries the fix; the updater never offers the same build twice.

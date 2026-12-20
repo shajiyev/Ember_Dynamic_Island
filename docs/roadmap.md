@@ -506,7 +506,7 @@
   point, which the screen rounded to whole pixels. Now the outer half of a stroke on the
   shape's own outline; the drawn notch had the same fault. 687 tests pass; checked by the
   user on the monitor (capsule and drawn notch) and on the MacBook's notch, macOS 26.
-  Notes in docs/releases/1.1.1.md.
+  Shipped in 1.1 itself: 1.1 rebuilt with it on 2026-12-20 (see below).
 - **Done (2026-12-19, marketing):** the feature film's 1.1 cut for the launch post, 1:18.8:
   an Any screen moment before Keep awake (a monitor beside the MacBook, held whole while
   the song arrives in its capsule), line 01 re-recorded ("Meet Ember. It adds a Dynamic
@@ -530,10 +530,16 @@
   user's choice: everyone sees the install steps first). Get started and the install
   answer say Ember is out, the top bar and footer link to Updates; the README has its download
   button, the release notes link and the install steps. Tested in `site/tests/launch.test.mjs`.
+- **Done (2026-12-20, release):** 1.1 rebuilt from main with the capsule outline fix, the
+  same version and build (5), instead of a 1.1.1: the user's choice, with almost no users
+  yet. The release's DMG and zip replaced (their download counts restart), the appcast's
+  signature and size updated, the fix added to 1.1's notes, the tag `v1.1` moved to the
+  rebuilt code. Whoever already had 1.1 keeps the old build until the next update (or a
+  fresh download).
 - **Next (the user, on GitHub):** show Releases in the repo's sidebar again (the gear
   beside About → tick Releases; unticked 2026-12-07).
 - **Next:** the LinkedIn launch post's text (the repo is already public). Before it:
-  1.1.1 with the capsule outline fix; the macOS 27 check, the user's call.
+  the macOS 27 check, the user's call.
 - **Next:** the macOS 27 check on 1.0.2 (release plan, task 7), then launch (the order
   above). The feature film's final review against the released app, its render and the
   launch post's text (its own session).
