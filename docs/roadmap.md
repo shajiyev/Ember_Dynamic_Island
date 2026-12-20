@@ -1,6 +1,6 @@
 # Roadmap
 
-## Current status (2026-12-19)
+## Current status (2026-12-20)
 - **Done:** project memory layout created (CLAUDE.md, docs/, .gitignore).
 - **Done:** v1 feature scope agreed — see docs/features.md (v1 / later / dropped).
 - **Done:** license chosen — GPL-3.0 (LICENSE added).
@@ -518,8 +518,11 @@
   Approved by the user.
 - **Done (2026-12-19, website):** the Glow card's Settings sidebar shows the Displays row
   under General, as the app's has since 1.1. Checked by the user locally.
-- **Next:** going public, and the LinkedIn launch post's text. Later, separately: the
-  website's tagline still says "MacBook".
+- **Done (2026-12-20, website):** the lines that say what Ember is say "a Dynamic Island
+  for your Mac", not "MacBook": the page title, the link preview, the hero's line and the
+  Updates page, as the feature film's end card does (1.1 works on every Mac).
+- **Next:** the LinkedIn launch post's text (the repo is already public). Before it:
+  1.1.1 with the capsule outline fix; the macOS 27 check, the user's call.
 - **Next:** the macOS 27 check on 1.0.2 (release plan, task 7), then launch (the order
   above). The feature film's final review against the released app, its render and the
   launch post's text (its own session).

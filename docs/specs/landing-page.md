@@ -69,7 +69,9 @@ sparks). No text, images, code or assets come from that site, and the site never
 1. **Hero**, text first, then the visual:
    - Headline: **"Every notch needs a spark."** A warm sheen passes across "spark" every
      few seconds.
-   - Below it: "A free, open-source Dynamic Island for your MacBook."
+   - Below it: "A free, open-source Dynamic Island for your Mac." ("…for your MacBook" until
+     2026-12-20: since 1.1 Ember works on every Mac; the page title, the link preview and
+     the updates page say "Mac" too, as the feature film's end card does.)
    - Two buttons side by side:
      - **GitHub:** a small piece of the logo: the logo's graphite ground (`#26262A` →
        `#111114`), warm-white text and mark (`#FFF1E2`, about 16:1), a thin pale-rose edge
@@ -462,7 +464,7 @@ animations were judged not true enough to it.
   before the rest of the redesign; see "The hero's hello"). Direction A (no Mac screen, the
   pill hanging at the top of the hero playing live activities) was mocked up and dropped:
   any scene shows a feature, and the cards below show each one. The headline and the
-  "Dynamic Island for your MacBook" line stay, so the hero says what Ember is at once. Under the buttons, **Good to know**:
+  "Dynamic Island for your MacBook" line (now "…for your Mac") stay, so the hero says what Ember is at once. Under the buttons, **Good to know**:
   three short facts with bold lead-ins (first draft: Free and open source · Made for the
   notch · macOS 15 or later), replacing the fact chips. **Tried 2026-12-07 and kept for
   later** (the user did not like it in the hero; the chips stay): four facts in a row
@@ -1233,6 +1235,8 @@ built at each release and served at its address, just not linked.
 - `site/updates/index.html`: the Updates page, built by `scripts/updates-page.mjs` (tested
   in `site/tests/updates-page.test.mjs`); its look is at the end of `styles.css`'s
   sections, before Get started.
+- `site/tests/wording.test.mjs`: the lines that say what Ember is (the page title, the
+  link preview, the hero's line, the Updates page) say "for your Mac", not "MacBook".
 - `.gitattributes` (repo root): hides `site/` from GitHub's language statistics.
 
 ## Credit
