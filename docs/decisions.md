@@ -2226,3 +2226,18 @@ release. Reproduced by restarting BetterDisplay after Ember; the tap list
   for its voice. The loops already pause off screen, which is what the user wants, so
   they keep playing while seen. On touch screens the growing timeline moved under the
   finger as a drag began.
+
+## 2026-12-21 — Found in search: robots, sitemap, canonical, "free" in the title, structured data
+- **Decision:** the site gets `robots.txt` (everything may be crawled), a `sitemap.xml` of
+  its two pages without dates, a canonical address on both pages, the title "Ember – a
+  free Dynamic Island for your Mac", and one JSON-LD block: `WebSite` (name Ember) and
+  `SoftwareApplication` (free, macOS 14 or later, Utilities, the DMG, GPL-3.0, the repo),
+  with no ratings, reviews or version. Google Search Console was set up the day before
+  (Domain property, verified by a TXT record at GoDaddy).
+- **Why:** the user wants Ember near the top of searches for it. The seo-audit skill found
+  Google had the homepage but none of these. "Free" is a common search word and the
+  best-known rivals are paid. Google shows an app's rich result only with real ratings,
+  which Ember does not have, and invented ones break its rules; a version number would go
+  stale each release. Sitemap dates would need changing by hand, and Google ignores wrong
+  ones. Ranking itself depends mostly on other sites linking to Ember: listing it on
+  directories comes next, after the headline (Task 2) and the share card (Task 3).

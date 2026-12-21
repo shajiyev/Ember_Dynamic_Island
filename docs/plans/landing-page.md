@@ -3993,3 +3993,417 @@ and nodes from `data-fuse`).
 
 - [ ] Site tests pass; the user looks on the Mac and the iPhone (Safari), light and dark.
 - [ ] Spec Key files / Gotchas / Tests as built; roadmap; decisions; the commit prepared.
+
+# Part 43: Found in search
+
+Asked 2026-12-20 (the user wants Ember near the top when people search for it); spec
+docs/specs/landing-page.md, "Found in search (agreed 2026-12-21)".
+
+**Goal:** search engines can crawl, understand and show the site well: robots.txt, a
+sitemap, canonical addresses, "free" in the title, structured data, the headline's two
+lines as one heading, and a wide share card.
+
+**Architecture:** static files only, as the rest of `site/`. Two new text files at the
+site's root (`robots.txt`, `sitemap.xml`), tags and one JSON-LD block in `index.html`'s
+head, the Updates page's canonical through its generator, and one PNG drawn from an HTML
+file kept in `scripts/`. A new test file, `site/tests/seo.test.mjs`, reads the files as
+text, like the other site tests.
+
+**Tech Stack:** HTML, CSS, JSON-LD, Node 22+ (`node --test`), Python 3 for the local server
+(`python3 scripts/serve-site.py`, port 8765), Google Chrome headless for screenshots and
+the card.
+
+**Global constraints:**
+- The site's address is always written `https://www.getember.online/` (with www and the
+  trailing slash); the Updates page is `https://www.getember.online/updates/`.
+- Page title: `Ember – a free Dynamic Island for your Mac` (an en dash).
+- Headline: `Every Mac needs a spark.` (lowercase s); share title: `Ember: every Mac needs a spark`.
+- No ratings, reviews or version in the structured data; no FAQ markup.
+- The hero looks and moves exactly as before, apart from the lowercase s.
+- Never edit `site/updates/index.html` by hand: change `scripts/updates-page.mjs`, then run it.
+- The user makes every commit: each task ends with the user's check and a prepared commit
+  (past-tense message, no co-author line).
+
+Run all site tests from the repo root with: `node --test 'site/tests/*.test.mjs'`
+(103 pass before this part).
+
+### Task 1: What search engines read (invisible)
+
+**Files:**
+- Create: `site/tests/seo.test.mjs`, `site/robots.txt`, `site/sitemap.xml`
+- Modify: `site/index.html` (head: the title, after it the canonical and the JSON-LD)
+- Modify: `scripts/updates-page.mjs` (the head template, after the description), then
+  rebuild `site/updates/index.html`
+- Modify: `site/tests/wording.test.mjs` (the title's test)
+
+**Produces:** in `seo.test.mjs`, the helpers `read(path)`, `SITE`, `DMG`, `home`,
+`updates`, `jsonLd()` and `node(type)` that Tasks 2 and 3 add tests with.
+
+- [x] **Step 1: Write the failing tests.** Create `site/tests/seo.test.mjs`:
+
+```js
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+
+// What search engines read: robots.txt, the sitemap, each page's real address and the
+// structured data (docs/specs/landing-page.md, "Found in search").
+const read = (path) => readFileSync(new URL(path, import.meta.url), 'utf8');
+const SITE = 'https://www.getember.online/';
+const DMG = 'https://github.com/shajiyev/Ember_Dynamic_Island/releases/latest/download/Ember.dmg';
+const home = read('../index.html');
+const updates = read('../updates/index.html');
+const jsonLd = () => JSON.parse(home.match(/<script type="application\/ld\+json">(.*?)<\/script>/s)[1]);
+const node = (type) => jsonLd()['@graph'].find((item) => item['@type'] === type);
+
+test('robots.txt lets everything be crawled and names the sitemap', () => {
+  const robots = read('../robots.txt');
+  assert.match(robots, /^User-agent: \*$/m);
+  assert.match(robots, /^Allow: \/$/m);
+  assert.doesNotMatch(robots, /Disallow/);
+  assert.match(robots, new RegExp(`^Sitemap: ${SITE}sitemap\\.xml$`, 'm'));
+});
+
+test('the sitemap lists the two pages and nothing else', () => {
+  const sitemap = read('../sitemap.xml');
+  assert.match(sitemap, /^<\?xml version="1\.0" encoding="UTF-8"\?>/);
+  const urls = [...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map((match) => match[1]);
+  assert.deepEqual(urls, [SITE, `${SITE}updates/`]);
+});
+
+test('each page names its own address as the real one', () => {
+  assert.ok(home.includes(`<link rel="canonical" href="${SITE}">`));
+  assert.ok(updates.includes(`<link rel="canonical" href="${SITE}updates/">`));
+});
+
+test('the structured data names the site Ember and the app as free, for macOS 14', () => {
+  assert.deepEqual(node('WebSite'), { '@type': 'WebSite', name: 'Ember', url: SITE });
+  const app = node('SoftwareApplication');
+  assert.equal(app.name, 'Ember');
+  assert.ok(home.includes(`<meta name="description" content="${app.description}">`));
+  assert.equal(app.applicationCategory, 'UtilitiesApplication');
+  assert.equal(app.operatingSystem, 'macOS 14 or later');
+  assert.deepEqual(app.offers, { '@type': 'Offer', price: '0', priceCurrency: 'USD' });
+  assert.equal(app.downloadUrl, DMG);
+  assert.equal(app.url, SITE);
+  assert.equal(app.license, 'https://www.gnu.org/licenses/gpl-3.0.html');
+  assert.deepEqual(app.sameAs, ['https://github.com/shajiyev/Ember_Dynamic_Island']);
+  // Never invented, and nothing that goes stale each release (the spec).
+  for (const key of ['aggregateRating', 'review', 'softwareVersion']) assert.equal(app[key], undefined);
+});
+```
+
+  And in `site/tests/wording.test.mjs`, change the title's test to:
+
+```js
+test('the page title says Ember is a free one, for your Mac', () => {
+  assert.match(home, /<title>Ember – a free Dynamic Island for your Mac<\/title>/);
+});
+```
+
+- [x] **Step 2: Run them; they fail.** `node --test 'site/tests/*.test.mjs'`: the four new
+  tests fail (no robots.txt: ENOENT; no sitemap; no canonical; no JSON-LD), the title's
+  test fails; the other 102 pass.
+
+- [x] **Step 3: robots.txt and the sitemap.** Create `site/robots.txt`:
+
+```
+User-agent: *
+Allow: /
+
+Sitemap: https://www.getember.online/sitemap.xml
+```
+
+  Create `site/sitemap.xml`:
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- The site's pages, for search engines (docs/specs/landing-page.md, "Found in search").
+     No dates: they would need changing by hand each release. -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://www.getember.online/</loc></url>
+  <url><loc>https://www.getember.online/updates/</loc></url>
+</urlset>
+```
+
+- [x] **Step 4: The homepage's head.** In `site/index.html`, the title becomes
+  `<title>Ember – a free Dynamic Island for your Mac</title>`, and after the description
+  `<meta>` add:
+
+```html
+  <link rel="canonical" href="https://www.getember.online/">
+  <!-- For search engines: the site's name, and Ember as a free macOS app. No ratings or
+       version: none are real yet, and a version would go stale (docs/specs/landing-page.md,
+       "Found in search"). The description is the meta description's. -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "name": "Ember",
+        "url": "https://www.getember.online/"
+      },
+      {
+        "@type": "SoftwareApplication",
+        "name": "Ember",
+        "description": "Ember turns the MacBook notch, or the top of any screen, into a glowing island with live activities, timers and quick tools. Free and open source.",
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "macOS 14 or later",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+        "downloadUrl": "https://github.com/shajiyev/Ember_Dynamic_Island/releases/latest/download/Ember.dmg",
+        "url": "https://www.getember.online/",
+        "license": "https://www.gnu.org/licenses/gpl-3.0.html",
+        "sameAs": ["https://github.com/shajiyev/Ember_Dynamic_Island"]
+      }
+    ]
+  }
+  </script>
+```
+
+- [x] **Step 5: The Updates page's canonical.** In `scripts/updates-page.mjs`'s head
+  template, after the `<meta name="description" …>` line, add:
+
+```html
+  <link rel="canonical" href="https://www.getember.online/updates/">
+```
+
+  Then rebuild: `node scripts/updates-page.mjs`. `git diff site/updates/index.html` shows
+  only that one added line.
+
+- [x] **Step 6: Run the tests; all pass.** `node --test 'site/tests/*.test.mjs'`: 107 pass,
+  0 fail.
+
+- [x] **Step 7: Check the files served.** `lsof -iTCP:8765` shows nothing, then
+  `python3 scripts/serve-site.py` (in the background). `curl -s localhost:8765/robots.txt`,
+  `curl -s localhost:8765/sitemap.xml` print the files; paste the JSON-LD block into
+  https://validator.schema.org (Code snippet): no errors. Stop the server.
+  *Done 2026-12-21: both pages, robots.txt and the sitemap served right (two servers were
+  already on 8765, both serving `site/`); the validator left for Google's Rich Results
+  Test once live (the tests parse the block and check every field).*
+
+- [ ] **Step 8: Checkpoint.** Spec "Found in search": Key files / Gotchas / Tests as built.
+  `docs/decisions.md`: "free" in the title, the structured data without ratings. Roadmap
+  Current status. The user checks by hand: http://localhost:8765 looks as before, the tab
+  says "Ember – a free Dynamic Island for your Mac", `/robots.txt` and `/sitemap.xml` open.
+  Then the commit is prepared, message: "Made the site easier for search engines to read:
+  robots.txt, a sitemap, each page's real address, free in the title and Ember's details
+  as an app".
+
+### Task 2: The headline as one heading, spark lowercase
+
+**Files:**
+- Modify: `site/index.html` (the hero's `<h1>` and the `<p class="lede">` under it; the
+  `og:title`)
+- Modify: `site/styles.css` (after the `.lede` rule)
+- Test: `site/tests/seo.test.mjs`, `site/tests/launch.test.mjs`, `site/tests/wording.test.mjs`
+
+**Consumes:** `home` from Task 1's `seo.test.mjs`.
+
+- [ ] **Step 1: Before shots.** With the server running, from the repo root:
+
+```bash
+CHROME="/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
+SHOTS="${TMPDIR:-/tmp}/ember-hero-shots"
+mkdir -p $SHOTS
+for w in 1440 600; do for scheme in light dark; do
+  "$CHROME" --headless --hide-scrollbars --force-prefers-reduced-motion \
+    --blink-settings=preferredColorScheme=$([ $scheme = dark ] && echo 0 || echo 1) \
+    --window-size=$w,560 --screenshot=$SHOTS/before-$w-$scheme.png http://localhost:8765/
+done; done
+```
+
+  Look at one: the shot must end above the Mac screen (its clock changes each minute). If
+  it reaches the screen, lower 560 and take them again.
+
+- [ ] **Step 2: Write the failing tests.** Add to `site/tests/seo.test.mjs`:
+
+```js
+test('the headline and the line under it are one heading, each line revealed on its own', () => {
+  const headings = home.match(/<h1[\s\S]*?<\/h1>/g);
+  assert.equal(headings.length, 1);
+  assert.match(headings[0], /^<h1 class="hero-heading">\s*<span class="hero-title" data-reveal>Every Mac needs a /);
+  assert.match(headings[0], /<span class="lede" data-reveal>A free, open-source Dynamic Island for your Mac\.<\/span>\s*<\/h1>$/);
+});
+```
+
+  In `site/tests/launch.test.mjs`, the headline's test becomes:
+
+```js
+test('the headline says Mac, with its lowercase spark, and so does the shared title', () => {
+  // The user's choices (2026-12-21): Ember is for every Mac now, notch or not; spark is
+  // lowercase again the same day, since a capital S read as Readdle's Spark mail app.
+  assert.match(home, /<span class="hero-title" data-reveal>Every Mac needs a <span class="sheen">spark</);
+  assert.ok(home.includes('<meta property="og:title" content="Ember: every Mac needs a spark">'));
+  assert.doesNotMatch(home, /needs a (<span class="sheen">)?Spark/);
+  assert.doesNotMatch(home, /every notch needs/i);
+});
+```
+
+  In `site/tests/wording.test.mjs`, the hero's line is matched as
+  `/<span class="lede" data-reveal>A free, open-source Dynamic Island for your Mac\.<\/span>/`
+  (was `<p class="lede" …>…</p>`).
+
+- [ ] **Step 3: Run them; they fail.** `node --test 'site/tests/*.test.mjs'`: the three
+  changed or new tests fail.
+
+- [ ] **Step 4: One heading, the capital S kept for now.** In `site/index.html`, replace the
+  `<h1 class="hero-title" …>…</h1>` and the `<p class="lede" …>…</p>` under it with:
+
+```html
+      <!-- One heading, so search engines read both lines as the page's heading; each line
+           keeps its look and its own reveal (docs/specs/landing-page.md, "Found in search"). -->
+      <h1 class="hero-heading">
+        <span class="hero-title" data-reveal>Every Mac needs a <span class="sheen">Spark<span class="word-sparks" aria-hidden="true"><i></i><i></i><i></i></span></span>.</span>
+        <span class="lede" data-reveal>A free, open-source Dynamic Island for your Mac.</span>
+      </h1>
+```
+
+  In `site/styles.css`, after the `.lede { … }` rule:
+
+```css
+/* The headline and the line under it are one <h1> (for search engines); it takes the
+   page's own font, so each line keeps the look of its own class. */
+.hero-heading { font: inherit; }
+.hero-title, .lede { display: block; }
+```
+
+- [ ] **Step 5: Same picture.** Take the shots again as `after-…` (Step 1's loop with
+  `after` in the name), then `for f in $SHOTS/before-*; do cmp -s $f ${f/before/after} && echo same || echo DIFFERENT $f; done`.
+  Every pair says `same`. If one differs, look at both and fix before going on.
+
+- [ ] **Step 6: spark lowercase.** In the `<span class="sheen">`, `Spark` becomes `spark`;
+  the `og:title` becomes `<meta property="og:title" content="Ember: every Mac needs a spark">`.
+
+- [ ] **Step 7: Run the tests; all pass.** `node --test 'site/tests/*.test.mjs'`: 108 pass.
+
+- [ ] **Step 8: Checkpoint.** Spec as built (the hero's headline note already says
+  lowercase). `docs/decisions.md`: lowercase spark (why: Readdle's Spark) and the one
+  `<h1>`. Roadmap. The user checks by hand at http://localhost:8765, light and dark, on
+  the Mac and the iPhone: the hero looks and fades in as before, "spark" small, its sheen
+  sweeping. Commit message: "Made the headline's spark lowercase and its two lines one
+  heading, so search engines read what Ember is".
+
+### Task 3: The share card
+
+**Files:**
+- Create: `scripts/share-card.html`, `site/assets/share-card.png`
+- Modify: `site/index.html` (head: the Open Graph and Twitter tags; `image` in the JSON-LD)
+- Test: `site/tests/seo.test.mjs`
+
+**Consumes:** `read`, `SITE`, `home`, `node` from Task 1's `seo.test.mjs`.
+
+- [ ] **Step 1: Write the failing tests.** Add to `site/tests/seo.test.mjs`:
+
+```js
+const CARD = `${SITE}assets/share-card.png`;
+
+test('the share card is a 1200 × 630 PNG under 500 KB', () => {
+  const png = readFileSync(new URL('../assets/share-card.png', import.meta.url));
+  assert.equal(png.toString('latin1', 1, 4), 'PNG');
+  assert.equal(png.readUInt32BE(16), 1200);   // the IHDR chunk's width
+  assert.equal(png.readUInt32BE(20), 630);    // and height
+  assert.ok(png.length < 500 * 1024, `${png.length} bytes`);
+});
+
+test('the link preview shows the share card, wide', () => {
+  for (const tag of [
+    '<meta property="og:site_name" content="Ember">',
+    `<meta property="og:url" content="${SITE}">`,
+    `<meta property="og:image" content="${CARD}">`,
+    '<meta property="og:image:width" content="1200">',
+    '<meta property="og:image:height" content="630">',
+    '<meta name="twitter:card" content="summary_large_image">',
+  ]) assert.ok(home.includes(tag), tag);
+  assert.match(home, /<meta property="og:image:alt" content="[^"]+">/);
+  assert.equal(node('SoftwareApplication').image, CARD);
+  assert.doesNotMatch(home, /raw\.githubusercontent|no domain yet/);
+});
+```
+
+- [ ] **Step 2: Run them; they fail.** Both new tests fail (no PNG; old tags).
+
+- [ ] **Step 3: Draw the card.** Create `scripts/share-card.html`:
+
+```html
+<!doctype html>
+<!-- The link preview's share card (docs/specs/landing-page.md, "Found in search"). To
+     remake site/assets/share-card.png after a change, from the repo root:
+     "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless --hide-scrollbars --force-device-scale-factor=1 --window-size=1200,630 --screenshot="$PWD/site/assets/share-card.png" "file://$PWD/scripts/share-card.html"
+     Not served: the site is only what is in site/. -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <style>
+    html, body { margin: 0; width: 1200px; height: 630px; overflow: hidden; }
+    body {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 56px;
+      /* The dark page's graphite with the site's soft rose glow from the top, as around the notch. */
+      background:
+        radial-gradient(ellipse 700px 380px at 50% -60px, rgb(217 119 107 / 0.42), transparent 70%),
+        #121214;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Arial, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    img { width: 240px; height: 240px; }
+    h1 { margin: 0; font-size: 128px; font-weight: 800; letter-spacing: -0.035em; line-height: 1; color: #FFF1E2; }
+    p { margin: 18px 0 0; font-size: 40px; line-height: 1.2; color: #BDB4AB; }
+  </style>
+</head>
+<body>
+  <img src="../assets/Ember_app_icon.png" alt="">
+  <div>
+    <h1>Ember</h1>
+    <p>A free Dynamic Island<br>for your Mac</p>
+  </div>
+</body>
+</html>
+```
+
+  Run the command in its comment. `sips -g pixelWidth -g pixelHeight site/assets/share-card.png`
+  says 1200 and 630; `ls -l` under 500 KB. Look at the PNG: words not cut, icon sharp, the
+  glow soft. Adjust sizes and the glow if needed, and take it again.
+
+- [ ] **Step 4: The user approves the picture** (`open site/assets/share-card.png`). Changes
+  they ask for go into `scripts/share-card.html`, then the picture is taken again.
+
+- [ ] **Step 5: The head.** In `site/index.html`, the Open Graph block becomes (the
+  description line unchanged; the old comment, the GitHub image and `summary` go):
+
+```html
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Ember">
+  <meta property="og:url" content="https://www.getember.online/">
+  <meta property="og:title" content="Ember: every Mac needs a spark">
+  <meta property="og:description" content="A free, open-source Dynamic Island for your Mac.">
+  <!-- The share card, drawn in scripts/share-card.html. Link previews need an absolute address. -->
+  <meta property="og:image" content="https://www.getember.online/assets/share-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Ember's icon and name: a free Dynamic Island for your Mac">
+  <meta name="twitter:card" content="summary_large_image">
+```
+
+  In the JSON-LD's `SoftwareApplication`, after `"url"`, add
+  `"image": "https://www.getember.online/assets/share-card.png",`.
+
+- [ ] **Step 6: Run the tests; all pass.** `node --test 'site/tests/*.test.mjs'`: 110 pass.
+
+- [ ] **Step 7: Checkpoint.** Spec as built, including the `site/assets/` line under Files
+  (the preview is the share card on the site's own address now). `docs/decisions.md`:
+  the wide card, words and logo rather than a screenshot. Roadmap. The user checks the
+  picture at http://localhost:8765/assets/share-card.png. Commit message: "Added a wide
+  share card, so links to the site show Ember's icon and what it is".
+
+### After it is live (the user, in Search Console and a chat app)
+
+- [ ] Search Console → Sitemaps (Файлы Sitemap): `sitemap.xml`, Submit; it reads "Success"
+  with 2 pages found.
+- [ ] URL Inspection for `https://www.getember.online/` and `…/updates/`: Request indexing.
+- [ ] https://search.google.com/test/rich-results on the homepage: the WebSite and
+  SoftwareApplication data read with no errors (no rich result shown is expected: no ratings).
+- [ ] The link pasted in a chat (Telegram, iMessage or Slack) shows the wide card.
+- [ ] Bing Webmaster Tools: Import from Google Search Console.

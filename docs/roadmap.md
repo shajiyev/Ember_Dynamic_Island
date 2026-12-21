@@ -543,6 +543,13 @@
   picks from it: Download for macOS downloads, Get Ember back in the top bar, the headline
   "Every Mac needs a Spark.", the hello sooner, layout, focus and wording fixes (decisions
   2026-12-21). Checked in headless Chrome from 320 to 1440 px; by the user in the browser.
+- **In progress (2026-12-21, website): found in search** (spec landing-page.md "Found in
+  search", plan landing-page.md Part 43). Done: Google Search Console set up (Domain
+  property, verified at GoDaddy 2026-12-20; Google already had the homepage); Task 1,
+  robots.txt, the sitemap, canonical addresses, "free" in the title and the structured
+  data (site tests 107 passed). Next: Task 2 (the headline as one heading, spark
+  lowercase), Task 3 (the share card), then the user's Search Console steps once live,
+  then listing Ember on directories (Product Hunt, AlternativeTo…).
 - **Next:** the LinkedIn launch post's text (the repo is already public). Before it:
   the macOS 27 check, the user's call.
 - **Next:** the macOS 27 check on 1.0.2 (release plan, task 7), then launch (the order

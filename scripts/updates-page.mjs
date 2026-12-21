@@ -107,6 +107,7 @@ export function page(list, notesOf, indexHtml) {
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Updates – Ember</title>
   <meta name="description" content="Every version of Ember, the Dynamic Island for your Mac, and what changed in it.">
+  <link rel="canonical" href="https://www.getember.online/updates/">
   <link rel="icon" type="image/png" href="/assets/icon-64.png">
   <link rel="apple-touch-icon" href="/assets/icon-180.png">
   <link rel="stylesheet" href="/styles.css">

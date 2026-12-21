@@ -8,8 +8,8 @@ import { readFileSync } from 'node:fs';
 const page = (path) => readFileSync(new URL(path, import.meta.url), 'utf8');
 const home = page('../index.html');
 
-test('the page title says Ember is for your Mac', () => {
-  assert.match(home, /<title>Ember – a Dynamic Island for your Mac<\/title>/);
+test('the page title says Ember is a free one, for your Mac', () => {
+  assert.match(home, /<title>Ember – a free Dynamic Island for your Mac<\/title>/);
 });
 
 test('the link preview and the hero say Ember is for your Mac', () => {

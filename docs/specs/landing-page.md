@@ -73,10 +73,12 @@ sparks). No text, images, code or assets come from that site, and the site never
    switch and Get Ember broke onto two lines); from 961 px down they are 24 px apart, not 40.
    Get Ember never breaks. The brand glow sits on the page background, so it shows through the bar.
 1. **Hero**, text first, then the visual:
-   - Headline: **"Every Mac needs a Spark."** A warm sheen passes across "Spark" every
+   - Headline: **"Every Mac needs a spark."** A warm sheen passes across "spark" every
      few seconds. ("Every notch needs a spark." until 2026-12-21: since 1.1 Ember works on
      any Mac. "A Dynamic Island for your Mac." was tried the same day, with the sheen on
-     "Dynamic Island", and dropped by the user; the user capitalised Spark.)
+     "Dynamic Island", and dropped by the user. "Spark" was capitalised that day and made
+     lowercase again the same day, for search: see "Found in search".) In the code, the
+     headline and the line below are one `<h1>`.
    - Below it: "A free, open-source Dynamic Island for your Mac." ("…for your MacBook" until
      2026-12-20: since 1.1 Ember works on every Mac; the page title, the link preview and
      the updates page say "Mac" too, as the feature film's end card does.)
@@ -1229,6 +1231,87 @@ from 2026-12-07 until the launch, 2026-12-20, while the page said Ember was comi
   `<!-- comments -->` are dropped; everything else is shown as text.
 - **Icons** (the sun, the moon, GitHub's mark) are copied from the main page's
   `index.html` when the page is built, so they are drawn in one place.
+
+## Found in search (agreed 2026-12-21)
+
+The user's goal: people searching for a Dynamic Island for their Mac find Ember near the
+top. An audit with the seo-audit skill (2026-12-20) found Google had the homepage (under
+its old "…MacBook" title) but not `/updates/`, and the site had no robots.txt, no sitemap,
+no canonical address (`/index.html` served the page a second time), no structured data,
+a headline without the words people search for, and a small link preview loaded from
+GitHub. Search Console was set up the same day (Domain property, verified by a TXT record
+at GoDaddy, where the domain's DNS is). Rankings themselves come mostly from other sites
+linking to Ember (Product Hunt, AlternativeTo, r/macapps…): that is later work, not this.
+
+- **robots.txt** (`site/robots.txt`): everything may be crawled; names the sitemap.
+  ```
+  User-agent: *
+  Allow: /
+
+  Sitemap: https://www.getember.online/sitemap.xml
+  ```
+- **sitemap.xml** (`site/sitemap.xml`): the two pages, `https://www.getember.online/` and
+  `https://www.getember.online/updates/`. No dates: they would need changing by hand each
+  release, and Google ignores dates it finds wrong.
+- **Canonical address** on both pages: `<link rel="canonical">` to the address above. The
+  Updates page gets it from `scripts/updates-page.mjs`, which builds that page.
+- **Page title:** "Ember – a free Dynamic Island for your Mac" ("free": people search for
+  it, and the best-known rivals are paid). The description stays as it is.
+- **Structured data** (one JSON-LD block in the homepage's head, an `@graph` of two):
+  - `WebSite`: name "Ember", the site's address, so Google can show "Ember" over the result
+    instead of "getember.online".
+  - `SoftwareApplication`: name "Ember", what it is (the description's words),
+    `applicationCategory` UtilitiesApplication, `operatingSystem` "macOS 14 or later",
+    an `Offer` at price 0 (USD), `downloadUrl` GitHub's `Ember.dmg`, the site's address,
+    the share card as `image`, the GPL-3.0 licence, the repo in `sameAs`. No version
+    (it would go stale each release) and no ratings: Google shows an app's rich result
+    only with real ratings or reviews, which Ember does not have yet; never invent them.
+  - No FAQ markup: Google stopped showing FAQ results in May 2026.
+- **The headline** reads "Every Mac needs a **spark**." (lowercase from 2026-12-21: a
+  capital S read as Readdle's Spark, a well-known Mac mail app). It and the line under it
+  ("A free, open-source Dynamic Island for your Mac.") are one `<h1>` in the code, each a
+  block `<span>` keeping its own class and `data-reveal`, so the page looks and moves as
+  before while Google reads both lines as the page's heading.
+- **Link preview** (Open Graph): title "Ember: every Mac needs a spark", the description
+  as before, `og:url` and `og:site_name` (Ember), and a **share card**:
+  `https://www.getember.online/assets/share-card.png`, 1200 × 630, with its size and alt
+  text; `twitter:card` is `summary_large_image`, so it shows wide above the link.
+- **The share card:** the app icon, "Ember" and "A free Dynamic Island for your Mac" on the
+  dark page's graphite (`#121214`) with the site's soft rose glow (`--rose-glow`), the
+  words in warm white (`#FFF1E2`) and the dark mode's secondary text (`#BDB4AB`), in the
+  site's font. Words and the logo only, not a screenshot, so it stays true when the demos
+  change. Drawn as `scripts/share-card.html` (outside `site/`, so not served) and saved as
+  the PNG with headless Chrome, the command written at the top of that file; kept under
+  500 KB so every app shows it.
+
+### Key files
+- `site/robots.txt`, `site/sitemap.xml`: new.
+- `site/index.html`: the head (title, canonical, Open Graph, the JSON-LD) and the hero's
+  `<h1>`.
+- `site/styles.css`: the `<h1>` around the two lines takes the page's own font, so each
+  line keeps its look.
+- `scripts/updates-page.mjs`, `site/updates/index.html`: the Updates page's canonical.
+- `scripts/share-card.html`, `site/assets/share-card.png`: the share card and its picture.
+
+### Gotchas
+- The Updates page is built: its canonical goes in `scripts/updates-page.mjs`, then the
+  script is run; never edited in `site/updates/index.html`.
+- Link previews need an absolute address; apps keep a preview for days, so a changed card
+  shows only on new posts (Facebook's and LinkedIn's debuggers can refresh theirs).
+- Search Console shows data 1–3 days after a change, and rankings move over weeks.
+
+### Tests
+- `site/tests/seo.test.mjs`: robots.txt allows all and names the sitemap; the sitemap lists
+  both pages and nothing else; each page's canonical; the JSON-LD parses, with the site's
+  name, free, macOS 14, the DMG, and no ratings or version; the page has one `<h1>`
+  holding both hero lines; the share card exists, is a 1200 × 630 PNG under 500 KB, and
+  the preview tags point at it.
+- `site/tests/launch.test.mjs`: the headline's lowercase spark, and the shared title.
+  `site/tests/wording.test.mjs`: the page title ("a free Dynamic Island for your Mac") and
+  the hero's line.
+- By hand, after it is live: Google's Rich Results Test reads the data; a link pasted in a
+  chat shows the wide card; Search Console: the sitemap submitted, indexing requested for
+  both pages.
 
 ## Files
 
