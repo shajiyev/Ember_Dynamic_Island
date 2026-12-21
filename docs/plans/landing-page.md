@@ -4400,7 +4400,7 @@ test('the link preview shows the share card, wide', () => {
 
 - [x] **Step 6: Run the tests; all pass.** `node --test 'site/tests/*.test.mjs'`: 110 pass.
 
-- [ ] **Step 7: Checkpoint.** Spec as built, including the `site/assets/` line under Files
+- [x] **Step 7: Checkpoint.** Spec as built, including the `site/assets/` line under Files
   (the preview is the share card on the site's own address now). `docs/decisions.md`:
   the wide card, words and logo rather than a screenshot. Roadmap. The user checks the
   picture at http://localhost:8765/assets/share-card.png. Commit message: "Added a wide
@@ -4408,10 +4408,19 @@ test('the link preview shows the share card, wide', () => {
 
 ### After it is live (the user, in Search Console and a chat app)
 
-- [ ] Search Console → Sitemaps (Файлы Sitemap): `sitemap.xml`, Submit; it reads "Success"
-  with 2 pages found.
-- [ ] URL Inspection for `https://www.getember.online/` and `…/updates/`: Request indexing.
-- [ ] https://search.google.com/test/rich-results on the homepage: the WebSite and
+- [x] Search Console → Sitemaps (Файлы Sitemap): the full address,
+  `https://www.getember.online/sitemap.xml` (a Domain property takes no bare
+  `sitemap.xml`), Submit; it reads "Success" with 2 pages found. *Submitted 2026-12-21; it
+  first read "Не получено" (couldn't fetch), usual for a new sitemap; the file answered 200
+  as XML to Googlebot's user agent.*
+- [x] URL Inspection for `https://www.getember.online/` and `…/updates/`: Request indexing.
+  *2026-12-21: both requested; `/updates/` was still unknown to Google ("URL неизвестен Google").*
+- [x] https://search.google.com/test/rich-results on the homepage: the WebSite and
   SoftwareApplication data read with no errors (no rich result shown is expected: no ratings).
-- [ ] The link pasted in a chat (Telegram, iMessage or Slack) shows the wide card.
-- [ ] Bing Webmaster Tools: Import from Google Search Console.
+  *2026-12-21: "Приложения", 1 item, no errors; one optional warning, no `aggregateRating`,
+  left as it is (no real ratings yet).*
+- [x] The link pasted in a chat (Telegram, iMessage or Slack) shows the wide card. *2026-12-21: works.*
+- [x] Bing Webmaster Tools: Import from Google Search Console. *2026-12-21: imported as
+  `getember.online` (it covers www); the sitemap submitted (Bing did not copy it from
+  Google); both pages sent through URL Submission (reached from Home's "Get started"
+  boxes, not the left menu).*
