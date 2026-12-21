@@ -2266,3 +2266,15 @@ release. Reproduced by restarting BetterDisplay after Ember; the tap list
   graphite, white, a rose glow from the top or the centre, and the light hero drawn as a
   card; plain cream reads like the site in light mode and lets the icon's own glowing E
   carry the light.
+
+## 2026-12-22 — Ember listed on other sites, kept small: AlternativeTo, not awesome-mac
+- **Decision:** Ember is listed on AlternativeTo (submitted 2026-12-22), then suggested
+  there as an alternative to NotchNook, The Boring Notch and Alcove. No awesome-mac entry:
+  its pull request (#6406) was closed and the copy of the list on the user's GitHub
+  deleted. No screenshots, Product Hunt, Reddit or Hacker News for now.
+- **Why:** links from other sites are what help Ember rank most, and AlternativeTo is
+  where people look for "NotchNook alternative". A pull request to awesome-mac needs a
+  public copy of the list on the user's GitHub page, which the user did not want, and the
+  list merges few notch apps (about 4 of some 30 tried; about 1 in 5 of last month's pull
+  requests merged). The bigger launch sites all want real screenshots and a launch day,
+  more than the user wants now.

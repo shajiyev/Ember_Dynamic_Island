@@ -1,6 +1,6 @@
 # Roadmap
 
-## Current status (2026-12-21)
+## Current status (2026-12-22)
 - **Done:** project memory layout created (CLAUDE.md, docs/, .gitignore).
 - **Done:** v1 feature scope agreed — see docs/features.md (v1 / later / dropped).
 - **Done:** license chosen — GPL-3.0 (LICENSE added).
@@ -554,8 +554,11 @@
   indexing requested for both pages, the Rich Results Test passed (Ember read as an app;
   only the optional rating missing), the card shows in chats, Bing set up with the sitemap
   and both pages. Next: in a day or two, the sitemap reads Success in both; in about two
-  weeks, Search Console's Performance → Queries to tune the wording;
-  then listing Ember on directories (Product Hunt, AlternativeTo…).
+  weeks, Search Console's Performance → Queries to tune the wording.
+  Listing Ember on other sites (2026-12-22, kept small): awesome-mac tried and dropped
+  (decisions 2026-12-22); AlternativeTo submitted, waiting for a moderator. Next, when the
+  user says it is approved: suggest Ember as an alternative on the NotchNook, The Boring
+  Notch and Alcove pages (plan Part 43, "Listed on other sites").
 - **Next:** the LinkedIn launch post's text (the repo is already public). Before it:
   the macOS 27 check, the user's call.
 - **Next:** the macOS 27 check on 1.0.2 (release plan, task 7), then launch (the order

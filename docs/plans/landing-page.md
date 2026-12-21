@@ -4424,3 +4424,21 @@ test('the link preview shows the share card, wide', () => {
   `getember.online` (it covers www); the sitemap submitted (Bing did not copy it from
   Google); both pages sent through URL Submission (reached from Home's "Get started"
   boxes, not the left menu).*
+
+### Listed on other sites (the user, on their own accounts)
+
+Other sites linking to Ember is what helps it rank most. Kept small on purpose (the user's
+call, 2026-12-22): no screenshots, no Product Hunt, Reddit or Hacker News for now.
+
+- [x] awesome-mac (GitHub list): *tried and dropped 2026-12-22.* The pull request (#6406)
+  was opened, then closed, and the copy of the list it needs on the user's GitHub was
+  deleted: the user did not want it on their GitHub page, and the list merges few notch
+  apps (about 4 of some 30 tried; about 1 in 5 pull requests of the last month merged).
+- [ ] AlternativeTo: *Ember submitted 2026-12-22* (user icon → Suggest new application;
+  Mac, Free, Open Source, the app icon as logo, no screenshots), waiting for a moderator.
+- [ ] Once it is approved: on the NotchNook, The Boring Notch and Alcove pages, Contribute
+  to this page → Suggest Alternatives → Ember. This is the step that shows Ember to people
+  looking for a NotchNook alternative.
+- [ ] Optional, then: claim developer access to Ember's page (needs the confirmed email).
+- Later, only if the user asks: Product Hunt, Reddit (r/macapps), Hacker News, other
+  directories (all want screenshots). Homebrew only once Ember is notarized.
