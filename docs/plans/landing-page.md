@@ -4182,7 +4182,7 @@ Sitemap: https://www.getember.online/sitemap.xml
   already on 8765, both serving `site/`); the validator left for Google's Rich Results
   Test once live (the tests parse the block and check every field).*
 
-- [ ] **Step 8: Checkpoint.** Spec "Found in search": Key files / Gotchas / Tests as built.
+- [x] **Step 8: Checkpoint.** Spec "Found in search": Key files / Gotchas / Tests as built.
   `docs/decisions.md`: "free" in the title, the structured data without ratings. Roadmap
   Current status. The user checks by hand: http://localhost:8765 looks as before, the tab
   says "Ember – a free Dynamic Island for your Mac", `/robots.txt` and `/sitemap.xml` open.
@@ -4200,7 +4200,7 @@ Sitemap: https://www.getember.online/sitemap.xml
 
 **Consumes:** `home` from Task 1's `seo.test.mjs`.
 
-- [ ] **Step 1: Before shots.** With the server running, from the repo root:
+- [x] **Step 1: Before shots.** With the server running, from the repo root:
 
 ```bash
 CHROME="/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
@@ -4216,7 +4216,7 @@ done; done
   Look at one: the shot must end above the Mac screen (its clock changes each minute). If
   it reaches the screen, lower 560 and take them again.
 
-- [ ] **Step 2: Write the failing tests.** Add to `site/tests/seo.test.mjs`:
+- [x] **Step 2: Write the failing tests.** Add to `site/tests/seo.test.mjs`:
 
 ```js
 test('the headline and the line under it are one heading, each line revealed on its own', () => {
@@ -4244,10 +4244,10 @@ test('the headline says Mac, with its lowercase spark, and so does the shared ti
   `/<span class="lede" data-reveal>A free, open-source Dynamic Island for your Mac\.<\/span>/`
   (was `<p class="lede" …>…</p>`).
 
-- [ ] **Step 3: Run them; they fail.** `node --test 'site/tests/*.test.mjs'`: the three
+- [x] **Step 3: Run them; they fail.** `node --test 'site/tests/*.test.mjs'`: the three
   changed or new tests fail.
 
-- [ ] **Step 4: One heading, the capital S kept for now.** In `site/index.html`, replace the
+- [x] **Step 4: One heading, the capital S kept for now.** In `site/index.html`, replace the
   `<h1 class="hero-title" …>…</h1>` and the `<p class="lede" …>…</p>` under it with:
 
 ```html
@@ -4268,14 +4268,17 @@ test('the headline says Mac, with its lowercase spark, and so does the shared ti
 .hero-title, .lede { display: block; }
 ```
 
-- [ ] **Step 5: Same picture.** Take the shots again as `after-…` (Step 1's loop with
+- [x] **Step 5: Same picture.** Take the shots again as `after-…` (Step 1's loop with
   `after` in the name), then `for f in $SHOTS/before-*; do cmp -s $f ${f/before/after} && echo same || echo DIFFERENT $f; done`.
   Every pair says `same`. If one differs, look at both and fix before going on.
+  *Done 2026-12-21: heights 530 (1440 wide) and 460 (600 wide) stop above the screen; a
+  control set taken twice matched, and before/after matched in all four. With motion on,
+  headless Chrome stops mid-reveal (the buttons not yet in) on the old page as on the new.*
 
-- [ ] **Step 6: spark lowercase.** In the `<span class="sheen">`, `Spark` becomes `spark`;
+- [x] **Step 6: spark lowercase.** In the `<span class="sheen">`, `Spark` becomes `spark`;
   the `og:title` becomes `<meta property="og:title" content="Ember: every Mac needs a spark">`.
 
-- [ ] **Step 7: Run the tests; all pass.** `node --test 'site/tests/*.test.mjs'`: 108 pass.
+- [x] **Step 7: Run the tests; all pass.** `node --test 'site/tests/*.test.mjs'`: 108 pass.
 
 - [ ] **Step 8: Checkpoint.** Spec as built (the hero's headline note already says
   lowercase). `docs/decisions.md`: lowercase spark (why: Readdle's Spark) and the one

@@ -63,10 +63,12 @@ test('What is Ember? names Macs without a notch too, as the page description doe
   assert.ok(answer.includes('turns the notch, or the top of any screen, into'));
 });
 
-test('the headline says Mac, with its Spark, and so does the shared title', () => {
-  // The user's choice (2026-12-21): Ember is for every Mac now, notch or not; Spark capitalised.
-  assert.match(home, /<h1 class="hero-title" data-reveal>Every Mac needs a <span class="sheen">Spark</);
-  assert.ok(home.includes('<meta property="og:title" content="Ember: every Mac needs a Spark">'));
+test('the headline says Mac, with its lowercase spark, and so does the shared title', () => {
+  // The user's choices (2026-12-21): Ember is for every Mac now, notch or not; spark is
+  // lowercase again the same day, since a capital S read as Readdle's Spark mail app.
+  assert.match(home, /<span class="hero-title" data-reveal>Every Mac needs a <span class="sheen">spark</);
+  assert.ok(home.includes('<meta property="og:title" content="Ember: every Mac needs a spark">'));
+  assert.doesNotMatch(home, /needs a (<span class="sheen">)?Spark/);
   assert.doesNotMatch(home, /every notch needs/i);
 });
 

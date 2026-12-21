@@ -547,8 +547,9 @@
   search", plan landing-page.md Part 43). Done: Google Search Console set up (Domain
   property, verified at GoDaddy 2026-12-20; Google already had the homepage); Task 1,
   robots.txt, the sitemap, canonical addresses, "free" in the title and the structured
-  data (site tests 107 passed). Next: Task 2 (the headline as one heading, spark
-  lowercase), Task 3 (the share card), then the user's Search Console steps once live,
+  data (site tests 107 passed); Task 2, the headline's two lines one heading and spark
+  lowercase (108 passed; the hero identical to the pixel apart from the s). Next: Task 3
+  (the share card), then the user's Search Console steps once live,
   then listing Ember on directories (Product Hunt, AlternativeTo…).
 - **Next:** the LinkedIn launch post's text (the repo is already public). Before it:
   the macOS 27 check, the user's call.

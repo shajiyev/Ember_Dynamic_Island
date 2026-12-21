@@ -388,6 +388,11 @@ a:focus-visible { outline: 3px solid var(--clay-rose); outline-offset: 3px; bord
   text-wrap: balance;
 }
 
+/* The headline and the line under it are one <h1> (for search engines); it takes the
+   page's own font, so each line keeps the look of its own class. */
+.hero-heading { font: inherit; }
+.hero-title, .lede { display: block; }
+
 .facts {
   display: flex;
   flex-wrap: wrap;

@@ -34,7 +34,7 @@
   }
   </script>
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Ember: every Mac needs a Spark">
+  <meta property="og:title" content="Ember: every Mac needs a spark">
   <meta property="og:description" content="A free, open-source Dynamic Island for your Mac.">
   <!-- Absolute URL: link previews need one, and the site has no domain yet. -->
   <meta property="og:image" content="https://raw.githubusercontent.com/shajiyev/Ember_Dynamic_Island/main/assets/Ember_app_icon.png">
@@ -183,8 +183,12 @@
 
   <header class="hero" data-loops>
     <div class="container">
-      <h1 class="hero-title" data-reveal>Every Mac needs a <span class="sheen">Spark<span class="word-sparks" aria-hidden="true"><i></i><i></i><i></i></span></span>.</h1>
-      <p class="lede" data-reveal>A free, open-source Dynamic Island for your Mac.</p>
+      <!-- One heading, so search engines read both lines as the page's heading; each line
+           keeps its look and its own reveal (docs/specs/landing-page.md, "Found in search"). -->
+      <h1 class="hero-heading">
+        <span class="hero-title" data-reveal>Every Mac needs a <span class="sheen">spark<span class="word-sparks" aria-hidden="true"><i></i><i></i><i></i></span></span>.</span>
+        <span class="lede" data-reveal>A free, open-source Dynamic Island for your Mac.</span>
+      </h1>
 
       <div class="actions" data-reveal>
         <a class="button button-github" href="https://github.com/shajiyev/Ember_Dynamic_Island" target="_blank" rel="noopener">

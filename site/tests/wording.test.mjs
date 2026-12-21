@@ -14,7 +14,7 @@ test('the page title says Ember is a free one, for your Mac', () => {
 
 test('the link preview and the hero say Ember is for your Mac', () => {
   assert.match(home, /<meta property="og:description" content="A free, open-source Dynamic Island for your Mac\.">/);
-  assert.match(home, /<p class="lede" data-reveal>A free, open-source Dynamic Island for your Mac\.<\/p>/);
+  assert.match(home, /<span class="lede" data-reveal>A free, open-source Dynamic Island for your Mac\.<\/span>/);
 });
 
 test('the updates page says Ember is for your Mac', () => {

@@ -47,3 +47,10 @@ test('the structured data names the site Ember and the app as free, for macOS 14
   // Never invented, and nothing that goes stale each release (the spec).
   for (const key of ['aggregateRating', 'review', 'softwareVersion']) assert.equal(app[key], undefined);
 });
+
+test('the headline and the line under it are one heading, each line revealed on its own', () => {
+  const headings = home.match(/<h1[\s\S]*?<\/h1>/g);
+  assert.equal(headings.length, 1);
+  assert.match(headings[0], /^<h1 class="hero-heading">\s*<span class="hero-title" data-reveal>Every Mac needs a /);
+  assert.match(headings[0], /<span class="lede" data-reveal>A free, open-source Dynamic Island for your Mac\.<\/span>\s*<\/h1>$/);
+});

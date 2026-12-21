@@ -2241,3 +2241,14 @@ release. Reproduced by restarting BetterDisplay after Ember; the tap list
   stale each release. Sitemap dates would need changing by hand, and Google ignores wrong
   ones. Ranking itself depends mostly on other sites linking to Ember: listing it on
   directories comes next, after the headline (Task 2) and the share card (Task 3).
+
+## 2026-12-21 — The headline's spark lowercase again; its two lines one heading
+- **Decision:** the headline reads "Every Mac needs a spark." and the shared title "Ember:
+  every Mac needs a spark" (capitalised earlier the same day). In the code, the headline
+  and the line under it ("A free, open-source Dynamic Island for your Mac.") are one
+  `<h1>`, each line a block `<span>` with its own class and reveal; the page looks the same.
+- **Why:** a capital S read like a product name, and Spark is Readdle's well-known Mac mail
+  app. The line under the headline holds the words people search for ("free", "Dynamic
+  Island", "Mac"), and search engines weigh the `<h1>` most; showing it as the headline
+  instead (tried the same day) was not wanted. Checked: headless Chrome shots before and
+  after the change, 1440 and 600 px, light and dark, were identical to the pixel.
