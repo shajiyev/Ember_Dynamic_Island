@@ -54,3 +54,27 @@ test('the headline and the line under it are one heading, each line revealed on 
   assert.match(headings[0], /^<h1 class="hero-heading">\s*<span class="hero-title" data-reveal>Every Mac needs a /);
   assert.match(headings[0], /<span class="lede" data-reveal>A free, open-source Dynamic Island for your Mac\.<\/span>\s*<\/h1>$/);
 });
+
+const CARD = `${SITE}assets/share-card.png`;
+
+test('the share card is a 1200 × 630 PNG under 500 KB', () => {
+  const png = readFileSync(new URL('../assets/share-card.png', import.meta.url));
+  assert.equal(png.toString('latin1', 1, 4), 'PNG');
+  assert.equal(png.readUInt32BE(16), 1200);   // the IHDR chunk's width
+  assert.equal(png.readUInt32BE(20), 630);    // and height
+  assert.ok(png.length < 500 * 1024, `${png.length} bytes`);
+});
+
+test('the link preview shows the share card, wide', () => {
+  for (const tag of [
+    '<meta property="og:site_name" content="Ember">',
+    `<meta property="og:url" content="${SITE}">`,
+    `<meta property="og:image" content="${CARD}">`,
+    '<meta property="og:image:width" content="1200">',
+    '<meta property="og:image:height" content="630">',
+    '<meta name="twitter:card" content="summary_large_image">',
+  ]) assert.ok(home.includes(tag), tag);
+  assert.match(home, /<meta property="og:image:alt" content="[^"]+">/);
+  assert.equal(node('SoftwareApplication').image, CARD);
+  assert.doesNotMatch(home, /raw\.githubusercontent|no domain yet/);
+});

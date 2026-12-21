@@ -4280,7 +4280,7 @@ test('the headline says Mac, with its lowercase spark, and so does the shared ti
 
 - [x] **Step 7: Run the tests; all pass.** `node --test 'site/tests/*.test.mjs'`: 108 pass.
 
-- [ ] **Step 8: Checkpoint.** Spec as built (the hero's headline note already says
+- [x] **Step 8: Checkpoint.** Spec as built (the hero's headline note already says
   lowercase). `docs/decisions.md`: lowercase spark (why: Readdle's Spark) and the one
   `<h1>`. Roadmap. The user checks by hand at http://localhost:8765, light and dark, on
   the Mac and the iPhone: the hero looks and fades in as before, "spark" small, its sheen
@@ -4296,7 +4296,7 @@ test('the headline says Mac, with its lowercase spark, and so does the shared ti
 
 **Consumes:** `read`, `SITE`, `home`, `node` from Task 1's `seo.test.mjs`.
 
-- [ ] **Step 1: Write the failing tests.** Add to `site/tests/seo.test.mjs`:
+- [x] **Step 1: Write the failing tests.** Add to `site/tests/seo.test.mjs`:
 
 ```js
 const CARD = `${SITE}assets/share-card.png`;
@@ -4324,9 +4324,9 @@ test('the link preview shows the share card, wide', () => {
 });
 ```
 
-- [ ] **Step 2: Run them; they fail.** Both new tests fail (no PNG; old tags).
+- [x] **Step 2: Run them; they fail.** Both new tests fail (no PNG; old tags).
 
-- [ ] **Step 3: Draw the card.** Create `scripts/share-card.html`:
+- [x] **Step 3: Draw the card.** Create `scripts/share-card.html`:
 
 ```html
 <!doctype html>
@@ -4369,11 +4369,16 @@ test('the link preview shows the share card, wide', () => {
   Run the command in its comment. `sips -g pixelWidth -g pixelHeight site/assets/share-card.png`
   says 1200 and 630; `ls -l` under 500 KB. Look at the PNG: words not cut, icon sharp, the
   glow soft. Adjust sizes and the glow if needed, and take it again.
+  *Done 2026-12-21: the user looked at the dark card with the glow from the top, white
+  and cream with a centred glow, the light hero drawn as a card, then dark and cream with
+  the glow from the top and with none, and picked **cream with no glow**: the file is the
+  code above with `background: #EEE4D7`, "Ember" `#1A190B`, the line `#42240F`, no
+  gradient (40,878 bytes).*
 
-- [ ] **Step 4: The user approves the picture** (`open site/assets/share-card.png`). Changes
+- [x] **Step 4: The user approves the picture** (`open site/assets/share-card.png`). Changes
   they ask for go into `scripts/share-card.html`, then the picture is taken again.
 
-- [ ] **Step 5: The head.** In `site/index.html`, the Open Graph block becomes (the
+- [x] **Step 5: The head.** In `site/index.html`, the Open Graph block becomes (the
   description line unchanged; the old comment, the GitHub image and `summary` go):
 
 ```html
@@ -4393,7 +4398,7 @@ test('the link preview shows the share card, wide', () => {
   In the JSON-LD's `SoftwareApplication`, after `"url"`, add
   `"image": "https://www.getember.online/assets/share-card.png",`.
 
-- [ ] **Step 6: Run the tests; all pass.** `node --test 'site/tests/*.test.mjs'`: 110 pass.
+- [x] **Step 6: Run the tests; all pass.** `node --test 'site/tests/*.test.mjs'`: 110 pass.
 
 - [ ] **Step 7: Checkpoint.** Spec as built, including the `site/assets/` line under Files
   (the preview is the share card on the site's own address now). `docs/decisions.md`:

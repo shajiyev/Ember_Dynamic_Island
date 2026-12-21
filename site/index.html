@@ -27,6 +27,7 @@
         "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
         "downloadUrl": "https://github.com/shajiyev/Ember_Dynamic_Island/releases/latest/download/Ember.dmg",
         "url": "https://www.getember.online/",
+        "image": "https://www.getember.online/assets/share-card.png",
         "license": "https://www.gnu.org/licenses/gpl-3.0.html",
         "sameAs": ["https://github.com/shajiyev/Ember_Dynamic_Island"]
       }
@@ -34,11 +35,16 @@
   }
   </script>
   <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Ember">
+  <meta property="og:url" content="https://www.getember.online/">
   <meta property="og:title" content="Ember: every Mac needs a spark">
   <meta property="og:description" content="A free, open-source Dynamic Island for your Mac.">
-  <!-- Absolute URL: link previews need one, and the site has no domain yet. -->
-  <meta property="og:image" content="https://raw.githubusercontent.com/shajiyev/Ember_Dynamic_Island/main/assets/Ember_app_icon.png">
-  <meta name="twitter:card" content="summary">
+  <!-- The share card, drawn in scripts/share-card.html. Link previews need an absolute address. -->
+  <meta property="og:image" content="https://www.getember.online/assets/share-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Ember's icon and name: a free Dynamic Island for your Mac">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/png" href="assets/icon-64.png">
   <link rel="apple-touch-icon" href="assets/icon-180.png">
   <link rel="stylesheet" href="styles.css">

@@ -1276,10 +1276,13 @@ linking to Ember (Product Hunt, AlternativeTo, r/macapps…): that is later work
   as before, `og:url` and `og:site_name` (Ember), and a **share card**:
   `https://www.getember.online/assets/share-card.png`, 1200 × 630, with its size and alt
   text; `twitter:card` is `summary_large_image`, so it shows wide above the link.
-- **The share card:** the app icon, "Ember" and "A free Dynamic Island for your Mac" on the
-  dark page's graphite (`#121214`) with the site's soft rose glow (`--rose-glow`), the
-  words in warm white (`#FFF1E2`) and the dark mode's secondary text (`#BDB4AB`), in the
-  site's font. Words and the logo only, not a screenshot, so it stays true when the demos
+- **The share card:** the app icon (240 px) beside "Ember" (128 px, 800) and "A free
+  Dynamic Island / for your Mac" (40 px, on two lines), centred, on the light page's
+  cream (`#EEE4D7`), plain: the icon's glowing E is the only light. "Ember" in the light
+  page's ink (`#1A190B`), the line in its brown (`#42240F`), in the site's font. The
+  user's pick (2026-12-21) after seeing the dark page's graphite, white, and a rose glow
+  from the top or the centre; the light hero drawn as a card (headline and all) was
+  dropped. Words and the logo only, not a screenshot, so it stays true when the demos
   change. Drawn as `scripts/share-card.html` (outside `site/`, so not served) and saved as
   the PNG with headless Chrome, the command written at the top of that file; kept under
   500 KB so every app shows it.
@@ -1342,9 +1345,8 @@ linking to Ember (Product Hunt, AlternativeTo, r/macapps…): that is later work
   full list's slide; respects Reduce Motion.
 - `site/theme.js`: the light/dark switch; remembers the choice.
 - `site/assets/`: the app icon in small sizes for the hero and the favicon, resized from
-  the repo's `assets/` (Vercel only sees files inside `site/`). The link-preview image
-  points at the full app icon on GitHub, because link previews need an absolute URL and
-  the site has no domain yet.
+  the repo's `assets/` (Vercel only sees files inside `site/`), and `share-card.png`, the
+  link preview's picture, drawn from `scripts/share-card.html` (see "Found in search").
 - `site/updates/index.html`: the Updates page, built by `scripts/updates-page.mjs` (tested
   in `site/tests/updates-page.test.mjs`); its look is at the end of `styles.css`'s
   sections, before Get started.

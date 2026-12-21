@@ -2252,3 +2252,17 @@ release. Reproduced by restarting BetterDisplay after Ember; the tap list
   Island", "Mac"), and search engines weigh the `<h1>` most; showing it as the headline
   instead (tried the same day) was not wanted. Checked: headless Chrome shots before and
   after the change, 1440 and 600 px, light and dark, were identical to the pixel.
+
+## 2026-12-21 — A wide share card on the site's own address: cream, no glow
+- **Decision:** link previews show `site/assets/share-card.png` (1200 × 630, shown wide:
+  `summary_large_image`), served from https://www.getember.online, in place of the app
+  icon loaded from GitHub. The card is the app icon beside "Ember" and "A free Dynamic
+  Island for your Mac" on the light page's cream, with no glow; it is drawn from
+  `scripts/share-card.html` with headless Chrome. The preview also names the site (Ember)
+  and its address.
+- **Why:** a wide picture is what Reddit, X, iMessage and Slack show large, so posted
+  links get noticed; words and the logo stay true when the page's demos change, where a
+  screenshot would not. The look is the user's pick after seeing the dark page's
+  graphite, white, a rose glow from the top or the centre, and the light hero drawn as a
+  card; plain cream reads like the site in light mode and lets the icon's own glowing E
+  carry the light.
