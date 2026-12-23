@@ -1,10 +1,10 @@
 # Architecture
 
-> Status: not designed yet. Filled in after the v1 design is approved.
+How Ember is built today, kept up to date as it changes.
 
-## Stack (proposed)
+## Stack
 - Swift, SwiftUI for views, AppKit for window management.
-- Single macOS app target `Ember`. A unit-test target is added with the first test.
+- One macOS app target, `Ember`, and its unit tests, `EmberTests`.
 
 ## Repository layout
 - `Ember.xcodeproj/` — Xcode project. Build settings live in `project.xcproj` (plain text).

@@ -49,15 +49,32 @@ fi
 # 2. The build, signed with the project's own certificate.
 rm -rf "$OUT"
 mkdir -p "$OUT"
-# Any Mac: Apple silicon and Intel in one app.
+# Any Mac: Apple silicon and Intel in one app. Xcode adds a debugging permission
+# (get-task-allow) to every build but an archive; the last setting leaves it out.
 xcodebuild -project "$ROOT/Ember.xcodeproj" -scheme Ember -configuration Release \
-    -destination 'generic/platform=macOS' -derivedDataPath "$DERIVED" clean build -quiet
+    -destination 'generic/platform=macOS' -derivedDataPath "$DERIVED" \
+    CODE_SIGN_INJECT_BASE_ENTITLEMENTS=NO clean build -quiet
 APP="$DERIVED/Build/Products/Release/Ember.app"
 codesign --verify --deep --strict "$APP"
 SIGNED_BY=$(codesign -dvv "$APP" 2>&1)
 case "$SIGNED_BY" in
     *"Authority=Ember Code Signing"*) ;;
     *) echo "Ember.app is not signed with Ember Code Signing." >&2; exit 1 ;;
+esac
+# Protected (docs/specs/auto-updates.md, "Trust"): the hardened runtime is on, Sparkle may
+# still load (without that entitlement Ember would not open), and no debugging permission.
+ENTITLEMENTS=$(codesign -d --entitlements - --xml "$APP" 2>/dev/null)
+case "$SIGNED_BY" in
+    *"flags="*"(runtime)"*) ;;
+    *) echo "Ember.app is built without the hardened runtime." >&2; exit 1 ;;
+esac
+case "$ENTITLEMENTS" in
+    *"com.apple.security.cs.disable-library-validation"*) ;;
+    *) echo "Ember.app could not load Sparkle, so it would not open." >&2; exit 1 ;;
+esac
+case "$ENTITLEMENTS" in
+    *"com.apple.security.get-task-allow"*)
+        echo "Ember.app carries the debugging permission (get-task-allow)." >&2; exit 1 ;;
 esac
 
 # 3. The zip for Sparkle and the DMG for first downloads (with a link to Applications).

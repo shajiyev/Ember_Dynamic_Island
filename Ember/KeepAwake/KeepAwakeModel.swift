@@ -21,35 +21,39 @@ final class KeepAwakeModel {
     /// Seconds left, brought up to date every few seconds for the menus; nil until stopped.
     private(set) var secondsLeft: TimeInterval?
     /// The sudoers rule is installed: lid-closed starts and stops ask no password.
-    private(set) var allowsWithoutPassword = FileManager.default.fileExists(atPath: KeepAwakeScript.ruleFile)
+    private(set) var allowsWithoutPassword: Bool
 
     @ObservationIgnored private var assertion: IOPMAssertionID?
     @ObservationIgnored private var ticker: Task<Void, Never>?
     @ObservationIgnored private let defaults: UserDefaults
+    @ObservationIgnored private let runAsUser: (String) -> Bool
+    @ObservationIgnored private let runAsAdmin: (String) -> Bool
+    @ObservationIgnored private let ruleIsInstalled: () -> Bool
     /// Set while a lid-closed session runs, so a launch after a restart can find
     /// `disablesleep` left on.
     private static let lidClosedRunningKey = "keepAwakeLidClosedRunning"
     /// The watcher's process number when it runs as the user (through sudo).
     private static let userPidFile = (NSTemporaryDirectory() as NSString).appendingPathComponent("ember-keep-awake.pid")
 
-    init(defaults: UserDefaults = .standard) {
+    /// The tests pass stand-ins for the two shells and the rule, so they never touch the Mac's sleep.
+    init(defaults: UserDefaults = .standard,
+         runAsUser: @escaping (String) -> Bool = UserShell.run,
+         runAsAdmin: @escaping (String) -> Bool = AdminShell.run,
+         ruleIsInstalled: @escaping () -> Bool = { FileManager.default.fileExists(atPath: KeepAwakeScript.ruleFile) }) {
         self.defaults = defaults
+        self.runAsUser = runAsUser
+        self.runAsAdmin = runAsAdmin
+        self.ruleIsInstalled = ruleIsInstalled
+        allowsWithoutPassword = ruleIsInstalled()
     }
 
     /// Starts keeping awake, replacing a running session. With `lidClosed`, macOS asks for the
     /// admin password; cancelling it starts nothing and leaves a running session as it was.
     func start(minutes: Int?, lidClosed: Bool) {
         let endsAt = minutes.map { Date().addingTimeInterval(TimeInterval($0 * 60)) }
-        let wasLidClosed = session?.lidClosed == true
         if lidClosed {
-            let deadline = endsAt.map { Int($0.timeIntervalSince1970) }
-            let ran = runLidClosed { pmset, pidFile in
-                let start = KeepAwakeScript.start(deadline: deadline, emberPID: ProcessInfo.processInfo.processIdentifier,
-                                                  pmset: pmset, pidFile: pidFile)
-                return wasLidClosed ? KeepAwakeScript.stop(pmset: pmset, pidFile: pidFile) + "; " + start : start
-            }
-            guard ran else { return }
-        } else if wasLidClosed {
+            guard startLidClosed(until: endsAt) else { return }
+        } else if session?.lidClosed == true {
             guard runLidClosed(KeepAwakeScript.stop) else { return }
         }
         defaults.set(lidClosed, forKey: Self.lidClosedRunningKey)
@@ -72,13 +76,20 @@ final class KeepAwakeModel {
     /// brings it back within 20 s.
     func endOnQuit() {
         guard session?.lidClosed == true, allowsWithoutPassword else { return }
-        _ = UserShell.run(KeepAwakeScript.stop(pmset: KeepAwakeScript.sudoPmset, pidFile: Self.userPidFile))
+        _ = runAsUser(KeepAwakeScript.stop(pmset: KeepAwakeScript.sudoPmset, pidFile: Self.userPidFile))
     }
 
     /// Settings → Keep Awake → Allow Without Password: installs the sudoers rule (one password).
+    /// A lid-closed session running then has root's watcher, which Stop could not end without
+    /// a password: it is ended in the same step, and one of the user's takes over.
     func allowWithoutPassword() {
-        _ = AdminShell.run(KeepAwakeScript.installRule(user: NSUserName()))
-        allowsWithoutPassword = FileManager.default.fileExists(atPath: KeepAwakeScript.ruleFile)
+        let install = KeepAwakeScript.installRule(user: NSUserName())
+        let handsOver = session?.lidClosed == true
+        let ran = runAsAdmin(handsOver ? "(\(install)) && { \(KeepAwakeScript.stop()); }" : install)
+        allowsWithoutPassword = ruleIsInstalled()
+        guard handsOver, ran, !startLidClosed(until: session?.endsAt) else { return }
+        session?.lidClosed = false
+        defaults.removeObject(forKey: Self.lidClosedRunningKey)
     }
 
     /// Removes the rule (one password). A lid-closed session running through sudo is stopped
@@ -89,16 +100,28 @@ final class KeepAwakeModel {
             script = KeepAwakeScript.stop(pmset: KeepAwakeScript.rootPmset, pidFile: Self.userPidFile) + "; "
                 + KeepAwakeScript.stop() + "; " + script
         }
-        guard AdminShell.run(script) else { return }
-        allowsWithoutPassword = FileManager.default.fileExists(atPath: KeepAwakeScript.ruleFile)
+        guard runAsAdmin(script) else { return }
+        allowsWithoutPassword = ruleIsInstalled()
         if session?.lidClosed == true { session?.lidClosed = false }
+    }
+
+    /// Turns lid-closed sleep off until `endsAt`. False when it did not run. Always ends an
+    /// older watcher first: one outlives its session by up to 20 s, and would turn sleep back
+    /// on in the middle of this one.
+    private func startLidClosed(until endsAt: Date?) -> Bool {
+        let deadline = endsAt.map { Int($0.timeIntervalSince1970) }
+        return runLidClosed { pmset, pidFile in
+            KeepAwakeScript.stop(pmset: pmset, pidFile: pidFile) + "; "
+                + KeepAwakeScript.start(deadline: deadline, emberPID: ProcessInfo.processInfo.processIdentifier,
+                                        pmset: pmset, pidFile: pidFile)
+        }
     }
 
     /// Runs a lid-closed script through sudo when the rule allows it, falling back to the
     /// password dialog. False when it did not run (the password was cancelled).
     private func runLidClosed(_ script: (_ pmset: String, _ pidFile: String) -> String) -> Bool {
-        if allowsWithoutPassword, UserShell.run(script(KeepAwakeScript.sudoPmset, Self.userPidFile)) { return true }
-        return AdminShell.run(script(KeepAwakeScript.rootPmset, KeepAwakeScript.pidFile))
+        if allowsWithoutPassword, runAsUser(script(KeepAwakeScript.sudoPmset, Self.userPidFile)) { return true }
+        return runAsAdmin(script(KeepAwakeScript.rootPmset, KeepAwakeScript.pidFile))
     }
 
     /// After a restart in the middle of a lid-closed session, sleep stays off: the watcher is
@@ -109,7 +132,7 @@ final class KeepAwakeModel {
         // A watcher still running (Ember was quit moments ago) turns sleep back on itself.
         let watcherRuns = [KeepAwakeScript.pidFile, Self.userPidFile].contains { FileManager.default.fileExists(atPath: $0) }
         guard Self.isSleepDisabled(), !watcherRuns else { return }
-        if allowsWithoutPassword, UserShell.run(KeepAwakeScript.stop(pmset: KeepAwakeScript.sudoPmset, pidFile: Self.userPidFile)) {
+        if allowsWithoutPassword, runAsUser(KeepAwakeScript.stop(pmset: KeepAwakeScript.sudoPmset, pidFile: Self.userPidFile)) {
             return
         }
         let alert = NSAlert()
@@ -119,7 +142,7 @@ final class KeepAwakeModel {
         alert.addButton(withTitle: "Leave It Off")
         NSApp.activate()
         if alert.runModal() == .alertFirstButtonReturn {
-            _ = AdminShell.run(KeepAwakeScript.stop())
+            _ = runAsAdmin(KeepAwakeScript.stop())
         }
     }
 
@@ -184,7 +207,7 @@ final class KeepAwakeModel {
 }
 
 /// Runs a shell command as the user, without asking anything.
-enum UserShell {
+nonisolated enum UserShell {
     /// False when it could not start or ended with an error (sudo refused without a password).
     static func run(_ shell: String) -> Bool {
         let process = Process()
@@ -199,7 +222,7 @@ enum UserShell {
 }
 
 /// Runs a shell command as root after macOS asks for the admin password.
-enum AdminShell {
+nonisolated enum AdminShell {
     /// False when the user cancelled the password or the command failed.
     static func run(_ shell: String) -> Bool {
         var error: NSDictionary?

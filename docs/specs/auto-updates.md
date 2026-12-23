@@ -31,6 +31,13 @@ GPL-3.0). It is Ember's first outside dependency, added as a Swift package.
 - The app itself is signed with the self-made **Ember Code Signing** certificate
   (decisions 2026-11-15). Releases use the same certificate, so macOS sees the same app
   after an update and keeps its permissions (Accessibility, Automation, Calendar).
+- **Ember is protected against other programs loading code into it** (since 1.1.1; decisions 2026-12-23): the
+  hardened runtime is on in every build, and a release carries no debugging permission
+  (`get-task-allow`). `Ember/Ember.entitlements` holds what the hardened app still needs:
+  Apple Events (Music, Spotify), Calendars, and `disable-library-validation`, without which
+  macOS refuses Sparkle and Ember does not open, because the self-made certificate has no
+  Team ID. `scripts/release.sh` stops if any of this is wrong. A new feature that needs the
+  camera, microphone, location, contacts or photos needs its entitlement there too.
 - **Both keys must be backed up** outside the Mac and outside the repository (an encrypted
   disk or a password manager). Losing the EdDSA key means installed copies can never be
   updated again; losing the certificate means every user re-allows the permissions after
@@ -51,7 +58,8 @@ for an update, what changed comes first, since that is what the update window sh
 
 `scripts/release.sh <version>` on the release Mac:
 1. sets the version (marketing version, and the build number one higher), builds Release
-   signed with Ember Code Signing;
+   signed with Ember Code Signing, without Xcode's debugging permission, and checks the
+   app's protection ("Trust" above);
 2. makes `Ember-<version>.zip` (for Sparkle) and `Ember.dmg` (for first downloads) in
    `build/release/` (ignored by git). The DMG keeps one name in every release, so the
    README's download button (`releases/latest/download/Ember.dmg`) always gets the newest

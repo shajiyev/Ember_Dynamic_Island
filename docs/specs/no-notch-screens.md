@@ -1,6 +1,6 @@
 # Screens without a notch (#28)
 
-Date: 2026-12-13. Status: built 2026-12-13 to 2026-12-16, for 1.1, not released yet (plan:
+Date: 2026-12-13. Status: built 2026-12-13 to 2026-12-16, released in 1.1 (plan:
 docs/plans/no-notch-screens.md); checked on macOS 26 and in the macOS 14 and 15 VMs.
 Part of release 1.1.
 

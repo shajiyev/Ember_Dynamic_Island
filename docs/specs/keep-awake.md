@@ -144,6 +144,16 @@ is filled, and the menu bar icon has a small dot. Nothing shows on the pill.
   and it had started it) and asks: "Your Mac was kept awake with the lid closed when it
   restarted. Switch sleep back on?", then asks for the password.
 - Only one session at a time; a new time replaces the running one.
+- **One watcher at a time** (2026-12-22): a watcher looks at the clock every 20 s, so it
+  outlives its session by up to that long. Every lid-closed start therefore ends an older
+  watcher first; before, one left over switched sleep back on in the middle of the next
+  session, and slept the Mac if the lid was closed. Allow Without Password, turned on during
+  a lid-closed session, ends root's watcher in the same password step and starts one of the
+  user's with the same end, since Stop could not end root's without a password.
+  The watcher is ended with `kill -9` (2026-12-23): macOS's password helper starts root's
+  watcher with the ordinary signal blocked, so a plain `kill` never ended it. After Stop it
+  ran on until its end time or Ember's quit, and then switched sleep back on, in the middle
+  of a later session too.
 
 ## Settings → Keep awake
 
@@ -209,6 +219,9 @@ with its dot is drawn once into a template image.
 - `Ember/KeepAwake/KeepAwakeStyle.swift` — Tab or Pop-up; `AppSettings.keepAwakeStyle`,
   `showsKeepAwakeCup`; `isOn(.keepAwake)` is false as a pop-up, so it is no tab and its tab
   is drawn faded in Settings' previews.
+- `Ember/KeepAwake/KeepAwakeModel.swift` — the session; `startLidClosed(until:)` is the only
+  way a watcher starts, and ends an older one first. Its `init` takes stand-ins for the two
+  shells and the rule, for the tests.
 - `Ember/KeepAwake/KeepAwakeScript.swift` — the watcher; `sleepIfLidClosed` sleeps the Mac
   when the watcher ends with the lid closed.
 
@@ -228,6 +241,10 @@ with its dot is drawn once into a template image.
   lid closing. The watcher must sleep it itself (`sleepIfLidClosed`). When the screen has
   already turned off, idle sleep may get there a moment first and the log says "Idle Sleep";
   to see the watcher's own "Software Sleep", hold the screen on (`caffeinate -d`).
+- There are two watcher files: root's in `/var/run`, the user's in the temporary folder. A
+  script ends only the watcher in the file it is given, and the user cannot end root's.
+- What macOS's password helper starts has SIGTERM blocked, and passes that on: end root's
+  watcher with `kill -9`. The user's own (through sudo) does not have it blocked.
 - `sleepIfLidClosed` runs inside the single-quoted watcher: no single quotes in it. Its
   patterns use `.` for the quote after the key (`ClamshellState. = Yes`).
 
@@ -251,6 +268,17 @@ For the lid-closed end (2026-12-05), written first:
 - `KeepAwakeScriptTests.theWatcherPutsTheMacToSleepWhenItEndsWithTheLidClosed`: the check
   reads both lid flags, ends in `pmset sleepnow`, has no single quote, and runs after sleep
   is switched back on.
+
+For one watcher at a time (2026-12-22), written first, in `KeepAwakeModelTests` (stand-ins for
+the shells: no password, and the Mac's sleep is not touched):
+- a start ends a watcher left from a session that is over, before turning sleep off;
+- Allow Without Password hands a running session to a watcher of the user's, with the same end
+  and no other password; cancelled, it changes nothing; if the new watcher cannot start, the
+  session goes on with the lid open only; with nothing running it only installs the rule.
+
+For the watcher that outlived Stop (2026-12-23), written first:
+- `KeepAwakeScriptTests.stoppingEndsAWatcherThatWasStartedWithSignalsBlocked`: the real shell,
+  started with SIGTERM blocked and `echo` in place of `pmset`, is gone after Stop's script.
 
 Checked by hand on macOS 26 (2026-12-05): 30 min lid closed on battery with the screen held
 on by `caffeinate -d`; at the end the log showed "Software Sleep" 7 s after sleep came back

@@ -2278,3 +2278,44 @@ release. Reproduced by restarting BetterDisplay after Ember; the tap list
   list merges few notch apps (about 4 of some 30 tried; about 1 in 5 of last month's pull
   requests merged). The bigger launch sites all want real screenshots and a launch day,
   more than the user wants now.
+
+## 2026-12-22 — No macOS 27 check
+- **Decision:** Ember is not checked on macOS 27 before the launch, and the check planned for
+  after 1.0 (release plan, Task 7) is dropped. The user's choice. The release notes keep
+  saying that Ember is not tested there.
+
+## 2026-12-22 — Keep awake: every start ends the watcher before it
+- **Decision:** a lid-closed start always ends an older watcher first, and Allow Without
+  Password hands a running session from root's watcher to one of the user's in the same
+  password step.
+- **Why:** a watcher looks at the clock every 20 s, so it could still be running when the next
+  session began, and then switched sleep back on in the middle of it. The other way for Allow
+  Without Password, asking for the password once more on Stop, would break what it promises.
+
+## 2026-12-22 — The roadmap's status is short again
+- **Decision:** `docs/roadmap.md` opens with a short Current status (released, not released,
+  next); everything that was in it, word for word, is under "Log" at the end of the file.
+- **Why:** it had grown to over 500 lines, so it no longer showed where the project stands.
+
+## 2026-12-23 — Ember is hardened, with Sparkle let through
+- **Decision:** the hardened runtime is on in every build, Debug too, and
+  `scripts/release.sh` leaves out Xcode's debugging permission (`get-task-allow`) and stops
+  if the app is not protected. `Ember.entitlements` gains `disable-library-validation` and
+  `personal-information.calendars`.
+- **Why:** 1.1 shipped with neither protection, so a program already running on the Mac could
+  load its code into Ember and might use the permissions the user gave it. Tried on both: the
+  same injected library ran inside 1.1 and did not run inside the new build.
+- **Why the exception:** macOS lets a hardened app load only libraries with its own Team ID,
+  and a self-made certificate has none, so without it Sparkle is refused and Ember does not
+  open. It is the weaker spot that stays, until Ember has an Apple Developer ID.
+- **Why Debug too:** the build used every day then has the released app's limits, so a
+  missing entitlement shows up before a release. The debugging permission is left out by the
+  script, not the project, so Instruments still works on a Release build.
+
+## 2026-12-23 — Keep awake: Stop ends the watcher with kill -9
+- **Decision:** the watcher is ended with `kill -9`, not a plain `kill`.
+- **Why:** the user's check on 2026-12-23 left a trace in the Mac's log: a watcher started
+  with the password went on every 20 s after Stop, until Ember quit. macOS's password helper
+  starts it with the ordinary signal blocked (worked out from the log and from a copy started
+  that way, which survived `kill` and not `kill -9`). It has nothing to tidy up: `stop`
+  removes its file and switches sleep back on itself.

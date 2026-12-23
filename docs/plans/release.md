@@ -98,6 +98,7 @@ page's rework (docs/specs/landing-page.md, "Redesign after v1").
   by the same file named `Ember.dmg`, and the notes say so.
 
 ### Task 7: macOS 27 check on the real Mac, after 1.0 (the user)
+**Dropped 2026-12-22, the user's choice** (docs/decisions.md). As it was planned:
 - [ ] When the user updates the Mac to macOS 27 (27.2.1 offered on 2026-12-03; a Time
   Machine backup first is insurance, not a step of the update; a second volume did not fit
   on the disk, and other user accounts share one macOS), or on someone else's MacBook with
@@ -244,3 +245,21 @@ sure nothing Ember uses is missing on older releases of 14.
   14 VM, the DMG downloaded from the Release in Safari, to see the Gatekeeper warning macOS 14
   users get (the shared-folder copy showed none) and add a line for it to the install steps
   if it differs from macOS 15's.
+
+## Part 5: release 1.1.1 (Keep awake, and the app's protection)
+
+### Task 1: Protect the app
+- [x] The check in `scripts/release.sh`, seen refusing 1.1's build first; then the hardened
+  runtime, the two entitlements, and no debugging permission in a release (2026-12-23).
+- [x] 692 tests passed on the hardened Debug build (macOS 26.6.2). The Release build opens
+  and loads Sparkle, an injected library is refused, and it meets 1.1's signing requirement,
+  so macOS should see the same app and keep its permissions.
+- [x] The user's check, from Xcode Run (2026-12-23, all passed): Music or Spotify shows and answers its buttons;
+  calendar events and reminders show, and a reminder can be ticked off; the volume and
+  brightness keys show in the pill; AirDrop from the shelf opens.
+
+### Task 2: Release 1.1.1
+- [ ] The notes finished (Requirements, Install, Feedback), then `scripts/release.sh 1.1.1`
+  and the checks listed in Part 4, Task 4.
+- [ ] Before it is published, the update from 1.1 tried locally, as in Part 1, Task 3: it
+  installs, Ember opens again, and the permissions are kept.

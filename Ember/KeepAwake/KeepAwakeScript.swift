@@ -35,9 +35,10 @@ nonisolated enum KeepAwakeScript {
         + "echo \"$c\" | grep -q \"ClamshellState. = Yes\" && "
         + "echo \"$c\" | grep -q \"ClamshellCausesSleep. = Yes\" && /usr/bin/pmset sleepnow"
 
-    /// Ends the watcher, if any, and turns sleep back on.
+    /// Ends the watcher, if any, and turns sleep back on. `-9`, as macOS's password helper
+    /// starts root's watcher with the ordinary signal blocked: a plain `kill` left it running.
     static func stop(pmset: String = rootPmset, pidFile: String = pidFile) -> String {
-        "if [ -f \(pidFile) ]; then kill $(cat \(pidFile)) 2>/dev/null; rm -f \(pidFile); fi; \(pmset) -a disablesleep 0"
+        "if [ -f \(pidFile) ]; then kill -9 $(cat \(pidFile)) 2>/dev/null; rm -f \(pidFile); fi; \(pmset) -a disablesleep 0"
     }
 
     /// Settings → Keep Awake → Allow Without Password: a sudoers rule that lets the user run

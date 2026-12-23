@@ -1,6 +1,58 @@
 # Roadmap
 
-## Current status (2026-12-22)
+## Current status (2026-12-23)
+- **Released:** 1.1 (build 5), on 2026-12-18, rebuilt 2026-12-20: every Mac with macOS 14 or
+  later, with or without a notch. All `v1` features are done (docs/features.md).
+- **Live:** https://www.getember.online, with the Download button on. The launch post is not
+  out yet.
+- **Done, not released:** Keep awake's lid-closed sessions no longer end early because of the
+  session before them (docs/specs/keep-awake.md, "One watcher at a time"). 693 tests pass on
+  macOS 26.6.2. For 1.1.1 (docs/releases/1.1.1.md).
+- **Done, not released:** Ember is protected against other programs loading code into it
+  (docs/specs/auto-updates.md, "Trust"). Also for 1.1.1.
+- **Next:**
+  1. Release 1.1.1 (docs/plans/release.md, Part 5): finish the notes, then try the update
+     from 1.1 locally before publishing. Both fixes passed the user's check (2026-12-23).
+  2. The text of the LinkedIn launch post. The feature film for it is ready.
+  3. When AlternativeTo approves Ember: suggest it on the NotchNook, The Boring Notch and
+     Alcove pages (docs/plans/landing-page.md, Part 43).
+  4. Early January 2027: Search Console's Performance → Queries, to tune the site's wording.
+- **Promised on the site (Soon), not built:** Clipboard history (#16) and Color picker (#17).
+- **Not planned:** a check on macOS 27 (decisions 2026-12-22).
+- **Later for the site, when the user asks:** testimonials, donations, a live GitHub star count.
+
+What was done, day by day, is in the Log at the end of this file.
+
+## Milestones (draft)
+0. **Foundation** — docs, license, Xcode project, README skeleton (incl. credits to Atoll & Boring Notch).
+1. **The pill** — notch-shaped window that sits over the notch, hover/expand/collapse,
+   menu bar icon, app icon. Spec: docs/specs/pill.md.
+2. **v1 features** — the `v1` table in docs/features.md.
+3. **Ship it** — DMG on GitHub Releases, Sparkle auto-updates, README first-launch
+   instructions for the Gatekeeper warning. Investigate a stable self-signed certificate
+   so permissions survive updates.
+   Before each public release: smoke-test on macOS 14 and macOS 15, each in its own virtual
+   machine on its newest release (macOS 14 since 2026-12-12).
+   **Before the first release: a real update** (2026-11-23): install version N on a test
+   account, publish N+1 with `scripts/release.sh`, update from the app, and check that the
+   permissions are kept. And the backups of the Sparkle key and the certificate exist
+   (docs/specs/auto-updates.md, "Trust").
+   **Before the first release: a real first run** (asked 2026-11-23): download the DMG into a
+   new user account (or, on one's own, `defaults delete io.github.shajiyev.Ember` and
+   `tccutil reset All io.github.shajiyev.Ember` first) and go through onboarding as a new
+   user would, Gatekeeper's warning included.
+   **Checkpoint before the first release: performance audit.** Go through the whole app and
+   prove it does not slow the Mac down. Measure with Instruments and Activity Monitor:
+   CPU and energy impact at rest (pill idle, always-on glow on), with each live activity
+   running, and with the panel open; memory over a long session (no leaks, no growth);
+   timers, polling and animations that keep running when nothing is visible. Write the
+   numbers down and fix anything that stands out before shipping.
+4. **After v1** — pick the order of the `later` features together; personal Homebrew tap.
+
+## Log
+Oldest first, each entry as it was written then. For where things stand now, see Current
+status above.
+
 - **Done:** project memory layout created (CLAUDE.md, docs/, .gitignore).
 - **Done:** v1 feature scope agreed — see docs/features.md (v1 / later / dropped).
 - **Done:** license chosen — GPL-3.0 (LICENSE added).
@@ -569,29 +621,3 @@
   announced until the coming-soon post of 2026-12-07). Checked in Safari on Mac and
   iPhone 2026-12-08. Later for the site, when the user asks: testimonials, donations, a live GitHub star count (the
   interactive Mac view was dropped 2026-12-07).
-
-## Milestones (draft)
-0. **Foundation** — docs, license, Xcode project, README skeleton (incl. credits to Atoll & Boring Notch).
-1. **The pill** — notch-shaped window that sits over the notch, hover/expand/collapse,
-   menu bar icon, app icon. Spec: docs/specs/pill.md.
-2. **v1 features** — the `v1` table in docs/features.md.
-3. **Ship it** — DMG on GitHub Releases, Sparkle auto-updates, README first-launch
-   instructions for the Gatekeeper warning. Investigate a stable self-signed certificate
-   so permissions survive updates.
-   Before each public release: smoke-test on macOS 14 and macOS 15, each in its own virtual
-   machine on its newest release (macOS 14 since 2026-12-12).
-   **Before the first release: a real update** (2026-11-23): install version N on a test
-   account, publish N+1 with `scripts/release.sh`, update from the app, and check that the
-   permissions are kept. And the backups of the Sparkle key and the certificate exist
-   (docs/specs/auto-updates.md, "Trust").
-   **Before the first release: a real first run** (asked 2026-11-23): download the DMG into a
-   new user account (or, on one's own, `defaults delete io.github.shajiyev.Ember` and
-   `tccutil reset All io.github.shajiyev.Ember` first) and go through onboarding as a new
-   user would, Gatekeeper's warning included.
-   **Checkpoint before the first release: performance audit.** Go through the whole app and
-   prove it does not slow the Mac down. Measure with Instruments and Activity Monitor:
-   CPU and energy impact at rest (pill idle, always-on glow on), with each live activity
-   running, and with the panel open; memory over a long session (no leaks, no growth);
-   timers, polling and animations that keep running when nothing is visible. Write the
-   numbers down and fix anything that stands out before shipping.
-4. **After v1** — pick the order of the `later` features together; personal Homebrew tap.

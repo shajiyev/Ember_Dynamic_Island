@@ -1,11 +1,12 @@
 # Ember — project guide for Claude
 
-Ember is a native macOS "Dynamic Island" for the MacBook notch: a black pill that sits
-around the notch, glows when something is happening, and expands into media controls,
-live activities and quick tools. It is intended for public, open-source release.
+Ember is a native macOS "Dynamic Island" for every Mac: a black pill that sits around the
+notch (or at the top of a screen without one), glows when something is happening, and
+expands into media controls, live activities and quick tools. It is intended for public,
+open-source release.
 
 ## Stack
-- Swift + SwiftUI, with AppKit for the notch window (borderless `NSPanel`) — *proposed, see docs/decisions.md*
+- Swift + SwiftUI, with AppKit for the notch window (borderless `NSPanel`)
 - Xcode 27 project at the repo root: `Ember.xcodeproj` (settings in the text file
   `Ember.xcodeproj/project.xcproj`), sources in `Ember/`. The `Ember/` folder is synced:
   any file added there is part of the app automatically — no project-file edit needed.
@@ -17,8 +18,8 @@ live activities and quick tools. It is intended for public, open-source release.
   Newer-only APIs must be wrapped in `if #available(...)`.
 - Distribution: free only — DMG on GitHub Releases + Sparkle; no paid Apple Developer
   account, not notarized. Never commit a signing Team ID or keys.
-- Displays: built-in notch display only in v1 (floating pill for other screens is feature #28, later).
-  Keep notch size/position computed in one place so #28 stays cheap.
+- Displays: the notch, and since 1.1 any other screen (a capsule or a drawn notch, #28).
+  The island's size and position are computed in one place: `Ember/Pill/NotchGeometry.swift`.
 
 ## Hard rules
 - **Reusing Atoll / Boring Notch code (both GPL-3.0, like Ember):** allowed. Three levels:

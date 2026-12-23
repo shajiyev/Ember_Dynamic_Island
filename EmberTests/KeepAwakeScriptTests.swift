@@ -1,3 +1,4 @@
+import Foundation
 import Testing
 @testable import Ember
 
@@ -34,8 +35,40 @@ struct KeepAwakeScriptTests {
 
     @Test func stoppingEndsTheWatcherAndTurnsSleepBackOn() {
         let script = KeepAwakeScript.stop()
-        #expect(script.contains("kill $(cat \(KeepAwakeScript.pidFile))"))
+        #expect(script.contains("kill -9 $(cat \(KeepAwakeScript.pidFile))"))
         #expect(script.hasSuffix("pmset -a disablesleep 0"))
+    }
+
+    /// macOS's password helper starts root's watcher with SIGTERM blocked, so a plain `kill`
+    /// left it running after Stop. The real shell, with `echo` in place of `pmset`.
+    @Test func stoppingEndsAWatcherThatWasStartedWithSignalsBlocked() async throws {
+        let pidFile = FileManager.default.temporaryDirectory.appending(path: "ember-test-\(UUID().uuidString).pid").path
+        let ember = ProcessInfo.processInfo.processIdentifier
+        try run("/usr/bin/perl", ["-MPOSIX", "-e", "sigprocmask(SIG_BLOCK, POSIX::SigSet->new(SIGTERM)); exec @ARGV",
+                                  "/bin/sh", "-c", KeepAwakeScript.start(deadline: nil, emberPID: ember, pmset: "echo", pidFile: pidFile)])
+        var watcher: pid_t?
+        for _ in 0..<50 where watcher == nil {
+            try await Task.sleep(for: .milliseconds(50))
+            watcher = (try? String(contentsOfFile: pidFile, encoding: .utf8)).flatMap { pid_t($0.trimmingCharacters(in: .whitespacesAndNewlines)) }
+        }
+        let pid = try #require(watcher)
+        defer { kill(pid, SIGKILL) }
+        #expect(kill(pid, 0) == 0)   // it runs
+
+        try run("/bin/sh", ["-c", KeepAwakeScript.stop(pmset: "echo", pidFile: pidFile)])
+        for _ in 0..<20 where kill(pid, 0) == 0 { try await Task.sleep(for: .milliseconds(50)) }
+        #expect(kill(pid, 0) != 0)
+        #expect(!FileManager.default.fileExists(atPath: pidFile))
+    }
+
+    private func run(_ path: String, _ arguments: [String]) throws {
+        let process = Process()
+        process.executableURL = URL(fileURLWithPath: path)
+        process.arguments = arguments
+        process.standardOutput = FileHandle.nullDevice
+        process.standardError = FileHandle.nullDevice
+        try process.run()
+        process.waitUntilExit()
     }
 
     @Test func theShellRunsWithAdminRightsAndItsQuotesEscaped() {
@@ -55,7 +88,7 @@ struct KeepAwakeScriptTests {
         #expect(script.contains("sudo -n /usr/bin/pmset -a disablesleep 0"))
         #expect(script.contains("echo $$ > /tmp/e.pid"))
         let stop = KeepAwakeScript.stop(pmset: KeepAwakeScript.sudoPmset, pidFile: "/tmp/e.pid")
-        #expect(stop.contains("kill $(cat /tmp/e.pid)") && stop.hasSuffix("sudo -n /usr/bin/pmset -a disablesleep 0"))
+        #expect(stop.contains("kill -9 $(cat /tmp/e.pid)") && stop.hasSuffix("sudo -n /usr/bin/pmset -a disablesleep 0"))
     }
 
     @Test func theRuleAllowsOnlyTheTwoSleepCommandsForThisUser() {

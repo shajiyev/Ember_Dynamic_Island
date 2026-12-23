@@ -1,10 +1,10 @@
 # Vision
 
 ## What
-Ember turns the MacBook notch into a living status surface. At rest it is a black pill
-that blends into the notch. When something happens (music playing, charging, a timer
-running) a warm glow and compact info appear beside the notch. Hover or click and it
-expands into controls and quick tools.
+Ember turns the MacBook notch, or the top of any Mac's screen, into a living status
+surface. At rest it is a black pill that blends into the notch. When something happens
+(music playing, charging, a timer running) a warm glow and compact info appear beside the
+notch. Hover or click and it expands into controls and quick tools.
 
 Brand: the logo is a warm-white block "E" with a tight rose glow on a graphite
 background (`assets/Ember_logo.svg`, spec docs/specs/logo.md). On screen, the pill is
@@ -34,4 +34,5 @@ black and lights up with a warm rose glow (Ember rose, `#D9776B`) when something
 
 ## Supported Macs
 - macOS 14 (Sonoma) or later; developed and tested on macOS 26.
-- v1: MacBooks with a notch, built-in display only. Floating pill for other screens comes later.
+- Any Mac, since 1.1: around the notch on a MacBook that has one; a capsule, or a drawn
+  notch, at the top of other screens and external monitors (docs/specs/no-notch-screens.md).

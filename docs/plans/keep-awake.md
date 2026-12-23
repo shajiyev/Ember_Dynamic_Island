@@ -611,3 +611,27 @@ removed on 2026-11-27 (`git show a124421~1:Ember/KeepAwake/KeepAwakeMenu.swift`,
   before, a cup in the panel's top row that opens its menu (Settings → Keep awake)."
 - [x] The user looks: Pop-up in both tab positions, a start and Stop from the cup's menu, the
   faded tab in Settings → General → Tabs, back to Tab.
+
+## Part 4: One watcher at a time (2026-12-22)
+
+Spec: docs/specs/keep-awake.md, "How it works". Found in the review of 2026-12-22: a
+lid-closed session could end early, because the watcher of the session before it was still
+running.
+
+**Files:** `Ember/KeepAwake/KeepAwakeModel.swift`; tests in `KeepAwakeModelTests` (new).
+
+- [x] The two shells and the rule's check can be replaced in `KeepAwakeModel.init`, so the
+  tests run without a password. No change in what it does.
+- [x] **Tests first** (the spec's Tests section lists them); the three about the fault failed.
+- [x] **Code.** `startLidClosed(until:)` ends an older watcher before every start;
+  `allowWithoutPassword()` hands a running lid-closed session over. 692 tests pass.
+- [x] The app's own shell text run for 43 s with a stand-in for `pmset`: the old one switched
+  sleep back on 20 s in, the new one did not, in both cases.
+- [x] The user looks, with Also with the lid closed on: start a session, Stop, start again
+  (2026-12-23, passed).
+- [x] Found in that check, from the Mac's log: a watcher started with the password went on
+  after Stop, because macOS's password helper starts it with SIGTERM blocked. A test with the
+  real shell failed first; `stop` now uses `kill -9`. 693 tests pass (2026-12-23).
+- [x] The user looks: after Remove…, start with the password, then, while it runs, Allow
+  Without Password…, then Stop (no password). The log shows no watcher going on after Stop.
+  Passed 2026-12-23, macOS 26.6.2: root's watcher ended at the hand-over, the user's at Stop.

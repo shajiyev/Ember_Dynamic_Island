@@ -163,7 +163,7 @@ are in [docs/](docs/): plans, specs, architecture, vision, roadmap, feature list
 ## For developers: building from source
 
 This is only for developers who want to compile Ember themselves. **You don't need it to
-use Ember:** once it's out, download it above, and that is all.
+use Ember:** download it above, and that is all.
 
 To build it, you need a Mac with Xcode 27 or later.
 
