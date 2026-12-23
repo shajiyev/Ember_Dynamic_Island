@@ -1,22 +1,17 @@
 # Roadmap
 
 ## Current status (2026-12-23)
-- **Released:** 1.1 (build 5), on 2026-12-18, rebuilt 2026-12-20: every Mac with macOS 14 or
-  later, with or without a notch. All `v1` features are done (docs/features.md).
+- **Released:** 1.1.1 (build 6), on 2026-12-23: the Keep awake fix for the lid closed, and
+  Ember protected against other programs loading code into it (docs/releases/1.1.1.md). Every
+  Mac with macOS 14 or later, with or without a notch. All `v1` features are done
+  (docs/features.md).
 - **Live:** https://www.getember.online, with the Download button on. The launch post is not
   out yet.
-- **Done, not released:** Keep awake's lid-closed sessions no longer end early because of the
-  session before them (docs/specs/keep-awake.md, "One watcher at a time"). 693 tests pass on
-  macOS 26.6.2. For 1.1.1 (docs/releases/1.1.1.md).
-- **Done, not released:** Ember is protected against other programs loading code into it
-  (docs/specs/auto-updates.md, "Trust"). Also for 1.1.1.
 - **Next:**
-  1. Release 1.1.1 (docs/plans/release.md, Part 5): finish the notes, then try the update
-     from 1.1 locally before publishing. Both fixes passed the user's check (2026-12-23).
-  2. The text of the LinkedIn launch post. The feature film for it is ready.
-  3. When AlternativeTo approves Ember: suggest it on the NotchNook, The Boring Notch and
+  1. The text of the LinkedIn launch post. The feature film for it is ready.
+  2. When AlternativeTo approves Ember: suggest it on the NotchNook, The Boring Notch and
      Alcove pages (docs/plans/landing-page.md, Part 43).
-  4. Early January 2027: Search Console's Performance → Queries, to tune the site's wording.
+  3. Early January 2027: Search Console's Performance → Queries, to tune the site's wording.
 - **Promised on the site (Soon), not built:** Clipboard history (#16) and Color picker (#17).
 - **Not planned:** a check on macOS 27 (decisions 2026-12-22).
 - **Later for the site, when the user asks:** testimonials, donations, a live GitHub star count.
@@ -621,3 +616,7 @@ status above.
   announced until the coming-soon post of 2026-12-07). Checked in Safari on Mac and
   iPhone 2026-12-08. Later for the site, when the user asks: testimonials, donations, a live GitHub star count (the
   interactive Mac view was dropped 2026-12-07).
+- **Released 1.1.1** (build 6, 2026-12-23): the review's two fixes, Keep awake with the lid
+  closed (docs/plans/keep-awake.md, Part 4) and the app's protection (docs/specs/auto-updates.md,
+  "Trust"). 693 app tests; checked by hand on macOS 26.6.2, in the macOS 14 and 15 VMs, and
+  with a practice update from 1.1 (docs/plans/release.md, Part 5).

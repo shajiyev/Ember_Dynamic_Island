@@ -259,7 +259,15 @@ sure nothing Ember uses is missing on older releases of 14.
   brightness keys show in the pill; AirDrop from the shelf opens.
 
 ### Task 2: Release 1.1.1
-- [ ] The notes finished (Requirements, Install, Feedback), then `scripts/release.sh 1.1.1`
-  and the checks listed in Part 4, Task 4.
-- [ ] Before it is published, the update from 1.1 tried locally, as in Part 1, Task 3: it
-  installs, Ember opens again, and the permissions are kept.
+- [x] The notes finished (Requirements, Install, Feedback).
+- [x] Before it is published, the update from 1.1 tried locally, as in Part 1, Task 3
+  (2026-12-23): GitHub's own 1.1, in Applications, updated itself to a practice 1.1.1 (build
+  5.1) from a feed on this Mac only; Ember opened again, and macOS's log shows no permission
+  prompt, with Accessibility, Calendar and Reminders still allowed. The first try updated
+  Xcode's own copy instead: move that one away first, and check which one runs.
+- [x] `scripts/release.sh 1.1.1` made build 6 (2026-12-23): 693 app tests and 158 site tests
+  pass, and the checks listed in Part 4, Task 4 passed.
+- [x] The DMG opened in the macOS 14 and macOS 15 VMs, the first protected version there: it
+  opens, the panel opens, Settings opens, Check for Updates… answers. Passed on both (the
+  user, 2026-12-23).
+- [ ] Published by the user: commit, tag v1.1.1, push, then the GitHub Release from the tag.
