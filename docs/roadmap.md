@@ -1,22 +1,19 @@
 # Roadmap
 
 ## Current status (2026-12-24)
-- **Released:** 1.1.2 (build 7), on 2026-12-24: Settings opens and closes like any other
-  app's window (docs/releases/1.1.2.md; docs/plans/settings.md, Part 21). Every
+- **Released:** 1.1.3 (build 8), on 2026-12-24: the notch tells you about an update until you
+  choose (docs/releases/1.1.3.md; docs/plans/auto-updates.md, Part 2). Every
   Mac with macOS 14 or later, with or without a notch. All `v1` features are done
   (docs/features.md).
 - **Live:** https://www.getember.online, with the Download button on. The launch post is not
   out yet.
 - **Done, website (2026-12-24):** on phones the top bar hides while scrolling down and comes
   back on the way up (docs/plans/landing-page.md, Part 44).
-- **Done, for 1.1.3 (2026-12-24):** the notch announces an update found by the daily check
-  (docs/specs/auto-updates.md; docs/plans/auto-updates.md, Part 2).
 - **Next:**
-  1. Check the update notice on macOS 14 and 15 in the VMs, then release 1.1.3.
-  2. The text of the LinkedIn launch post. The feature film for it is ready.
-  3. When AlternativeTo approves Ember: suggest it on the NotchNook, The Boring Notch and
+  1. The text of the LinkedIn launch post. The feature film for it is ready.
+  2. When AlternativeTo approves Ember: suggest it on the NotchNook, The Boring Notch and
      Alcove pages (docs/plans/landing-page.md, Part 43).
-  4. Early January 2027: Search Console's Performance → Queries, to tune the site's wording.
+  3. Early January 2027: Search Console's Performance → Queries, to tune the site's wording.
 - **Promised on the site (Soon), not built:** Clipboard history (#16) and Color picker (#17).
 - **Not planned:** a check on macOS 27 (decisions 2026-12-22).
 - **Later for the site, when the user asks:** testimonials, donations, a live GitHub star count.
@@ -631,3 +628,6 @@ status above.
 - **Released 1.1.2** (build 7, 2026-12-24): Settings opens and closes like any other app's
   window (docs/plans/settings.md, Part 21). 697 app tests; checked by hand on macOS 26.6.2
   and in the macOS 14 and 15 VMs (docs/plans/release.md, Part 6).
+- **Released 1.1.3** (build 8, 2026-12-24): the update notice in the notch, and no automatic
+  installs (docs/plans/auto-updates.md, Part 2). 712 app tests; checked by hand on macOS
+  26.6.2 and in the macOS 14 and 15 VMs (docs/plans/release.md, Part 7).

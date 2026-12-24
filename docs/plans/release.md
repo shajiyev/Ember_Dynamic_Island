@@ -283,3 +283,13 @@ sure nothing Ember uses is missing on older releases of 14.
 - [x] Published by the user (2026-12-24): commit, tag v1.1.2, push, then the GitHub Release.
   The downloads, the feed, the notes and the Updates page live, the same as the files built.
 - [x] The update installed on the user's Mac (2026-12-24), from a test copy of the next version.
+
+## Part 7: release 1.1.3 (the notch tells you about updates)
+
+- [x] The notice checked by the user on macOS 26 and in the macOS 14 and 15 VMs, from a test
+  copy that found the real 1.1.2 (2026-12-24; docs/plans/auto-updates.md, Part 2). 712 app
+  tests pass.
+- [x] `scripts/release.sh 1.1.3` made build 8 (2026-12-24), and the checks listed in Part 4,
+  Task 4 passed.
+- [ ] Published by the user: commit, tag v1.1.3, push, then the GitHub Release.
+- [ ] The update from 1.1.2 on the user's Mac, through Check for Updates….

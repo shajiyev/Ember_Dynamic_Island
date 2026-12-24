@@ -72,4 +72,4 @@ in `UpdateNoticeTests` (new), `LastingChoiceTests`.
 - [x] The user, from a test DMG with an older build number: the real daily check against the
   live feed shows the notice; Later, Skip and Update do what they say; Update installs.
   All works on macOS 26, and 1.1.2 installed (2026-12-24).
-- [ ] macOS 14 and 15 in the VMs.
+- [x] macOS 14 and 15 in the VMs (2026-12-24).
