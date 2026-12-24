@@ -1,7 +1,7 @@
 // Builds the website's Updates page, site/updates/index.html (getember.online/updates),
 // from what each release already has: its version and date in site/appcast.xml, and its
-// notes in docs/releases/<version>.md (the GitHub Release's text and Sparkle's update
-// window). Newest first. scripts/release.sh runs it after adding a version to the appcast;
+// notes in docs/releases/<version>.md (the GitHub Release's text). Sparkle's update window
+// shows their summary and links here. Newest first. scripts/release.sh runs it after adding a version to the appcast;
 // it can also be run by hand after a fix to the notes:
 //
 //   node scripts/updates-page.mjs

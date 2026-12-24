@@ -58,7 +58,9 @@
       <sparkle:version>7</sparkle:version>
       <sparkle:shortVersionString>1.1.2</sparkle:shortVersionString>
       <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
-      <sparkle:releaseNotesLink>https://raw.githubusercontent.com/shajiyev/Ember_Dynamic_Island/main/docs/releases/1.1.2.md</sparkle:releaseNotesLink>
+      <description sparkle:format="markdown">Settings opens and closes like any other app's window.
+
+[See what's new in Ember 1.1.2](https://www.getember.online/updates/)</description>
       <enclosure url="https://github.com/shajiyev/Ember_Dynamic_Island/releases/download/v1.1.2/Ember-1.1.2.zip" type="application/octet-stream" sparkle:edSignature="4AmCr3yMwrz9BP4yJW+Z23U22DpSbQC4ndqxeAgusHOYjrRpicO9AbkxhvZIsKUHHGQDyIBgnGlEjJ7XT4ozBQ==" length="5354342" />
     </item>
   </channel>

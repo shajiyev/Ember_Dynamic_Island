@@ -177,9 +177,7 @@ In this order; unchanged answers stay as on today's page.
   AirDrop them · run a timer and see it count down by the notch · get a heads-up before
   your next event · keep your Mac awake, even with the lid closed. Chosen over GitHub Releases because non-technical visitors should land on a
   page that looks like Ember, not on a developer site.
-- The in-app update window shows the same page, so each release is written once. Needs
-  `scripts/release.sh`'s `sparkle:releaseNotesLink` to point there (today it points to
-  the GitHub release).
+- The in-app update window shows the summary and links to this page (since 2026-12-24; docs/specs/auto-updates.md).
 
 ### Closing (agreed for now)
 

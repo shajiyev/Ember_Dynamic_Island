@@ -280,5 +280,6 @@ sure nothing Ember uses is missing on older releases of 14.
   of the same code (2026-12-24; docs/plans/settings.md, Part 21). 697 app tests pass.
 - [x] `scripts/release.sh 1.1.2` made build 7 (2026-12-24), and the checks listed in Part 4,
   Task 4 passed.
-- [ ] Published by the user: commit, tag v1.1.2, push, then the GitHub Release from the tag.
+- [x] Published by the user (2026-12-24): commit, tag v1.1.2, push, then the GitHub Release.
+  The downloads, the feed, the notes and the Updates page live, the same as the files built.
 - [ ] The update checked on the user's Mac, through Check for Updates….

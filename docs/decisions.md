@@ -2361,3 +2361,13 @@ release. Reproduced by restarting BetterDisplay after Ember; the tap list
   event before, so slow scrolls count and a resting thumb does not. A small script, because
   the CSS that can do this was not expected to work in Safari. A file of its own, so the
   Updates page does not load all of `motion.js`.
+
+## 2026-12-24 — The update window links to the Updates page
+- **Decision:** Sparkle's window no longer shows all the release notes, only their one-line
+  summary and a link, "See what's new in Ember <version>", to getember.online/updates (the
+  user's ask).
+- **Why:** whoever wants to see the changes goes to the page, which has every version, newest
+  first.
+- **How:** in the update feed only, so every installed version since 1.0 gets it. Sparkle
+  keeps the box at least 200 pt tall, so it looks mostly empty; a smaller window would mean
+  building our own.

@@ -1223,7 +1223,7 @@ from 2026-12-07 until the launch, 2026-12-20, while the page said Ember was comi
 - **Where:** `site/updates/index.html`, so `getember.online/updates/`.
 - **Built, not written:** `scripts/updates-page.mjs` makes it from what each release
   already has: its version and date from `site/appcast.xml`, its notes from
-  `docs/releases/<version>.md` (the GitHub Release's text and Sparkle's update window).
+  `docs/releases/<version>.md` (the GitHub Release's text). Sparkle's update window links to this page.
   `scripts/release.sh` runs it after adding a version to the appcast; after a fix to the
   notes, run `node scripts/updates-page.mjs` by hand. Never edit the page itself.
 - **What it shows:** the main page's top bar (Ember back home, the light/dark switch,

@@ -12,7 +12,9 @@ GPL-3.0). It is Ember's first outside dependency, added as a Swift package.
 ## How it works for the user
 
 - Once a day Ember reads a small file online, the **appcast**, which lists its versions.
-  When a newer one is there, Sparkle's own window shows its notes with **Install Update**,
+  When a newer one is there, Sparkle's own window shows the version's one-line summary and a
+  link, **See what's new in Ember <version>**, to the website's Updates page (since
+  2026-12-24; before, all the notes), with **Install Update**,
   **Remind Me Later** and **Skip This Version**. Install downloads it, replaces Ember and
   opens it again. Nothing installs without the user's click.
 - Sparkle asks on the second launch whether to check automatically (its standard
@@ -54,7 +56,7 @@ GPL-3.0). It is Ember's first outside dependency, added as a Swift package.
 ## Releasing a version
 
 First write the notes in `docs/releases/<version>.md` (the script stops without them):
-for an update, what changed comes first, since that is what the update window shows.
+their first paragraph is the summary the update window shows, so keep it to one sentence.
 
 `scripts/release.sh <version>` on the release Mac:
 1. sets the version (marketing version, and the build number one higher), builds Release
@@ -66,10 +68,9 @@ for an update, what changed comes first, since that is what the update window sh
    (live since the launch, 2026-12-20; until then a "Coming soon" picture, not a link);
 3. signs the zip with Sparkle's `sign_update` (the key from the keychain);
 4. adds the version to `site/appcast.xml` with its signature, size, the download address
-   and a link to its notes file on `main` (raw.githubusercontent.com). A link ending in
-   `.md` is drawn as Markdown in Sparkle's window; the GitHub Release page showed only
-   GitHub's header there (seen 2026-12-04). From `main`, a fix to the notes reaches the
-   window too;
+   and the update window's text: Markdown in the entry itself, the notes' first
+   paragraph and a link to the website's Updates page (tested in `site/tests/updates-page.test.mjs`). Without
+   `sparkle:releaseNotesLink`, which Sparkle would show instead;
 5. rebuilds the website's Updates page (`site/updates/`, `scripts/updates-page.mjs`) from
    the appcast and the notes (docs/specs/landing-page.md, "The Updates page").
 

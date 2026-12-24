@@ -25,15 +25,15 @@ APPCAST="$ROOT/site/appcast.xml"
 REPO="https://github.com/shajiyev/Ember_Dynamic_Island"
 DRY_RUN="${DRY_RUN:-0}"
 
-# The release notes: the GitHub Release's text, and what Sparkle's update window shows. The
-# window gets the file itself from main (a link ending in .md is drawn as Markdown; the
-# Release page would show GitHub's header instead), so a fix to the notes reaches it too.
+# The release notes: the GitHub Release's text and the website's Updates page. Sparkle's
+# update window shows their first paragraph, the summary, and a link to that page.
 NOTES="docs/releases/$VERSION.md"
-NOTES_URL="https://raw.githubusercontent.com/shajiyev/Ember_Dynamic_Island/main/$NOTES"
-if [ "$DRY_RUN" != 1 ] && [ ! -f "$ROOT/$NOTES" ]; then
+if [ ! -f "$ROOT/$NOTES" ]; then
     echo "Write the release notes in $NOTES first." >&2
     exit 1
 fi
+# On one line, with & and < written the way XML needs.
+SUMMARY=$(awk '!NF { exit } { printf "%s%s", (NR > 1 ? " " : ""), $0 }' "$ROOT/$NOTES" | sed -e 's/&/\&amp;/g' -e 's/</\&lt;/g')
 
 # 1. The version.
 BUILD=$(sed -n 's/.*"CURRENT_PROJECT_VERSION": "\([0-9]*\)".*/\1/p' "$PROJECT" | head -n 1)
@@ -101,7 +101,9 @@ ITEM="    <item>
       <sparkle:version>$BUILD</sparkle:version>
       <sparkle:shortVersionString>$VERSION</sparkle:shortVersionString>
       <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
-      <sparkle:releaseNotesLink>$NOTES_URL</sparkle:releaseNotesLink>
+      <description sparkle:format=\"markdown\">$SUMMARY
+
+[See what's new in Ember $VERSION](https://www.getember.online/updates/)</description>
       <enclosure url=\"$REPO/releases/download/v$VERSION/Ember-$VERSION.zip\" type=\"application/octet-stream\" $SIGNATURE />
     </item>"
 if [ "$DRY_RUN" = 1 ]; then
