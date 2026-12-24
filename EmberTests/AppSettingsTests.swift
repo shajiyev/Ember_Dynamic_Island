@@ -632,12 +632,12 @@ struct AppSettingsTests {
         #expect(settings.openSideRoom == TopRowLayout.sideRoom(left: 4, right: 0, showsBattery: true))
     }
 
-    @Test func anArrangementSavedWithFourTabsGetsTheNewOnesWhereThereIsRoom() {
+    @Test func anArrangementSavedWithFourTabsGetsTheNewOnesOnTheLeft() {
         let defaults = freshDefaults()
         defaults.set(["music", "shelf", "timer", "calendar"], forKey: "tabsLeft")
         defaults.set([String](), forKey: "tabsRight")
         let read = AppSettings(defaults: defaults).tabArrangement
-        #expect(read.right == [.clipboard] && read.left.last == .keepAwake)
+        #expect(read == .standard)
     }
 
     @Test func onboardingIsNotDoneAtFirstAndNoResetUndoesIt() {
@@ -649,18 +649,21 @@ struct AppSettingsTests {
         #expect(settings.onboarded && AppSettings(defaults: defaults).onboarded)
     }
 
-    /// Allowing the clipboard in System Settings can quit and reopen Ember mid-welcome.
-    @Test func aRestartWhileTheWelcomeWaitsForTheClipboardDoesNotStartItAfresh() {
+    @Test func whoeverUpdatesIsOfferedTheClipboardOnce() {
         let defaults = freshDefaults()
-        let settings = AppSettings(defaults: defaults)
-        #expect(settings.startsWelcomeAfresh)
-        settings.welcomeWaitsForClipboard = true
+        #expect(!AppSettings(defaults: defaults).offersClipboard)   // new: the welcome asks
+        defaults.set(true, forKey: "onboarded")                     // as 1.1.3 leaves it
+        let updated = AppSettings(defaults: defaults)
+        #expect(updated.offersClipboard)
+        updated.clipboardOffered = true
+        #expect(!AppSettings(defaults: defaults).offersClipboard)
+    }
 
-        let relaunched = AppSettings(defaults: defaults)
-        #expect(relaunched.welcomeWaitsForClipboard && !relaunched.startsWelcomeAfresh)
-        relaunched.welcomeWaitsForClipboard = false
-        relaunched.onboarded = true
-        #expect(!AppSettings(defaults: defaults).startsWelcomeAfresh)
+    @Test func theClipboardIsNotOfferedWhereItIsAlreadyOn() {
+        let defaults = freshDefaults()
+        defaults.set(true, forKey: "onboarded")
+        defaults.set(true, forKey: "clipboardOn")
+        #expect(!AppSettings(defaults: defaults).offersClipboard)
     }
 
     @Test func beforeOnboardingMusicIsTurnedOffSoNothingAsksUnasked() {

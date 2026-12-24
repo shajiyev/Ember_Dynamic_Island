@@ -12,10 +12,14 @@
 - **Done, for 1.2 (2026-12-24):** Settings → About and the welcome screens say "Mac", not
   "MacBook's notch" (docs/releases/1.2.md); every feature's spec has its Gotchas and Tests.
 - **Done, for 1.2 (2026-12-25):** Clipboard history (#16, docs/plans/clipboard-history.md): the
-  tab, its search and settings, the welcome page, and what Ember says if macOS asks before it
-  reads the clipboard. With it, a Colour for the Clipboard and Keep awake tabs, and a count beside
-  Clear all there and on the Shelf (the website's File shelf card too). 752 app tests, 120 site
-  tests; checked by the user on macOS 26.6.2 and in the macOS 14 and 15 VMs.
+  tab, its search and settings, and the welcome page. With it, a Colour for the Clipboard and Keep awake tabs, and a count beside
+  Clear all there and on the Shelf (the website's File shelf card too). Checked by the user on
+  macOS 26.6.2 and in the macOS 14 and 15 VMs.
+- **Done, for 1.2 (2026-12-25):** whoever updates is asked about the Clipboard once, tried with a
+  real update from 1.1.3 to a practice 1.2 in the macOS 15 VM; and a narrower capsule for the
+  song, the timer and an update, with the icon closer to its left end (docs/specs/
+  no-notch-screens.md; the website's Any screen card too), checked by the user on macOS 26.6.2
+  and 15.6.1. 751 app tests, 120 site tests.
 - **Next:**
   1. Release 1.2; with it, the website's Soon tag on Clipboard history goes.
   2. Then the LinkedIn launch post: it waits for 1.2, a cleaner number to launch with (the

@@ -17,9 +17,9 @@ export const APP = {
   // and below (NotchGeometry, init(capsuleOn:)).
   capsule: { width: 60, height: 16, top: 4 },
   // A steady activity (a song playing, a timer running): PillMetrics.capsuleSteadyActivityWidth,
-  // 73% of the menu bar tall, centred on the resting capsule; the cover, symbol and
-  // equalizer capsuleEndGap from its ends.
-  activity: { width: 120, height: 18, top: 3, endGap: 10 },
+  // 73% of the menu bar tall, centred on the resting capsule; the cover or symbol
+  // capsuleIconGap from its left end, the equalizer capsuleEndGap from its right.
+  activity: { width: 96, height: 18, top: 3, iconGap: 3, endGap: 10 },
   // Open: the notch panel's black body (460 less its 19 pt flares each side),
   // PanelLayout.height, PillStyle's open capsule corners, TopRowLayout.capsuleRowInset.
   panel: { width: 422, height: 187, corners: 22, rowInset: 30 },

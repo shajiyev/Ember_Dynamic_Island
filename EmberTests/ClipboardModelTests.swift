@@ -5,14 +5,10 @@ import Testing
 private final class FakeClipboard: ClipboardAccess {
     private(set) var changeCount = 1
     var types: Set<String> = []
-    var needsPermission = false
     var reads = 0
-    /// What happens while the text is read: macOS's question, waiting for its answer.
-    var onRead: () -> Void = {}
     private var content: String?
     var text: String? {
         reads += 1
-        onRead()
         return content
     }
 
@@ -81,47 +77,6 @@ struct ClipboardModelTests {
         clipboard.copy("photo.png", types: ["public.utf8-plain-text", "public.file-url"])
         model.check()
         #expect(clipboard.reads == reads && model.list.items.isEmpty)
-        model.stop()
-    }
-
-    @Test func onceMacOSAsksItStopsReadingUntilItIsAllowed() {
-        let model = makeModel()
-        clipboard.onRead = { [clipboard] in clipboard.needsPermission = true }   // the first question
-        clipboard.copy("one")
-        model.check()
-        #expect(texts(model) == ["one"] && model.needsPermission)
-        let reads = clipboard.reads
-        clipboard.copy("two")
-        model.check()
-        #expect(clipboard.reads == reads)   // no second question
-        clipboard.onRead = {}
-        clipboard.needsPermission = false   // allowed in System Settings
-        model.check()
-        #expect(texts(model) == ["two", "one"] && !model.needsPermission)
-        model.stop()
-    }
-
-    @Test func refusedItNeverReadsAndOffItNeedsNothing() {
-        clipboard.needsPermission = true
-        let model = makeModel(after: "one")
-        #expect(model.needsPermission && clipboard.reads == 0)
-        model.stop()
-        #expect(!model.needsPermission)
-    }
-
-    @Test func aCopyMadeWhileMacOSAsksBringsNoSecondQuestion() {
-        let model = makeModel()
-        let reads = clipboard.reads
-        clipboard.onRead = { [clipboard] in
-            clipboard.onRead = {}
-            clipboard.copy("two")
-            model.check()   // the timer goes on while the question is open
-            #expect(clipboard.reads == reads + 1)
-        }
-        clipboard.copy("one")
-        model.check()
-        model.check()
-        #expect(texts(model).first == "two" && clipboard.reads == reads + 2)
         model.stop()
     }
 

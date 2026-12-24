@@ -25,10 +25,10 @@ nonisolated enum PillMetrics {
     static let capsuleActivityHeightShare: CGFloat = 0.73
     /// The capsule's width while a live activity shows; the activity's content goes inside.
     static let capsuleActivityWidth: CGFloat = 200
-    /// Narrower for a steady activity (music playing, a timer running) while no strip shows
-    /// below: with no notch between the wings, it needs less room. Alerts and strips keep
-    /// `capsuleActivityWidth`.
-    static let capsuleSteadyActivityWidth: CGFloat = 120
+    /// Narrower for a steady activity (music playing, a timer running, an update waiting) while
+    /// no strip shows below: with no notch between the wings, it needs less room. Alerts and
+    /// strips keep `capsuleActivityWidth`.
+    static let capsuleSteadyActivityWidth: CGFloat = 96
     /// The capsule's width at rest (Settings → Displays → Island width), well short of the
     /// activity width, so an activity always visibly grows out of it.
     static let capsuleWidthRange: ClosedRange<CGFloat> = 30...80
@@ -51,9 +51,18 @@ nonisolated enum PillMetrics {
     static let capsuleWingWidth: CGFloat = 40
     /// How far that content lies in from the capsule's ends.
     static let capsuleWingInset: CGFloat = 6
-    /// How far a cover, symbol or equalizer lies from the capsule's end: about as far as a
-    /// timer's countdown, whose text stays centred in its wing.
+    /// How far the cover or symbol lies from the left end of a capsule `height` tall: always
+    /// at the same place in its round end, so closer in a shorter one, where there is less
+    /// room above and below too. 5 pt in a 30 pt menu bar, 3 in a 24 pt one; the cover's
+    /// corners stay 2 pt or more clear of the outline.
+    static func capsuleIconGap(inHeight height: CGFloat) -> CGFloat { height / 2 - 6 }
+    /// How far the equalizer lies from the capsule's right end: about as far as a timer's
+    /// countdown, whose text stays centred in its wing.
     static let capsuleEndGap: CGFloat = 10
+    /// The song's cover on the closed island: at most 20 pt, as beside the notch, with 3 pt
+    /// above and below in a shorter capsule.
+    static func coverSize(inHeight height: CGFloat) -> CGFloat { min(20, height - 6) }
+    static let coverCornerRadius: CGFloat = 5
     /// The band at the very top of the screen that brings a hidden capsule out: this tall,
     /// and half the screen wide, centred (`NotchGeometry.revealArea`).
     static let revealHeight: CGFloat = 3

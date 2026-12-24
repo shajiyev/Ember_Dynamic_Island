@@ -331,7 +331,7 @@ on the panel's left instead, with its own order (docs/specs/tab-sidebar.md).
 | Tab position (built 2026-11-27) | Sidebar (Top row until 2026-11-28) | Two cards above the drawing, **Top row** and **Sidebar** (docs/specs/tab-sidebar.md). With Sidebar the drawing becomes the rail, dragged the same way; the rail keeps its own order (`tabsRail`), and the panel grows by the rail's room. Saved as `tabPlacement`. |
 
 - **New tabs** (a feature built later, or one missing from what was saved) start at the
-  end of the side with more room.
+  end of the left, next to the notch (until 2026-12-25, of the side with more room).
 - Saved as two lists of tab names (`tabsLeft`, `tabsRight`); names Ember no longer knows,
   and repeats, are dropped.
 - The tab order everywhere else (the opening tab's menu, the first tab when the remembered
@@ -691,7 +691,7 @@ Built 2026-12-24 with the feature (#16), after Shelf.
 
 | Setting | Default | What it does |
 |---|---|---|
-| Clipboard | off | The Clipboard tab. Off, Ember never looks at the clipboard and the list is emptied. Saved under `clipboardOn`. If macOS asks before Ember may read it (Apple's preview today), a row under it says "Not allowed yet" and opens System Settings. |
+| Clipboard | off | The Clipboard tab. Off, Ember never looks at the clipboard and the list is emptied. Saved under `clipboardOn`. |
 | Keep the last | 50 texts | 10, 25, 50, 100 or 200. A smaller number drops the oldest at once. Greyed out while Clipboard is off. Saved under `clipboardLimit`. |
 | Colour | The glow colour | The Clipboard tab's panel glow. See "Each feature's colour". Greyed out while Clipboard is off. |
 

@@ -1156,3 +1156,15 @@ card: `site/index.html`, `site/cards.css`, `site/tests/shelf-scene.test.mjs`.
   right (`TabArrangement.standard`).
 - [x] **Step 4: Checkpoint and commit.** #16 is done in docs/features.md. At the release, the
   website's Soon tag on Clipboard history goes.
+- [x] **Step 5: The update from 1.1.3** (the user's ask, 2026-12-25), in the macOS 15 VM: the real
+  1.1.3 updates itself to a practice 1.2 that only the VM offers (`update-a.sh` in the shared
+  folder). First run: the update, the settings and the tabs were fine, but nothing showed the
+  Clipboard, and with a saved order its tab would have gone right of the notch. Now its page opens
+  once after the update (`AppSettings.offersClipboard`) and a new tab always joins the left; 755
+  app tests. Second run (`update-c.sh`,
+  2026-12-25): the page opened by itself. macOS asked nothing, as for users today: the script
+  switches Apple's preview off.
+- [x] **Step 6: Without the way to System Settings** (the user, 2026-12-25). Steps 2b and 2c are
+  taken out again: `needsPermission`, `ClipboardPermission`, the pop-up, the row in Settings, the
+  note in the tab, and going on after Quit & Reopen. No macOS we know of asks. The page after an
+  update stays. 751 app tests.

@@ -61,10 +61,8 @@ struct OnboardingWindowTests {
         let defaults = UserDefaults(suiteName: "OnboardingWindowTests")!
         defaults.removePersistentDomain(forName: "OnboardingWindowTests")
         settings = AppSettings(defaults: defaults)
-        settings.welcomeWaitsForClipboard = true
         window = OnboardingWindow(settings: settings, calendar: CalendarModel(defaults: defaults),
                                   levels: LevelModel(volume: NoLevels(), brightness: NoLevels(), defaults: defaults),
-                                  clipboard: ClipboardModel(),
                                   askAccessibility: {}, openSettings: {})
     }
 
@@ -72,20 +70,14 @@ struct OnboardingWindowTests {
 
     @Test func closingTheWindowFinishesTheWelcome() {
         windowCloses()
-        #expect(settings.onboarded && !settings.welcomeWaitsForClipboard)
-    }
-
-    /// Quit & Reopen: AppKit closes the window too, right after `applicationWillTerminate`.
-    @Test func quittingWhileItWaitsForTheClipboardDoesNot() {
-        window.isQuitting = true
-        windowCloses()
-        #expect(!settings.onboarded && settings.welcomeWaitsForClipboard)
-    }
-
-    @Test func quittingOnAnotherPageStillDoes() {
-        settings.welcomeWaitsForClipboard = false
-        window.isQuitting = true
-        windowCloses()
         #expect(settings.onboarded)
+        #expect(!settings.offersClipboard)   // a new user was asked there
+    }
+
+    @Test func afterAnUpdateClosingTheClipboardPageEndsTheOffer() {
+        settings.onboarded = true
+        #expect(settings.offersClipboard)
+        windowCloses()
+        #expect(!settings.offersClipboard)
     }
 }

@@ -54,7 +54,7 @@ Back brings the earlier one in from the left. With Reduce Motion, they fade inst
 | **Glow** | Glow | "A soft glow around the notch shows when something is happening. Watch the notch as you choose." | Glow: Yes / No (the **Glow** switch, a sliding two-part button since 2026-12-06), and the colour circles with Custom (**Glow colour**) while Yes. The real notch glows above the window as they change. | Continue |
 | **Music** | Music | "Show what's playing in Apple Music or Spotify, with its controls in the panel." | A note row with a lock: "macOS asks once to let Ember talk to each player." | Not now · **Turn on** |
 | **Shelf** (added 2026-11-23) | Shelf | "Drag files onto the notch to keep them at hand. Ember can also put every new screenshot there." | A note row with a lock: "For screenshots, macOS asks once to let Ember see the folder they go to (the Desktop, unless you changed it)." Below, the **Hide macOS screenshot thumbnail** switch (on hides it; named the other way round until 2026-12-09, which read as confusing): "Screenshots then reach the shelf at once, not about 5 seconds later." Under it (added 2026-12-16, so new users learn the shelf can do it) the **Removing a file moves it to the Trash** switch, off: "Then the × and Clear all send the file itself to the Trash, not only off the shelf." It takes effect at once, whichever button is pressed (docs/specs/file-shelf.md). Turn on switches on Add screenshots to the shelf, which opens that folder once so macOS asks. | Not now · **Turn on** |
-| **Clipboard** (added 2026-12-24) | Clipboard | "Keep the text you copy at hand, and click it to copy it again." | A note row with a lock: "It stays in memory, never leaves your Mac, and is gone when Ember quits. Passwords marked as secret are never kept." It asks although it needs no permission: Ember looks at the clipboard only after a yes. If macOS asks before Ember may read it (Apple's preview today), the question comes with Turn on, then a pop-up that leads to System Settings, and the page stays until it says "Allowed". | Not now · **Turn on** |
+| **Clipboard** (added 2026-12-24) | Clipboard | "Keep the text you copy at hand, and click it to copy it again." | A note row with a lock: "It stays in memory, never leaves your Mac, and is gone when Ember quits. Passwords marked as secret are never kept." It asks although it needs no permission: Ember looks at the clipboard only after a yes. | Not now · **Turn on** |
 | **Keep Awake** (added 2026-12-10) | Keep awake | "Keep your Mac awake for a while from the cup tab, for an export, a download or a long task." | **Also with the lid closed** (a switch, off by default; the same setting as in Settings): "The Mac keeps working when you close it. macOS asks for your password when it starts and when you stop it." Added because the website's Keep awake card shows the lid closed, and the switch was otherwise only in Settings. | Continue |
 | **Calendar** | Calendar | "Your day's events and reminders beside the month. The month itself needs no permission." | Show Calendar Events and Show Reminders as switches, each asking for its own permission when switched on (as in Settings). | Continue |
 | **Volume & Brightness** | Volume & Brightness | "Show the volume and the screen's brightness in the pill, instead of macOS's own." | Show volume and Show brightness, both ticked; a note row with a lock: "Needs Accessibility, so Ember sees those keys first." After Turn on, that row shows "Waiting for Accessibility…" until it is allowed, then "Allowed". | Not now · **Turn on** |
@@ -76,9 +76,9 @@ Back brings the earlier one in from the left. With Reduce Motion, they fade inst
 - On the first launch, before the greeting, Music, Add screenshots to the shelf and both
   Volume & Brightness switches are turned off, so nothing asks for a permission before the user chooses. Timer, Shelf,
   Battery, Calendar's month and Keep awake work at once (they need none).
-- **Quit & Reopen** (macOS can offer it when the clipboard is allowed in System Settings): the
-  window opens again on the Clipboard page, without the greeting, and nothing chosen before is
-  turned off again (`AppSettings.welcomeWaitsForClipboard`, 2026-12-25).
+- **After an update** from a version before 1.2, the window opens once with the Clipboard page
+  alone, titled "New in Ember", without the greeting, Back and the dots (2026-12-25;
+  docs/specs/clipboard-history.md). Show Welcome Again closes it and starts from the greeting.
 - Onboarding is done once the window closes (Done or closed); saved under `onboarded`.
   Reset to Defaults on any page leaves it alone.
 - **Settings → About → Show Welcome Again** plays the greeting and the window again. On a
@@ -163,9 +163,6 @@ The lock rows' small tile uses General's grey.
 - **Glass only on macOS 26 and later.** On macOS 15 any background behind Settings' sidebar
   layout froze scrolling (decisions 2026-12-03). The onboarding does not scroll, but it
   keeps the same rule, so both windows look alike on each macOS.
-- **Quitting closes the window too:** AppKit does it right after `applicationWillTerminate`, so
-  `windowWillClose` comes although nobody closed it. While the welcome waits for the clipboard
-  that must not count as finishing it (`isQuitting`).
 - **One window size for every page,** so the window never resizes as the page turns; the
   overview is the tallest page and sets it.
 - **Turning a page:** the direction is set first and the page changes a moment later
@@ -178,8 +175,7 @@ The lock rows' small tile uses General's grey.
 `EmberTests/OnboardingTests.swift`: the page order (the website's, the overview first with
 no Back, Done last), which pages ask Turn on or Not now, the first and last pages showing
 the app icon and the others a tile in their feature's colour, and the hello line staying in
-its box; closing the window finishes the welcome, quitting while it waits for the clipboard
-does not. `EmberTests/PaletteTests.swift`: Glow is Ember rose, every feature has its own
+its box; closing the window finishes the welcome, and the Clipboard page after an update. `EmberTests/PaletteTests.swift`: Glow is Ember rose, every feature has its own
 colour (Feedback and About share one), every code is valid. By hand:
 macOS 26 in light and dark mode, and macOS 15 in the VM (solid background), from a fresh
 settings domain and from Show Welcome Again. Passed 2026-12-10 (macOS 26.6.2, and 15.6.1 in

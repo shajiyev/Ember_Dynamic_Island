@@ -2,8 +2,7 @@
 
 Designed with the user 2026-12-24, for 1.2. Status: built 2026-12-24
 (docs/plans/clipboard-history.md, Tasks 1 to 4c), checked by the user on macOS 26,
-and in the macOS 14 and 15 VMs (2026-12-25), the welcome with Apple's clipboard question on
-15.6.1.
+and in the macOS 14 and 15 VMs (2026-12-25).
 
 ## Goal
 
@@ -93,19 +92,10 @@ on the Clipboard tab, sees them newest first, searches for one, clicks it and pa
   tab's glow, as on the Shelf page (both asked by the user, 2026-12-24). The switch is also in
   the Features section of the menu bar menu. Found by the
   search ("clipboard", "copy", "paste", "history").
-- **If macOS asks before Ember may read the clipboard** (Apple's preview today; see Risks), it asks
-  once, when Clipboard is turned on (asked by the user, 2026-12-24). **Turn on** in the welcome
-  reads the clipboard at once, which brings the question. Then a pop-up, "Allow Ember once in
-  System Settings", with **Open System Settings** and Later, says what to change there; the page
-  stays, with "Waiting for System Settings…", "macOS asks before Ember can read what you copy.
-  Change Ember to Allow in System Settings, under Paste from Other Apps." and the same button,
-  until it says "Allowed". macOS can offer **Quit & Reopen** there: the welcome then opens again
-  on this page, with the choices made so far (`welcomeWaitsForClipboard`).
-  The Clipboard tab (in place of the list) and Settings → Clipboard say the same, for those who
-  turn it on in Settings or whose macOS starts asking later. Until it is allowed Ember reads
-  nothing, so the question does not come with every copy; then the last copy joins the list.
-  Where macOS does not ask, none of this shows.
-- People who update from 1.1.3 do not see the welcome again: the release notes tell them.
+- **After an update** from a version without it (before 1.2), Ember opens the welcome window once
+  with this page alone: Not now and Turn on, no "hello", no Back and no dots (the user,
+  2026-12-25: otherwise nothing tells them it exists). It closes with the answer and does not
+  come back (`AppSettings.offersClipboard`).
 
 ### Where the tab sits
 
@@ -113,7 +103,7 @@ on the Clipboard tab, sees them newest first, searches for one, clicks it and pa
   the right, before the battery). As the sixth tab there it makes the standard 460 pt panel about
   41 pt wider on a 185 pt notch, only while Clipboard is on.
 - **Sidebar:** after Shelf. In an order the user has already arranged, it joins the end, as
-  every new tab does; in the top row, the end of the side with more room.
+  every new tab does; in the top row, the end of the left.
 
 ## Text only, for good
 
@@ -160,8 +150,11 @@ choice; its list drops the Soon tag at release.
 - **Apple's clipboard question.** From macOS 15.4 there is a preview, off by default, in which
   macOS asks before an app reads the clipboard. Tried with Apple's preview switch on macOS
   26.6.2, 2026-12-24:
-  - Without the switch macOS does not ask. Whether macOS 27 does is not settled: nothing from
-    Apple was found, and other developers' reports say it does not yet.
+  - Without the switch macOS does not ask. Nor does macOS 27, by other developers' tests (not
+    ours): apps never asked about report always allowed, and no question comes, on 27.0.1
+    (github.com/ArmmGh/topstash/issues/39) and 27.2.1 (github.com/johnny4young/gancho/pull/524,
+    December 2026). macOS 27.2 removed the switch (Apple's release notes, Deprecations), so the
+    question can only be tried on 15.4 to 26.
   - With it, the change count and the names of a copy's forms bring no question; reading the
     text does: "“Ember” is trying to access the pasteboard.", Allow Paste or Don't Allow Paste.
   - Ember waits inside the read until it is answered. A copy made meanwhile does not stack a
@@ -169,10 +162,10 @@ choice; its list drops the Soon tag at release.
   - Allow Paste does not end it: the question came again with a later copy. Apple's header (`NSPasteboard.h`,
     `accessBehavior`): after the first question the app is on Ask, and only System Settings
     changes that to always allow or always deny.
-  - So Ember stops reading once it is on Ask or denied, and says where to allow it (Turning it
-    on). Without the switch, macOS 26.6.2 reports Ember as always allowed.
-  - Ember cannot send the user there in advance: System Settings lists an app only after the
-    first question.
+  - **Ember does nothing about it** (the user, 2026-12-25). A guide to System Settings was built
+    and taken out again: no one is asked today. Should macOS start asking, its question would
+    come with new copies until the user allows Ember in System Settings → Privacy & Security →
+    Paste from Other Apps; then this is worth another look (the guide is in commit a9514d6).
 
 ## Gotchas
 

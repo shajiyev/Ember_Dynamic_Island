@@ -13,7 +13,7 @@ const on = (screen) => STEPS.filter((s) => s.screen === screen);
 test("the app's own values: the capsule at rest, with a steady activity, and its open panel", () => {
   assert.equal(APP.menuBar, 24);
   assert.deepEqual(APP.capsule, { width: 60, height: 16, top: 4 });   // PillMetrics, NotchGeometry
-  assert.deepEqual(APP.activity, { width: 120, height: 18, top: 3, endGap: 10 });   // capsuleSteadyActivityWidth, 73% of 24
+  assert.deepEqual(APP.activity, { width: 96, height: 18, top: 3, iconGap: 3, endGap: 10 });   // capsuleSteadyActivityWidth, 73% of 24
   assert.deepEqual(APP.panel, { width: 422, height: 187, corners: 22, rowInset: 30 });
   assert.equal(APP.preset, 25 * 60);
   near(APP.openDelay, 0.1);

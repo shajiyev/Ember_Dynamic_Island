@@ -36,11 +36,11 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     let clipboard = ClipboardModel()
     /// The keyboard shortcut that opens and closes the panel (Settings → General).
     lazy var panelHotKey = GlobalHotKey { [weak self] in self?.islands.shortcutPressed() }
-    lazy var onboardingWindow = OnboardingWindow(settings: settings, calendar: calendar, levels: levels, clipboard: clipboard,
+    lazy var onboardingWindow = OnboardingWindow(settings: settings, calendar: calendar, levels: levels,
                                                  askAccessibility: { [weak self] in self?.mediaKeys.start(askForAccess: true) },
                                                  openSettings: { [weak self] in self?.settingsWindow.show() })
-    lazy var settingsWindow = SettingsWindow(settings: settings, calendar: calendar, levels: levels, clipboard: clipboard,
-                                             keepAwake: keepAwake, updater: updater,
+    lazy var settingsWindow = SettingsWindow(settings: settings, calendar: calendar, levels: levels, keepAwake: keepAwake,
+                                             updater: updater,
                                              hotKey: panelHotKey,
                                              notchWidth: { [weak self] in self?.islands.notchWidth },
                                              showExample: { [weak self] in self?.islands.show($0) },
@@ -93,7 +93,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             if on { mediaKeys.start(askForAccess: true) } else { mediaKeys.stop() }
         }
         // Before the first onboarding, nothing that needs a permission runs: it asks first.
-        if settings.startsWelcomeAfresh {
+        if !settings.onboarded {
             settings.prepareForOnboarding()
             for kind in LevelKind.allCases { levels.turn(kind, on: false) }
         }
@@ -114,22 +114,22 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
                                               updateNotice: updater.notice,
                                               openSettings: { [weak self] page in self?.settingsWindow.show(page: page) }))
         settingsWindow.prepare()
-        if settings.welcomeWaitsForClipboard {
-            onboardingWindow.show()   // back from Quit & Reopen: on with the welcome, without "hello"
-        } else if !settings.onboarded {
+        if !settings.onboarded {
             startOnboarding()
+        } else if settings.offersClipboard {
+            onboardingWindow.show()   // just updated: the Clipboard page, without "hello"
         }
     }
 
     func applicationWillTerminate(_ notification: Notification) {
         keepAwake.endOnQuit()
-        onboardingWindow.isQuitting = true
     }
 
     /// Onboarding: "hello" in the island on the pointer's screen, then the window from Get
     /// Started. With no screen yet (Ember started at login before the displays), straight to
     /// the window.
     func startOnboarding() {
+        onboardingWindow.close()   // after an update it may hold the Clipboard page alone
         guard islands.hasIsland else {
             onboardingWindow.show()
             return

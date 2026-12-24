@@ -7,10 +7,11 @@ struct OnboardingView: View {
     @Bindable var settings: AppSettings
     let calendar: CalendarModel
     let levels: LevelModel
-    let clipboard: ClipboardModel
     let askAccessibility: () -> Void
     let openSettings: () -> Void
     let finish: () -> Void
+    /// After an update: the Clipboard page alone, without Back and the page dots.
+    let onlyClipboard: Bool
     /// The page shown; the window gives the first one.
     @State var page: OnboardingPage
 
@@ -21,8 +22,6 @@ struct OnboardingView: View {
     @State private var showsVolume = true
     @State private var showsBrightness = true
     @State private var levelsTurnedOn = false
-    /// Clipboard: Turn on was pressed and macOS asks, so a pop-up says where to allow Ember.
-    @State private var explainsClipboard = false
     @State private var launchesAtLogin = LaunchAtLogin.status != .off
     @State private var thumbnailOn = ScreenshotThumbnail.isOn
 
@@ -43,12 +42,6 @@ struct OnboardingView: View {
         .frame(width: OnboardingLook.windowSize.width, height: OnboardingLook.windowSize.height)
         .modifier(OnboardingBackground(glowColor: settings.glowColor, glowOn: settings.glowOn))
         .animation(.smooth(duration: 0.35), value: page)
-        .alert("Allow Ember once in System Settings", isPresented: $explainsClipboard) {
-            Button("Open System Settings") { ClipboardPermission.openSystemSettings() }
-            Button("Later", role: .cancel) {}
-        } message: {
-            Text("Under Paste from Other Apps, change Ember to Allow, and macOS won't ask at every copy. If it offers Quit & Reopen, choose it: the welcome goes on from here.")
-        }
     }
 
     /// Moving on, the next page comes in from the right; Back brings the earlier one in from
@@ -151,18 +144,6 @@ struct OnboardingView: View {
         case .clipboard:
             OnboardingCard {
                 NoteRow("It stays in memory, never leaves your Mac, and is gone when Ember quits. Passwords marked as secret are never kept.")
-                if settings.welcomeWaitsForClipboard {
-                    if clipboard.needsPermission {
-                        CardRow("Waiting for System Settings…", detail: ClipboardPermission.note) {
-                            Button("Open System Settings") { ClipboardPermission.openSystemSettings() }
-                        }
-                    } else {
-                        CardCell {
-                            Label("Allowed", systemImage: "checkmark.circle.fill")
-                                .foregroundStyle(.green)
-                        }
-                    }
-                }
             }
         case .levels:
             OnboardingCard {
@@ -211,20 +192,22 @@ struct OnboardingView: View {
     private var bottomBar: some View {
         HStack {
             Group {
-                if let previous = page.previous {
+                if !onlyClipboard, let previous = page.previous {
                     Button("‹ Back") { go(to: previous, back: true) }
                         .buttonStyle(.borderless)
                 }
             }
             .frame(maxWidth: .infinity, alignment: .leading)
-            HStack(spacing: 6) {
-                ForEach(OnboardingPage.allCases, id: \.self) { each in
-                    Circle()
-                        .fill(each == page ? Color.primary : Color.secondary.opacity(0.35))
-                        .frame(width: 6, height: 6)
+            if !onlyClipboard {
+                HStack(spacing: 6) {
+                    ForEach(OnboardingPage.allCases, id: \.self) { each in
+                        Circle()
+                            .fill(each == page ? Color.primary : Color.secondary.opacity(0.35))
+                            .frame(width: 6, height: 6)
+                    }
                 }
+                .accessibilityHidden(true)
             }
-            .accessibilityHidden(true)
             HStack(spacing: 8) { buttons }
                 .frame(maxWidth: .infinity, alignment: .trailing)
         }
@@ -242,18 +225,9 @@ struct OnboardingView: View {
             Button("Not Now") { settings.screenshotsToShelf = false; moveOn() }
             Button("Turn On") { settings.screenshotsToShelf = true; moveOn() }
                 .modifier(MainButton())
-        case .clipboard where !settings.welcomeWaitsForClipboard:
-            Button("Not Now") { settings.clipboardOn = false; moveOn() }
-            Button("Turn On") {
-                settings.clipboardOn = true
-                clipboard.start()   // looks at once, so if macOS asks, it asks here
-                settings.welcomeWaitsForClipboard = clipboard.needsPermission
-                explainsClipboard = clipboard.needsPermission
-                if !clipboard.needsPermission { moveOn() }
-            }
-                .modifier(MainButton())
         case .clipboard:
-            Button("Continue") { settings.welcomeWaitsForClipboard = false; moveOn() }
+            Button("Not Now") { settings.clipboardOn = false; moveOn() }
+            Button("Turn On") { settings.clipboardOn = true; moveOn() }
                 .modifier(MainButton())
         case .levels where !levelsTurnedOn:
             Button("Not Now") {
@@ -278,7 +252,7 @@ struct OnboardingView: View {
     }
 
     private func moveOn() {
-        if let next = page.next { go(to: next, back: false) } else { finish() }
+        if !onlyClipboard, let next = page.next { go(to: next, back: false) } else { finish() }
     }
 
     /// Turns the page, sliding forward or back. The direction is set first and the page

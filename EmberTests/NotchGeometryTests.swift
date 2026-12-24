@@ -194,13 +194,35 @@ struct NotchGeometryTests {
     }
 
     @Test func aSteadyActivityMakesTheCapsuleNarrowerWhileNoStripShows() throws {
-        // Music playing or a timer running: 120 pt, centred, as tall as any activity's.
+        // Music playing, a timer running or an update waiting: 96 pt, centred, as tall as any
+        // activity's (120 until 2026-12-25: the middle still looked empty).
         // An alert, or a level or song strip below, keeps the 200 (the user's request,
         // 2026-12-16: no notch in between, so a steady activity needs less room).
-        #expect(capsule().rect(for: .active, steady: true) == CGRect(x: 2732, y: 1419, width: 120, height: 18))
+        #expect(capsule().rect(for: .active, steady: true) == CGRect(x: 2744, y: 1419, width: 96, height: 18))
         #expect(capsule().rect(for: .active, stripHeight: 32, steady: true).width == 200)
         #expect(capsule().rect(for: .active).width == 200)
         #expect(try geometry().rect(for: .active, steady: true) == geometry().rect(for: .active))
+    }
+
+    /// The song's cover is the widest and squarest thing at the capsule's round left end: its
+    /// corners keep about as far from the outline as its top and bottom do (3 pt).
+    @Test func aCoverStaysClearOfTheCapsulesRoundEnd() {
+        for height in stride(from: CGFloat(16), through: 26, by: 1) {   // menu bars of 22 to 36 pt
+            let size = PillMetrics.coverSize(inHeight: height)
+            let corner = PillMetrics.coverCornerRadius
+            let end = height / 2   // the radius, and the centre, of the round end
+            let across = min(PillMetrics.capsuleIconGap(inHeight: height) + corner - end, 0)
+            let down = end - (height - size) / 2 - corner
+            let clear = end - corner - (across * across + down * down).squareRoot()
+            #expect(clear >= 2 && clear <= 3)
+        }
+    }
+
+    /// In a shorter capsule the icon has less room above and below it, so it goes closer to
+    /// the end too: the same gap in both looked too wide in the shorter one.
+    @Test func theIconSitsCloserToTheEndInAShorterCapsule() {
+        #expect(PillMetrics.capsuleIconGap(inHeight: 22) == 5)   // a 30 pt menu bar
+        #expect(PillMetrics.capsuleIconGap(inHeight: 18) == 3)   // a 24 pt one
     }
 
     @Test func aStripBelowARestingCapsuleWidensItToTheActivityWidth() throws {

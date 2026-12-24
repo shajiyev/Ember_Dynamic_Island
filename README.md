@@ -116,9 +116,6 @@ Each one belongs to a feature you turn on, during the first launch or later in S
   another in the Screenshot app), so Ember can put each new one on the shelf. It looks only
   for new screenshots there. You can change it in System Settings → Privacy & Security →
   Files & Folders.
-- **Paste from Other Apps:** for Clipboard, only on a Mac where macOS asks before apps read
-  what you copy. Ember then reads nothing until you allow it in System Settings → Privacy &
-  Security → Paste from Other Apps.
 - **Accessibility:** for Show volume in the pill and Show brightness in the pill. Ember uses
   it to take the volume and mute keys, or the brightness keys, before macOS does, so the
   level shows in the pill instead of macOS's own indicator. Every other key goes on to

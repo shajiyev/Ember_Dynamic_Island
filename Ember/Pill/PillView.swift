@@ -76,7 +76,7 @@ struct PillView: View {
                                           inset: island == .notch ? style.topCornerRadius : PillMetrics.capsuleWingInset,
                                           wingWidth: island == .notch ? PillMetrics.wingWidth - style.topCornerRadius
                                                                       : PillMetrics.capsuleWingWidth,
-                                          endGap: island == .notch ? nil : PillMetrics.capsuleEndGap,
+                                          isOnCapsule: island == .capsule,
                                           height: stateHeight)
                                 .transition(controller.previousState == .open
                                             ? PillStyle.wingsFromPanel(spread: wingsSpread, timing: controller.timing)
@@ -215,21 +215,20 @@ private struct SideFade: View {
 
 /// A live activity's symbol in the left wing and its text in the right wing, centred in
 /// each wing: beside the notch, or at the ends of a capsule. On a capsule the symbol (or
-/// cover) and the equalizer go out towards its ends instead, `endGap` from them.
+/// cover) and the equalizer go out towards its ends instead (`PillMetrics.capsuleIconGap`,
+/// `capsuleEndGap`).
 private struct ActivityWings: View {
     let activity: LiveActivity
     /// How far the wings' content lies in from the island's edges.
     let inset: CGFloat
     /// The width of each wing's content.
     let wingWidth: CGFloat
-    /// On a capsule, how far the symbol, cover and equalizer lie from its ends; none centres them.
-    let endGap: CGFloat?
+    let isOnCapsule: Bool
     /// The island's height with the activity; the wings' content is centred within it.
     let height: CGFloat
 
     var body: some View {
-        // At most 20 pt, as beside the notch, with 3 pt above and below in a shorter capsule.
-        let artworkSize = min(20, height - 6)
+        let artworkSize = PillMetrics.coverSize(inHeight: height)
         HStack(spacing: 0) {
             Group {
                 if let artwork = activity.artwork {
@@ -237,21 +236,21 @@ private struct ActivityWings: View {
                         .resizable()
                         .aspectRatio(contentMode: .fill)
                         .frame(width: artworkSize, height: artworkSize)
-                        .clipShape(RoundedRectangle(cornerRadius: 5))
+                        .clipShape(RoundedRectangle(cornerRadius: PillMetrics.coverCornerRadius))
                 } else {
                     Image(systemName: activity.symbolName)
                         .font(.system(size: 13, weight: .semibold))
                         .foregroundStyle(activity.symbolColor)
                 }
             }
-            .padding(.leading, endGap.map { $0 - inset } ?? 0)
-            .frame(width: wingWidth, alignment: endGap == nil ? .center : .leading)
+            .padding(.leading, isOnCapsule ? PillMetrics.capsuleIconGap(inHeight: height) - inset : 0)
+            .frame(width: wingWidth, alignment: isOnCapsule ? .leading : .center)
             Spacer(minLength: 0)
             Group {
                 if activity.showsEqualizer {
                     EqualizerView(color: activity.symbolColor)
-                        .padding(.trailing, endGap.map { $0 - inset } ?? 0)
-                        .frame(width: wingWidth, alignment: endGap == nil ? .center : .trailing)
+                        .padding(.trailing, isOnCapsule ? PillMetrics.capsuleEndGap - inset : 0)
+                        .frame(width: wingWidth, alignment: isOnCapsule ? .trailing : .center)
                 } else {
                     Text(activity.text)
                         .font(.system(size: 11, weight: .semibold))   // "23:29" clear of the wing's edge

@@ -908,7 +908,7 @@ promises what the download cannot do yet).
     **monitor** and then a **MacBook without a notch** in its place, through black (a
     sideways camera pan was tried first; the user chose the fade). Nothing is on at first. On the monitor the pointer opens the capsule's panel on
     Music (a song paused, the Timer card's snowfall), presses play and leaves: the capsule
-    closes onto the song, 120 wide, its cover and equalizer near the ends, glowing in the
+    closes onto the song, 96 wide, its cover and equalizer near the ends, glowing in the
     song's blue. The monitor's screen fades to black (0.5 s), the MacBook takes its place
     (0.4 s) and its screen fades in (0.5 s); there the pointer opens the
     panel on Music (nothing played yet), clicks the Timer tab, 25m and Start, and leaves:
@@ -926,12 +926,12 @@ promises what the download cannot do yet).
     The monitor: 16:9, a thin even bezel, a stand. The MacBook: a 16:10 screen in a black
     bezel with a camera dot, 88% of the width, on a silver base with a thumb scoop. Both
     menu bars are 24 tall, unbroken. The capsule (`.pill.is-capsule`): 60 × 16, 4 from the
-    top; with a song or a running timer 120 × 18, 3 from the top, the cover (12) or symbol
-    and the equalizer 10 from its ends, the countdown centred in its 40 wing; open, 422 ×
+    top; with a song or a running timer 96 × 18 (120 until 2026-12-25), 3 from the top, the
+    cover (12) or symbol 3 from its left end, the equalizer 10 from its right, the countdown centred in its 40 wing; open, 422 ×
     187, corners 22, the content laid out on the full 460 under the clip, the top row's
     large tabs (22 wide, 13 pt icons, 6 apart; `TopRowLayout.fitting` with the notch width
     60) 30 in from the panel's edges (`TopRowLayout.capsuleRowInset`). Closing onto the
-    wings, they come in from the panel's edges, (422 − 120) / 2 = 151 out. Phones zoom in
+    wings, they come in from the panel's edges, (422 − 96) / 2 = 163 out. Phones zoom in
     on each capsule as on the notch. Checked in headless Chrome at 1440 and 390 px.
 
 ### Smooth on phones, and as the app does it (2026-12-18)

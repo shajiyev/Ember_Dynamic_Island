@@ -1175,9 +1175,9 @@ html:not(.js) .moments-nav { display: none; }
    island is a capsule (NotchGeometry, init(capsuleOn:)) two thirds of it tall, 60 wide
    (the default), 4 from the top, half-circle ends; its glows have the notch's defaults but
    go evenly all round, no Fade, a 1 pt line in every state (PillStyle.style(for:shape:)).
-   With a song or a running timer it is 120 × 18, centred on its rest (capsuleSteadyActivityWidth,
-   73% of the menu bar), the cover or symbol and the equalizer 10 from its ends
-   (capsuleEndGap), the countdown centred in its 40 wing. Open, it grows down from its top
+   With a song or a running timer it is 96 × 18, centred on its rest (capsuleSteadyActivityWidth,
+   73% of the menu bar), the cover or symbol 3 from its left end (capsuleIconGap), the
+   equalizer 10 from its right (capsuleEndGap), the countdown centred in its 40 wing. Open, it grows down from its top
    into the notch panel's black body, 422 × 187, all four corners 22, the content laid out
    on the full 460 under the clip; beside a 60 pt capsule the top row takes the large tabs
    (22, 13 pt icons, 6 apart) and gear, 30 in from the panel's edges rather than 24, clear
@@ -1217,7 +1217,7 @@ html:not(.js) .moments-nav { display: none; }
   --flare: 0px;
   --glow-strength: 70%;
   top: 3px;
-  width: 120px;
+  width: 96px;
   height: 18px;
   border-radius: 9px;
 }
@@ -1233,16 +1233,18 @@ html:not(.js) .moments-nav { display: none; }
   border-radius: 22px;
 }
 .mac .pill.is-capsule[data-state="open"] .light { border-radius: 22px; }
-/* The capsule's wings: each 40 wide, 6 in from its ends; the cover (12, as tall as fits
-   with 3 above and below) or symbol and the equalizer 10 from the ends, the countdown
-   centred in its wing. Closing onto them, they start (422 − 120) / 2 = 151 further out. */
-.capsule-wings { width: 120px; height: 18px; padding: 0 6px; }
+/* The capsule's wings: the right one 40 wide, 6 in from the end, the equalizer 10 from it, the
+   countdown centred; the left one starts 3 in, with the cover (12, as tall as fits with 3
+   above and below) or the symbol, whose drawing starts 1 further in, as an SF Symbol's does.
+   Closing onto them, they start (422 − 96) / 2 = 163 further out. */
+.capsule-wings { width: 96px; height: 18px; padding: 0 6px 0 3px; }
 .capsule-wings .wing { width: 40px; height: 18px; }
-.capsule-wings .wing:first-child { justify-content: flex-start; padding-left: 4px; }
+.capsule-wings .wing:first-child { justify-content: flex-start; }
+.capsule-wings .wing-symbol { margin-left: 1px; }
 .capsule-wings .wing:last-child:has(.equalizer) { justify-content: flex-end; padding-right: 4px; }
 .capsule-wings .wing-cover { width: 12px; height: 12px; }
-.pill.is-capsule.wings-from-panel .wing:first-child { translate: -151px 0; }
-.pill.is-capsule.wings-from-panel .wing:last-child { translate: 151px 0; }
+.pill.is-capsule.wings-from-panel .wing:first-child { translate: -163px 0; }
+.pill.is-capsule.wings-from-panel .wing:last-child { translate: 163px 0; }
 .pill.is-capsule .panel-tabs { left: 30px; gap: 6px; }
 .pill.is-capsule .panel-status { right: 30px; }
 .pill.is-capsule .panel-tabs span { width: 22px; height: 22px; border-radius: 11px; }

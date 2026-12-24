@@ -14,31 +14,18 @@ nonisolated struct TabArrangement: Equatable {
     /// Clipboard last, next to the notch.
     static let standard = TabArrangement(left: [], right: [])
 
-    /// The right side always holds the gear and the battery, about three tabs' room.
-    private static let rightSideFixedTabs = 3
-
     /// Reads saved tab names: unknown names and repeats are dropped, and a tab missing from
-    /// both sides (a new feature) goes to the end of the side with more room. Nothing saved
-    /// gives the standard arrangement.
+    /// both sides (a new feature) goes to the end of the left, next to the notch. Nothing
+    /// saved gives the standard arrangement.
     init(left: [String], right: [String]) {
-        guard !left.isEmpty || !right.isEmpty else {
-            self.left = PanelTab.allCases.filter { $0 != .clipboard } + [.clipboard]
-            self.right = []
-            return
-        }
         var seen = Set<PanelTab>()
         func tabs(_ names: [String]) -> [PanelTab] {
             names.compactMap(PanelTab.init(rawValue:)).filter { seen.insert($0).inserted }
         }
         self.left = tabs(left)
         self.right = tabs(right)
-        for tab in PanelTab.allCases where !seen.contains(tab) {
-            if self.left.count <= self.right.count + Self.rightSideFixedTabs {
-                self.left.append(tab)
-            } else {
-                self.right.append(tab)
-            }
-        }
+        let usualOrder = PanelTab.allCases.filter { $0 != .clipboard } + [.clipboard]
+        self.left += usualOrder.filter { !seen.contains($0) }
     }
 
     /// Left side, then right side: the order used wherever tabs are listed.

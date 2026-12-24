@@ -234,11 +234,12 @@ final class AppSettings {
     var batteryInPanelOn: Bool { didSet { save(batteryInPanelOn, Key.batteryInPanelOn) } }
     /// Onboarding has run (the window was finished or closed). No Reset changes it.
     var onboarded: Bool { didSet { save(onboarded, Key.onboarded) } }
-    /// The welcome is on its Clipboard page, waiting for the user to allow Ember in System
-    /// Settings. macOS can quit and reopen Ember for that; the welcome then goes on from there.
-    var welcomeWaitsForClipboard: Bool { didSet { save(welcomeWaitsForClipboard, Key.welcomeWaitsForClipboard) } }
-    /// Ember has never been set up, nor left in the middle of it.
-    var startsWelcomeAfresh: Bool { !onboarded && !welcomeWaitsForClipboard }
+    /// The user was asked about the Clipboard, in the welcome or once after an update. No Reset
+    /// changes it.
+    var clipboardOffered: Bool { didSet { save(clipboardOffered, Key.clipboardOffered) } }
+    /// Updated from a version without the Clipboard (before 1.2): Ember asks once, with the
+    /// welcome's Clipboard page alone.
+    var offersClipboard: Bool { onboarded && !clipboardOffered && !clipboardOn }
     /// Keep awake's tab in the panel and its item in the menu bar menu.
     var keepAwakeOn: Bool { didSet { save(keepAwakeOn, Key.keepAwakeOn) } }
     /// Keep awake's four times, in minutes.
@@ -367,7 +368,7 @@ final class AppSettings {
         static let batteryInPanelOn = "batteryInPanelOn"
         static let shownBatteryAlerts = "shownBatteryAlerts"
         static let onboarded = "onboarded"
-        static let welcomeWaitsForClipboard = "welcomeWaitsForClipboard"
+        static let clipboardOffered = "clipboardOffered"
         static let keepAwakeOn = "keepAwakeOn"
         static let keepAwakeTimes = "keepAwakeTimes"
         static let keepAwakeLidClosed = "keepAwakeLidClosed"
@@ -473,7 +474,7 @@ final class AppSettings {
             .map(Set.init) ?? [.pluggedIn, .low, .veryLow]   // Unplugged off: the user has just unplugged
         lowBatterySound = defaults.string(forKey: Key.lowBatterySound).flatMap(AlertSound.init(rawValue:)) ?? .ping
         onboarded = defaults.object(forKey: Key.onboarded) as? Bool ?? false
-        welcomeWaitsForClipboard = defaults.object(forKey: Key.welcomeWaitsForClipboard) as? Bool ?? false
+        clipboardOffered = defaults.object(forKey: Key.clipboardOffered) as? Bool ?? false
         keepAwakeOn = bool(Key.keepAwakeOn)
         keepAwakeTimes = (defaults.array(forKey: Key.keepAwakeTimes) as? [Int]).map(KeepAwakeTimes.clamped) ?? KeepAwakeTimes.standard
         keepAwakeLidClosed = defaults.object(forKey: Key.keepAwakeLidClosed) as? Bool ?? false

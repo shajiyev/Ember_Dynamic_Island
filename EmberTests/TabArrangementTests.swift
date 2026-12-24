@@ -10,10 +10,12 @@ struct TabArrangementTests {
         #expect(standard.all == standard.left)
     }
 
-    @Test func anArrangementSavedBeforeTheClipboardGetsItWhereThereIsRoom() {
-        let read = TabArrangement(left: ["shelf", "music", "timer", "calendar", "keepAwake"], right: [])
-        #expect(read.left == [.shelf, .music, .timer, .calendar, .keepAwake])
-        #expect(read.right == [.clipboard])
+    /// Reset to Defaults saves the standard order too, so 1.1.3 can have left it saved.
+    @Test func anArrangementSavedBeforeTheClipboardGetsItNextToTheNotchToo() {
+        #expect(TabArrangement(left: ["music", "shelf", "timer", "calendar", "keepAwake"], right: []) == standard)
+        let own = TabArrangement(left: ["shelf", "music", "timer"], right: ["calendar", "keepAwake"])
+        #expect(own.left == [.shelf, .music, .timer, .clipboard])
+        #expect(own.right == [.calendar, .keepAwake])
     }
 
     @Test func aTabMovesBeforeAnotherOnItsSide() {
@@ -43,7 +45,7 @@ struct TabArrangementTests {
 
     @Test func readingDropsUnknownNamesAndRepeats() {
         let read = TabArrangement(left: ["music", "radio", "music"], right: ["shelf", "timer", "calendar", "shelf"])
-        #expect(read.left == [.music, .clipboard, .keepAwake])
+        #expect(read.left == [.music, .keepAwake, .clipboard])
         #expect(read.right == [.shelf, .timer, .calendar])
     }
 
@@ -51,13 +53,11 @@ struct TabArrangementTests {
         #expect(TabArrangement(left: [], right: []) == standard)
     }
 
-    @Test func aMissingTabGoesToTheSideWithMoreRoom() {
-        // The right side always holds the gear and the battery, about three tabs' room.
-        let read = TabArrangement(left: ["music", "shelf", "timer"], right: [])
-        #expect(read.left == [.music, .shelf, .timer, .clipboard, .keepAwake])
-        #expect(read.right == [.calendar])
+    @Test func missingTabsGoToTheEndOfTheLeftInTheUsualOrder() {
+        #expect(TabArrangement(left: ["music", "shelf", "timer"], right: []) == standard)
         let full = TabArrangement(left: [], right: ["music", "shelf"])
-        #expect(full.left == [.clipboard, .timer, .calendar, .keepAwake])
+        #expect(full.left == [.timer, .calendar, .keepAwake, .clipboard])
+        #expect(full.right == [.music, .shelf])
     }
 }
 

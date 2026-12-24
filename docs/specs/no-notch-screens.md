@@ -43,15 +43,19 @@ little wider, the cover on its left and the equalizer on its right, inside the c
   the left end, its right part (equalizer, text) at the right end, like the iPhone. There is
   no dead middle as there is around a notch, so the island grows much less than on a notch
   Mac.
-- **A steady activity is narrower (asked 2026-12-16):** music playing or a timer
-  running (an ongoing activity, `PillController.showsSteadyActivity`) makes the capsule
-  **120 pt** wide, not 200 (a third narrower, 134, was tried first; the user chose 120), while no strip shows below it. Alerts keep 200: a brief
+- **A steady activity is narrower (asked 2026-12-16):** music playing, a timer running or an
+  update waiting (an ongoing activity, `PillController.showsSteadyActivity`) makes the capsule
+  **96 pt** wide, not 200 (120 until 2026-12-25: the user found the middle still too empty), while no strip shows below it. Alerts keep 200: a brief
   activity (the calendar heads-up, the glow example) and one that waits to be seen (a
   finished timer); so does any strip below (volume, brightness, a new song's name), so a
   new song widens the capsule to 200 for the song's 2.5 s, then it narrows again. The
   wings' content keeps its size; only the middle shrinks.
-- **Toward the ends (asked 2026-12-16):** on a capsule, the left wing's cover or symbol and
-  the right wing's equalizer sit **10 pt** from the capsule's ends
+- **Toward the ends (asked 2026-12-16):** on a capsule, the left wing's cover or symbol sits
+  **5 pt** from the left end in a 30 pt menu bar and **3 pt** in a 24 pt one, in alerts too
+  (half the capsule's height less 6, `PillMetrics.capsuleIconGap(inHeight:)`; 10 until
+  2026-12-25). 5 in both looked too wide in the shorter capsule, where the icon has less room
+  above and below. The cover's corners stay 2 pt or more clear of the outline.
+  The right wing's equalizer sits **10 pt** from the right end
   (`PillMetrics.capsuleEndGap`), about as far as a timer's countdown, whose text stays
   centred in its 40 pt wing (10–13 pt from the end). Centred in the wing they were 20 pt
   in, and looked lost in the middle. Beside the notch nothing changes.

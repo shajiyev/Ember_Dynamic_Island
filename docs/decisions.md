@@ -2433,3 +2433,30 @@ release. Reproduced by restarting BetterDisplay after Ember; the tap list
 ## 2026-12-25 — The Clipboard tab starts left of the notch
 - **Decision (the user, after using it):** last on the left, next to the notch, instead of on the
   right beside the battery (2026-12-24). The panel is then about 41 pt wider while Clipboard is on.
+
+## 2026-12-25 — Whoever updates is asked about the Clipboard once
+- **Decision (the user):** the first launch after an update from before 1.2 opens the welcome
+  window with the Clipboard page alone. Not the whole welcome, not nothing.
+- **Why:** a practice update from 1.1.3 worked, but showed nothing new: Clipboard is off, so it
+  has no tab, and only the update window's line named it.
+
+## 2026-12-25 — A new tab always joins the left
+- **Decision:** a tab missing from a saved order goes to the end of the left side, next to the
+  notch, no longer to the side with more room.
+- **Why:** the same practice update put Clipboard on the right, against the standard place, for
+  someone whose saved order was the standard one (any move, or Reset to Defaults, saves it).
+
+## 2026-12-25 — A narrower capsule for the song, the timer and an update
+- **Decision (the user):** 96 pt wide instead of 120, the same for all three, with the icon 5 pt
+  from the left end instead of 10 in a 30 pt menu bar, and 3 pt in a 24 pt one. Alerts and strips keep 200 pt; their icon moves too.
+- **Why:** without a notch between them, the icon and the countdown or equalizer stood too far
+  apart. The icon keeps one place in the round end, whatever the capsule's height: with 5 pt in
+  both, the shorter capsule in the VM still looked off (the user). Measured for every icon in
+  both menu bars: none comes nearer than 2 pt to the outline.
+
+## 2026-12-25 — No way to System Settings for the clipboard
+- **Decision (the user):** what was built on 2026-12-24 for the case that macOS asks before Ember
+  reads the clipboard is taken out. Clipboard is Turn on or Not now, nothing more.
+- **Why:** it works without any permission on macOS 14, 15 and 26 (tried), and on 27.2.1 by another
+  developer's tests; asking users for permissions they do not need tires them. If macOS starts
+  asking, look at it again (docs/specs/clipboard-history.md, Risks).

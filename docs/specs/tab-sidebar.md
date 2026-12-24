@@ -16,7 +16,7 @@ yet, so no saved choice is carried over: everyone who never chose gets the top r
 **The top row's standard order (2026-12-16):** every tab on the left of the notch, Keep
 awake too (Music, Shelf, Timer, Calendar, Keep awake); the right holds only the battery and
 the gear. Until then the fifth tab went to the right. A tab missing from a saved order (a
-new feature) still joins the side with more room.
+new feature) joins the end of the left (until 2026-12-25, the side with more room).
 
 When this is done, a user picks Sidebar in Settings → General → Tabs, opens the panel, and
 sees the tabs in a column down its left side, the battery and the gear alone at the
