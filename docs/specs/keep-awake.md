@@ -31,8 +31,8 @@ Asked by the user for 1.1: Keep awake can show in the panel as a **tab** (as now
 - **Settings → Keep awake → Show in the panel:** a two-part picker, **Tab | Pop-up**. Tab is
   the default; Reset to Defaults brings it back. Search finds it with "pop-up", "menu",
   "cup".
-- **Tab:** as described in "The tab" below; by default first on the left of the notch with
-  the other tabs (docs/specs/tab-sidebar.md, "The top row's standard order").
+- **Tab:** as described in "The tab" below; by default on the right of the notch, before
+  the battery (since 2026-12-25; docs/specs/tab-sidebar.md, "The top row's standard order").
 - **Pop-up:** the cup (`cup.and.saucer`, filled while on) sits in the panel's top row on the
   right, before the battery and the gear, in either tab position (top row or sidebar).
   Clicking it opens the same menu as Ember's menu bar menu (the times, Until you stop it,

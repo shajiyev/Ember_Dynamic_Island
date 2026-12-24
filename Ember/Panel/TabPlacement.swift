@@ -22,12 +22,6 @@ nonisolated enum TabPlacement: String, CaseIterable {
     }
 }
 
-/// The rail's tabs for a number of tabs: their icon size and the gap between them.
-nonisolated struct RailTabs: Equatable {
-    let size: PanelTabSize
-    let spacing: CGFloat
-}
-
 /// The sidebar's rail: a rounded strip down the panel's left side with the tabs in a
 /// column, and the content beside it. Measured from the panel's own edges; starting points,
 /// tuned by eye.
@@ -43,8 +37,7 @@ nonisolated enum RailLayout {
     static let padding: CGFloat = 6
     /// Between the rail and the content.
     static let gap: CGFloat = 14
-    /// The gaps between the rail's tabs, from crowded to roomy.
-    static let minSpacing: CGFloat = 2
+    /// The widest gap between the rail's tabs.
     static let maxSpacing: CGFloat = 4
 
     /// Where the content (and the tab's name) starts, from the panel's left edge.
@@ -55,25 +48,19 @@ nonisolated enum RailLayout {
     static var panelRoom: CGFloat { contentLeading - PanelLayout.contentInset }
 
     /// From the panel's top to the middle of the rail's first tab, where the tab's name sits.
-    static func firstTabCenter(size: PanelTabSize) -> CGFloat { topInset + padding + size.tabWidth / 2 }
+    static var firstTabCenter: CGFloat { topInset + padding + PanelTabLook.tabWidth / 2 }
 
     /// The room for the tabs in a panel `panelHeight` tall: the rail less its padding.
     static func tabRoom(panelHeight: CGFloat) -> CGFloat {
         panelHeight - topInset - bottomInset - 2 * padding
     }
 
-    /// The rail's tabs, as in the top row: large icons while `count` of them fit with the
-    /// smallest gaps, regular ones otherwise; the room left spread between them, from
-    /// `minSpacing` to `maxSpacing`.
-    static func tabs(count: Int, panelHeight: CGFloat) -> RailTabs {
-        let room = tabRoom(panelHeight: panelHeight)
-        func column(_ size: PanelTabSize) -> CGFloat {
-            CGFloat(count) * size.tabWidth + CGFloat(max(count - 1, 0)) * minSpacing
-        }
-        let size: PanelTabSize = column(.large) <= room ? .large : .regular
-        guard count > 1 else { return RailTabs(size: size, spacing: maxSpacing) }
-        let spread = (room - CGFloat(count) * size.tabWidth) / CGFloat(count - 1)
-        return RailTabs(size: size, spacing: min(max(spread, minSpacing), maxSpacing))
+    /// The gap between `count` tabs: the room left spread between them, from none to
+    /// `maxSpacing`.
+    static func tabSpacing(count: Int, panelHeight: CGFloat) -> CGFloat {
+        guard count > 1 else { return maxSpacing }
+        let spread = (tabRoom(panelHeight: panelHeight) - CGFloat(count) * PanelTabLook.tabWidth) / CGFloat(count - 1)
+        return min(max(spread, 0), maxSpacing)
     }
 
     /// The room for the tab's name in the top row: from the content's edge to the notch, less

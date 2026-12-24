@@ -277,10 +277,10 @@ struct AppSettingsTests {
         settings.timerOn = false
 
         let relaunched = AppSettings(defaults: defaults)
-        #expect(relaunched.tabArrangement.right == [.music])
+        #expect(relaunched.tabArrangement.right == [.clipboard, .keepAwake, .music])
         #expect(relaunched.shownTabs == [.shelf, .calendar, .keepAwake, .music])
-        #expect(relaunched.shownTabs(on: .left) == [.shelf, .calendar, .keepAwake])
-        #expect(relaunched.shownTabs(on: .right) == [.music])
+        #expect(relaunched.shownTabs(on: .left) == [.shelf, .calendar])
+        #expect(relaunched.shownTabs(on: .right) == [.keepAwake, .music])
     }
 
     @Test func theClipboardIsOffUntilTurnedOnAndResetTurnsItOffAgain() {
@@ -289,8 +289,8 @@ struct AppSettingsTests {
         #expect(!settings.clipboardOn && !settings.shownTabs.contains(.clipboard))
         settings.clipboardOn = true
         #expect(AppSettings(defaults: defaults).clipboardOn)
-        #expect(settings.shownTabs(on: .left).last == .clipboard && settings.shownTabs(on: .right).isEmpty)
-        #expect(settings.openSideRoom == TopRowLayout.sideRoom(left: 6, right: 0, showsBattery: true))
+        #expect(settings.shownTabs(on: .right) == [.clipboard, .keepAwake])
+        #expect(settings.openSideRoom == TopRowLayout.sideRoom(left: 4, right: 2, showsBattery: true))
         settings.reset(.clipboard)
         #expect(!settings.clipboardOn && !AppSettings(defaults: defaults).clipboardOn)
     }
@@ -309,10 +309,10 @@ struct AppSettingsTests {
 
     @Test func theRoomBesideTheNotchFollowsTheTabsThatAreOnAndTheBattery() {
         let settings = AppSettings(defaults: freshDefaults())
-        #expect(settings.openSideRoom == TopRowLayout.sideRoom(left: 5, right: 0, showsBattery: true))
+        #expect(settings.openSideRoom == TopRowLayout.sideRoom(left: 4, right: 1, showsBattery: true))
         settings.musicOn = false
         settings.batteryInPanelOn = false
-        #expect(settings.openSideRoom == TopRowLayout.sideRoom(left: 4, right: 0, showsBattery: false))
+        #expect(settings.openSideRoom == TopRowLayout.sideRoom(left: 3, right: 1, showsBattery: false))
     }
 
     @Test func theCountdownShowsInTheNotchByDefaultAndTheChoiceIsSaved() {
@@ -625,14 +625,14 @@ struct AppSettingsTests {
 
     @Test func theKeepAwakeTabTakesItsRoomOnlyWhileOn() {
         let settings = AppSettings(defaults: freshDefaults())
-        #expect(settings.shownTabs(on: .left).last == .keepAwake)
-        #expect(settings.openSideRoom == TopRowLayout.sideRoom(left: 5, right: 0, showsBattery: true))
+        #expect(settings.shownTabs(on: .right) == [.keepAwake])
+        #expect(settings.openSideRoom == TopRowLayout.sideRoom(left: 4, right: 1, showsBattery: true))
         settings.keepAwakeOn = false
         #expect(!settings.shownTabs.contains(.keepAwake))
         #expect(settings.openSideRoom == TopRowLayout.sideRoom(left: 4, right: 0, showsBattery: true))
     }
 
-    @Test func anArrangementSavedWithFourTabsGetsTheNewOnesOnTheLeft() {
+    @Test func anArrangementSavedWithFourTabsGetsTheNewOnesOnTheRight() {
         let defaults = freshDefaults()
         defaults.set(["music", "shelf", "timer", "calendar"], forKey: "tabsLeft")
         defaults.set([String](), forKey: "tabsRight")

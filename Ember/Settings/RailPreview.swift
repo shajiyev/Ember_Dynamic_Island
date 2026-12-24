@@ -1,8 +1,8 @@
 import SwiftUI
 
 /// Settings → General → Tabs with Sidebar chosen: the open panel's left part with its rail
-/// and the tab's name, at real size. Every tab is drawn, at the size and gaps the rail would
-/// use for them, and the drawing grows to hold them. Dragging a tab onto another puts it just
+/// and the tab's name, at real size. Every tab is drawn, with the gaps the rail would use for
+/// them, and the drawing grows to hold them. Dragging a tab onto another puts it just
 /// before that one; dropping it in the rail's empty part puts it at the end. A tab whose
 /// feature is off is faded and keeps its place.
 struct RailPreview: View {
@@ -15,23 +15,23 @@ struct RailPreview: View {
 
     var body: some View {
         let tabs = settings.railArrangement.tabs
-        let fit = RailLayout.tabs(count: tabs.count, panelHeight: PanelLayout.height)
-        let column = CGFloat(tabs.count) * (fit.size.tabWidth + fit.spacing) - fit.spacing
+        let spacing = RailLayout.tabSpacing(count: tabs.count, panelHeight: PanelLayout.height)
+        let column = CGFloat(tabs.count) * (PanelTabLook.tabWidth + spacing) - spacing
         // Under the tabs: the spacing and a drop area at least one tab tall.
         let railHeight = max(PanelLayout.height - RailLayout.topInset - RailLayout.bottomInset,
-                             column + fit.spacing + fit.size.tabWidth + 2 * RailLayout.padding)
+                             column + spacing + PanelTabLook.tabWidth + 2 * RailLayout.padding)
         ZStack(alignment: .topLeading) {
             UnevenRoundedRectangle(bottomLeadingRadius: 24, bottomTrailingRadius: 24)
                 .fill(.black)
-            VStack(spacing: fit.spacing) {
+            VStack(spacing: spacing) {
                 ForEach(tabs, id: \.self) { tab in
-                    TabChip(tab: tab, size: fit.size, isOn: settings.isOn(tab), isVertical: true) {
+                    TabChip(tab: tab, isOn: settings.isOn(tab), isVertical: true) {
                         move($0, before: tab)
                     }
                 }
                 // The rest of the rail takes a dropped tab to the end.
                 Color.clear
-                    .frame(maxWidth: .infinity, minHeight: fit.size.tabWidth, maxHeight: .infinity)
+                    .frame(maxWidth: .infinity, minHeight: PanelTabLook.tabWidth, maxHeight: .infinity)
                     .contentShape(Rectangle())
                     .dropDestination(for: String.self) { names, _ in move(names.first, before: nil) }
             }
@@ -43,7 +43,7 @@ struct RailPreview: View {
                 TabNameLabel(tab: first)
                     .frame(height: Self.nameHeight)
                     .offset(x: RailLayout.contentLeading,
-                            y: RailLayout.firstTabCenter(size: fit.size) - Self.nameHeight / 2)
+                            y: RailLayout.firstTabCenter - Self.nameHeight / 2)
             }
         }
         .frame(width: Self.shownWidth, height: railHeight + RailLayout.topInset + RailLayout.bottomInset,

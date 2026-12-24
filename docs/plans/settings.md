@@ -3170,3 +3170,23 @@ Spec: docs/specs/settings.md, "The window". Why: decisions 2026-12-23.
   (decisions 2026-12-24).
 - [x] macOS 14 and 15 in the VMs, from the same test DMG: all fine (the user, 2026-12-24).
   697 app tests pass.
+
+## Part 22: The tab icons keep one size (2026-12-25)
+
+The user: the icons at the top of the panel must never be smaller than 13 pt. They were 11 pt at
+420 pt with the user's tabs, and with the five standard tabs at 460 pt.
+
+- [x] Tests first (`TopRowLayoutTests`, `TabPlacementTests`), then the small size taken out:
+  `PanelTabLook` in place of `PanelTabSize`, for the tabs, the gear, Keep awake's cup, the rail and
+  both drawings in Settings. Gaps from 0 pt, 3 pt before the notch.
+- [x] The user's first look: the clipboard hung below the other icons. Drawn smaller first, which
+  the user did not want; then at full size with 2.5 pt cut out of its sides (`ShortClipboard`),
+  with a test that measures every tab's icon as drawn.
+- [x] No gaps between the icons, the gear and Keep awake's cup (`TopRowLayout` only counts the
+  room now); the website's cards too.
+- [x] Battery in the panel first on the Battery page. 748 app tests.
+- [x] The website's six cards with the notch: 13 px icons, 22 px tabs. 120 site tests, measured in
+  headless Chrome.
+- [x] Clipboard and Keep awake on the right by default (`TabArrangement.standard`), in the
+  website's eight panels too.
+- [x] The user's second look: all right (2026-12-25).

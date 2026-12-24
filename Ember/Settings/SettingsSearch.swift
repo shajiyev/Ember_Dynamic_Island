@@ -83,6 +83,7 @@ nonisolated enum SettingsItem: CaseIterable, Hashable {
     case keepAwakeLidClosed
     case keepAwakeWithoutPassword
     case keepAwakeColor
+    case batteryInPanel
     case batteryAlerts
     case batteryExample
     case pluggedInAlert
@@ -94,7 +95,6 @@ nonisolated enum SettingsItem: CaseIterable, Hashable {
     case veryLowAlert
     case veryLowColor
     case lowBatterySound
-    case batteryInPanel
     case batteryGlow
     case volumeInPill
     case brightnessInPill

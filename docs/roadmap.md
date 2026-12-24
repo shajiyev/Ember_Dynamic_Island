@@ -1,32 +1,21 @@
 # Roadmap
 
-## Current status (2026-12-24)
-- **Released:** 1.1.3 (build 8), on 2026-12-24: the notch tells you about an update until you
-  choose (docs/releases/1.1.3.md; docs/plans/auto-updates.md, Part 2). Every
+## Current status (2026-12-25)
+- **Released:** 1.2 (build 9), on 2026-12-25: Clipboard history (#16), offered once to whoever
+  updates, a narrower capsule, and larger tab icons (docs/releases/1.2.md;
+  docs/plans/clipboard-history.md). Every
   Mac with macOS 14 or later, with or without a notch. All `v1` features are done
   (docs/features.md).
 - **Live:** https://www.getember.online, with the Download button on. The launch post is not
   out yet.
 - **Done, website (2026-12-24):** on phones the top bar hides while scrolling down and comes
   back on the way up (docs/plans/landing-page.md, Part 44).
-- **Done, for 1.2 (2026-12-24):** Settings → About and the welcome screens say "Mac", not
-  "MacBook's notch" (docs/releases/1.2.md); every feature's spec has its Gotchas and Tests.
-- **Done, for 1.2 (2026-12-25):** Clipboard history (#16, docs/plans/clipboard-history.md): the
-  tab, its search and settings, and the welcome page. With it, a Colour for the Clipboard and Keep awake tabs, and a count beside
-  Clear all there and on the Shelf (the website's File shelf card too). Checked by the user on
-  macOS 26.6.2 and in the macOS 14 and 15 VMs.
-- **Done, for 1.2 (2026-12-25):** whoever updates is asked about the Clipboard once, tried with a
-  real update from 1.1.3 to a practice 1.2 in the macOS 15 VM; and a narrower capsule for the
-  song, the timer and an update, with the icon closer to its left end (docs/specs/
-  no-notch-screens.md; the website's Any screen card too), checked by the user on macOS 26.6.2
-  and 15.6.1. 751 app tests, 120 site tests.
 - **Next:**
-  1. Release 1.2; with it, the website's Soon tag on Clipboard history goes.
-  2. Then the LinkedIn launch post: it waits for 1.2, a cleaner number to launch with (the
-     user, 2026-12-24). The feature film for it is ready; the text is not written.
-  3. When AlternativeTo approves Ember: suggest it on the NotchNook, The Boring Notch and
+  1. The LinkedIn launch post: it waited for 1.2, a cleaner number to launch with (the user,
+     2026-12-24). The feature film for it is ready; the text is not written.
+  2. When AlternativeTo approves Ember: suggest it on the NotchNook, The Boring Notch and
      Alcove pages (docs/plans/landing-page.md, Part 43).
-  4. Early January 2027: Search Console's Performance → Queries, to tune the site's wording.
+  3. Early January 2027: Search Console's Performance → Queries, to tune the site's wording.
 - **Promised on the site (Soon), not built:** Color picker (#17).
 - **Not planned:** a check on macOS 27 (decisions 2026-12-22).
 - **Later for the site, when the user asks:** testimonials, donations, a live GitHub star count.
@@ -644,3 +633,7 @@ status above.
 - **Released 1.1.3** (build 8, 2026-12-24): the update notice in the notch, and no automatic
   installs (docs/plans/auto-updates.md, Part 2). 712 app tests; checked by hand on macOS
   26.6.2 and in the macOS 14 and 15 VMs (docs/plans/release.md, Part 7).
+- **Released 1.2** (build 9, 2026-12-25): Clipboard history (docs/plans/clipboard-history.md), a
+  Colour for the Clipboard and Keep awake tabs, a count beside Clear all, a narrower capsule,
+  tab icons of one size, and the welcome and About for every Mac. 748 app tests, 120 site tests; checked by hand on macOS
+  26.6.2 and in the macOS 14 and 15 VMs (docs/plans/release.md, Part 8).

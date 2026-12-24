@@ -30,36 +30,30 @@ struct PanelView: View {
         let isSidebar = settings.tabPlacement == .sidebar
         let leftTabs = isSidebar ? [] : settings.shownTabs(on: .left)
         let rightTabs = isSidebar ? [] : settings.shownTabs(on: .right)
-        let row = TopRowLayout.fitting(left: leftTabs.count, right: rightTabs.count,
-                                       showsBattery: settings.batteryInPanelOn,
-                                       showsKeepAwake: settings.showsKeepAwakeCup,
-                                       panelWidth: panelWidth, notchWidth: notchWidth, rowInset: topRowInset)
-        let railSize = RailLayout.tabs(count: settings.shownTabs.count, panelHeight: PanelLayout.height).size
         let tabSelection = Binding(get: { updateVersion == nil ? shownTab : nil }, set: { if let tab = $0 { selection.choose(tab) } })
         let activeTabs: Set<PanelTab> = keepAwake.session != nil ? [.keepAwake] : []
         VStack(spacing: 0) {
-            HStack(spacing: TopRowLayout.groupGap) {
+            HStack(spacing: 0) {
                 if isSidebar {
                     if let shownTab, updateVersion == nil {
                         TabNameLabel(tab: shownTab)
                             .frame(maxWidth: RailLayout.nameRoom(panelWidth: panelWidth, notchWidth: notchWidth),
                                    alignment: .leading)
-                            .offset(y: RailLayout.firstTabCenter(size: railSize) - notchHeight / 2)
+                            .offset(y: RailLayout.firstTabCenter - notchHeight / 2)
                     }
                 } else {
-                    PanelTabRow(tabs: leftTabs, selection: tabSelection, activeTabs: activeTabs,
-                                size: row.size, spacing: row.leftSpacing)
+                    PanelTabRow(tabs: leftTabs, selection: tabSelection, activeTabs: activeTabs)
                 }
                 Spacer(minLength: 0)
-                PanelTabRow(tabs: rightTabs, selection: tabSelection, activeTabs: activeTabs,
-                            size: row.size, spacing: row.rightSpacing)
+                PanelTabRow(tabs: rightTabs, selection: tabSelection, activeTabs: activeTabs)
                 if settings.showsKeepAwakeCup {
-                    KeepAwakeButton(model: keepAwake, settings: settings, size: row.size)
+                    KeepAwakeButton(model: keepAwake, settings: settings)
                 }
                 if settings.batteryInPanelOn, let reading = battery.reading {
                     BatteryStatusView(reading: reading)
+                        .padding(.horizontal, TopRowLayout.batteryGap)
                 }
-                PanelSettingsButton(size: row.size) { openSettings(.general) }
+                PanelSettingsButton { openSettings(.general) }
             }
             // Closer to the panel's edges than the content (`TopRowLayout.rowInset`, further in
             // on a capsule), still clear of the top corners' curve; with the sidebar the name

@@ -99,11 +99,10 @@ on the Clipboard tab, sees them newest first, searches for one, clicks it and pa
 
 ### Where the tab sits
 
-- **Top row:** last on the left, next to the notch (the user's choice, 2026-12-25; until then on
-  the right, before the battery). As the sixth tab there it makes the standard 460 pt panel about
-  41 pt wider on a 185 pt notch, only while Clipboard is on.
+- **Top row:** on the right, next to the notch, then Keep awake, the battery and the gear (the
+  user's choice, 2026-12-25). The standard panel stays 460 pt wide with it on.
 - **Sidebar:** after Shelf. In an order the user has already arranged, it joins the end, as
-  every new tab does; in the top row, the end of the left.
+  every new tab does; in the top row, the right side's first place, by the notch.
 
 ## Text only, for good
 

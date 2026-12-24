@@ -327,29 +327,32 @@ on the panel's left instead, with its own order (docs/specs/tab-sidebar.md).
 
 | Setting | Default | What it does |
 |---|---|---|
-| Tabs | Music, Shelf, Timer, Calendar, Keep awake, Clipboard on the left (the Clipboard since 2026-12-25); nothing on the right | A drawing of the top of the open panel, at its real proportions (this Mac's notch, the panel's width, the same icon sizes and gaps as the panel, the real battery and the gear) and scaled down, so every tab sits exactly where it will in the panel: left tabs from the left edge, right tabs against the battery and gear. Dragging a tab onto another puts it just before that one; dropping it in the empty part of a side puts it at that side's inner end, by the notch. A tab whose feature is off is drawn faded and keeps its place (its room is drawn too). The battery and the gear do not move. The panel follows at once. |
+| Tabs | Music, Shelf, Timer, Calendar on the left; Clipboard, Keep awake on the right (since 2026-12-25; all on the left before) | A drawing of the top of the open panel, at its real proportions (this Mac's notch, the panel's width, the same icon sizes and gaps as the panel, the real battery and the gear) and scaled down, so every tab sits exactly where it will in the panel: left tabs from the left edge, right tabs against the battery and gear. Dragging a tab onto another puts it just before that one; dropping it in the empty part of a side puts it at that side's inner end, by the notch. A tab whose feature is off is drawn faded and keeps its place (its room is drawn too). The battery and the gear do not move. The panel follows at once. |
 | Tab position (built 2026-11-27) | Sidebar (Top row until 2026-11-28) | Two cards above the drawing, **Top row** and **Sidebar** (docs/specs/tab-sidebar.md). With Sidebar the drawing becomes the rail, dragged the same way; the rail keeps its own order (`tabsRail`), and the panel grows by the rail's room. Saved as `tabPlacement`. |
 
-- **New tabs** (a feature built later, or one missing from what was saved) start at the
-  end of the left, next to the notch (until 2026-12-25, of the side with more room).
+- **New tabs** (a feature built later, or one missing from what was saved) start on their
+  usual side, next to the notch (until 2026-12-25, on the side with more room).
 - Saved as two lists of tab names (`tabsLeft`, `tabsRight`); names Ember no longer knows,
   and repeats, are dropped.
 - The tab order everywhere else (the opening tab's menu, the first tab when the remembered
   one is off) is left side then right side.
 
 **The top row** (2026-11-17):
-- **Smaller tabs:** each tab is its icon plus 3 pt on each side (was 4), so 20 pt with the
-  regular 14 pt icon and 22 pt with the large 16 pt one; 2 pt between tabs. The gear is
-  drawn the same way. The row starts 24 pt in from the panel's edge (was 26), 4 pt clear
-  of the notch.
-- **Five tabs fit on a side** at 460 pt on a 185 pt notch (5 × 20 + 4 × 2 = 108 of
-  109.5 pt).
-- **Large or regular icons:** large when every side fits them at the panel's width,
-  regular otherwise.
+- **One icon size, 13 pt, whatever the panel's width** (the user, 2026-12-25; until then 11 pt
+  where 13 did not fit, so also with the five standard tabs at 460 pt): each tab is a 16 pt
+  frame plus 3 pt on each side, 22 pt, the gear too (`PanelTabLook`). Apple's clipboard is about 2.5 pt
+  taller than the others and hung below them, so that much is cut out of its straight sides; its
+  width and lines stay (`ShortClipboard`). The row starts 24 pt in
+  from the panel's edge and ends at least 3 pt before the notch (4 until then).
+- **No gaps** (the user, 2026-12-25; until then the room left over went between the tabs, up to
+  6 pt): the icons stand apart by their own 3 pt on each side, the same at every width, on both
+  sides of the notch and on a capsule. Only the battery has 4 pt on each side.
+- **Every tab in its usual place fits** at 460 pt on a 185 pt notch: four on the left (88 of
+  110.5 pt), and on the right Clipboard, Keep awake, the battery and the gear (108 pt).
 - **The battery** shows its percentage inside a battery shape, like the iPhone's (about
   34 pt; was the number beside the icon, about 54 pt), filled to its level, with a bolt
   while charging.
-- **The right side** holds its tabs, then the battery, then the gear, 4 pt apart.
+- **The right side** holds its tabs, then the battery, then the gear.
 
 ### Built 2026-11-18: the panel's width
 
@@ -361,15 +364,14 @@ on the panel's left instead, with its own order (docs/specs/tab-sidebar.md).
 panel is as wide as the user's width (until the slider exists, the layout's width) or the
 top row's **minimum**, whichever is larger.
 - **The minimum** is what the top row needs on this Mac's real notch: for each side, its
-  tabs that are on (regular size), and on the right also the battery (when on) and the
-  gear; the fuller side decides. `minimum = notch + 2 × (24 + 4 + fuller side)`.
+  tabs that are on (22 pt each, no gaps), and on the right also the battery (when on) and the
+  gear; the fuller side decides. `minimum = notch + 2 × (24 + 3 + fuller side)`.
 - Turning features on can make the panel grow, equally on both sides of the notch;
   turning them off brings it back to the user's width, which is never overwritten.
   Nothing is blocked or hidden for lack of room.
-- Examples on a 185 pt notch: today's four tabs and the battery need 413 pt (the panel
-  stays 460); five on the left, 457 pt; five on the left and three on the right with the
-  battery, 493 pt. The worst case, eight tabs and the battery with More Space (a notch of
-  about 220 pt), is about 530 pt, well inside any screen.
+- Examples on a 185 pt notch: the standard tabs need 415 pt, with the Clipboard on 455 pt (the
+  panel stays 460); five on the left, 459 pt; six, 503 pt; five on the left and three on the right
+  with the battery, 499 pt. The last with More Space (a notch of about 220 pt) is 534 pt, well inside any screen.
 - **Why only the width:** the height is fixed by Ember at 187 pt (184 pt until 2026-11-27, then 202 and 192 that day)
   (docs/specs/panel-layouts.md, "Two layouts"), so every tab is sure to fit; a user-set
   height would need every tab to work at any height.
@@ -707,7 +709,7 @@ docs/specs/clipboard-history.md.
 | Battery alerts | on | Alerts in the wings when the charger is plugged in or out, and at 20% and 10%. |
 | Plugged in · Unplugged · Low (20%) · Very low (10%) | all on but Unplugged | (Built 2026-11-23.) Unplugged is off by default since 2026-12-07 (the user's choice: they have just unplugged, so the alert tells them nothing new). A switch for each alert, under Battery alerts and greyed out while it is off. The two low alerts stay red and at 20% and 10%, as on Apple's own devices. With Very low off, a drop past both thresholds at once gives Low (if Low has not come yet). Saved under `shownBatteryAlerts` (the names of those on). |
 | Low battery sound | Ping | (Built 2026-11-23.) Plays with the Low and Very low alerts, and with their examples; from the alert sounds (see Timer). None: silent, as before. Saved under `lowBatterySound`. |
-| Battery in the panel | on | The percentage at the top right of the open panel. In its own section below the alerts since 2026-11-23. |
+| Battery in the panel | on | The percentage at the top right of the open panel. In its own section, below the alerts from 2026-11-23, at the top of the page since 2026-12-25 (the user). |
 | Live activity glow | Shared | (2026-11-21.) Off, Shared or Custom for the battery alerts' glow: see Glow, "Each feature's own live activity glow". Greyed out while Battery alerts is off. |
 
 **Show an example** (2026-11-18): a menu button right under Battery alerts with the four

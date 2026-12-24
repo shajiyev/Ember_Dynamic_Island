@@ -13,10 +13,10 @@ the top row is the default again**, for 1.1 (asked by the user: the tab's conten
 centred under the notch), and the sidebar is the other choice in Settings. Nobody used 1.0
 yet, so no saved choice is carried over: everyone who never chose gets the top row.
 
-**The top row's standard order (2026-12-16):** every tab on the left of the notch, Keep
-awake too (Music, Shelf, Timer, Calendar, Keep awake); the right holds only the battery and
-the gear. Until then the fifth tab went to the right. A tab missing from a saved order (a
-new feature) joins the end of the left (until 2026-12-25, the side with more room).
+**The top row's standard order (the user, 2026-12-25):** Music, Shelf, Timer and Calendar on the
+left of the notch; Clipboard, Keep awake, the battery and the gear on the right. (From
+2026-12-16 every tab was on the left.) A tab missing from a saved order (a new feature) joins
+its usual side, next to the notch (until 2026-12-25, the side with more room).
 
 When this is done, a user picks Sidebar in Settings → General → Tabs, opens the panel, and
 sees the tabs in a column down its left side, the battery and the gear alone at the
@@ -61,7 +61,7 @@ small grey capitals: **10 pt capitals** chosen).
   capitals**, letters spaced a little (about 0.8 pt), **white at 50%**: a quiet label, not a
   title. Chosen 2026-11-27 from six mocked-up sizes and styles (capitals or normal letters,
   10–13 pt).
-- In the top row, level with the middle of the rail's first tab (23 pt from the panel's top, 22 with regular icons;
+- In the top row, level with the middle of the rail's first tab (23 pt from the panel's top;
   moved down from the notch's middle at the user's first look, 2026-11-27), starting in line
   with the content's left edge (right of the rail).
 - It follows the tab shown, also when the panel shows Shelf by itself (a drop, a screenshot).
@@ -71,16 +71,15 @@ small grey capitals: **10 pt capitals** chosen).
 
 ### Many tabs
 
-Changed 2026-11-27 at the user's first look: no scrolling. Like the top row, the icons get
-smaller when the tabs do not fit (a scrolling rail with edge fades was built first, then
-dropped).
-- **Large icons** (22 pt with the capsule) while they fit, with the room left spread between
-  them from 2 to 4 pt; **regular icons** (20 pt) otherwise, 2 pt apart. In the 202 pt panel:
-  up to 7 tabs large, 8 regular (from 2026-11-27 at 187 pt: 6 large, 7 regular).
+Changed 2026-11-27 at the user's first look: no scrolling (a scrolling rail with edge fades was
+built first, then dropped).
+- **One icon size, 13 pt** (22 pt with the capsule), as in the top row. The room left is spread
+  between the tabs, up to 4 pt (the top row has no gaps). Six tabs sit 4 pt apart, seven about 1 pt. (Until 2026-12-25
+  the icons went down to 11 pt when they did not fit.)
 - The rail never scrolls; every tab is always in sight.
 - **Limit:** 8 tabs fit (7 at 187 pt). The planned list has 9 (with Clipboard, Color picker, Webcam
-  mirror and Claude Code usage); the 9th needs a decision when it comes (a smaller size, or
-  fewer tabs).
+  mirror and Claude Code usage); the 9th needs a decision when it comes (fewer
+  tabs, or a taller panel; not smaller icons, the user, 2026-12-25).
 
 ### The panel's width
 
@@ -103,7 +102,7 @@ dropped).
 - Under the cards, the drag preview follows the choice:
   - **Top row:** today's drawing of the top of the panel, unchanged.
   - **Sidebar:** a drawing of the panel's left part with the rail and the tab's name, at real
-    size and at the icon size the rail uses. Dragging a tab onto another puts it just before that one; dropping it in
+    size. Dragging a tab onto another puts it just before that one; dropping it in
     the rail's empty part puts it at the end. A tab whose feature is off is drawn faded and
     keeps its place, as in the top row's drawing.
 - **Each placement keeps its own order.** Arranging the rail never changes the top row and
@@ -116,7 +115,7 @@ dropped).
 
 - A rail on the right side.
 - Tab names written beside the icons in the rail (it would need about 100 pt).
-- A taller panel when many tabs are on (the icons get smaller instead).
+- A taller panel when many tabs are on (they sit closer together instead).
 - Scrolling the rail (built, then dropped on 2026-11-27).
 - Placement per layout (the choice applies to Compact and Wide together).
 
@@ -124,7 +123,7 @@ dropped).
 
 | Unit | File | What it does |
 |---|---|---|
-| Placement | `Ember/Panel/TabPlacement.swift` (new) | `TabPlacement` (`topRow`, `sidebar`) and `RailLayout`: the rail's width, inset, room added to the panel, the tabs' size and gap for a number of tabs. Pure, `nonisolated`. |
+| Placement | `Ember/Panel/TabPlacement.swift` (new) | `TabPlacement` (`topRow`, `sidebar`) and `RailLayout`: the rail's width, inset, room added to the panel, the gap for a number of tabs. Pure, `nonisolated`. |
 | Rail order | `Ember/Panel/TabArrangement.swift` | Gains `RailArrangement`: one list of tabs read from saved names (unknown names and repeats dropped, missing tabs at the end) and moving a tab before another or to the end. Pure. |
 | Rail view | `Ember/Panel/PanelRail.swift` (new) | The rail: the strip, the tabs (one tab button, pulled out of `PanelTabRow` in `PanelTabs.swift` so the top row and the rail share it), sized by `RailLayout`. |
 | Panel | `Ember/Panel/PanelView.swift` | In Sidebar mode, the rail beside the content, and a top row with the tab's name on the left and the battery and the gear on the right. |
@@ -136,9 +135,9 @@ today.
 
 ## Key files
 
-- `Ember/Panel/TabPlacement.swift` — `TabPlacement`; `RailTabs`; `RailLayout`: the rail's
-  place and width, `contentLeading` (74), `panelRoom` (42), `tabRoom`, `tabs(count:panelHeight:)`
-  (large icons while they fit, else regular; gaps 2–4 pt), `firstTabCenter(size:)`, `nameRoom`.
+- `Ember/Panel/TabPlacement.swift` — `TabPlacement`; `RailLayout`: the rail's
+  place and width, `contentLeading` (74), `panelRoom` (42), `tabRoom`,
+  `tabSpacing(count:panelHeight:)` (0–4 pt), `firstTabCenter`, `nameRoom`.
 - `Ember/Panel/TabArrangement.swift` — `RailArrangement`, the rail's own order.
 - `Ember/Panel/PanelRail.swift` — `PanelRail` (the strip and its tabs, no scrolling) and
   `TabNameLabel`.
@@ -174,7 +173,7 @@ today.
 Unit tests, written first:
 - `RailArrangementTests`: reading saved names (unknown and repeated names dropped, missing
   tabs at the end); moving a tab before another and to the end.
-- `TabPlacementTests` (`RailLayout`): large icons up to 7 tabs, regular for 8, the gaps; the
+- `TabPlacementTests` (`RailLayout`): the gaps for six, seven and eight tabs; the
   room added to the panel; the name's room and height.
 - `AppSettingsTests`: Top row is the default; the placement and the rail's order survive a
   relaunch; Reset to Defaults brings both back; `panelSize` is wider by the rail's room in

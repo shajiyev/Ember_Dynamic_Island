@@ -43,7 +43,7 @@ its size while the text, bar and controls share what is left, so nothing is cut 
 - Shelf and Keep awake already fill any width.
 
 **Height: 187 pt** (202 − 10 − 5, both asked by the user on 2026-11-27). The sidebar's rail
-then fits 7 tabs (was 8): large icons up to 6, the 7th makes them all regular.
+then fits 7 tabs (was 8); with a 7th they sit closer together (docs/specs/tab-sidebar.md).
 
 **Existing settings** carry over once, on the first launch after the change, keeping their
 look and width: Wide gives the cover beside (Music A) and the ring beside (Timer B);
@@ -63,7 +63,7 @@ Compact gives stacked Music (B) and the ring in the middle (Timer A).
 
 **Tests:** `TabStyle`; the width's range and default; the month grid's width at 559 / 560;
 `AppSettings` defaults, saving, Reset per page, and carrying over Compact and Wide; search
-for "style" / "layout"; the rail's fit at 187 pt (6 large, 7 regular).
+for "style" / "layout"; the rail's fit at 187 pt.
 
 **Check on screen:** each style of Music and Timer at 420, 460, 620 and 760 pt (nothing cut
 off or crowded); Calendar on both sides of 560; Settings → General shows only Width;
@@ -95,7 +95,7 @@ and default, `monthGridWidth(width:)`), `Ember/Panel/TabStyle.swift`,
 month grid at 559 / 560, the lowest width), `PanelHeightTests`, `AppSettingsTests` (the
 styles' defaults, saving, Reset per page, Wide and Compact carried over with their looks and
 widths), `SettingsSearchTests` (style / layout / compact), `TabPlacementTests` (the rail at
-187 pt: 6 large, 7 regular, 8 sit tight).
+187 pt: the gaps for 6, 7 and 8 tabs).
 
 ## Goal
 

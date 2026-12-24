@@ -23,12 +23,12 @@ struct PanelLayoutTests {
     }
 
     @Test func theSlidersLowestPointNeverCutsTheTopRow() {
-        // Today's four tabs and the battery need 413 pt on a 185 pt notch: the range decides.
+        // Today's four tabs and the battery need 415 pt on a 185 pt notch: the range decides.
         let room = TopRowLayout.sideRoom(left: 4, right: 0, showsBattery: true)
         #expect(PanelLayout.lowestWidth(sideRoom: room, notchWidth: 185) == 420)
-        // Five on the left and three on the right need 493 pt: the row decides.
+        // Five on the left and three on the right need 499 pt: the row decides.
         let full = TopRowLayout.sideRoom(left: 5, right: 3, showsBattery: true)
-        #expect(PanelLayout.lowestWidth(sideRoom: full, notchWidth: 185) == 493)
+        #expect(PanelLayout.lowestWidth(sideRoom: full, notchWidth: 185) == 499)
     }
 
     @Test func theCountBesideClearAllIsReadAsItems() {

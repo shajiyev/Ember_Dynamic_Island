@@ -34,7 +34,6 @@ struct KeepAwakeMenuItems: View {
 struct KeepAwakeButton: View {
     let model: KeepAwakeModel
     let settings: AppSettings
-    let size: PanelTabSize
     @State private var isHovered = false
 
     var body: some View {
@@ -43,8 +42,8 @@ struct KeepAwakeButton: View {
             KeepAwakeMenuItems(model: model, settings: settings)
         } label: {
             Image(systemName: isOn ? "cup.and.saucer.fill" : "cup.and.saucer")
-                .font(.system(size: size.symbolSize, weight: .semibold))
-                .frame(width: size.iconFrame, height: size.iconFrame)
+                .font(.system(size: PanelTabLook.symbolSize, weight: .semibold))
+                .frame(width: PanelTabLook.iconFrame, height: PanelTabLook.iconFrame)
                 .padding(.horizontal, 3)
                 .padding(.vertical, 3)
                 .foregroundStyle(.white.opacity(isOn || isHovered ? 1 : 0.55))

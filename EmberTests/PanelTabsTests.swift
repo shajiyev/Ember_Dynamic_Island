@@ -208,97 +208,52 @@ struct PanelTabsTests {
 }
 
 struct TopRowLayoutTests {
-    /// The notch on a 14" or 16" MacBook Pro at the default scaling.
-    let defaultNotch: CGFloat = 185
-    /// The same notch with the display set to More Space: wider in points.
-    let moreSpaceNotch: CGFloat = 220
-
+    /// The panel's narrowest width beside a notch 185 pt wide, a 14" or 16" MacBook Pro's at
+    /// the default scaling; 220 with the display set to More Space.
     func minimumWidth(left: Int, right: Int = 0, battery: Bool = true, notch: CGFloat = 185) -> CGFloat {
         notch + 2 * TopRowLayout.sideRoom(left: left, right: right, showsBattery: battery)
-    }
-
-    func layout(left: Int, right: Int = 0, battery: Bool = true, width: CGFloat = 460, notch: CGFloat) -> TopRowLayout {
-        TopRowLayout.fitting(left: left, right: right, showsBattery: battery, panelWidth: width, notchWidth: notch)
     }
 
     @Test func keepAwakesCupAsAPopUpTakesOneTabsRoomOnTheRight() {
         let without = TopRowLayout.sideRoom(left: 0, right: 0, showsBattery: true)
         let with = TopRowLayout.sideRoom(left: 0, right: 0, showsBattery: true, showsKeepAwake: true)
-        #expect(with - without == PanelTabSize.regular.tabWidth + TopRowLayout.groupGap)
+        #expect(with - without == PanelTabLook.tabWidth)
     }
 
     @Test func onACapsuleTheRowStartsFurtherInClearOfThePanelsRoundCorners() {
         // The capsule's panel is laid out 460 wide over a 422 black body with 22 pt corners:
         // 6 pt more inset keeps the first tab and the gear off the corners' curve (the user,
-        // 2026-12-16), and the large tabs still fit beside a 60 pt capsule.
+        // 2026-12-16).
         #expect(TopRowLayout.capsuleRowInset == TopRowLayout.rowInset + 6)
-        let row = TopRowLayout.fitting(left: 5, right: 0, showsBattery: true, panelWidth: 460, notchWidth: 60,
-                                       rowInset: TopRowLayout.capsuleRowInset)
-        #expect(row.size == .large)
-        #expect(row.leftSpacing == TopRowLayout.maxSpacing)
     }
 
     @Test func theMinimumFollowsTheFullerSide() {
-        #expect(minimumWidth(left: 4) == 413)
-        #expect(minimumWidth(left: 5) == 457)
-        #expect(minimumWidth(left: 5, right: 3) == 493)
+        #expect(minimumWidth(left: 4) == 415)
+        #expect(minimumWidth(left: 5) == 459)
+        #expect(minimumWidth(left: 5, right: 3) == 499)
+        #expect(minimumWidth(left: 5, notch: 220) == 494)
         #expect(minimumWidth(left: 0, right: 0, battery: false) < 460)
     }
 
-    @Test func fiveTabsFitOnASideOfTheCompactPanel() {
-        #expect(minimumWidth(left: 5) <= PanelLayout.defaultWidth)
+    @Test func everyTabInItsUsualPlaceFitsTheCompactPanel() {
+        let standard = TabArrangement.standard
+        #expect(minimumWidth(left: standard.left.count, right: standard.right.count) <= PanelLayout.defaultWidth)
     }
 
-    @Test func fourLargeTabsFitLeftOfTheNotchInTheCompactPanel() {
-        #expect(layout(left: 4, notch: defaultNotch).size == .large)
+    @Test func fourTabsOnTheLeftFitTheNarrowestPanel() {
+        #expect(minimumWidth(left: 4, right: 2, battery: false) <= PanelLayout.widthRange.lowerBound)
     }
 
-    @Test func theRoomLeftWidensTheGapsBetweenTabs() {
-        let spacing = layout(left: 4, notch: defaultNotch).leftSpacing
-        #expect(spacing > TopRowLayout.minSpacing)
-        #expect(spacing <= TopRowLayout.maxSpacing)
-    }
-
-    @Test func theGapsStopGrowingWhereThereIsPlentyOfRoom() {
-        let wide = layout(left: 4, width: 620, notch: moreSpaceNotch)
-        #expect(wide.size == .large)
-        #expect(wide.leftSpacing == TopRowLayout.maxSpacing)
-    }
-
-    @Test func withAWiderNotchTheCompactPanelKeepsTheRegularSize() {
-        #expect(layout(left: 4, notch: moreSpaceNotch).size == .regular)
-    }
-
-    @Test func fewerTabsCanBeLargeWhereFourCannot() {
-        #expect(layout(left: 3, notch: moreSpaceNotch).size == .large)
-    }
-
-    @Test func neitherSideReachesTheNotchAtAnyWidthFromTheMinimumUp() {
-        for notch in stride(from: CGFloat(170), through: 225, by: 5) {
-            for left in 0...5 {
-                for right in 0...3 {
-                    for battery in [true, false] {
-                        let minimum = minimumWidth(left: left, right: right, battery: battery, notch: notch)
-                        for width in [minimum, max(minimum, 460), max(minimum, 620)] {
-                            let row = layout(left: left, right: right, battery: battery, width: width, notch: notch)
-                            let side = (width - notch) / 2 - TopRowLayout.notchClearance
-                            let leftEnd = TopRowLayout.rowInset + row.rowWidth(left, spacing: row.leftSpacing)
-                            let rightEnd = TopRowLayout.rowInset + row.rowWidth(right, spacing: row.rightSpacing)
-                                + row.fixedRightWidth(hasTabs: right > 0, showsBattery: battery)
-                            let label = "notch \(notch), \(left)+\(right), battery \(battery), width \(width)"
-                            #expect(leftEnd <= side + 0.001, "\(label)")
-                            #expect(rightEnd <= side + 0.001, "\(label)")
-                        }
-                    }
-                }
-            }
+    @Test func aRowIsAsWideAsTheRoomCountedForIt() {
+        for tabs in [[PanelTab.music], [.music, .shelf, .timer, .calendar, .keepAwake, .clipboard]] {
+            let row = NSHostingView(rootView: PanelTabRow(tabs: tabs, selection: .constant(.music)))
+            #expect(row.fittingSize.width == CGFloat(tabs.count) * PanelTabLook.tabWidth)
         }
     }
 
-    @Test func aTabIsItsIconAndThreePointsEachSide() {
-        #expect(PanelTabSize.regular.tabWidth == 20)
-        #expect(PanelTabSize.large.tabWidth == 22)
-        #expect(PanelTabSize.large.symbolSize > PanelTabSize.regular.symbolSize)
+    @Test func theIconsAre13PointsAndATabHasThreePointsEachSide() {
+        #expect(PanelTabLook.symbolSize == 13)
+        #expect(PanelTabLook.tabWidth == 22)
     }
 
     @Test func theClipboardTabGlowsInItsChosenColourOrThePills() {
@@ -314,5 +269,39 @@ struct TopRowLayoutTests {
         #expect(PanelTab.music.activeSymbolName == PanelTab.music.symbolName)
         #expect(PanelTab.keepAwake.glowColor(PanelTabColors(song: .red, timer: .orange, shelf: .blue)) == nil)
         #expect(PanelTab.keepAwake.glowColor(PanelTabColors(timer: .orange, keepAwake: .green)) == .green)
+    }
+}
+
+/// The tabs' icons as they are drawn.
+struct PanelTabIconTests {
+    /// How far the drawing reaches above and below the middle of its frame, and its width, in points.
+    private func reach(of tab: PanelTab, isActive: Bool) throws -> (above: CGFloat, below: CGFloat, width: CGFloat) {
+        let points = 30, scale = 10, side = points * scale
+        let renderer = ImageRenderer(content: PanelTabIcon(tab: tab, isActive: isActive)
+            .foregroundStyle(.white)
+            .frame(width: CGFloat(points), height: CGFloat(points))
+            .background(.black))
+        renderer.scale = CGFloat(scale)
+        var pixels = [UInt8](repeating: 0, count: side * side)
+        let context = try #require(CGContext(data: &pixels, width: side, height: side, bitsPerComponent: 8, bytesPerRow: side,
+                                             space: CGColorSpaceCreateDeviceGray(), bitmapInfo: CGImageAlphaInfo.none.rawValue))
+        context.draw(try #require(renderer.cgImage), in: CGRect(x: 0, y: 0, width: side, height: side))
+        context.flush()
+        let drawn = (0..<side).filter { row in pixels[row * side..<(row + 1) * side].contains { $0 > 100 } }
+        let middle = CGFloat(side) / 2, top = CGFloat(try #require(drawn.first)), bottom = CGFloat(try #require(drawn.last)) + 1
+        let columns = (0..<side).filter { column in (0..<side).contains { pixels[$0 * side + column] > 100 } }
+        let width = CGFloat(try #require(columns.last) - (try #require(columns.first)) + 1)
+        return ((middle - top) / CGFloat(scale), (bottom - middle) / CGFloat(scale), width / CGFloat(scale))
+    }
+
+    @Test(arguments: PanelTab.allCases, [false, true])
+    func noneStandsOutAboveOrBelowTheOthers(tab: PanelTab, isActive: Bool) throws {
+        let reach = try reach(of: tab, isActive: isActive)
+        #expect((5.5...7).contains(reach.above) && (5.5...7).contains(reach.below), "\(tab): \(reach)")
+    }
+
+    /// Shortened, not shrunk: Apple's clipboard is 11 pt wide at 13 pt.
+    @Test func theClipboardKeepsItsFullSize() throws {
+        #expect((10.8...11.2).contains(try reach(of: .clipboard, isActive: false).width))
     }
 }

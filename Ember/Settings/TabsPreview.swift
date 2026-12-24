@@ -21,9 +21,6 @@ struct TabsPreview: View {
         let room = TopRowLayout.sideRoom(left: arrangement.left.count, right: arrangement.right.count,
                                          showsBattery: settings.batteryInPanelOn)
         let width = max(settings.panelSize.width, notchWidth + 2 * room)
-        let row = TopRowLayout.fitting(left: arrangement.left.count, right: arrangement.right.count,
-                                       showsBattery: settings.batteryInPanelOn,
-                                       panelWidth: width, notchWidth: notchWidth)
         let height = Self.notchHeight + Self.below
         let scale = Self.shownWidth / width
 
@@ -41,16 +38,17 @@ struct TabsPreview: View {
                 .fill(Color(white: 0.16))
                 .frame(width: notchWidth, height: Self.notchHeight)
                 .allowsHitTesting(false)
-            HStack(spacing: TopRowLayout.groupGap) {
-                chips(arrangement.left, side: .left, spacing: row.leftSpacing, size: row.size)
+            HStack(spacing: 0) {
+                chips(arrangement.left, side: .left)
                 Spacer(minLength: 0)
-                chips(arrangement.right, side: .right, spacing: row.rightSpacing, size: row.size)
+                chips(arrangement.right, side: .right)
                 if settings.batteryInPanelOn {
                     BatteryStatusView(reading: BatteryReading.current() ?? BatteryReading(percentage: 73, isPluggedIn: false))
+                        .padding(.horizontal, TopRowLayout.batteryGap)
                 }
                 Image(systemName: "gearshape.fill")
-                    .font(.system(size: row.size.symbolSize, weight: .semibold))
-                    .frame(width: row.size.iconFrame, height: row.size.iconFrame)
+                    .font(.system(size: PanelTabLook.symbolSize, weight: .semibold))
+                    .frame(width: PanelTabLook.iconFrame, height: PanelTabLook.iconFrame)
                     .padding(.horizontal, 3)
                     .foregroundStyle(.white.opacity(0.55))
             }
@@ -65,10 +63,10 @@ struct TabsPreview: View {
         .animation(.snappy, value: arrangement)
     }
 
-    private func chips(_ tabs: [PanelTab], side: TabSide, spacing: CGFloat, size: PanelTabSize) -> some View {
-        HStack(spacing: spacing) {
+    private func chips(_ tabs: [PanelTab], side: TabSide) -> some View {
+        HStack(spacing: 0) {
             ForEach(tabs, id: \.self) { tab in
-                TabChip(tab: tab, size: size, isOn: settings.isOn(tab)) { move($0, to: side, before: tab) }
+                TabChip(tab: tab, isOn: settings.isOn(tab)) { move($0, to: side, before: tab) }
             }
         }
     }
@@ -91,16 +89,13 @@ struct TabsPreview: View {
 /// taking a dropped tab just before it (to its left in the top row, above it in the rail).
 struct TabChip: View {
     let tab: PanelTab
-    let size: PanelTabSize
     let isOn: Bool
     var isVertical = false
     let onDrop: (String?) -> Bool
     @State private var isTargeted = false
 
     var body: some View {
-        Image(systemName: tab.symbolName)
-            .font(.system(size: size.symbolSize, weight: .semibold))
-            .frame(width: size.iconFrame, height: size.iconFrame)
+        PanelTabIcon(tab: tab)
             .padding(.horizontal, 3)
             .padding(.vertical, 3)
             .foregroundStyle(.white.opacity(isOn ? 0.85 : 0.25))
@@ -109,13 +104,13 @@ struct TabChip: View {
             .overlay(alignment: isVertical ? .top : .leading) {
                 if isTargeted {
                     Capsule().fill(.white)
-                        .frame(width: isVertical ? size.iconFrame : 1.5, height: isVertical ? 1.5 : size.iconFrame)
+                        .frame(width: isVertical ? PanelTabLook.iconFrame : 1.5, height: isVertical ? 1.5 : PanelTabLook.iconFrame)
                         .offset(x: isVertical ? 0 : -2, y: isVertical ? -2 : 0)
                 }
             }
             .contentShape(Capsule())
             .draggable(tab.rawValue) {
-                Image(systemName: tab.symbolName).font(.system(size: 13, weight: .semibold))
+                PanelTabIcon(tab: tab)
             }
             .dropDestination(for: String.self) { names, _ in onDrop(names.first) } isTargeted: { isTargeted = $0 }
             .help(tab.title + (isOn ? "" : " (off)"))

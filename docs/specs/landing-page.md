@@ -686,10 +686,10 @@ The scene (15.2 s, then again):
   Open 460 × 187, flares 19, bottom 24, the song's colour 80% / 10 / 60%. The flares lie
   inside those widths. Springs: response 0.38, opening damping 0.8, all else 1.
 - **The panel** (`PanelView`, the tabs in the top row, the default since 2026-12-16): the
-  five tabs left of the notch, 24 from the left, in the 32 pt top row, at the regular size
-  (20, 11 pt icons; `TopRowLayout` fits no large ones beside a 185 notch in 460), 2.375
-  apart: Music (chosen, white at 15%), Shelf, Timer, Calendar, Keep awake; the battery (34)
-  and the gear (20) 24 from the right. The content from 32 in to 32 from the right
+  tabs left of the notch, 24 from the left, in the 32 pt top row, each 22
+  wide with a 13 pt icon (`PanelTabLook`; 20 and 11 until 2026-12-25), side by side
+  (`TopRowLayout`): Music (chosen, white at 15%), Shelf, Timer, Calendar; on the right Keep awake
+  (left until 2026-12-25), the battery (34) and the gear (22), 4 apart, 24 from the right. The content from 32 in to 32 from the right
   (`PanelLayout.contentInset`). Until 2026-12-16 the sidebar: a rail 24 from the left with
   large tabs, "MUSIC" beside it, the content from 74 in.
   Style A (`NowPlayingPanelView`): a 96 cover (corners 12), 18 apart from the title (15
@@ -896,7 +896,7 @@ promises what the download cannot do yet).
   without a notch and on monitors."
 - **Every card's panel in the top row:** the app's default is the top row again
   (docs/specs/tab-sidebar.md), so each card's panel shows the tabs left of the notch
-  (Music, Shelf, Timer, Calendar, Keep awake) and the battery and the gear on the right,
+  (Music, Shelf, Timer, Calendar) and Keep awake, the battery and the gear on the right,
   in place of the rail. Each card is checked against the app at its defaults while doing
   it; a scene that clicked a rail tab clicks the same tab in the top row. Built
   2026-12-16 (the panel 460 wide, the content 32 in, the hero's welcome panel too; the
@@ -929,8 +929,7 @@ promises what the download cannot do yet).
     top; with a song or a running timer 96 × 18 (120 until 2026-12-25), 3 from the top, the
     cover (12) or symbol 3 from its left end, the equalizer 10 from its right, the countdown centred in its 40 wing; open, 422 ×
     187, corners 22, the content laid out on the full 460 under the clip, the top row's
-    large tabs (22 wide, 13 pt icons, 6 apart; `TopRowLayout.fitting` with the notch width
-    60) 30 in from the panel's edges (`TopRowLayout.capsuleRowInset`). Closing onto the
+    tabs (22 wide, 13 pt icons, side by side; 6 apart until 2026-12-25) 30 in from the panel's edges (`TopRowLayout.capsuleRowInset`). Closing onto the
     wings, they come in from the panel's edges, (422 − 96) / 2 = 163 out. Phones zoom in
     on each capsule as on the notch. Checked in headless Chrome at 1440 and 390 px.
 
@@ -996,18 +995,19 @@ more).
   - **Tools:** File shelf (files one drop away; new screenshots can land there too) · AirDrop
     (send files from the shelf, and choose who can send to you) · Timer (a countdown by the
     notch, with a chime when time's up) · Calendar (today's events and reminders, and a
-    heads-up before each event) · Clipboard history **Soon** (what you copied lately, one
+    heads-up before each event) · Clipboard history (the text you copied lately, one
     click away) · Color picker **Soon** (pick any colour on your screen).
   - **Extras:** Glow (rose, blue or any colour, as soft as you like; or none) · The
     shortcut (⌃⌥N opens the panel from anywhere) · Where you left it (the panel opens on
     the tab you last used) · Updates itself (checks for new versions daily if you let it;
     one click installs them). (Before 2026-12-21 the two said the screenshots and the checks
     happen, though both wait for the user to allow them.)
-- **Soon:** only what is planned for an update soon (docs/features.md #16 and #17), a small
+- **Soon:** only what is planned for an update soon (docs/features.md #17), a small
   tag in the Soon tags' colours by the name (the user wanted the planned items shown,
   2026-12-07). Features "later" without a date are left out: "Soon" would promise them.
   First planned for 1.1, which shipped without them; the user kept the tags at launch
-  (2026-12-20): they are still coming. A tag comes off when its feature ships.
+  (2026-12-20): they are still coming. A tag comes off when its feature ships, as Clipboard
+  history's did with 1.2 (2026-12-25).
 - **Feedback, under the button:** "**Missing something?** Ideas and suggestions are
   welcome. **Send feedback**", always shown under the button (and under the list when it
   is open), so feedback is found before the footer (the user's request, 2026-12-07; it was

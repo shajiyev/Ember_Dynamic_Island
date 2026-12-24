@@ -63,8 +63,7 @@ little wider, the cover on its left and the equalizer on its right, inside the c
   the panel's edges, not 24 (`TopRowLayout.capsuleRowInset`, passed down as the
   `topRowInset` environment value). The content is laid out 460 wide over the 422 black
   body, so at 24 the Music tab's circle was 5 pt from the body's edge, against the 22 pt
-  round corner; now 11, with about 5 pt to the curve. The gear moves in alike. The large
-  tabs still fit beside a 60 pt capsule.
+  round corner; now 11, with about 5 pt to the curve. The gear moves in alike.
 - **Open panel:** grows out of the capsule downward as a floating panel with all four
   corners rounded, keeping the gap at the top. The panel's content is laid out as on a notch
   Mac, the capsule standing in for the notch (the top row's tabs and buttons beside it). The

@@ -258,6 +258,7 @@ struct SettingsSearchTests {
         #expect(above(.tabCooldown, .tapsTrackpadOnOpen) && above(.tabPlacement, .tabArrangement) && above(.tabArrangement, .panelWidth))
         #expect(above(.musicStyle, .musicColor) && above(.musicColor, .musicGlow))
         #expect(above(.hidesPausedTimer, .timerColor) && above(.timesUpExample, .timerGlow))
+        #expect(above(.batteryInPanel, .batteryAlerts))
         #expect(above(.pluggedInAlert, .pluggedInColor) && above(.pluggedInColor, .unpluggedAlert))
     }
 

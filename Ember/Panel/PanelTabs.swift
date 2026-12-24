@@ -165,87 +165,81 @@ final class PanelSelection {
     }
 }
 
-/// The tab icons' two sizes.
-nonisolated enum PanelTabSize: Equatable {
-    case regular
-    case large
-
-    var symbolSize: CGFloat { self == .large ? 13 : 11 }
-    var iconFrame: CGFloat { self == .large ? 16 : 14 }
+/// A tab's icon, and the gear's: one size everywhere, in the top row and in the rail.
+nonisolated enum PanelTabLook {
+    static let symbolSize: CGFloat = 13
+    static let iconFrame: CGFloat = 16
     /// One tab, or the gear: the icon with 3 pt on each side.
-    var tabWidth: CGFloat { iconFrame + 6 }
+    static let tabWidth: CGFloat = iconFrame + 6
 }
 
 /// How the panel's top row is laid out: tabs on both sides of the notch, and on the right
-/// also the battery and the gear (Settings → General → Tabs). Large icons when every side
-/// fits them, regular ones otherwise; the room left over widens the gaps between tabs, from
-/// `minSpacing` to `maxSpacing`. The panel is never narrower than the row needs (`sideRoom`).
-nonisolated struct TopRowLayout: Equatable {
-    let size: PanelTabSize
-    let leftSpacing: CGFloat
-    let rightSpacing: CGFloat
-
+/// also the battery and the gear (Settings → General → Tabs). The icons stand side by side
+/// with no gap but their own 3 pt on each side, the same at every width; the panel is never
+/// narrower than the row needs (`sideRoom`).
+nonisolated enum TopRowLayout {
     /// Where each side starts, in from the panel's edge: clear of the top corners' curve.
     static let rowInset: CGFloat = 24
     /// On a capsule: its panel is laid out as wide as the notch panel over a narrower black
     /// body with round top corners, so the row starts further in to keep off their curve.
     static let capsuleRowInset: CGFloat = rowInset + 6
     /// The gap kept between each side and the notch.
-    static let notchClearance: CGFloat = 4
-    /// The battery with its number inside (`BatteryStatusView`).
+    static let notchClearance: CGFloat = 3
+    /// The battery with its number inside (`BatteryStatusView`), and the gap on each side of it.
     static let batteryWidth: CGFloat = 34
-    /// Between the right side's tabs, the battery and the gear.
-    static let groupGap: CGFloat = 4
-    static let minSpacing: CGFloat = 2
-    static let maxSpacing: CGFloat = 6
+    static let batteryGap: CGFloat = 4
 
-    /// The room the row needs beside the notch on each side, from the panel's edge: the
-    /// fuller side at the regular size and the smallest gaps.
+    /// The room the row needs beside the notch on each side, from the panel's edge: what the
+    /// fuller side holds. On the right that is also Keep awake's cup as a pop-up and the
+    /// battery, when shown, and the gear.
     static func sideRoom(left: Int, right: Int, showsBattery: Bool, showsKeepAwake: Bool = false) -> CGFloat {
-        let row = TopRowLayout(size: .regular, leftSpacing: minSpacing, rightSpacing: minSpacing)
-        let leftNeed = row.rowWidth(left, spacing: minSpacing)
-        let rightNeed = row.rowWidth(right, spacing: minSpacing)
-            + row.fixedRightWidth(hasTabs: right > 0, showsBattery: showsBattery, showsKeepAwake: showsKeepAwake)
-        return rowInset + notchClearance + max(leftNeed, rightNeed)
+        let rightIcons = right + (showsKeepAwake ? 1 : 0) + 1
+        let battery = showsBattery ? batteryWidth + 2 * batteryGap : 0
+        return rowInset + notchClearance
+            + max(CGFloat(left) * PanelTabLook.tabWidth, CGFloat(rightIcons) * PanelTabLook.tabWidth + battery)
     }
+}
 
-    /// The row in a panel `panelWidth` wide, centred on a notch `notchWidth` wide, each side
-    /// starting `rowInset` in from the panel's edge.
-    static func fitting(left: Int, right: Int, showsBattery: Bool, showsKeepAwake: Bool = false,
-                        panelWidth: CGFloat, notchWidth: CGFloat, rowInset: CGFloat = rowInset) -> TopRowLayout {
-        let space = (panelWidth - notchWidth) / 2 - rowInset - notchClearance
-        func row(_ size: PanelTabSize) -> TopRowLayout {
-            let sized = TopRowLayout(size: size, leftSpacing: 0, rightSpacing: 0)
-            let rightSpace = space - sized.fixedRightWidth(hasTabs: right > 0, showsBattery: showsBattery,
-                                                           showsKeepAwake: showsKeepAwake)
-            return TopRowLayout(size: size, leftSpacing: spread(size, left, in: space),
-                                rightSpacing: spread(size, right, in: rightSpace))
+/// A tab's icon in its frame, in the panel and in Settings' drawings of it.
+struct PanelTabIcon: View {
+    let tab: PanelTab
+    var isActive = false
+
+    var body: some View {
+        Group {
+            if tab == .clipboard {
+                ShortClipboard()
+            } else {
+                Image(systemName: isActive ? tab.activeSymbolName : tab.symbolName)
+            }
         }
-        let large = row(.large)
-        let fits = large.rowWidth(left, spacing: minSpacing) <= space
-            && large.rowWidth(right, spacing: minSpacing)
-                <= space - large.fixedRightWidth(hasTabs: right > 0, showsBattery: showsBattery, showsKeepAwake: showsKeepAwake)
-        return fits ? large : row(.regular)
+        .font(.system(size: PanelTabLook.symbolSize, weight: .semibold))
+        .frame(width: PanelTabLook.iconFrame, height: PanelTabLook.iconFrame)
+    }
+}
+
+/// Apple's clipboard with 2.5 pt cut out of its straight sides and the two parts joined: whole,
+/// it is that much taller than the other icons and hangs below them.
+private struct ShortClipboard: View {
+    var body: some View {
+        // The symbol is the mask, so the colour is laid on once, over the joined parts.
+        Rectangle()
+            .frame(width: PanelTabLook.iconFrame, height: 20)
+            .mask {
+                ZStack {
+                    part(.top, height: 10).offset(y: 1)
+                    // Adds up where the parts meet within a pixel, so no seam shows.
+                    part(.bottom, height: 7.5).offset(y: -1.5).blendMode(.plusLighter)
+                }
+                .compositingGroup()
+            }
     }
 
-    /// `count` tabs with `spacing` between them.
-    func rowWidth(_ count: Int, spacing: CGFloat) -> CGFloat {
-        CGFloat(count) * size.tabWidth + CGFloat(max(count - 1, 0)) * spacing
-    }
-
-    /// What the right side holds besides its tabs: Keep awake's cup as a pop-up and the
-    /// battery when shown, and the gear, with a gap before each that follows something.
-    func fixedRightWidth(hasTabs: Bool, showsBattery: Bool, showsKeepAwake: Bool = false) -> CGFloat {
-        let cup = showsKeepAwake ? size.tabWidth + Self.groupGap : 0
-        let battery = showsBattery ? Self.batteryWidth + Self.groupGap : 0
-        return (hasTabs ? Self.groupGap : 0) + cup + battery + size.tabWidth
-    }
-
-    /// The room left in `space` spread evenly between `count` tabs, from none to `maxSpacing`.
-    private static func spread(_ size: PanelTabSize, _ count: Int, in space: CGFloat) -> CGFloat {
-        guard count > 1 else { return 0 }
-        let room = (space - CGFloat(count) * size.tabWidth) / CGFloat(count - 1)
-        return min(max(room, 0), maxSpacing)
+    /// The symbol's top or bottom, `height` tall, in a frame 20 pt tall.
+    private func part(_ edge: Alignment, height: CGFloat) -> some View {
+        Image(systemName: PanelTab.clipboard.symbolName)
+            .frame(width: PanelTabLook.iconFrame, height: 20)
+            .mask(alignment: edge) { Rectangle().frame(height: height) }
     }
 }
 
@@ -256,15 +250,12 @@ struct PanelTabButton: View {
     let tab: PanelTab
     let isSelected: Bool
     var isActive = false
-    let size: PanelTabSize
     let action: () -> Void
     @State private var isHovered = false
 
     var body: some View {
         Button(action: action) {
-            Image(systemName: isActive ? tab.activeSymbolName : tab.symbolName)
-                .font(.system(size: size.symbolSize, weight: .semibold))
-                .frame(width: size.iconFrame, height: size.iconFrame)
+            PanelTabIcon(tab: tab, isActive: isActive)
                 .padding(.horizontal, 3)
                 .padding(.vertical, 3)
                 .background(Capsule().fill(.white.opacity(isSelected ? 0.15 : 0)))
@@ -279,21 +270,20 @@ struct PanelTabButton: View {
     }
 }
 
-/// One side of the panel's top row, with its tabs that are on, as large and as spread out
-/// as fits (`TopRowLayout`). `activeTabs` show their filled icon.
+/// One side of the panel's top row, with its tabs that are on (`TopRowLayout`). `activeTabs`
+/// show their filled icon.
 struct PanelTabRow: View {
     let tabs: [PanelTab]
     /// Nil while the panel shows something else than a tab.
     @Binding var selection: PanelTab?
     var activeTabs: Set<PanelTab> = []
-    let size: PanelTabSize
-    let spacing: CGFloat
 
     var body: some View {
-        HStack(spacing: spacing) {
+        HStack(spacing: 0) {
             ForEach(tabs, id: \.self) { tab in
-                PanelTabButton(tab: tab, isSelected: selection == tab, isActive: activeTabs.contains(tab),
-                               size: size) { selection = tab }
+                PanelTabButton(tab: tab, isSelected: selection == tab, isActive: activeTabs.contains(tab)) {
+                    selection = tab
+                }
             }
         }
     }

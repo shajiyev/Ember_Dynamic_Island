@@ -3,8 +3,6 @@ import SwiftUI
 /// The gear at the far right of the panel's top row. It closes the panel and opens Settings
 /// on General. Drawn like the tab icons, so the row stays balanced.
 struct PanelSettingsButton: View {
-    /// The tab icons' size, so the gear matches them.
-    let size: PanelTabSize
     let openSettings: () -> Void
     @Environment(\.closePanel) private var closePanel
     @State private var isHovered = false
@@ -15,8 +13,8 @@ struct PanelSettingsButton: View {
             openSettings()
         } label: {
             Image(systemName: "gearshape.fill")
-                .font(.system(size: size.symbolSize, weight: .semibold))
-                .frame(width: size.iconFrame, height: size.iconFrame)
+                .font(.system(size: PanelTabLook.symbolSize, weight: .semibold))
+                .frame(width: PanelTabLook.iconFrame, height: PanelTabLook.iconFrame)
                 .padding(.horizontal, 3)
                 .padding(.vertical, 3)
                 .foregroundStyle(.white.opacity(isHovered ? 1 : 0.55))

@@ -296,3 +296,20 @@ sure nothing Ember uses is missing on older releases of 14.
   The downloads, the feed, the notes and the Updates page live, the same as the files built.
 - [x] 1.1.3 on the user's Mac, installed from the website's download like a new user
   (2026-12-24). The settings were kept.
+
+## Part 8: release 1.2 (Clipboard history)
+
+- [x] The update from the public 1.1.3 tried in the macOS 15 VM with practice builds of 1.2
+  (2026-12-25; docs/plans/clipboard-history.md).
+- [x] `scripts/release.sh 1.2` run once (2026-12-25) and the checks listed in Part 4, Task 4 passed;
+  it also met 1.1.3's signing requirement, with the same entitlements. Then the tab icons changed
+  (docs/plans/settings.md, Part 22), so the run's version change, appcast entry and Updates page
+  were put back.
+- [x] `scripts/release.sh 1.2` run again (build 9, 2026-12-25), with the same checks. From a clean
+  build 748 app tests pass, and 120 site tests.
+- [x] The Soon tag off Clipboard history on the website.
+- [x] The finished DMG opened in the macOS 14 and 15 VMs: all fine, the shortened clipboard icon too
+  (the user, 2026-12-25).
+- [ ] Published by the user: commit, tag v1.2, the GitHub Release, then the push of `main`. In
+  this order the feed never names a download that is not there yet.
+- [ ] The update from 1.1.3 to the real 1.2.

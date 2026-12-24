@@ -329,6 +329,13 @@ struct BatteryPage: View {
     var body: some View {
         Form {
             Section {
+                Toggle(SettingsItem.batteryInPanel.title, isOn: $settings.batteryInPanelOn)
+                    .settingsItem(.batteryInPanel)
+            } footer: {
+                Text("The percentage sits at the top right of the open panel.")
+                    .settingsFooter()
+            }
+            Section {
                 Toggle(SettingsItem.batteryAlerts.title, isOn: $settings.batteryAlertsOn)
                     .settingsItem(.batteryAlerts)
                 LabeledContent("See what each alert looks like in the notch.") {
@@ -359,13 +366,6 @@ struct BatteryPage: View {
                 .disabled(!settings.batteryAlertsOn)
             } footer: {
                 Text("Alerts show in the notch when you plug in or unplug, and at 20% and 10%. Each alert shows in its own colour, or one you choose. The low battery sound plays with Low and Very low.")
-                    .settingsFooter()
-            }
-            Section {
-                Toggle(SettingsItem.batteryInPanel.title, isOn: $settings.batteryInPanelOn)
-                    .settingsItem(.batteryInPanel)
-            } footer: {
-                Text("The percentage sits at the top right of the open panel.")
                     .settingsFooter()
             }
             FeatureGlowSection(settings: settings, feature: .battery, isFeatureOn: settings.batteryAlertsOn, showExample: showExample)

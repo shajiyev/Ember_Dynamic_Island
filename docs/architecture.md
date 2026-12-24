@@ -252,15 +252,15 @@ How Ember is built today, kept up to date as it changes.
 - `Ember/Panel/TabStyle.swift` — `TabStyle` (`a`, `b`): how the Music and the Timer tab are
   arranged, each chosen on its own Settings page.
 - `Ember/Panel/TabPlacement.swift` — `TabPlacement` (top row or sidebar) and `RailLayout`:
-  the sidebar rail's place, size, the panel's extra room, the tabs' size and gaps for a
-  count, where the tab's name sits (#48).
+  the sidebar rail's place, size, the panel's extra room, the tabs' gaps for a count,
+  where the tab's name sits (#48).
 - `Ember/Panel/PanelRail.swift` — `PanelRail`, the sidebar's rail, and `TabNameLabel`.
 - `Ember/Panel/TabArrangement.swift` — `TabArrangement`: which side of the notch each tab
   sits on and in which order (Settings → General → Tabs), and `RailArrangement`, the rail's
   own order; both read from saved names and moved
   by dragging.
 - `Ember/Panel/PanelTabs.swift` — `TopRowLayout`: the top row's room beside the notch (the
-  width rule) and its icon size and gaps at a width; the tabs (Music, Shelf, Clipboard, Timer,
+  width rule); `PanelTabLook`, the icons' one size, and `PanelTabIcon`; the tabs (Music, Shelf, Clipboard, Timer,
   Calendar, Keep awake; icons only, `activeSymbolName` filled while at work), `PanelTabButton` (one
   tab, shared by every row) and `PanelTabRow`, and
   `PanelSelection`: the tab, remembered between openings, and which tab the panel opens
@@ -269,8 +269,8 @@ How Ember is built today, kept up to date as it changes.
   within the last-tab cooldown. Holds on the Shelf tab (during a file drag; for a while
   after a drop or a screenshot) outrank all of these; choosing a tab ends every hold. While
   the wings show a waiting update the panel opens on its card (`showsUpdate`), except for an
-  alert or files. `PanelTabLayout` sizes the tab row to the room left of the notch: large icons with
-  the spare room spread between them, or the regular size where the notch is wider.
+  alert or files. The icons keep one size and stand side by side; the panel grows when they
+  do not fit beside the notch.
 - `Ember/Panel/AllFeaturesOffView.swift` — the panel's body with Music, Timer and Calendar
   all off, with an Open Settings button. `PanelSettingsButton.swift` — the gear at the
   far right of the top row, which opens Settings on General.

@@ -10,13 +10,13 @@ nonisolated struct TabArrangement: Equatable {
     private(set) var left: [PanelTab]
     private(set) var right: [PanelTab]
 
-    /// Every tab on the left, in the usual order (Keep awake too, since 2026-12-16), but the
-    /// Clipboard last, next to the notch.
+    /// The Clipboard and Keep awake on the right, beside the battery; the others on the left.
     static let standard = TabArrangement(left: [], right: [])
+    private static let usuallyRight: Set<PanelTab> = [.clipboard, .keepAwake]
 
     /// Reads saved tab names: unknown names and repeats are dropped, and a tab missing from
-    /// both sides (a new feature) goes to the end of the left, next to the notch. Nothing
-    /// saved gives the standard arrangement.
+    /// both sides (a new feature) goes to its usual side, next to the notch. Nothing saved
+    /// gives the standard arrangement.
     init(left: [String], right: [String]) {
         var seen = Set<PanelTab>()
         func tabs(_ names: [String]) -> [PanelTab] {
@@ -24,8 +24,9 @@ nonisolated struct TabArrangement: Equatable {
         }
         self.left = tabs(left)
         self.right = tabs(right)
-        let usualOrder = PanelTab.allCases.filter { $0 != .clipboard } + [.clipboard]
-        self.left += usualOrder.filter { !seen.contains($0) }
+        let missing = PanelTab.allCases.filter { !seen.contains($0) }
+        self.left += missing.filter { !Self.usuallyRight.contains($0) }
+        self.right = missing.filter(Self.usuallyRight.contains) + self.right
     }
 
     /// Left side, then right side: the order used wherever tabs are listed.

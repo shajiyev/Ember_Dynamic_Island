@@ -2460,3 +2460,27 @@ release. Reproduced by restarting BetterDisplay after Ember; the tap list
 - **Why:** it works without any permission on macOS 14, 15 and 26 (tried), and on 27.2.1 by another
   developer's tests; asking users for permissions they do not need tires them. If macOS starts
   asking, look at it again (docs/specs/clipboard-history.md, Risks).
+
+## 2026-12-25 — The tab icons are 13 pt, always, with no gaps
+- **Decision (the user):** the icons at the top of the panel never get smaller than 13 pt (since
+  2026-11-16 they were 11 pt where 13 did not fit), and stand side by side. When they do not fit,
+  the panel grows. **Why no gaps:** they went up to 6 pt with the room left over, so they changed
+  with the width and could differ left and right of the notch. Each icon keeps its own 3 pt on
+  each side.
+- **What it costs:** little. A 13 pt icon with no gap takes the room of an 11 pt one with 2 pt, so
+  the narrowest panel is still 420 pt and the standard one still 460. Fuller rows need up to 6 pt more (six on the left: 503 pt, was 501). The row may come 1 pt
+  nearer to the notch, 3 pt instead of 4: that is what lets five tabs on one side fit in 460.
+- **The clipboard is cut shorter, not made smaller:** Apple draws it 15.6 pt tall at 13 pt, the
+  others 11 to 14, and it hung below them (the user). At 11 pt it was as tall as they are but
+  looked small, so 2.5 pt is cut out of its straight sides instead.
+
+## 2026-12-25 — Battery in the panel comes first on its page
+- **Decision (the user):** above the alerts, in its own section.
+
+## 2026-12-25 — Clipboard and Keep awake start on the right
+- **Decision (the user, as on their own Mac):** right of the notch: Clipboard, Keep awake, the
+  battery, the gear. Music, Shelf, Timer and Calendar stay on the left. This replaces "The
+  Clipboard tab starts left of the notch" of the same day, and Keep awake's place of 2026-12-16.
+- **What follows:** the standard panel stays 460 pt wide with the Clipboard on (503 with six tabs
+  on the left). Whoever never moved a tab sees Keep awake move over after the update; a saved
+  order stays, and gets the Clipboard on the right.

@@ -1,8 +1,8 @@
 import SwiftUI
 
 /// The sidebar's rail (docs/specs/tab-sidebar.md): the tabs that are on, in a column down the
-/// panel's left side, on the panel's black as the top row's are. It never scrolls: like the
-/// top row, the tabs get smaller when they do not fit (`RailLayout.tabs`).
+/// panel's left side, on the panel's black as the top row's are. It never scrolls: more tabs
+/// sit closer together (`RailLayout.tabSpacing`).
 struct PanelRail: View {
     let tabs: [PanelTab]
     /// Nil while the panel shows something else than a tab.
@@ -10,11 +10,11 @@ struct PanelRail: View {
     var activeTabs: Set<PanelTab> = []
 
     var body: some View {
-        let fit = RailLayout.tabs(count: tabs.count, panelHeight: PanelLayout.height)
-        VStack(spacing: fit.spacing) {
+        VStack(spacing: RailLayout.tabSpacing(count: tabs.count, panelHeight: PanelLayout.height)) {
             ForEach(tabs, id: \.self) { tab in
-                PanelTabButton(tab: tab, isSelected: selection == tab, isActive: activeTabs.contains(tab),
-                               size: fit.size) { selection = tab }
+                PanelTabButton(tab: tab, isSelected: selection == tab, isActive: activeTabs.contains(tab)) {
+                    selection = tab
+                }
             }
         }
         .padding(.vertical, RailLayout.padding)
