@@ -270,4 +270,6 @@ sure nothing Ember uses is missing on older releases of 14.
 - [x] The DMG opened in the macOS 14 and macOS 15 VMs, the first protected version there: it
   opens, the panel opens, Settings opens, Check for Updates… answers. Passed on both (the
   user, 2026-12-23).
-- [ ] Published by the user: commit, tag v1.1.1, push, then the GitHub Release from the tag.
+- [x] Published by the user (2026-12-23): commit, tag v1.1.1, push, then the GitHub Release
+  from the tag. GitHub took about two minutes to serve the new downloads. The user's own
+  Ember then updated itself from the public feed.

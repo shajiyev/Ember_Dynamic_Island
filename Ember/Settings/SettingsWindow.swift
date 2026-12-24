@@ -1,11 +1,11 @@
 import AppKit
 import SwiftUI
 
-/// The Settings window. Built once, shortly after launch (`prepare()`), and hidden when
-/// closed rather than dropped: building it holds the main thread for about 0.2 s, and to
-/// open in front, above all over a full-screen app, the window must already exist when
-/// Ember asks to come forward, during the user's click (docs/decisions.md, 2026-11-24).
-/// While it is open, Ember shows its icon in the Dock and ⌘-Tab.
+/// The Settings window. Built ahead (`prepare()`), after launch and again after each closing:
+/// building it holds the main thread for about 0.2 s, and to open in front the window must
+/// already exist when Ember asks to come forward, during the user's click (docs/decisions.md,
+/// 2026-11-24). Each opening gets a new window because macOS opens a used one on the desktop
+/// it was last on. While it is open, Ember shows its icon in the Dock and ⌘-Tab.
 final class SettingsWindow: NSObject, NSWindowDelegate {
     private let settings: AppSettings
     private let calendar: CalendarModel
@@ -22,6 +22,8 @@ final class SettingsWindow: NSObject, NSWindowDelegate {
     private let showWelcome: () -> Void
     private let navigation = SettingsNavigation()
     private var window: NSWindow?
+    /// The window's place is saved under this name.
+    private static let frameName = "Settings"
 
     init(settings: AppSettings, calendar: CalendarModel, levels: LevelModel, keepAwake: KeepAwakeModel, updater: Updater,
          hotKey: GlobalHotKey,
@@ -47,13 +49,37 @@ final class SettingsWindow: NSObject, NSWindowDelegate {
     /// Opens the window on General, or on `page` when given, and brings it to the front.
     /// When it is already open it keeps its page unless `page` is given.
     func show(page: SettingsPage? = nil) {
+        // Left open on another desktop: a new window opens on this one, on the same page.
+        if let window, window.isVisible, !window.isOnActiveSpace { drop(window) }
         let window = self.window ?? makeWindow()
         if let page { navigation.page = page }
+        if !window.isVisible { place(window) }
         window.showInFront()
     }
 
+    /// Puts the window where the user left it, also after a restart of Ember, when that is on
+    /// the display they are using.
+    private func place(_ window: NSWindow) {
+        // Read at the opening, not when the window is built: its size is not final until laid
+        // out, and macOS moved it off the screen and saved that place over the user's.
+        window.layoutIfNeeded()
+        if window.frameAutosaveName.isEmpty {
+            window.setFrameUsingName(Self.frameName)
+            window.setFrameAutosaveName(Self.frameName)
+        }
+        // `NSMouseInRect` counts a pointer pushed against the top edge, where the menu bar is.
+        guard let display = NSScreen.screens.first(where: { NSMouseInRect(NSEvent.mouseLocation, $0.frame, false) }) else { return }
+        window.setFrameOrigin(WindowPlacement.origin(of: window.frame, on: display.visibleFrame))
+    }
+
+    /// Takes the window off the screen for good.
+    private func drop(_ window: NSWindow) {
+        window.orderOut(nil)
+        window.setFrameAutosaveName("")   // free for the next window
+        self.window = nil
+    }
+
     private func makeWindow() -> NSWindow {
-        navigation.page = .general
         // Without a notched display, a 14" MacBook Pro's notch (185 pt) for the drawings.
         let hosting = NSHostingController(rootView: SettingsView(navigation: navigation, settings: settings,
                                                                  calendar: calendar, levels: levels, keepAwake: keepAwake,
@@ -84,12 +110,13 @@ final class SettingsWindow: NSObject, NSWindowDelegate {
         return window
     }
 
-    /// Closing hides the window, ready for next time on General with an empty search.
+    /// The next window is ready on General with an empty search.
     func windowShouldClose(_ sender: NSWindow) -> Bool {
-        sender.orderOut(nil)
+        NSApp.stepBack(closing: sender)
+        drop(sender)
         navigation.page = .general
         navigation.searchText = ""
-        NSApp.stepBack()
+        Task { prepare() }
         return false
     }
 }

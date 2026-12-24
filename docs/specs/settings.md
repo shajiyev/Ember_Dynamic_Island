@@ -51,24 +51,27 @@ observers, no timers, no Apple Events.
 - It opens on **General**.
 - There is only ever one: choosing Settings… again brings it to the front. ⌘W closes it.
 - While it is open, Ember shows its icon in the Dock and in ⌘-Tab, so the window can be
-  found again behind another app. Closing it removes the icon once the user clicks
-  elsewhere.
+  found again behind another app or on another desktop.
 - It opens in front, ready to use, from the gear and from the menu, on the desktop the
-  user is on (since 2026-12-06; before, macOS took the user to the desktop where it was
-  first placed): the window always moves to the active desktop (`.moveToActiveSpace`).
-  Over a full-screen app, macOS decides and Ember does not check for full screen: macOS 26
-  takes the user to a desktop with the window; macOS 15 shows it over the full-screen app
-  (seen in the VM 2026-12-07, and the user likes it). With an external display it opens on
-  the main display, where it was placed at launch. Onboarding's window opens the same way.
-- Closing it stays on the desktop the user is on: like any app after closing its last
-  window, Ember stays in front until the user clicks elsewhere, and only then becomes a
-  menu bar app again (`NSApp.stepBack()`). Until 2026-12-06 it did so at once, and macOS
-  picked the next app itself and could switch to another desktop.
-- How it opens and closes was simplified on 2026-12-07 (decisions): Ember no longer reads
-  other apps' windows for it, so nothing in it depends on one Mac's screen layout.
-- To open over a full-screen app it is built once just after
-  launch and only hidden when closed (about 37 MB; decisions 2026-11-24); each opening
-  starts on General with an empty search.
+  user is on. From then on it stays on that desktop, as any app's window does: the Dock icon
+  takes the user to it (since 2026-12-23; before, the window jumped to the user). Choosing
+  Settings… again brings it to the desktop the user is on.
+- It opens where the user left it, also after a restart of Ember. Left on another display, it
+  opens on the one in use: at the matching place, where macOS puts it, or else in the middle
+  (`WindowPlacement`).
+- It never covers a full-screen app (`.fullScreenNone`): macOS slides to the desktop beside
+  it, the window opens there, and closing it slides back to the full-screen app (the user's
+  choice, 2026-12-23; before, it showed on top).
+- Closing it (the button or ⌘W) removes the Dock icon at once and brings back the app the
+  user was in, on the same desktop, also an empty one (`NSApp.stepBack(closing:)`; since
+  2026-12-23). A window of Ember's still open or minimised keeps the icon.
+- Onboarding's window opens and closes the same way, always in the middle.
+- Nothing in this reads other apps' windows (decisions 2026-12-07) or depends on one Mac's
+  screens. It does what BetterDisplay's Settings do, measured side by side (decisions
+  2026-12-23).
+- It is built ahead, just after launch and again after each closing, so it opens at once
+  (about 37 MB; decisions 2026-11-24). Every opening gets a new window: macOS opens a used
+  one on the desktop it was last on. Each starts on General with an empty search.
 
 ### The look (Ember's own; built 2026-12-10, checked on macOS 26 and 15)
 
@@ -809,7 +812,7 @@ with their permission flows; the pages bind to those models.
 |---|---|
 | `AppSettings.swift` | Every option no feature model owns, its default and limits, saving, `onChange`. No UI, no system code. |
 | `LaunchAtLogin.swift` | The only `SMAppService` code: read the status, turn it on or off, open Login Items. |
-| `SettingsWindow.swift` | Builds the window just after launch, shows it in front (`showInFront`, in `Ember/NSWindow+Front.swift`); hides it on close and steps back (`NSApp.stepBack()`). Can open on a given page. Before macOS 26, a see-through title bar. |
+| `SettingsWindow.swift` | Builds the window ahead, shows it in front (`showInFront`, in `Ember/NSWindow+Front.swift`); drops it on close, steps back (`NSApp.stepBack(closing:)`); keeps the window's place (`WindowPlacement`). Can open on a given page. Before macOS 26, a see-through title bar. |
 | `SettingsPage.swift` | `SettingsPage` and `SettingsGroup`: each page's title, symbol, colour (Dusk, from `Palette`), header line and sidebar group. |
 | `SettingsSearch.swift` | The search index (`SettingsItem`) and the pure matching rule. |
 | `SettingsView.swift` | The sidebar (search field, grouped pages, each page's `FeatureTile`) and the selected page under its header; the window's tint (`GlowColors.controlTint`). |
@@ -860,6 +863,18 @@ In `Ember/Panel/`: `PanelSettingsButton.swift` (the gear) and `AllFeaturesOffVie
 ---
 
 ## Testing
+
+**How the window opens and closes** (2026-12-23): `WindowPlacementTests` for where it opens.
+The rest only shows on a real Mac with several desktops. Checked with real clicks, beside
+BetterDisplay: close → the app before is in front and the Dock icon is gone; close on an empty
+desktop → the desktop stays; Settings on another desktop, Dock icon → that desktop; the same,
+Settings… → it comes here; minimised, then the Dock icon or Settings…; closed and reopened
+quickly; after a restart; from the gear and the menu, on two displays. From a full-screen
+app: open → the desktop beside it; close → back in the full-screen app; back there by hand,
+then the Dock icon or Settings… → the desktop with the window. Closed while recording a
+shortcut → the shortcut still works. The welcome window, with Settings open behind it.
+Over a full-screen Xcode, check a packaged copy: one started with Run does not come in front
+of it (decisions 2026-12-24).
 
 Unit tests, written first, per part:
 - **The window:** `SettingsSearchTests`: empty text matches every page; a name and an extra

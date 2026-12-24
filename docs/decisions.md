@@ -2319,3 +2319,35 @@ release. Reproduced by restarting BetterDisplay after Ember; the tap list
   starts it with the ordinary signal blocked (worked out from the log and from a copy started
   that way, which survived `kill` and not `kill -9`). It has nothing to tidy up: `stop`
   removes its file and switches sleep back on itself.
+
+## 2026-12-23 — Settings opens and closes as BetterDisplay's does
+- **Found (the user: "our settings open so strangely"; BetterDisplay's feel like a regular
+  app's):** both apps recorded with real clicks on two displays and several desktops. After
+  closing Settings, Ember stayed the active app with no window, and its Dock icon did nothing;
+  BetterDisplay was gone within 0.2 s and the app before was back. With Settings on another
+  desktop, Ember's Dock icon pulled the window over; BetterDisplay's went to it.
+- **Decision:** the Dock icon goes as the window closes, while it is still on screen; every
+  opening gets a new window, which macOS puts on the desktop in use; Ember asks firmly
+  to come to the front (`activate(ignoringOtherApps:)`), raises the window 0.1 s later and
+  asks again; Settings opens where it was left, on the display in use.
+- **Why:** this replaces the waiting of 2026-12-07 ("changes nothing until the user clicks
+  elsewhere"), which was there because giving up the icon at once had switched desktops. Done
+  while the window is still on screen, it did not: on an empty desktop, Finder comes to the
+  front and the desktop stays.
+- **Full-screen apps (the user: "exactly like in BetterDisplay"):** Settings no longer shows
+  on top of one; it opens on the desktop beside it, and closing goes back. This replaces
+  "kept as is, the user likes it" of 2026-12-07.
+- **Tried:** one kept window. Moved to the active desktop (`.moveToActiveSpace`) it went to
+  the other display from a full-screen app; without that it opened on the desktop it was last
+  on. A new window does neither.
+- **Kept:** the window built ahead, now after each closing too, and no reading of other apps'
+  windows.
+
+## 2026-12-24 — Settings over a full-screen Xcode: test a packaged copy, not Xcode's Run
+- **Found (the user):** over a full-screen Xcode, Settings opened on the desktop but macOS did
+  not go there; over other apps it did. BetterDisplay's steps, added in full, did not change
+  it. The same code, packaged and opened from Applications, works over Xcode.
+- **Decision:** nothing more to fix; people never run Ember from Xcode. How a window comes to
+  the front over Xcode is checked with a packaged copy.
+- **Why:** the copy started by Run is the only one that fails. Xcode being attached to it as
+  its debugger is the likely reason, not proven.

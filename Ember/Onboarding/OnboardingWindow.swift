@@ -51,7 +51,7 @@ final class OnboardingWindow: NSObject, NSWindowDelegate {
 
     func windowWillClose(_ notification: Notification) {
         settings.onboarded = true
+        if let window { NSApp.stepBack(closing: window) }
         window = nil
-        NSApp.stepBack()
     }
 }

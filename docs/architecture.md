@@ -296,8 +296,8 @@ How Ember is built today, kept up to date as it changes.
     sidebar groups, every setting once with its extra search words (listed page by page,
     top to bottom), which pages and settings match a search, and the setting a search
     scrolls to (`firstMatch`).
-  - `SettingsWindow.swift`: the AppKit window, built once just after launch (`prepare()`)
-    and hidden on close, so it opens in front at once (decisions 2026-11-24); the Dock icon
+  - `SettingsWindow.swift`: the AppKit window, built ahead (`prepare()`), after launch and
+    after each closing, so it opens in front at once (decisions 2026-11-24, 2026-12-23); the Dock icon
     (activation policy `.regular`) only while it is open.
   - `SettingsView.swift`: the sidebar (search, groups, `FeatureTile`s) and the selected
     page under its header, in Ember's own look (from 2026-12-10; before, Atoll's); the
@@ -328,11 +328,11 @@ How Ember is built today, kept up to date as it changes.
   `applySettings()`. `AppDelegate+Shelf.swift`: dropped files and screenshots to the shelf
   or AirDrop.
 - `Ember/NSWindow+Front.swift` — `showInFront()`: Ember becomes a regular app, shows the
-  window and asks to become active, all during the user's click (since macOS 14 only a
-  request, granted then; macOS 14 can still refuse it, so there the window also orders
-  itself in front of every app); the window always comes to the user's desktop.
-  `NSApp.stepBack()` on closing: Ember stays in front, as any app does after its last
-  window closes, and becomes a menu bar app again once the user clicks elsewhere.
+  window on the desktop the user is on (never over a full-screen app) and comes to the front,
+  during the user's click (and again within 0.2 s, as BetterDisplay does). `NSApp.stepBack(closing:)`: Ember
+  gives up its Dock icon as the window closes. Settings and onboarding use both.
+- `Ember/WindowPlacement.swift` — where Settings opens: where it was left, on the display in
+  use (pure, tested).
 - `Ember/DistributedNotificationCenter+Immediate.swift` — `addImmediateObserver`: other
   apps' notices (the players', the screen lock) heard at once, even while macOS suspends
   them for Ember. Every distributed notice listener uses it.
@@ -439,6 +439,7 @@ of the app, and `.gitattributes` keeps it out of GitHub's language statistics.
 | `site/clock.js` | The menu bar clock's text in the visitor's own format. Pure, tested in `site/tests/` |
 | `site/motion.js` | Scroll reveals and the cards' light. All motion styles sit in one block at the end of `styles.css`, inside `prefers-reduced-motion: no-preference` |
 | `site/theme.js` | The light/dark switch: shows it, sets `data-theme` on `<html>`, saves the choice in `localStorage` (`theme`) and keeps the switch in step with a system change; an inline script in `<head>` applies a saved choice before the page is drawn. Without a choice the page follows the system's mode in CSS (`prefers-color-scheme`); the dark colours are a second set of job variables in `styles.css` |
+| `site/nav.js`, `site/nav-scroll.js` | The top bar on phones, on both pages: hides as the page scrolls down, comes back as it scrolls up. `nav-scroll.js` decides (pure, tested), `nav.js` sets `.is-away`, `styles.css` slides it at 760 px and narrower |
 | `site/assets/` | The app icon in small sizes (hero, favicon, iOS home screen) |
 
 The page's sections, their order and their text are set in

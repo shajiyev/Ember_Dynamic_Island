@@ -3150,3 +3150,23 @@ What changed from the steps above while building and checking:
   (`SettingsPageBackground(glowColor:glowOn:)`), and on the website's card when its scene
   turns Glow off. The onboarding too: its glow and the last page's glow around the icon
   (`OnboardingBackground(glowColor:glowOn:)`).
+
+## Part 21: Opening and closing like a regular app (2026-12-23)
+
+Spec: docs/specs/settings.md, "The window". Why: decisions 2026-12-23.
+
+**Files:** `Ember/NSWindow+Front.swift`, `Ember/Settings/SettingsWindow.swift`,
+`Ember/Onboarding/OnboardingWindow.swift`, `Ember/WindowPlacement.swift` (new); tests in
+`WindowPlacementTests` (new).
+
+- [x] Ember 1.1.1 and BetterDisplay recorded doing the same steps; Ember failed three of six.
+- [x] `WindowPlacementTests` first, then the code. The same steps now match BetterDisplay's.
+- [x] The window's place is read at the first opening: read when the window is built, macOS
+  moved it off the screen and saved that over the user's.
+- [x] The user's first look: Settings should not cover a full-screen app. BetterDisplay recorded
+  there too; Ember now does the same at every step, with a new window for each opening.
+- [x] The user looked again (2026-12-24): right over every app but a full-screen Xcode, where
+  only the copy started with Run failed. The same code from a test DMG works there too
+  (decisions 2026-12-24).
+- [x] macOS 14 and 15 in the VMs, from the same test DMG: all fine (the user, 2026-12-24).
+  697 app tests pass.
