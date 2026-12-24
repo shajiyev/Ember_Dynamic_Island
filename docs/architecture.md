@@ -464,6 +464,7 @@ of the app, and `.gitattributes` keeps it out of GitHub's language statistics.
 | `site/scene-time.js` | The timeline's sums: how many of a scene's steps are done by a second, and the second a place on the bar points at (never quite the end). Pure, tested |
 | `site/glow-scene.js` | The Glow card's scene: the glow's defaults, the colours it picks, its timed steps. Pure, tested in `site/tests/`; the table is in `docs/specs/landing-page.md` ("The Glow card") |
 | `site/shelf-scene.js` | The File shelf card's scene: the three files and its timed steps, built from the app's delays and the Shelf hold. Pure, tested in `site/tests/`; the table is in `docs/specs/landing-page.md` ("The File shelf card") |
+| `site/clipboard-scene.js`, `site/clipboard-card.js` | The Clipboard card: the texts in its list and its timed steps (pure, tested), and those steps applied to its screen; the table is in `docs/specs/landing-page.md` ("The Clipboard card") |
 | `site/assets/covers/` | The two blurred album covers the Music card shows (not covered by the licence; see README) |
 | `site/clock.js` | The menu bar clock's text in the visitor's own format. Pure, tested in `site/tests/` |
 | `site/motion.js` | Scroll reveals and the cards' light. All motion styles sit in one block at the end of `styles.css`, inside `prefers-reduced-motion: no-preference` |

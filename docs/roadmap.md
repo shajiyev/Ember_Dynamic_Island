@@ -10,6 +10,8 @@
   out yet.
 - **Done, website (2026-12-24):** on phones the top bar hides while scrolling down and comes
   back on the way up (docs/plans/landing-page.md, Part 44).
+- **Done, website (2026-12-25):** a card for Clipboard, after File shelf
+  (docs/plans/landing-page.md, Part 45).
 - **Next:**
   1. The LinkedIn launch post: it waited for 1.2, a cleaner number to launch with (the user,
      2026-12-24). The feature film for it is ready; the text is not written.

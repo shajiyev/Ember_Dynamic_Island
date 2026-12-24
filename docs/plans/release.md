@@ -310,6 +310,7 @@ sure nothing Ember uses is missing on older releases of 14.
 - [x] The Soon tag off Clipboard history on the website.
 - [x] The finished DMG opened in the macOS 14 and 15 VMs: all fine, the shortened clipboard icon too
   (the user, 2026-12-25).
-- [ ] Published by the user: commit, tag v1.2, the GitHub Release, then the push of `main`. In
-  this order the feed never names a download that is not there yet.
+- [x] Published by the user (2026-12-25): commit, tag v1.2, the GitHub Release, then the push of
+  `main`. In this order the feed never names a download that is not there yet. The downloads,
+  the feed, the notes, the home page and the Updates page live, the same as the files built.
 - [ ] The update from 1.1.3 to the real 1.2.

@@ -4459,3 +4459,23 @@ on the landing page and the Updates page. Spec: section 0, "On phones it makes r
   iPhone 18 Pro Simulator, with the page scrolled by a script (no real finger).
   Not new: tabbing back into the bar moves the page up; the old bar did the same.
 - [x] **Step 4: The user tries it on their phone**, then the commit. *Approved 2026-12-24.*
+
+## Part 45: The Clipboard card (2026-12-25)
+
+The user agreed to a card for 1.2's Clipboard and, away from the desk, left the scene and the
+building to Claude. Spec: "The Clipboard card" in docs/specs/landing-page.md.
+
+- [x] **Step 1: Tests first:** `site/tests/clipboard-scene.test.mjs` (the app's times, the wrong
+  paste and its undo, the click, the right paste, the order), `site/tests/cards-page.test.mjs`
+  (a dot for each card; the Glow card's Settings and menu list Clipboard), the card in
+  `site/tests/pointer-ends.test.mjs`.
+- [x] **Step 2: Build it:** `site/clipboard-scene.js`, `site/clipboard-card.js`, the markup, a dot
+  and three icons in `site/index.html`, the look in `site/cards.css`, the card in `site/cards.js`.
+- [x] **Step 3: What 1.2 left behind on the page:** Clipboard in the Glow card's Settings sidebar
+  and menu; copied text in "What stays on your Mac".
+- [x] **Step 4: Check.** 134 site tests. Headless Chrome, the scene moment by moment at 320, 360,
+  390, 600, 820, 1024 and 1440 px, dragged through its timeline, the Reduce Motion still, light
+  and dark. The other cards are the same as before, but for Clipboard in Glow's Settings and menu.
+  Found and fixed: on phones the keys covered the chat's field and the window's end was cut; the
+  eighth dot pushed the dots' bar past the edge. Not tried in Safari or on a real phone.
+- [x] **Step 5: The user looks at it,** then the commit. *Approved 2026-12-25.*

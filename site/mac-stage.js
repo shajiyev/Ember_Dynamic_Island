@@ -1,6 +1,6 @@
 // One moment card's Mac screen (docs/specs/landing-page.md, "The moment cards"): its size,
 // menu bar clock, pointer and pill, shared by every card's scene (glow-card.js,
-// music-card.js, shelf-card.js, timer-card.js, calendar-card.js, keepawake-card.js). The
+// music-card.js, shelf-card.js, clipboard-card.js, timer-card.js, calendar-card.js, keepawake-card.js). The
 // look is in cards.css.
 import { screenScale, shownScale } from './screen-scale.js';
 import { clockText } from './clock.js';

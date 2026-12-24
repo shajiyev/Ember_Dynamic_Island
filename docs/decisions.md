@@ -2484,3 +2484,10 @@ release. Reproduced by restarting BetterDisplay after Ember; the tap list
 - **What follows:** the standard panel stays 460 pt wide with the Clipboard on (503 with six tabs
   on the left). Whoever never moved a tab sees Keep awake move over after the update; a saved
   order stays, and gets the Clipboard on the right.
+
+## 2026-12-25 — Clipboard gets a card on the website
+- **Decision (the user agreed; the scene was left to Claude):** a card after File shelf, as every
+  main feature has one. The story is the wrong paste: what was copied last comes out, and the text
+  that is needed is one click away in the notch.
+- **An exception to "demos use the app's defaults":** Clipboard is off until it is turned on, so
+  only its own card shows the tab, and the words say where to turn it on.

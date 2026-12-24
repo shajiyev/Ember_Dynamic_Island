@@ -112,8 +112,9 @@ are not a later step: they will not be built (the user, 2026-12-24).
 ## Not in 1.2
 
 Pinned items, pasting straight away (it needs Accessibility and can land in the wrong place),
-leaving out chosen apps, a list that survives a restart. A demo on the website is a separate
-choice; its list drops the Soon tag at release.
+leaving out chosen apps, a list that survives a restart.
+
+The website shows it in a card of its own (docs/specs/landing-page.md, "The Clipboard card").
 
 ## How it will be built
 

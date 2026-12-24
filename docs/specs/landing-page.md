@@ -749,6 +749,61 @@ files are on the shelf, and only then does the email open.
 - **Reduce Motion / no JavaScript:** the panel open on Shelf with the three files above
   the waiting message (Finder already closed), Mail's menus.
 
+### The Clipboard card (2026-12-25, for 1.2)
+
+After File shelf, as in the app (Shelf, then Clipboard). Every main feature has a card
+(docs/specs/content.md), and this was the only tab without one. The user agreed to the story
+and left the rest to Claude.
+
+Words: "Copied something else? The first one's still here." The story is the wrong paste, which
+everyone knows: what you copied last comes out, not what you need. Considered: copying three
+texts and pasting each (longer, harder to follow) and a search (mostly watching someone type).
+
+At the app's defaults, but for one: Clipboard is off until it is turned on, so only this card
+shows its tab, and the words say where to turn it on. The scene (10.9 s, then the next card):
+
+| s | What happens | From the app |
+|---|---|---|
+| 0 | A chat with Maya: "Dinner on Saturday?", "Yes! What's the address?"; an empty field. The pill at rest. | Rest glow, Ember rose |
+| 0.9 → 1.35 | The keys ⌘ V, pressed at 1.2: "eggs, milk, coffee" lands in the field, the text copied last. | (macOS) |
+| 2.5 → 3.3 | ⌘ Z, pressed at 2.8: the field is empty again. | (macOS) |
+| 3.3 → 4.2 | The pointer goes to the notch; the panel opens 0.1 later, on Clipboard (the tab used last). | Open delay 0.1 |
+| 5.2 → 5.8 | To the third row, "14 Garden Street, 2nd floor": brighter under the pointer, with ×. | `ClipboardRow` |
+| 5.9 | A click: ✓ in place of ×. The row stays where it is. | ✓ for 1.2 s (`ClipboardModel.copy`); it moves up the next time the panel opens |
+| 6.65 → 7.45 | The pointer leaves; the panel closes 0.2 after. | Close delay 0.2 |
+| 7.35 → 7.8 | ⌘ V, pressed at 7.65: the address lands in the field. | The keyboard never left the chat |
+| 8.55 → 9.35 | return, pressed at 8.85: the address is sent, a blue bubble. | (macOS) |
+| 10.25 → 10.85 | Fade to black; the next card. | |
+
+- **The Clipboard tab** (`ClipboardPanelView`): 32 in to 32 from the right, 10 below the top row.
+  The search (24 tall, white 10%, the magnifier at 50%, "Search" 12), 10 apart from the count (12;
+  `PanelCount`) and Clear all (`PanelTextButton`). 8 below, the rows, 5 apart: 28 tall, corners 8,
+  white 7% (14% under the pointer), the text symbol (10, 45%), the text (12, 90%) 9 after it, × or
+  ✓ in the last 28. Three and a half show; the fourth is cut by the panel's end, as in the app.
+- **The top row:** Clipboard (chosen) and Keep awake side by side on the right, then the battery
+  and the gear. The clipboard icon is as tall as the others, as in the app.
+- **The chat** is a plain dark window like the others: no app icon, Messages' menus in the menu
+  bar. 1.8× with the whole screen in view; on a phone as big as fits under the open panel (1.12× at
+  390 px), so it always ends inside the view: its field is where the pasted text lands.
+- **The keys** (`.mac-keys`) look like the Music card's, drawn over the screen: two caps, or one
+  wide one for return. Under the chat; on a phone the chat fills the view's end (they covered its
+  field), so they show above it, under the closed pill.
+- **The pointer** starts above the chat's corner and ends right of Maya's line, at a
+  place in the window (`chat-side`), so it covers no text at any size.
+- **Reduce Motion / no JavaScript:** the panel open on Clipboard with the address just copied, the
+  chat waiting below.
+- **Key files:** `site/clipboard-scene.js`, `site/clipboard-card.js`, the card in
+  `site/index.html`, "The Clipboard card" in `site/cards.css`.
+- **Tests:** `site/tests/clipboard-scene.test.mjs`; `site/tests/cards-page.test.mjs` (a dot for each
+  card, the Glow card's Settings and menu list the app's pages).
+
+- **Eight dots on a phone:** the dots' bar and pause fit from 320 px up. The current bar grows only
+  as far as there is room, and while it is dragged the other dots move together. (With seven it
+  already stuck out by 3 px at 390 px.)
+
+With it: the Glow card's Settings sidebar and Ember's menu list Clipboard, as the app does since
+1.2 (in the menu without a tick: it is off by default); "What stays on your Mac" names copied text.
+
 ### The Timer card
 
 Words (docs/specs/content.md): "Work in sprints." (the user's change before committing
@@ -1341,10 +1396,10 @@ linking to Ember (Product Hunt, AlternativeTo, r/macapps…): that is later work
   current, the switching, the clock that plays the current scene. `cards.css` also styles
   the full list under them ("Everything Ember does").
 - `site/mac-stage.js`: one card's screen (size, clock, pointer, pill), shared by the scenes.
-- `site/glow-card.js`, `site/music-card.js`, `site/shelf-card.js`, `site/timer-card.js`,
+- `site/glow-card.js`, `site/music-card.js`, `site/shelf-card.js`, `site/clipboard-card.js`, `site/timer-card.js`,
   `site/calendar-card.js`, `site/keepawake-card.js`, `site/anyscreen-card.js`: each card's scene applied to its
   screen (the Calendar card also draws today's month).
-- `site/glow-scene.js`, `site/music-scene.js`, `site/shelf-scene.js`, `site/timer-scene.js`,
+- `site/glow-scene.js`, `site/music-scene.js`, `site/shelf-scene.js`, `site/clipboard-scene.js`, `site/timer-scene.js`,
   `site/calendar-scene.js`, `site/keepawake-scene.js`, `site/anyscreen-scene.js`: each card's timed steps (and the
   Calendar card's month grid); pure, tested.
 - `site/scene-time.js`: the timeline's sums (steps done by a second, the second a drag
