@@ -72,6 +72,16 @@ sparks). No text, images, code or assets come from that site, and the site never
    (600 until 2026-12-21: with Get Ember back, from 601 to 760 px the links touched the
    switch and Get Ember broke onto two lines); from 961 px down they are 24 px apart, not 40.
    Get Ember never breaks. The brand glow sits on the page background, so it shows through the bar.
+
+   **On phones it makes room** (2026-12-24, the user's request; both pages, at 760 px and
+   narrower): scrolling down slides the bar up out of view (0.2 s), scrolling up brings it
+   back from anywhere (0.3 s). A scroll counts once it has gone 8 px one way, measured from
+   where the page last turned round, so a slow scroll works and a resting thumb does
+   nothing. Within 76 px of the top it always shows, and the iPhone's bounce at either end
+   changes nothing. It stays while the keyboard is on it; with Reduce Motion it comes and
+   goes without the slide; without JavaScript it stays. Section links still land 76 px
+   down, so the bar never covers a heading when it comes back. A script and not CSS alone:
+   the CSS for it was not expected to work in Safari.
 1. **Hero**, text first, then the visual:
    - Headline: **"Every Mac needs a spark."** A warm sheen passes across "spark" every
      few seconds. ("Every notch needs a spark." until 2026-12-21: since 1.1 Ember works on
@@ -1344,6 +1354,9 @@ linking to Ember (Product Hunt, AlternativeTo, r/macapps…): that is later work
 - `site/motion.js`: scroll reveals, the cards' light, and (in Safari) the FAQ's and the
   full list's slide; respects Reduce Motion.
 - `site/theme.js`: the light/dark switch; remembers the choice.
+- `site/nav.js`: the top bar hiding on phones, on both pages; `site/nav-scroll.js`: when it
+  hides and comes back; pure, tested in `site/tests/nav-scroll.test.mjs`. The slide and the
+  width it starts at are in `styles.css`, after the bar's other widths.
 - `site/assets/`: the app icon in small sizes for the hero and the favicon, resized from
   the repo's `assets/` (Vercel only sees files inside `site/`), and `share-card.png`, the
   link preview's picture, drawn from `scripts/share-card.html` (see "Found in search").

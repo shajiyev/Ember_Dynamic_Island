@@ -56,6 +56,7 @@
     try { const theme = localStorage.getItem('theme'); if (theme === 'dark' || theme === 'light') document.documentElement.dataset.theme = theme; } catch {}
   </script>
   <script src="theme.js" defer></script>
+  <script type="module" src="nav.js"></script>
   <!-- Marks the page for the reveal animations (motion.js) before anything is drawn, so
        elements start hidden even when motion.js arrives late; if it can't load, the mark
        comes off and nothing stays hidden. A plain script (not a module), so it also runs

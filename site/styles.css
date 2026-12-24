@@ -261,6 +261,16 @@ html { scroll-padding-top: 76px; }   /* section links land below the bar */
   .nav-inner { grid-template-columns: 1fr auto; }
 }
 
+/* At those widths the bar also slides away as the page scrolls down and back in as it
+   scrolls up (nav.js), quicker out than in. It stays while the keyboard is on it. */
+@media (max-width: 760px) {
+  .nav.is-away:not(:has(:focus-visible)) { translate: 0 -100%; }
+}
+@media (max-width: 760px) and (prefers-reduced-motion: no-preference) {
+  .nav { transition: translate 0.3s cubic-bezier(0.16, 1, 0.3, 1); }
+  .nav.is-away { transition: translate 0.2s ease-in; }
+}
+
 /* Buttons */
 
 .button {

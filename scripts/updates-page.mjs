@@ -115,6 +115,7 @@ export function page(list, notesOf, indexHtml) {
     try { const theme = localStorage.getItem('theme'); if (theme === 'dark' || theme === 'light') document.documentElement.dataset.theme = theme; } catch {}
   </script>
   <script src="/theme.js" defer></script>
+  <script type="module" src="/nav.js"></script>
   <script defer src="/_vercel/insights/script.js"></script>
 </head>
 <body class="updates-page">

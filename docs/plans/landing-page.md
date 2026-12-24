@@ -4442,3 +4442,20 @@ call, 2026-12-22): no screenshots, no Product Hunt, Reddit or Hacker News for no
 - [ ] Optional, then: claim developer access to Ember's page (needs the confirmed email).
 - Later, only if the user asks: Product Hunt, Reddit (r/macapps), Hacker News, other
   directories (all want screenshots). Homebrew only once Ember is notarized.
+
+## Part 44: The top bar makes room on phones (2026-12-24)
+
+The user's request: on phones the bar hides on the way down and comes back on the way up,
+on the landing page and the Updates page. Spec: section 0, "On phones it makes room".
+
+- [x] **Step 1: Tests first** (`site/tests/nav-scroll.test.mjs`): down hides, up brings back,
+  every turn, slow scrolls, a resting thumb, the top, both bounces, both pages load it.
+- [x] **Step 2: Build it:** `site/nav-scroll.js` (pure), `site/nav.js`, the slide in
+  `site/styles.css`, the script tag in `site/index.html` and `scripts/updates-page.mjs`
+  (then `node scripts/updates-page.mjs`).
+- [x] **Step 3: Check.** 118 site tests pass. Headless Chrome with finger swipes at 390 px
+  on both pages, and at 320, 760, 761 and 1440 px: fast, slow and small swipes, the page's
+  end, Get Ember, FAQ answers opening and closing, the keyboard, Reduce Motion. Safari in the
+  iPhone 18 Pro Simulator, with the page scrolled by a script (no real finger).
+  Not new: tabbing back into the bar moves the page up; the old bar did the same.
+- [x] **Step 4: The user tries it on their phone**, then the commit. *Approved 2026-12-24.*
