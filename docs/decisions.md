@@ -2403,3 +2403,23 @@ release. Reproduced by restarting BetterDisplay after Ember; the tap list
 - **Decision (the user):** no split, although it is almost 500 lines. **Why:** Ember is one
   app with no separately built parts; most of the file is the list of modules, which is
   easier to search in one place.
+
+## 2026-12-24 — Clipboard history (#16): text only, in memory only, asked in the welcome
+- **Decision (the user):** rows of what was copied, a click copies it again, with a search
+  beside Clear all. Every copy is a plain string: links count as text; pictures, files and
+  formatted text are left out for good, not for a later version.
+- **Decision (the user):** the list is gone when Ember quits, so nothing copied is ever written
+  to disk. It is off until turned on, and the welcome asks.
+- **Decision (the user):** its tab sits right of the notch, beside the battery. **Why:** a sixth
+  tab on the left would make the panel about 40 pt wider.
+- **Not chosen:** pasting straight away on a click, which needs Accessibility and can land in the
+  wrong place.
+- **Decision:** while the search is in use the pill's window takes the keyboard, and an invisible
+  window hands it back. **Why:** macOS returns the keyboard only when a window goes away, and
+  hiding the pill for that would flicker.
+- **Decision (the user):** the list keeps 50 texts, or 10, 25, 100 or 200 as chosen. Not added:
+  emptying it after some time, skipping chosen apps. **Why:** few people would use them.
+
+## 2026-12-24 — A Colour for the Clipboard and Keep awake tabs
+- **Decision (the user):** both get the Colour row the Shelf has: the glow colour until another is
+  chosen. Keep awake's ring follows it, as the timer's does.

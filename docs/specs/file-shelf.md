@@ -30,7 +30,8 @@ Mocked up while designing (`.superpowers/brainstorm/`, not committed).
   preview for images, PDFs and videos; the Finder icon otherwise), 44 pt, with its name
   under it (one line, shortened in the middle). The row scrolls sideways when it holds more
   than fit.
-- **Clear all**, small in the shelf's top-right corner while it holds items.
+- **Clear all**, small in the shelf's top-right corner while it holds items, with how many there
+  are left of it (since 2026-12-24, asked by the user; `PanelCount`, shared with Clipboard).
 - **Empty:** the shelf shows the tray symbol and "Drop files here to keep them handy".
 
 ### Dropping files

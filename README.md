@@ -35,6 +35,8 @@ its own island in the menu bar.
 - **File shelf**: drag files onto the notch to keep them at hand, then drag them out again,
   AirDrop them, or preview them with Space. New screenshots can land there too, and a
   button beside AirDrop sets who can AirDrop to your Mac.
+- **Clipboard history**: the last texts you copied (50, or as many as you choose, up to
+  200), in a tab with a search; click one to copy it again. Off until you turn it on.
 - **Keep awake**: keep your Mac from sleeping for a while, even with the lid closed, from a
   tab or a pop-up.
 - **Any screen**: on a Mac without a notch and on external monitors, a capsule (or a drawn
@@ -133,6 +135,10 @@ Each one belongs to a feature you turn on, during the first launch or later in S
 Nothing leaves your Mac except the daily update check (which sends nothing about your Mac)
 and, while Spotify plays, the download of the song's cover from Spotify. Ember has no
 accounts, no analytics and no tracking.
+
+Clipboard history, if you turn it on, stays in memory: it is never written to disk or sent
+anywhere, and it is gone when Ember quits. Copies marked as secret, as password managers do,
+are not read.
 
 ## Tips
 

@@ -225,6 +225,11 @@ final class AppSettings {
     /// Removing a file from the shelf, or Clear all, also moves the file to the Trash. Off
     /// by default: the shelf otherwise never touches the files.
     var shelfTrashesFiles: Bool { didSet { save(shelfTrashesFiles, Key.shelfTrashesFiles) } }
+    /// Clipboard history. Off until the user turns it on: until then Ember never looks at the
+    /// clipboard.
+    var clipboardOn: Bool { didSet { save(clipboardOn, Key.clipboardOn) } }
+    /// How many texts the Clipboard tab keeps, one of `ClipboardList.limits`.
+    var clipboardLimit: Int { didSet { save(clipboardLimit, Key.clipboardLimit) } }
     var batteryAlertsOn: Bool { didSet { save(batteryAlertsOn, Key.batteryAlertsOn) } }
     var batteryInPanelOn: Bool { didSet { save(batteryInPanelOn, Key.batteryInPanelOn) } }
     /// Onboarding has run (the window was finished or closed). No Reset changes it.
@@ -351,6 +356,8 @@ final class AppSettings {
         static let shelfCooldown = "shelfCooldown"
         static let screenshotsToShelf = "screenshotsToShelf"
         static let shelfTrashesFiles = "shelfTrashesFiles"
+        static let clipboardOn = "clipboardOn"
+        static let clipboardLimit = "clipboardLimit"
         static let batteryAlertsOn = "batteryAlertsOn"
         static let batteryInPanelOn = "batteryInPanelOn"
         static let shownBatteryAlerts = "shownBatteryAlerts"
@@ -451,6 +458,9 @@ final class AppSettings {
         shelfCooldown = Self.clampedCooldown(defaults.object(forKey: Key.shelfCooldown) as? Double ?? 5)
         screenshotsToShelf = bool(Key.screenshotsToShelf)
         shelfTrashesFiles = defaults.object(forKey: Key.shelfTrashesFiles) as? Bool ?? false
+        clipboardOn = defaults.object(forKey: Key.clipboardOn) as? Bool ?? false
+        clipboardLimit = (defaults.object(forKey: Key.clipboardLimit) as? Int)
+            .flatMap { ClipboardList.limits.contains($0) ? $0 : nil } ?? ClipboardList.standardLimit
         batteryAlertsOn = bool(Key.batteryAlertsOn)
         batteryInPanelOn = bool(Key.batteryInPanelOn)
         shownBatteryAlerts = (defaults.stringArray(forKey: Key.shownBatteryAlerts)?.compactMap(BatteryAlert.init(rawValue:)))
@@ -485,6 +495,7 @@ final class AppSettings {
         case .timer: return timerOn
         case .calendar: return calendarOn
         case .shelf: return shelfOn
+        case .clipboard: return clipboardOn
         case .keepAwake: return keepAwakeOn && keepAwakeStyle == .tab   // a pop-up is no tab
         }
     }
@@ -502,7 +513,7 @@ final class AppSettings {
 
     /// The pages with a Reset to Defaults button. Launch at login, Show Calendar Events, Show
     /// Reminders and Volume & Brightness are not here: they are tied to macOS or a permission.
-    static let resettablePages: [SettingsPage] = [.general, .displays, .glow, .music, .timer, .calendar, .shelf, .battery, .keepAwake]
+    static let resettablePages: [SettingsPage] = [.general, .displays, .glow, .music, .timer, .calendar, .shelf, .clipboard, .battery, .keepAwake]
 
     /// Before the first onboarding: Music and screenshots on the shelf stay off until the
     /// user turns them on there, so macOS's Automation and Desktop prompts never come unasked
@@ -602,6 +613,10 @@ final class AppSettings {
             shelfCooldown = fresh.shelfCooldown
             shelfTrashesFiles = fresh.shelfTrashesFiles
             featureColors[.shelf] = nil
+        case .clipboard:
+            clipboardOn = fresh.clipboardOn
+            clipboardLimit = fresh.clipboardLimit
+            featureColors[.clipboard] = nil
         case .battery:
             batteryAlertsOn = fresh.batteryAlertsOn
             batteryInPanelOn = fresh.batteryInPanelOn
@@ -614,6 +629,7 @@ final class AppSettings {
             keepAwakeTimes = fresh.keepAwakeTimes
             keepAwakeLidClosed = fresh.keepAwakeLidClosed
             keepAwakeStyle = fresh.keepAwakeStyle
+            featureColors[.keepAwake] = nil
         case .levels, .permissions, .feedback, .about:
             break
         }
@@ -641,9 +657,11 @@ final class AppSettings {
         case .calendar: return [Key.calendarOn, Key.headsUpMinutes, Key.headsUpSound, Key.hidesAllDayEvents,
                                 Key.hidesCompletedReminders, Key.glow(.calendar), Key.color(.calendar)]
         case .shelf: return [Key.shelfOn, Key.screenshotsToShelf, Key.shelfCooldown, Key.shelfTrashesFiles, Key.color(.shelf)]
+        case .clipboard: return [Key.clipboardOn, Key.clipboardLimit, Key.color(.clipboard)]
         case .battery: return [Key.batteryAlertsOn, Key.batteryInPanelOn, Key.shownBatteryAlerts, Key.lowBatterySound,
                                Key.glow(.battery)] + BatteryAlert.allCases.map { Key.color($0.colorSlot) }
-        case .keepAwake: return [Key.keepAwakeOn, Key.keepAwakeTimes, Key.keepAwakeLidClosed, Key.keepAwakeStyle]
+        case .keepAwake: return [Key.keepAwakeOn, Key.keepAwakeTimes, Key.keepAwakeLidClosed, Key.keepAwakeStyle,
+                                 Key.color(.keepAwake)]
         case .levels, .permissions, .feedback, .about: return []
         }
     }

@@ -9,10 +9,15 @@
   out yet.
 - **Done, website (2026-12-24):** on phones the top bar hides while scrolling down and comes
   back on the way up (docs/plans/landing-page.md, Part 44).
-- **Ready, not committed (2026-12-24):** Settings → About and the welcome screens say "Mac", not
+- **Done, for 1.2 (2026-12-24):** Settings → About and the welcome screens say "Mac", not
   "MacBook's notch" (docs/releases/1.2.md); every feature's spec has its Gotchas and Tests.
+- **In progress, for 1.2:** Clipboard history (#16), Tasks 1 to 4c of 5 built 2026-12-24
+  (docs/plans/clipboard-history.md): the tab, its search and settings, the welcome page. With
+  it, a Colour for the Clipboard and Keep awake tabs, and a count beside Clear all there and on
+  the Shelf (the website's File shelf card too). 745 app tests, 120 site tests.
 - **Next:**
-  1. Release 1.2 (what goes in it is not decided yet).
+  1. Clipboard history, Task 5: the macOS 14 and 15 VMs, Apple's clipboard question, the CPU.
+     Then release 1.2.
   2. Then the LinkedIn launch post: it waits for 1.2, a cleaner number to launch with (the
      user, 2026-12-24). The feature film for it is ready; the text is not written.
   3. When AlternativeTo approves Ember: suggest it on the NotchNook, The Boring Notch and

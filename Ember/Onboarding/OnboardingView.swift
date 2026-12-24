@@ -138,6 +138,10 @@ struct OnboardingView: View {
                         .toggleStyle(.switch)
                 }
             }
+        case .clipboard:
+            OnboardingCard {
+                NoteRow("It stays in memory, never leaves your Mac, and is gone when Ember quits. Passwords marked as secret are never kept.")
+            }
         case .levels:
             OnboardingCard {
                 CardCell {
@@ -215,6 +219,10 @@ struct OnboardingView: View {
         case .shelf:
             Button("Not Now") { settings.screenshotsToShelf = false; moveOn() }
             Button("Turn On") { settings.screenshotsToShelf = true; moveOn() }
+                .modifier(MainButton())
+        case .clipboard:
+            Button("Not Now") { settings.clipboardOn = false; moveOn() }
+            Button("Turn On") { settings.clipboardOn = true; moveOn() }
                 .modifier(MainButton())
         case .levels where !levelsTurnedOn:
             Button("Not Now") {

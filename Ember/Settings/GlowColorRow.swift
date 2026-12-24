@@ -13,7 +13,7 @@ struct GlowColorRow: View {
     }
 }
 
-/// A feature's Colour row (Music, Timer, Calendar, Shelf): first the feature's own colour,
+/// A feature's Colour row (Music, Timer, Calendar, Shelf, Clipboard, Keep awake): first the feature's own colour,
 /// then the offered colours and Custom. Nil is the feature's own.
 struct FeatureColorRow: View {
     let item: SettingsItem

@@ -301,11 +301,18 @@ struct TopRowLayoutTests {
         #expect(PanelTabSize.large.symbolSize > PanelTabSize.regular.symbolSize)
     }
 
-    @Test func keepAwakeIsATabWithAFilledCupWhileOnAndNoGlowOfItsOwn() {
+    @Test func theClipboardTabGlowsInItsChosenColourOrThePills() {
+        #expect(PanelTab.clipboard.title == "Clipboard" && PanelTab.clipboard.symbolName == "clipboard")
+        #expect(PanelTab.clipboard.glowColor(PanelTabColors(song: .red, timer: .orange, shelf: .blue)) == nil)
+        #expect(PanelTab.clipboard.glowColor(PanelTabColors(timer: .orange, clipboard: .green)) == .green)
+    }
+
+    @Test func keepAwakeIsATabWithAFilledCupWhileOnThatGlowsInItsChosenColourOrThePills() {
         #expect(PanelTab.keepAwake.title == "Keep awake")
         #expect(PanelTab.keepAwake.symbolName == "cup.and.saucer")
         #expect(PanelTab.keepAwake.activeSymbolName == "cup.and.saucer.fill")
         #expect(PanelTab.music.activeSymbolName == PanelTab.music.symbolName)
         #expect(PanelTab.keepAwake.glowColor(PanelTabColors(song: .red, timer: .orange, shelf: .blue)) == nil)
+        #expect(PanelTab.keepAwake.glowColor(PanelTabColors(timer: .orange, keepAwake: .green)) == .green)
     }
 }

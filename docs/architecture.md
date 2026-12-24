@@ -40,6 +40,9 @@ How Ember is built today, kept up to date as it changes.
     over the pill opens it at once and holds it open; over the open panel, `fileDragPosition`
     (0…1 across its width) tells the content where the files are; a drop goes to
     `onFileDrop` with that position. The pill never refers to the shelf.
+  - Typing in the open panel (`PillController.setTyping`, `\.panelTyping`): the window takes
+    the keyboard without making Ember the active app, and the panel stays open; Esc, a click
+    outside or closing ends it, and the keyboard goes back to the app in front.
   - `PillWindow.swift`: the transparent always-on-top panel. `PillController` keeps it out
     of screenshots and screen sharing (`sharingType`, Settings → General). While a
     full-screen app is in front (when the setting is on) it conceals the pill
@@ -74,7 +77,7 @@ How Ember is built today, kept up to date as it changes.
     the feature's own Settings page (`FeatureGlowSection`), whose Preview plays
     `GlowFeature.exampleActivity` (`Ember/Activity/GlowExample.swift`) through the Settings
     window's `showExample`. Each feature's colour (`FeatureColor`: Music, Timer, Time's up,
-    Calendar, Shelf) is saved in `AppSettings.featureColors` (none chosen: the feature's
+    Calendar, Shelf, Clipboard, Keep awake) is saved in `AppSettings.featureColors` (none chosen: the feature's
     own) and handed to the models by `applySettings()`; the panel tabs' glow reads it
     through `PanelTabColors`.
     `PillTiming` (in `PillController.swift`) holds the open and close delays and speeds;
@@ -192,7 +195,7 @@ How Ember is built today, kept up to date as it changes.
   - `HelloView.swift`: the greeting shown in the open panel through
     `PillController.showWelcome(_:)`, which holds the panel open (`PillEvent.held`) until
     `endWelcome()`.
-  - `OnboardingWindow.swift`, `OnboardingView.swift`: the window (540 × 580) and its nine
+  - `OnboardingWindow.swift`, `OnboardingView.swift`: the window (540 × 580) and its ten
     pages, in the website's order of features; Open Settings on the last; closing it sets
     `AppSettings.onboarded`. `OnboardingLook.swift`: the look (glass on macOS 26, solid
     before; the rose glow from the top; the card and its rows). Before that, the app delegate turns Music, Add
@@ -238,7 +241,9 @@ How Ember is built today, kept up to date as it changes.
   used: the song if the panel was closed on the Music tab, otherwise the timer).
 - `Ember/Panel/PanelButtons.swift` — `CircleButton` (white circle) and `PlainButton`
   (light grey, white under the pointer, all one width), shared by the Music and Timer
-  tabs so they always look alike and sit in the same place.
+  tabs so they always look alike and sit in the same place; `PanelTextButton` (Clear all)
+  and `PanelCount` (how many items, left of it),
+  shared by the Shelf and Clipboard tabs.
 - `Ember/Panel/PanelLayout.swift` — `PanelLayout`: the panel's measures: height 187,
   `contentInset` (32), the width's range (420–760) and default (460) for Settings → General
   → Width (the width itself is `AppSettings.panelWidth`), the lowest width the top row
@@ -255,8 +260,8 @@ How Ember is built today, kept up to date as it changes.
   own order; both read from saved names and moved
   by dragging.
 - `Ember/Panel/PanelTabs.swift` — `TopRowLayout`: the top row's room beside the notch (the
-  width rule) and its icon size and gaps at a width; the tabs (Music, Shelf, Timer, Calendar,
-  Keep awake; icons only, `activeSymbolName` filled while at work), `PanelTabButton` (one
+  width rule) and its icon size and gaps at a width; the tabs (Music, Shelf, Clipboard, Timer,
+  Calendar, Keep awake; icons only, `activeSymbolName` filled while at work), `PanelTabButton` (one
   tab, shared by every row) and `PanelTabRow`, and
   `PanelSelection`: the tab, remembered between openings, and which tab the panel opens
   on: a fresh alert's (`alertTab`), else the default tab chosen in Settings
@@ -290,6 +295,16 @@ How Ember is built today, kept up to date as it changes.
     `sharingd` (`killall`) so it takes effect, since macOS has no public way to set it.
     Everyone is turned back to Contacts Only after 10 minutes by a main-actor `Task`.
     `AirDropModeButton.swift`: the round button in the AirDrop area's corner and its menu.
+- `Ember/Clipboard/` — clipboard history (#16). Only in memory, only text.
+  - `ClipboardItems.swift`: the pure rules: `ClipboardList` (newest first, the limit, the
+    search), `ClipboardRules` (which copies are read and kept), `ClipboardRowText` (a row's
+    one line).
+  - `SystemClipboard.swift`: the only code that touches the clipboard (`ClipboardAccess`, a
+    stand-in in the tests).
+  - `ClipboardModel.swift`: the list; while on, compares the clipboard's change count twice a
+    second and reads it only when it has changed.
+  - `ClipboardPanelView.swift`: the Clipboard tab. Its search asks the pill for the keyboard
+    through `panelTyping`.
 - `Ember/Shortcut/` — the keyboard shortcut that opens the panel. `KeyShortcut` (the key
   and modifiers, the text shown, saving), `ShortcutCheck` (fine, not recommended or
   refused, and why), `SystemShortcuts` (macOS's default shortcuts corrected by the Mac's

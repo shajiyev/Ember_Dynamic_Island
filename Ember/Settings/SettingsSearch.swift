@@ -74,11 +74,15 @@ nonisolated enum SettingsItem: CaseIterable, Hashable {
     case shelfCooldown
     case shelfTrashesFiles
     case shelfColor
+    case clipboard
+    case clipboardLimit
+    case clipboardColor
     case keepAwake
     case keepAwakeTimes
     case keepAwakeStyle
     case keepAwakeLidClosed
     case keepAwakeWithoutPassword
+    case keepAwakeColor
     case batteryAlerts
     case batteryExample
     case pluggedInAlert
@@ -116,11 +120,13 @@ nonisolated enum SettingsItem: CaseIterable, Hashable {
         case .calendar, .calendarEvents, .reminders, .calendarGlow, .calendarColor, .hidesAllDayEvents,
              .hidesCompletedReminders, .headsUps, .headsUpSound, .headsUpExample: return .calendar
         case .shelf, .screenshotsToShelf, .shelfCooldown, .shelfTrashesFiles, .shelfColor: return .shelf
+        case .clipboard, .clipboardLimit, .clipboardColor: return .clipboard
         case .batteryAlerts, .batteryInPanel, .batteryExample, .batteryGlow, .pluggedInAlert, .unpluggedAlert,
              .lowAlert, .veryLowAlert, .lowBatterySound, .pluggedInColor, .unpluggedColor, .lowColor,
              .veryLowColor: return .battery
         case .volumeInPill, .brightnessInPill: return .levels
-        case .keepAwake, .keepAwakeStyle, .keepAwakeTimes, .keepAwakeLidClosed, .keepAwakeWithoutPassword: return .keepAwake
+        case .keepAwake, .keepAwakeStyle, .keepAwakeTimes, .keepAwakeLidClosed, .keepAwakeWithoutPassword,
+             .keepAwakeColor: return .keepAwake
         case .shareFeedback: return .feedback
         case .aboutEmber, .showWelcome, .checkForUpdates, .checksForUpdates: return .about
         case .permissionsList: return .permissions
@@ -161,7 +167,8 @@ nonisolated enum SettingsItem: CaseIterable, Hashable {
         case .restGlowSpread, .activityGlowSpread, .panelGlowSpread: return "Spread"
         case .restGlowFade, .activityGlowFade, .panelGlowFade: return "Fade"
         case .musicGlow, .timerGlow, .batteryGlow, .calendarGlow: return "Live activity glow"
-        case .musicColor, .timerColor, .timesUpColor, .calendarColor, .shelfColor, .pluggedInColor, .unpluggedColor,
+        case .musicColor, .timerColor, .timesUpColor, .calendarColor, .shelfColor, .clipboardColor, .keepAwakeColor,
+             .pluggedInColor, .unpluggedColor,
              .lowColor, .veryLowColor: return "Colour"
         case .panelGlow: return "Open panel glow"
         case .music: return "Music"
@@ -186,6 +193,8 @@ nonisolated enum SettingsItem: CaseIterable, Hashable {
         case .screenshotsToShelf: return "Add screenshots to the shelf"
         case .shelfCooldown: return "Stay on the Shelf tab for"
         case .shelfTrashesFiles: return "Removing a file moves it to the Trash"
+        case .clipboard: return "Clipboard"
+        case .clipboardLimit: return "Keep the last"
         case .batteryAlerts: return "Battery alerts"
         case .batteryInPanel: return "Battery in the panel"
         case .batteryExample: return "Show an example"
@@ -279,6 +288,9 @@ nonisolated enum SettingsItem: CaseIterable, Hashable {
         case .screenshotsToShelf: return ["screen capture"]
         case .shelfCooldown: return ["cooldown", "seconds"]
         case .shelfTrashesFiles: return ["delete", "trash", "bin", "clear all"]
+        case .clipboard: return ["copy", "paste", "history"]
+        case .clipboardLimit: return ["how many", "copies", "number"]
+        case .clipboardColor: return ["color"]
         case .batteryAlerts: return ["charging", "low battery", "plug"]
         case .batteryInPanel: return ["percentage", "charge"]
         case .batteryExample: return ["demo", "try", "preview"]
@@ -296,6 +308,7 @@ nonisolated enum SettingsItem: CaseIterable, Hashable {
         case .keepAwakeStyle: return ["pop-up", "popup", "menu", "cup", "tab"]
         case .keepAwakeLidClosed: return ["clamshell", "pmset"]
         case .keepAwakeWithoutPassword: return ["sudo", "admin"]
+        case .keepAwakeColor: return ["color", "ring"]
         case .shareFeedback: return ["bug", "report", "idea", "contact"]
         case .aboutEmber: return ["version", "license", "GitHub", "website", "credits"]
         case .showWelcome: return ["onboarding", "hello", "introduction", "tour", "first time"]

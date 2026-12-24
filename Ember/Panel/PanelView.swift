@@ -12,6 +12,7 @@ struct PanelView: View {
     let selection: PanelSelection
     let settings: AppSettings
     let shelf: ShelfModel
+    let clipboard: ClipboardModel
     let keepAwake: KeepAwakeModel
     let updateNotice: UpdateNotice
     /// Opens the Settings window on a page: General from the gear, Music from the all-off message.
@@ -78,6 +79,7 @@ struct PanelView: View {
                     case .shelf: ShelfPanelView(model: shelf, color: settings.featureColors[.shelf] ?? settings.glowColor,
                                                 trashesFiles: settings.shelfTrashesFiles,
                                                 contentLeading: isSidebar ? RailLayout.contentLeading : PanelLayout.contentInset)
+                    case .clipboard: ClipboardPanelView(model: clipboard)
                     case .keepAwake: KeepAwakePanelView(model: keepAwake, settings: settings)
                     case nil: AllFeaturesOffView { openSettings(.music) }
                     }
@@ -102,11 +104,13 @@ struct PanelView: View {
         .environment(\.monthGridWidth, PanelLayout.monthGridWidth(width: settings.panelWidth))
         .environment(\.timerPresets, settings.timerPresets)
         // The panel glows in the song's colour on the Music tab, the timer's on Timer, the
-        // shelf's chosen one on Shelf, and an update's own on its card.
+        // chosen one on Shelf, Clipboard and Keep awake, and an update's own on its card.
         .preference(key: PanelGlowColorKey.self,
                     value: updateVersion != nil ? UpdateLook.color
                         : shownTab?.glowColor(PanelTabColors(song: nowPlaying.songColor, timer: timer.color,
-                                                             shelf: settings.featureColors[.shelf])))
+                                                             shelf: settings.featureColors[.shelf],
+                                                             clipboard: settings.featureColors[.clipboard],
+                                                             keepAwake: settings.featureColors[.keepAwake])))
         // The panel's content appears each time it opens.
         .onAppear { selection.panelOpened() }
         .onDisappear { selection.panelClosed(showing: updateVersion == nil ? shownTab : nil) }

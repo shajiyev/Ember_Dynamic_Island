@@ -501,21 +501,19 @@
 }
 .shelf-remove { right: 0; }
 .shelf-item.is-hovered .shelf-item-button { display: flex; }
+/* How many files there are, and Clear all (PanelCount, PanelTextButton). */
+.shelf-corner { position: absolute; top: 6px; right: 6px; display: none; align-items: center; gap: 8px; font-size: 10px; font-weight: 500; }
+.shelf.has-files .shelf-corner { display: flex; }
+.shelf-count { font-variant-numeric: tabular-nums; color: rgb(255 255 255 / 0.5); }
 .shelf-clear {
-  position: absolute;
-  top: 6px;
-  right: 6px;
-  display: none;
+  display: flex;
   align-items: center;
   height: 20px;
   padding: 0 8px;
   border-radius: 10px;
   background: rgb(255 255 255 / 0.1);
-  font-size: 10px;
-  font-weight: 500;
   color: rgb(255 255 255 / 0.7);
 }
-.shelf.has-files .shelf-clear { display: flex; }
 
 /* What the pointer drags, moved with it (mac-stage.js), under its tip: the three files
    stacked with macOS's red count, or Slides.key alone. */

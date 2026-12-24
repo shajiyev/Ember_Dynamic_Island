@@ -1,5 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import { APP, FILES, STEPS, TOTAL } from '../shelf-scene.js';
 
 const near = (actual, expected) => assert.ok(Math.abs(actual - expected) < 1e-6, `${actual} ≠ ${expected}`);
@@ -77,4 +78,9 @@ test("Finder is closed after the drop and only then Mail opens: the files reach 
   assert.ok(secondOpen.at > opened.at + 0.5, 'the new message is seen before the shelf opens again');
   // At the start only Finder shows: the reset closes Mail and opens Finder.
   assert.equal(all({ action: 'window' }).length, 2);
+});
+
+test('the number beside Clear all is how many files are on the shelf', () => {
+  const page = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
+  assert.equal(Number(page.match(/class="shelf-count">(\d+)</)?.[1]), FILES.length);   // PanelCount
 });

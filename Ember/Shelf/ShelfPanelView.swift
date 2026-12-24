@@ -115,8 +115,16 @@ struct ShelfPanelView: View {
             // Files added or removed move the others under a pointer that may not move.
             .onChange(of: model.items.map(\.id)) { hoveredItem = nil }
             .overlay(alignment: .topTrailing) {
-                ShelfClearButton(trashesFiles: trashesFiles) { model.clear(trashing: trashesFiles) }
-                    .padding(6)
+                HStack(spacing: 8) {
+                    PanelCount(count: model.items.count)
+                        .allowsHitTesting(false)   // the selection box can start on it
+                    // Only empties the shelf, unless removing trashes the files (Settings → Shelf).
+                    PanelTextButton(title: trashesFiles ? "Trash all" : "Clear all",
+                                    help: trashesFiles ? "Move every file on the shelf to the Trash" : "Take every file off the shelf") {
+                        model.clear(trashing: trashesFiles)
+                    }
+                }
+                .padding(6)
             }
         }
     }
@@ -341,28 +349,5 @@ private struct ShelfCornerButton: View {
         }
         .buttonStyle(.plain)
         .help(help)
-    }
-}
-
-/// Clear all, small in the shelf area's top-right corner. Only empties the shelf, unless
-/// removing trashes the files (Settings → Shelf): then it reads Trash all.
-private struct ShelfClearButton: View {
-    let trashesFiles: Bool
-    let action: () -> Void
-    @State private var isHovering = false
-
-    var body: some View {
-        Button(action: action) {
-            Text(trashesFiles ? "Trash all" : "Clear all")
-                .font(.system(size: 10, weight: .medium))
-                .foregroundStyle(.white.opacity(isHovering ? 1 : 0.7))
-                .padding(.horizontal, 8)
-                .frame(height: 20)
-                .background(Capsule().fill(.white.opacity(isHovering ? 0.2 : 0.1)))
-                .contentShape(Capsule())
-        }
-        .buttonStyle(.plain)
-        .onHover { isHovering = $0 }
-        .help(trashesFiles ? "Move every file on the shelf to the Trash" : "Take every file off the shelf")
     }
 }

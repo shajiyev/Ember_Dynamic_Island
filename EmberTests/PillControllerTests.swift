@@ -464,4 +464,31 @@ struct PillControllerTests {
         controller.pointerNear(true)
         #expect(controller.isPointerNear)
     }
+
+    @Test func typingKeepsThePanelOpenUntilItEnds() async throws {
+        let controller = PillController(timing: fast)
+        controller.send(.clicked)
+        controller.setTyping(true)
+        #expect(controller.isTyping)
+        controller.send(.pointerExited)
+        try await settle()
+        #expect(controller.state == .open)
+        controller.setTyping(false)
+        try await settle()
+        #expect(!controller.isTyping && controller.state == .rest)
+    }
+
+    @Test func closingThePanelEndsTyping() {
+        let controller = PillController(timing: fast)
+        controller.send(.clicked)
+        controller.setTyping(true)
+        controller.send(.closeRequested)
+        #expect(!controller.isTyping && controller.state == .rest)
+    }
+
+    @Test func aClosedPanelCannotBeTypedInto() {
+        let controller = PillController(timing: fast)
+        controller.setTyping(true)
+        #expect(!controller.isTyping)
+    }
 }

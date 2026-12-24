@@ -33,6 +33,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     let settings = AppSettings()
     let shelf = ShelfModel()
     let screenshots = ScreenshotWatcher()
+    let clipboard = ClipboardModel()
     /// The keyboard shortcut that opens and closes the panel (Settings → General).
     lazy var panelHotKey = GlobalHotKey { [weak self] in self?.islands.shortcutPressed() }
     lazy var onboardingWindow = OnboardingWindow(settings: settings, calendar: calendar, levels: levels,
@@ -108,7 +109,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         updater.start(canShowNotice: { [islands] in islands.hasIsland })
         islands.start(panelContent: PanelView(battery: battery, timer: timer, nowPlaying: nowPlaying,
                                               calendar: calendar, selection: panelSelection,
-                                              settings: settings, shelf: shelf, keepAwake: keepAwake,
+                                              settings: settings, shelf: shelf, clipboard: clipboard,
+                                              keepAwake: keepAwake,
                                               updateNotice: updater.notice,
                                               openSettings: { [weak self] page in self?.settingsWindow.show(page: page) }))
         settingsWindow.prepare()
@@ -183,6 +185,7 @@ struct PillMenu: View {
             Toggle(SettingsItem.timer.title, isOn: $settings.timerOn)
             Toggle(SettingsItem.calendar.title, isOn: $settings.calendarOn)
             Toggle(SettingsItem.shelf.title, isOn: $settings.shelfOn)
+            Toggle(SettingsItem.clipboard.title, isOn: $settings.clipboardOn)
             Toggle(SettingsItem.batteryAlerts.title, isOn: $settings.batteryAlertsOn)
             ForEach(LevelKind.allCases, id: \.self) { kind in
                 Toggle(kind.title, isOn: Binding(get: { levels.isOn(kind) }, set: { levels.turn(kind, on: $0) }))

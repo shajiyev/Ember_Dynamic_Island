@@ -53,3 +53,41 @@ extension PlainButton where Label == Image {
         self.init(title: title, action: action) { Image(systemName: symbolName) }
     }
 }
+
+/// How many items a tab holds, left of its Clear all (Shelf, Clipboard).
+struct PanelCount: View {
+    let count: Int
+
+    var body: some View {
+        Text("\(count)")
+            .font(.system(size: 10, weight: .medium).monospacedDigit())
+            .foregroundStyle(.white.opacity(0.5))
+            .accessibilityLabel(Self.spoken(count))
+    }
+
+    /// What VoiceOver reads.
+    static func spoken(_ count: Int) -> String { count == 1 ? "1 item" : "\(count) items" }
+}
+
+/// A small text button in a tab's corner, such as Clear all on the Shelf and Clipboard tabs.
+struct PanelTextButton: View {
+    let title: String
+    let help: String
+    let action: () -> Void
+    @State private var isHovering = false
+
+    var body: some View {
+        Button(action: action) {
+            Text(title)
+                .font(.system(size: 10, weight: .medium))
+                .foregroundStyle(.white.opacity(isHovering ? 1 : 0.7))
+                .padding(.horizontal, 8)
+                .frame(height: 20)
+                .background(Capsule().fill(.white.opacity(isHovering ? 0.2 : 0.1)))
+                .contentShape(Capsule())
+        }
+        .buttonStyle(.plain)
+        .onHover { isHovering = $0 }
+        .help(help)
+    }
+}

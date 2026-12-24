@@ -37,6 +37,8 @@ extension AppDelegate {
         panelSelection.defaultTab = settings.opensOnTab
         panelSelection.returnCooldown = settings.tabCooldown
         if settings.shelfOn && settings.screenshotsToShelf { screenshots.start() } else { screenshots.stop() }
+        clipboard.limit = settings.clipboardLimit
+        if settings.clipboardOn { clipboard.start() } else { clipboard.stop() }
         if settings.musicOn { nowPlaying.start() } else { nowPlaying.stop() }
         if settings.calendarOn { calendar.start() } else { calendar.stop() }
         if settings.batteryAlertsOn || settings.batteryInPanelOn { battery.start() } else { battery.stop() }

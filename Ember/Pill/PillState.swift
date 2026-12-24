@@ -28,6 +28,9 @@ nonisolated enum PillEvent: Equatable {
     /// The panel is held open (onboarding's greeting) or let go: while held, the pointer
     /// leaving and the shortcut do nothing; a close request ends it.
     case held(Bool)
+    /// The panel's content is being typed into (a search), or no longer: while it is, the
+    /// pointer leaving does nothing.
+    case typing(Bool)
 }
 
 /// What the owner of a `PillModel` must do after an event.
@@ -48,6 +51,7 @@ nonisolated struct PillModel {
     var opensOnHover = true
     private var isFileDragInside = false
     private var isHeld = false
+    private var isTyping = false
 
     var state: PillState {
         if isOpen { return .open }
@@ -64,7 +68,7 @@ nonisolated struct PillModel {
 
         case .pointerExited:
             isPointerInside = false
-            return isOpen && !isHeld ? .startCloseDelay : .cancelDelay
+            return isOpen && !isHeld && !isTyping ? .startCloseDelay : .cancelDelay
 
         case .clicked:
             guard !isOpen else { return nil }
@@ -77,7 +81,7 @@ nonisolated struct PillModel {
             return nil
 
         case .closeDelayElapsed:
-            if !isPointerInside && !isFileDragInside && !isHeld { isOpen = false }
+            if !isPointerInside && !isFileDragInside && !isHeld && !isTyping { isOpen = false }
             return nil
 
         case .activityChanged(let isActive):
@@ -87,6 +91,7 @@ nonisolated struct PillModel {
         case .closeRequested:
             // The pointer still rests where the panel was; it must enter again to reopen.
             isHeld = false
+            isTyping = false
             isOpen = false
             isPointerInside = false
             return .cancelDelay
@@ -112,13 +117,21 @@ nonisolated struct PillModel {
             // again to reopen, as after a close request.
             guard !isHeld else { return nil }
             isOpen.toggle()
-            if !isOpen { isPointerInside = false }
+            if !isOpen {
+                isPointerInside = false
+                isTyping = false
+            }
             return .cancelDelay
 
         case .held(let held):
             isHeld = held
             if held { isOpen = true }
             return .cancelDelay
+
+        case .typing(let typing):
+            isTyping = typing
+            if typing { return .cancelDelay }
+            return isOpen && !isPointerInside ? .startCloseDelay : nil
         }
     }
 }

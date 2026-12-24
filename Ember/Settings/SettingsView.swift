@@ -96,6 +96,7 @@ struct SettingsView: View {
         case .timer: TimerPage(settings: settings, showExample: showExample)
         case .calendar: CalendarPage(settings: settings, calendar: calendar, showExample: showExample)
         case .shelf: ShelfPage(settings: settings)
+        case .clipboard: ClipboardPage(settings: settings)
         case .battery: BatteryPage(settings: settings, showExample: showExample)
         case .levels: LevelsPage(levels: levels)
         case .keepAwake: KeepAwakePage(settings: settings, keepAwake: keepAwake)

@@ -89,6 +89,8 @@ struct PillView: View {
                                 .environment(\.panelWidth, size.width + 2 * overhang)
                                 .environment(\.topRowInset, island == .notch ? TopRowLayout.rowInset : TopRowLayout.capsuleRowInset)
                                 .environment(\.closePanel, ClosePanelAction { controller.send(.closeRequested) })
+                                .environment(\.panelTyping, PanelTyping(isOn: controller.isTyping,
+                                                                       set: { controller.setTyping($0) }))
                                 .environment(\.fileDragPosition, controller.fileDragPosition)
                                 .onPreferenceChange(PanelGlowColorKey.self) { panelGlow = $0 }
                                 .padding(.horizontal, -overhang)
@@ -285,6 +287,13 @@ struct ClosePanelAction {
     func callAsFunction() { close() }
 }
 
+/// Whether the open panel's content is being typed into, and how it takes the keyboard and
+/// gives it back (`PillController.setTyping`). The pill does not know what is typed.
+struct PanelTyping {
+    let isOn: Bool
+    let set: (Bool) -> Void
+}
+
 extension EnvironmentValues {
     /// The height of the notch, so panel content can line up a row beside it.
     @Entry var notchHeight: CGFloat = 0
@@ -297,6 +306,8 @@ extension EnvironmentValues {
     @Entry var panelWidth: CGFloat = 0
     /// Closes the open panel; does nothing outside it.
     @Entry var closePanel = ClosePanelAction {}
+    /// Typing in the open panel; does nothing outside it.
+    @Entry var panelTyping = PanelTyping(isOn: false, set: { _ in })
     /// While files are dragged over the open panel: where across its width, 0…1; nil
     /// otherwise. The pill does not know what the content does with it.
     @Entry var fileDragPosition: CGFloat? = nil

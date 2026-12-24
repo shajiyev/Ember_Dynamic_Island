@@ -83,7 +83,7 @@ colours change: **the fonts stay**.
 
 - **Sidebar** (unchanged in structure): a search field at the top, a divider, then the
   pages in groups with small grey headers: General and Glow (no header), **Tabs** (Music,
-  Timer, Calendar, Shelf, Keep Awake), **System** (Battery, Volume & Brightness,
+  Timer, Calendar, Shelf, Clipboard, Keep Awake), **System** (Battery, Volume & Brightness,
   Permissions), then **Help** (Feedback, About). Rows about 36–44 pt tall, about 210 pt
   wide. **The selected row is Ember rose**, not macOS's blue: macOS draws it in the app's
   accent colour, now declared (`AccentColor` in the asset catalogue, named by the build
@@ -109,6 +109,7 @@ colours change: **the fonts stay**.
 | Timer | A countdown in the wings, with presets and a sound when it ends. |
 | Calendar | The month with your day's events and reminders, and a heads-up before each event. |
 | Shelf | Files dropped on the notch, kept at hand, and new screenshots too. |
+| Clipboard | The text you copied lately, to find and copy again. |
 | Keep Awake | Keeps your Mac awake for a while, with the lid open or closed. |
 | Battery | Alerts when you plug in or the battery runs low, and the battery in the panel. |
 | Volume & Brightness | The volume and brightness in the pill, instead of macOS's own. |
@@ -182,7 +183,7 @@ Settings… (⌘,) · Share Feedback (greyed out until a destination is chosen) 
 The "No display with a notch found" note and the Debug-only items stay.
 
 **Features** (2026-11-18): a section at the top of the menu, one item per feature that has
-its own on/off switch, in the sidebar's order: Music, Timer, Calendar, Shelf, Battery
+its own on/off switch, in the sidebar's order: Music, Timer, Calendar, Shelf, Clipboard, Battery
 alerts, Volume & Brightness. A tick shows it is on; choosing one does exactly what its
 switch in Settings does (the tabs and the panel's width follow; Volume & Brightness asks
 for Accessibility the first time). Display options (Battery in the panel, Show Calendar
@@ -191,7 +192,7 @@ in the menu bar too, each designed with its feature.
 
 ```
 Features
-  ✓ Music · ✓ Timer · ✓ Calendar · ✓ Shelf · ✓ Battery alerts · Volume & Brightness
+  ✓ Music · ✓ Timer · ✓ Calendar · ✓ Shelf · Clipboard · ✓ Battery alerts · Volume & Brightness
 Settings… (⌘,) · Share Feedback
 Quit Ember
 ```
@@ -326,7 +327,7 @@ on the panel's left instead, with its own order (docs/specs/tab-sidebar.md).
 
 | Setting | Default | What it does |
 |---|---|---|
-| Tabs | Music, Shelf, Timer, Calendar on the left; nothing on the right | A drawing of the top of the open panel, at its real proportions (this Mac's notch, the panel's width, the same icon sizes and gaps as the panel, the real battery and the gear) and scaled down, so every tab sits exactly where it will in the panel: left tabs from the left edge, right tabs against the battery and gear. Dragging a tab onto another puts it just before that one; dropping it in the empty part of a side puts it at that side's inner end, by the notch. A tab whose feature is off is drawn faded and keeps its place (its room is drawn too). The battery and the gear do not move. The panel follows at once. |
+| Tabs | Music, Shelf, Timer, Calendar, Keep awake on the left; Clipboard on the right (2026-12-24) | A drawing of the top of the open panel, at its real proportions (this Mac's notch, the panel's width, the same icon sizes and gaps as the panel, the real battery and the gear) and scaled down, so every tab sits exactly where it will in the panel: left tabs from the left edge, right tabs against the battery and gear. Dragging a tab onto another puts it just before that one; dropping it in the empty part of a side puts it at that side's inner end, by the notch. A tab whose feature is off is drawn faded and keeps its place (its room is drawn too). The battery and the gear do not move. The panel follows at once. |
 | Tab position (built 2026-11-27) | Sidebar (Top row until 2026-11-28) | Two cards above the drawing, **Top row** and **Sidebar** (docs/specs/tab-sidebar.md). With Sidebar the drawing becomes the rail, dragged the same way; the rail keeps its own order (`tabsRail`), and the panel grows by the rail's room. Saved as `tabPlacement`. |
 
 - **New tabs** (a feature built later, or one missing from what was saved) start at the
@@ -684,6 +685,21 @@ docs/specs/file-shelf.md.
 
 ---
 
+## Clipboard
+
+Built 2026-12-24 with the feature (#16), after Shelf.
+
+| Setting | Default | What it does |
+|---|---|---|
+| Clipboard | off | The Clipboard tab. Off, Ember never looks at the clipboard and the list is emptied. Saved under `clipboardOn`. |
+| Keep the last | 50 texts | 10, 25, 50, 100 or 200. A smaller number drops the oldest at once. Greyed out while Clipboard is off. Saved under `clipboardLimit`. |
+| Colour | The glow colour | The Clipboard tab's panel glow. See "Each feature's colour". Greyed out while Clipboard is off. |
+
+Considered and left out: emptying the list after some time, and skipping chosen apps. Details:
+docs/specs/clipboard-history.md.
+
+---
+
 ## Battery
 
 | Setting | Default | What it does |
@@ -727,9 +743,11 @@ Details: docs/specs/volume-brightness.md ("The switch").
 ## Keep Awake
 
 Added 2026-11-23 with the feature (#18): Keep awake (on), Times (30, 60, 120, 180 min,
-5–720), Also with the lid closed (off), and Reset to Defaults. Details:
+5–720), Also with the lid closed (off), Colour (since 2026-12-24; the glow colour), and Reset
+to Defaults. Details:
 docs/specs/keep-awake.md, "Settings → Keep awake".
-Since 2026-11-27 the page sits among the Tabs pages, after Shelf (Keep awake is a tab).
+Since 2026-11-27 the page sits among the Tabs pages, after Shelf (Keep awake is a tab);
+since 2026-12-24 after Clipboard.
 
 ---
 
@@ -947,6 +965,8 @@ Colour   (●) │ ● ● ● ● ● ●  ◌ Custom
 | Timer → When time's up → Colour | Amber, #FFA826 | Time's up's symbol and glow |
 | Calendar → Colour | The calendar's colour (each event's own) | The heads-up's symbol and glow |
 | Shelf → Colour | The glow colour (the Glow page's, as the resting glow) | The Shelf tab's panel glow; the drop outline (Ember rose today) |
+| Clipboard → Colour (added 2026-12-24) | The glow colour | The Clipboard tab's panel glow |
+| Keep Awake → Colour (added 2026-12-24) | The glow colour | The Keep awake tab's panel glow, its ring and the cup in it. Greyed out as a pop-up |
 | Battery → under each alert's switch (added 2026-11-23) | Green (Plugged in), yellow (Unplugged), red (Low, Very low) | That alert's symbol and glow, and its example; Battery's glow Preview uses Plugged in's. Shown only while the alert's switch is on |
 
 - Each row is the Glow colour's row with one circle in front: the feature's own colour
@@ -956,6 +976,7 @@ Colour   (●) │ ● ● ● ● ● ●  ◌ Custom
   is off. Timer's Time's up colour sits under a "When time's up" header, Calendar's under
   "Heads-up".
 - Saved under `musicColor`, `timerColor`, `timesUpColor`, `calendarColor`, `shelfColor`,
+  `clipboardColor`, `keepAwakeColor`,
   `batteryPluggedInColor`, `batteryUnpluggedColor`, `batteryLowColor`, `batteryVeryLowColor`
   as hex codes (`AppSettings.featureColors`, `FeatureColor`); none saved is the feature's
   own. A Preview on the feature's glow uses its colour.

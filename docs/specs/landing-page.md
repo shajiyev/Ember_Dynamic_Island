@@ -717,7 +717,7 @@ files are on the shelf, and only then does the email open.
 | 0.6 → 2.2 | The pointer draws a selection box over the three files; each highlights as the box reaches it. | (macOS) |
 | 2.35 → 3.95 | It takes Slides.key and drags the three to the notch: the files stacked under it with macOS's red "3". | (macOS) |
 | 3.95 | The panel opens **at once** on **Shelf**, the shelf lit. | A file drag opens it whatever the hover delay (`PillState.fileDragEntered`) and shows Shelf (`PanelSelection.holdShelfForDrag`); the area under the files lights (`ShelfDropTarget`: the pointer is right of AirDrop's fifth) |
-| 4.7 | Dropped: the three files in a row, in the order dragged; Clear all appears. | `ShelfList.add` keeps a drop's order in front |
+| 4.7 | Dropped: the three files in a row, in the order dragged; the count, 3, and Clear all appear. | `ShelfList.add` keeps a drop's order in front |
 | 5.2 → 5.75 | The pointer goes to Finder's red close button; 0.2 after it leaves the panel, it closes. | Close delay 0.2 (`PillTiming`) |
 | 6.0 | It clicks it: Finder fades away (0.2 s). The files are only on the shelf now. | (macOS) |
 | 6.5 | A new Mail message opens (fades in) in the middle: to Group project, subject "Our slides", "Here are our slides for Friday."; the menu bar shows Mail's menus. | (Mail) |
@@ -736,7 +736,8 @@ files are on the shelf, and only then does the email open.
   them handy"). Lit: a solid line and a 12% fill in the shelf's colour, Ember rose (the
   Shelf's Colour starts empty: the pill's own). Files: 44 previews over their names (10 pt,
   85%), 60 wide, 10 apart from the left; Clear all (10 pt on white 10%, 20 tall) 6 in
-  from the top right; under the pointer, 16 round buttons (white 35%) on the corners. The
+  from the top right, and 8 left of it how many files there are (`PanelCount`: 10 pt, white
+  50%; since 2026-12-24); under the pointer, 16 round buttons (white 35%) on the corners. The
   open panel glows Ember rose (80% / 10).
 - **The windows:** Finder and Mail drawn in macOS's dark style (traffic lights, a 38 bar),
   one at a time, each centred under the notch. Made bigger once they showed one at a time

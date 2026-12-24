@@ -45,7 +45,7 @@ struct KeepAwakePanelView: View {
         TimerRing(filled: session.map { KeepAwakeTimes.shareLeft(secondsLeft: secondsLeft, minutes: $0.minutes) } ?? 0,
                   centerText: session.map { KeepAwakeTimes.ringText(secondsLeft: secondsLeft, minutes: $0.minutes) },
                   symbolName: "cup.and.saucer",
-                  color: settings.glowColor)
+                  color: settings.featureColors[.keepAwake] ?? settings.glowColor)
     }
 
     /// "Keep awake" over "Pick a time" while off; "Awake" over "until 13:05", "Lid closed

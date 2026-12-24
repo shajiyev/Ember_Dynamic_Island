@@ -233,4 +233,38 @@ struct PillModelTests {
         model.handle(.closeDelayElapsed)
         #expect(model.state == .rest)   // the hold is gone with the close
     }
+
+    @Test func whileTypedIntoThePanelStaysOpenWithoutThePointer() {
+        var model = openModel()
+        #expect(model.handle(.typing(true)) == .cancelDelay)
+        #expect(model.handle(.pointerExited) == .cancelDelay)
+        model.handle(.closeDelayElapsed)   // a late timer must not close it either
+        #expect(model.state == .open)
+    }
+
+    @Test func whenTypingEndsThePanelClosesOnlyIfThePointerIsGone() {
+        var away = openModel()
+        away.handle(.typing(true))
+        away.handle(.pointerExited)
+        #expect(away.handle(.typing(false)) == .startCloseDelay)
+        away.handle(.closeDelayElapsed)
+        #expect(away.state == .rest)
+
+        var inside = openModel()
+        inside.handle(.typing(true))
+        #expect(inside.handle(.typing(false)) == nil)
+        #expect(inside.state == .open)
+    }
+
+    @Test func aCloseRequestOrTheShortcutClosesThePanelWhileTypedInto() {
+        for event in [PillEvent.closeRequested, .shortcutPressed] {
+            var model = openModel()
+            model.handle(.typing(true))
+            model.handle(event)
+            #expect(model.state == .rest)
+            // Opened again, it closes as usual.
+            model.handle(.clicked)
+            #expect(model.handle(.pointerExited) == .startCloseDelay)
+        }
+    }
 }

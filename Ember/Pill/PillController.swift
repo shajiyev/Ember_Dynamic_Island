@@ -180,8 +180,12 @@ final class PillController {
     @ObservationIgnored var onFileDragEntered: (() -> Void)?
     @ObservationIgnored private var model = PillModel()
     @ObservationIgnored private var pendingDelay: Task<Void, Never>?
-    /// While the shortcut has opened the panel: Esc and clicks outside close it.
-    @ObservationIgnored private lazy var escapeKey = GlobalHotKey { [weak self] in self?.send(.closeRequested) }
+    /// The open panel's content is being typed into (`setTyping(_:)`).
+    private(set) var isTyping = false
+    /// The shortcut opened the panel, so Esc and clicks outside close it.
+    @ObservationIgnored private var openedByShortcut = false
+    /// While the shortcut has opened the panel or it is typed into: Esc and clicks outside.
+    @ObservationIgnored private lazy var escapeKey = GlobalHotKey { [weak self] in self?.escapeOrClickOutside() }
     @ObservationIgnored private var clickOutside: Any?
     /// Called when the user has seen an activity that ends when seen: they hovered over or
     /// clicked the pill, or the panel was already open when it arrived.
@@ -231,7 +235,11 @@ final class PillController {
         state = model.state
         if opened { onOpen?() }
         if state == .open { hideSong() }
-        if state != .open { stopWatchingForClose() }
+        if state != .open {
+            openedByShortcut = false
+            setTyping(false)
+            stopWatchingForClose()
+        }
         updateVisibility()
         // A seen activity stays until the panel opens, so the pill goes straight from the
         // wings into the panel; if the pointer leaves first, it goes then.
@@ -245,19 +253,44 @@ final class PillController {
     func shortcutPressed() {
         let wasOpen = state == .open
         send(.shortcutPressed)
-        if !wasOpen && state == .open { watchForClose() }
+        if !wasOpen && state == .open {
+            openedByShortcut = true
+            watchForClose()
+        }
+    }
+
+    /// The panel's content starts or stops being typed into. Meanwhile the window has the
+    /// keyboard and the panel stays open without the pointer; Esc, a click outside or the
+    /// panel closing end it, and the keyboard goes back to the app in front.
+    func setTyping(_ typing: Bool) {
+        guard typing != isTyping, !typing || state == .open else { return }
+        isTyping = typing
+        if typing {
+            window?.takeKeyboard()
+            watchForClose()
+        } else {
+            window?.giveKeyboardBack()
+            if !openedByShortcut { stopWatchingForClose() }
+        }
+        send(.typing(typing))
+    }
+
+    /// Ends typing first; otherwise closes the panel.
+    private func escapeOrClickOutside() {
+        if isTyping { setTyping(false) } else { send(.closeRequested) }
     }
 
     private func watchForClose() {
+        guard clickOutside == nil else { return }
         escapeKey.register(KeyShortcut(keyCode: 53, modifiers: []))   // Esc, taken only while open
         // A global monitor sees clicks in other apps only, never on the panel itself.
         clickOutside = NSEvent.addGlobalMonitorForEvents(matching: [.leftMouseDown, .rightMouseDown]) { [weak self] _ in
-            MainActor.assumeIsolated { self?.send(.closeRequested) }
+            MainActor.assumeIsolated { self?.escapeOrClickOutside() }
         }
     }
 
     private func stopWatchingForClose() {
-        guard let clickOutside else { return }   // not opened by the shortcut
+        guard let clickOutside else { return }   // not watching
         escapeKey.unregister()
         NSEvent.removeMonitor(clickOutside)
         self.clickOutside = nil
@@ -427,6 +460,7 @@ final class PillController {
 
     /// Takes the island away for good: its screen is gone or no longer chosen.
     func remove() {
+        setTyping(false)
         screen = nil
         revealTimer?.invalidate()
         revealTimer = nil
@@ -497,6 +531,7 @@ final class PillController {
     private func makeWindow() -> PillWindow {
         let window = PillWindow()
         window.sharingType = hidesInCaptures ? .none : .readOnly
+        window.onKeyboardLost = { [weak self] in self?.setTyping(false) }
         let hostingView = FirstMouseHostingView(rootView: PillView(controller: self, panelContent: panelContent))
         hostingView.safeAreaRegions = []   // draw under the menu bar and notch
         window.contentView = hostingView

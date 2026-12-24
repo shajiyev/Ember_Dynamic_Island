@@ -13,6 +13,7 @@ nonisolated enum Palette {
         case .timer: return "#F08A3C"
         case .calendar: return "#8B6CE8"
         case .shelf: return "#B98559"
+        case .clipboard: return "#8FA24A"
         case .levels: return "#4F7FE6"
         case .battery: return "#4FAE7A"
         case .keepAwake: return "#2FA3A0"

@@ -277,10 +277,35 @@ struct AppSettingsTests {
         settings.timerOn = false
 
         let relaunched = AppSettings(defaults: defaults)
-        #expect(relaunched.tabArrangement.right == [.music])
+        #expect(relaunched.tabArrangement.right == [.clipboard, .music])
         #expect(relaunched.shownTabs == [.shelf, .calendar, .keepAwake, .music])
         #expect(relaunched.shownTabs(on: .left) == [.shelf, .calendar, .keepAwake])
         #expect(relaunched.shownTabs(on: .right) == [.music])
+    }
+
+    @Test func theClipboardIsOffUntilTurnedOnAndResetTurnsItOffAgain() {
+        let defaults = freshDefaults()
+        let settings = AppSettings(defaults: defaults)
+        #expect(!settings.clipboardOn && !settings.shownTabs.contains(.clipboard))
+        let room = settings.openSideRoom
+        settings.clipboardOn = true
+        #expect(AppSettings(defaults: defaults).clipboardOn)
+        #expect(settings.shownTabs(on: .right) == [.clipboard])
+        #expect(settings.openSideRoom == room)   // the panel does not get wider for it
+        settings.reset(.clipboard)
+        #expect(!settings.clipboardOn && !AppSettings(defaults: defaults).clipboardOn)
+    }
+
+    @Test func theClipboardKeepsFiftyTextsUntilAnotherNumberIsChosen() {
+        let defaults = freshDefaults()
+        let settings = AppSettings(defaults: defaults)
+        #expect(settings.clipboardLimit == 50)
+        settings.clipboardLimit = 200
+        #expect(AppSettings(defaults: defaults).clipboardLimit == 200)
+        settings.reset(.clipboard)
+        #expect(settings.clipboardLimit == 50)
+        defaults.set(-3, forKey: "clipboardLimit")   // not one of the menu's
+        #expect(AppSettings(defaults: defaults).clipboardLimit == 50)
     }
 
     @Test func theRoomBesideTheNotchFollowsTheTabsThatAreOnAndTheBattery() {
@@ -418,7 +443,7 @@ struct AppSettingsTests {
     }
 
     @Test func everyPageWithAResetButtonHasSomethingToReset() {
-        #expect(AppSettings.resettablePages == [.general, .displays, .glow, .music, .timer, .calendar, .shelf, .battery, .keepAwake])
+        #expect(AppSettings.resettablePages == [.general, .displays, .glow, .music, .timer, .calendar, .shelf, .clipboard, .battery, .keepAwake])
     }
 
     @Test func aFeaturesOwnGlowStartsFromTheSharedValuesAndSurvivesARelaunch() {
@@ -468,6 +493,10 @@ struct AppSettingsTests {
         settings.reset(.shelf)
         #expect(settings.featureColors[.shelf] == nil && settings.featureColors[.batteryLow] != nil)
         settings.reset(.battery)
+        #expect(Set(settings.featureColors.keys) == [.clipboard, .keepAwake])
+        settings.reset(.clipboard)
+        #expect(settings.featureColors[.clipboard] == nil && settings.featureColors[.keepAwake] != nil)
+        settings.reset(.keepAwake)
         #expect(settings.featureColors.isEmpty)
     }
 
@@ -604,11 +633,12 @@ struct AppSettingsTests {
         #expect(settings.openSideRoom == TopRowLayout.sideRoom(left: 4, right: 0, showsBattery: true))
     }
 
-    @Test func anArrangementSavedBeforeTheKeepAwakeTabGetsItOnTheRight() {
+    @Test func anArrangementSavedWithFourTabsGetsTheNewOnesWhereThereIsRoom() {
         let defaults = freshDefaults()
         defaults.set(["music", "shelf", "timer", "calendar"], forKey: "tabsLeft")
         defaults.set([String](), forKey: "tabsRight")
-        #expect(AppSettings(defaults: defaults).tabArrangement.right == [.keepAwake])
+        let read = AppSettings(defaults: defaults).tabArrangement
+        #expect(read.right == [.clipboard] && read.left.last == .keepAwake)
     }
 
     @Test func onboardingIsNotDoneAtFirstAndNoResetUndoesIt() {
@@ -637,7 +667,7 @@ struct AppSettingsTests {
 
         let relaunched = AppSettings(defaults: defaults)
         #expect(relaunched.tabPlacement == .sidebar)
-        #expect(relaunched.railArrangement.tabs == [.calendar, .music, .shelf, .timer, .keepAwake])
+        #expect(relaunched.railArrangement.tabs == [.calendar, .music, .shelf, .clipboard, .timer, .keepAwake])
         #expect(relaunched.tabArrangement == .standard)   // the top row keeps its own order
         relaunched.reset(.general)
         #expect(relaunched.tabPlacement == .topRow && relaunched.railArrangement == .standard)
@@ -649,7 +679,7 @@ struct AppSettingsTests {
         settings.railArrangement = settings.railArrangement.moving(.calendar, before: .music)
         #expect(settings.tabOrder == settings.tabArrangement.all)
         settings.tabPlacement = .sidebar
-        #expect(settings.tabOrder == [.calendar, .music, .shelf, .timer, .keepAwake])
+        #expect(settings.tabOrder == [.calendar, .music, .shelf, .clipboard, .timer, .keepAwake])
         settings.timerOn = false
         #expect(settings.shownTabs == [.calendar, .music, .shelf, .keepAwake])
     }

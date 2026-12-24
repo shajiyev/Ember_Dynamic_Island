@@ -30,6 +30,11 @@ struct PanelLayoutTests {
         let full = TopRowLayout.sideRoom(left: 5, right: 3, showsBattery: true)
         #expect(PanelLayout.lowestWidth(sideRoom: full, notchWidth: 185) == 493)
     }
+
+    @Test func theCountBesideClearAllIsReadAsItems() {
+        #expect(PanelCount.spoken(1) == "1 item")
+        #expect(PanelCount.spoken(12) == "12 items")
+    }
 }
 
 struct PanelHeightTests {

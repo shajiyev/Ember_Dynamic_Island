@@ -58,6 +58,17 @@ struct SettingsSearchTests {
         #expect(SettingsSearch.pages(for: "airdrop") == [.shelf])
     }
 
+    @Test func theClipboardIsFoundByWhatItDoes() {
+        for word in ["clipboard", "copy", "paste", "history"] {
+            #expect(SettingsSearch.pages(for: word) == [.clipboard], "\(word)")
+        }
+    }
+
+    @Test func howManyCopiesAreKeptIsFound() {
+        #expect(SettingsSearch.matches("how many") == [.clipboardLimit])
+        #expect(SettingsItem.clipboardLimit.page == .clipboard)
+    }
+
     @Test func eachGroupsPagesSitTogether() {
         let groups = SettingsPage.allCases.map(\.group)
         let order = SettingsGroup.allCases
@@ -69,13 +80,14 @@ struct SettingsSearchTests {
         #expect(SettingsItem.timerColor.page == .timer && SettingsItem.timesUpColor.page == .timer)
         #expect(SettingsItem.calendarColor.page == .calendar)
         #expect(SettingsItem.shelfColor.page == .shelf)
+        #expect(SettingsItem.clipboardColor.page == .clipboard && SettingsItem.keepAwakeColor.page == .keepAwake)
         for item in [SettingsItem.pluggedInColor, .unpluggedColor, .lowColor, .veryLowColor] {
             #expect(item.page == .battery)
         }
     }
 
     @Test func thePanelsTabsShareOneHeader() {
-        #expect(SettingsPage.allCases.filter { $0.group == .tabs } == [.music, .timer, .calendar, .shelf, .keepAwake])
+        #expect(SettingsPage.allCases.filter { $0.group == .tabs } == [.music, .timer, .calendar, .shelf, .clipboard, .keepAwake])
         #expect(SettingsGroup.tabs.title == "Tabs")
     }
 
@@ -119,6 +131,7 @@ struct SettingsSearchTests {
 
     @Test func theGlowSwitchAndColourAreFound() {
         let colours: Set<SettingsItem> = [.glowColor, .musicColor, .timerColor, .timesUpColor, .calendarColor, .shelfColor,
+                                          .clipboardColor, .keepAwakeColor,
                                           .pluggedInColor, .unpluggedColor, .lowColor, .veryLowColor]
         #expect(SettingsSearch.matches("colour") == colours)
         #expect(SettingsSearch.matches("color") == colours)
@@ -209,7 +222,7 @@ struct SettingsSearchTests {
         #expect(SettingsItem.songOnChange.page == .music)
     }
 
-    @Test func keepAwakeHasItsOwnPageAmongTheTabsAfterShelf() {
+    @Test func keepAwakeHasItsOwnPageAmongTheTabsAfterTheClipboard() {
         #expect(SettingsSearch.pages(for: "caffeinate") == [.keepAwake])
         #expect(SettingsSearch.matches("lid closed") == [.keepAwakeLidClosed])
         #expect(SettingsSearch.matches("pop-up") == [.keepAwakeStyle])
@@ -218,7 +231,7 @@ struct SettingsSearchTests {
         #expect(SettingsItem.keepAwakeStyle.page == .keepAwake)
         #expect(SettingsItem.keepAwakeTimes.page == .keepAwake)
         let pages = SettingsPage.allCases
-        #expect(pages[pages.firstIndex(of: .shelf)! + 1] == .keepAwake)
+        #expect(pages[pages.firstIndex(of: .clipboard)! + 1] == .keepAwake)
         #expect(SettingsPage.keepAwake.group == .tabs)
     }
 

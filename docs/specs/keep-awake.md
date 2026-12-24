@@ -83,7 +83,9 @@ Timer tab, one big switch), so the two read as one family.
   "Awake · until 13:05" and Stop fade in; Stop drains the ring and fades back to the cup and
   "Pick a time"; another time sweeps the ring back to full. The per-second ticks are not
   animated.
-- No glow of its own: the open panel keeps the pill's glow on this tab, as on Calendar.
+- The open panel keeps the pill's glow on this tab, unless a **Colour** is chosen in Settings →
+  Keep Awake (since 2026-12-24, asked by the user): then the glow, the ring and the cup in it
+  take that colour. Greyed out as a pop-up, which has no tab. Saved under `keepAwakeColor`.
 - Turning Keep awake off in Settings stops a running session and removes the tab and the
   menu bar item, as it removed the cup.
 

@@ -6,6 +6,7 @@ import SwiftUI
 nonisolated enum PanelTab: String, CaseIterable {
     case music
     case shelf
+    case clipboard
     case timer
     case calendar
     case keepAwake
@@ -16,6 +17,7 @@ nonisolated enum PanelTab: String, CaseIterable {
         case .timer: return "Timer"
         case .calendar: return "Calendar"
         case .shelf: return "Shelf"
+        case .clipboard: return "Clipboard"
         case .keepAwake: return "Keep awake"
         }
     }
@@ -26,6 +28,7 @@ nonisolated enum PanelTab: String, CaseIterable {
         case .timer: return "timer"
         case .calendar: return "calendar"
         case .shelf: return "tray.full"
+        case .clipboard: return "clipboard"
         case .keepAwake: return "cup.and.saucer"
         }
     }
@@ -37,13 +40,16 @@ nonisolated enum PanelTab: String, CaseIterable {
     }
 
     /// The glow the open panel asks for on this tab: the song's colour on Music, the timer's
-    /// on Timer, the shelf's chosen one on Shelf; nil keeps the pill's own glow (Calendar, Keep awake).
+    /// on Timer, the chosen one on Shelf, Clipboard and Keep awake; nil keeps the pill's own
+    /// glow (always on Calendar).
     func glowColor(_ colors: PanelTabColors) -> Color? {
         switch self {
         case .music: return colors.song
         case .timer: return colors.timer
-        case .calendar, .keepAwake: return nil
+        case .calendar: return nil
         case .shelf: return colors.shelf
+        case .clipboard: return colors.clipboard
+        case .keepAwake: return colors.keepAwake
         }
     }
 }
@@ -53,8 +59,10 @@ nonisolated struct PanelTabColors {
     /// The song's colour, nil without a cover or a chosen colour.
     var song: Color?
     var timer: Color
-    /// The shelf's chosen colour, nil for the pill's own glow.
+    /// Shelf's, Clipboard's and Keep awake's chosen colours, nil for the pill's own glow.
     var shelf: Color?
+    var clipboard: Color?
+    var keepAwake: Color?
 }
 
 /// The panel's tab, remembered between openings (Music at launch). The tab the panel was

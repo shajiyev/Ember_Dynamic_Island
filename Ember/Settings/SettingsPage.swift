@@ -3,7 +3,7 @@ import SwiftUI
 /// The sidebar's groups, in order. Only the feature groups have a header.
 nonisolated enum SettingsGroup: CaseIterable {
     case main
-    /// The panel's tabs: Music, Timer, Calendar and Shelf.
+    /// The panel's tabs: Music, Timer, Calendar, Shelf, Clipboard and Keep Awake.
     case tabs
     case system
     case help
@@ -27,6 +27,7 @@ nonisolated enum SettingsPage: CaseIterable, Hashable {
     case timer
     case calendar
     case shelf
+    case clipboard
     case keepAwake
     case battery
     case levels
@@ -43,6 +44,7 @@ nonisolated enum SettingsPage: CaseIterable, Hashable {
         case .timer: return "Timer"
         case .calendar: return "Calendar"
         case .shelf: return "Shelf"
+        case .clipboard: return "Clipboard"
         case .battery: return "Battery"
         case .levels: return "Volume & Brightness"
         case .keepAwake: return "Keep Awake"
@@ -61,6 +63,7 @@ nonisolated enum SettingsPage: CaseIterable, Hashable {
         case .timer: return "timer"
         case .calendar: return "calendar"
         case .shelf: return "tray.full"
+        case .clipboard: return "clipboard.fill"
         case .battery: return "battery.100.bolt"
         case .levels: return "speaker.wave.2.fill"
         case .keepAwake: return "cup.and.saucer.fill"
@@ -84,6 +87,7 @@ nonisolated enum SettingsPage: CaseIterable, Hashable {
         case .timer: return "A countdown in the wings, with presets and a sound when it ends."
         case .calendar: return "The month with your day's events and reminders, and a heads-up before each event."
         case .shelf: return "Files dropped on the notch, kept at hand, and new screenshots too."
+        case .clipboard: return "The text you copied lately, to find and copy again."
         case .keepAwake: return "Keeps your Mac awake for a while, with the lid open or closed."
         case .battery: return "Alerts when you plug in or the battery runs low, and the battery in the panel."
         case .levels: return "The volume and brightness in the pill, instead of macOS's own."
@@ -96,7 +100,7 @@ nonisolated enum SettingsPage: CaseIterable, Hashable {
     var group: SettingsGroup {
         switch self {
         case .general, .displays, .glow: return .main
-        case .music, .timer, .calendar, .shelf, .keepAwake: return .tabs
+        case .music, .timer, .calendar, .shelf, .clipboard, .keepAwake: return .tabs
         case .battery, .levels, .permissions: return .system
         case .feedback, .about: return .help
         }

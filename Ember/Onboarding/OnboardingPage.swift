@@ -6,6 +6,7 @@ nonisolated enum OnboardingPage: CaseIterable {
     case glow
     case music
     case shelf
+    case clipboard
     case keepAwake
     case calendar
     case levels
@@ -18,8 +19,9 @@ nonisolated enum OnboardingPage: CaseIterable {
         Self.allCases.firstIndex(of: self).flatMap { $0 > 0 ? Self.allCases[$0 - 1] : nil }
     }
 
-    /// The pages that end with Not now and Turn on: their feature needs a permission.
-    var asksTurnOn: Bool { self == .music || self == .shelf || self == .levels }
+    /// The pages that end with Not now and Turn on: their feature needs a permission, or the
+    /// user's word first (the clipboard).
+    var asksTurnOn: Bool { self == .music || self == .shelf || self == .clipboard || self == .levels }
 
     var title: String {
         switch self {
@@ -28,6 +30,7 @@ nonisolated enum OnboardingPage: CaseIterable {
         case .music: return "Music"
         case .calendar: return "Calendar"
         case .shelf: return "Shelf"
+        case .clipboard: return "Clipboard"
         case .keepAwake: return "Keep Awake"
         case .levels: return "Volume & Brightness"
         case .howTo: return "How to use Ember"
@@ -43,6 +46,7 @@ nonisolated enum OnboardingPage: CaseIterable {
         case .music: return "Show what's playing in Apple Music or Spotify, with its controls in the panel."
         case .calendar: return "Your day's events and reminders beside the month. The month itself needs no permission."
         case .shelf: return "Drag files onto the notch to keep them at hand. Ember can also put every new screenshot there."
+        case .clipboard: return "Keep the text you copy at hand, and click it to copy it again."
         case .keepAwake: return "Keep your Mac awake for a while from the cup tab, for an export, a download or a long task."
         case .levels: return "Show the volume and the screen's brightness in the pill, instead of macOS's own."
         case .howTo: return "A few things worth knowing."
@@ -59,6 +63,7 @@ nonisolated enum OnboardingPage: CaseIterable {
         case .music: return (.music, "music.note")
         case .calendar: return (.calendar, "calendar")
         case .shelf: return (.shelf, "tray.full")
+        case .clipboard: return (.clipboard, "clipboard.fill")
         case .keepAwake: return (.keepAwake, "cup.and.saucer.fill")
         case .levels: return (.levels, "speaker.wave.2.fill")
         case .howTo: return (.glow, "hand.point.up.left.fill")

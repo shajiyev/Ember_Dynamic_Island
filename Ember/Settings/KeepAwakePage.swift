@@ -1,7 +1,7 @@
 import SwiftUI
 
-/// Settings → Keep awake: the switch, tab or pop-up, the menu's four times and Also with the
-/// lid closed.
+/// Settings → Keep awake: the switch, tab or pop-up, the menu's four times, Also with the
+/// lid closed and the tab's colour.
 struct KeepAwakePage: View {
     @Bindable var settings: AppSettings
     let keepAwake: KeepAwakeModel
@@ -50,6 +50,14 @@ struct KeepAwakePage: View {
                     .settingsFooter()
             }
             .disabled(!settings.keepAwakeOn)
+            Section {
+                FeatureColorRow(item: .keepAwakeColor, color: $settings.featureColors[.keepAwake],
+                                ownName: "The glow colour", ownColor: settings.glowColor)
+            } footer: {
+                Text("The Keep awake tab's glow and its ring. The first circle follows the glow colour on the Glow page.")
+                    .settingsFooter()
+            }
+            .disabled(!settings.keepAwakeOn || settings.keepAwakeStyle == .popUp)   // a pop-up has no tab to colour
             ResetSection(page: .keepAwake, settings: settings)
         }
     }

@@ -4,10 +4,17 @@ import Testing
 struct TabArrangementTests {
     private let standard = TabArrangement.standard
 
-    @Test func everyTabStartsOnTheLeft() {
+    @Test func everyTabStartsOnTheLeftButTheClipboard() {
+        // A sixth on the left would widen the panel.
         #expect(standard.left == [.music, .shelf, .timer, .calendar, .keepAwake])
-        #expect(standard.right == [])
-        #expect(standard.all == [.music, .shelf, .timer, .calendar, .keepAwake])
+        #expect(standard.right == [.clipboard])
+        #expect(standard.all == [.music, .shelf, .timer, .calendar, .keepAwake, .clipboard])
+    }
+
+    @Test func anArrangementSavedBeforeTheClipboardGetsItOnTheRight() {
+        let read = TabArrangement(left: ["shelf", "music", "timer", "calendar", "keepAwake"], right: [])
+        #expect(read.left == [.shelf, .music, .timer, .calendar, .keepAwake])
+        #expect(read.right == [.clipboard])
     }
 
     @Test func aTabMovesBeforeAnotherOnItsSide() {
@@ -21,13 +28,13 @@ struct TabArrangementTests {
     @Test func aTabMovesAcrossTheNotch() {
         let moved = standard.moving(.music, to: .right, before: nil)
         #expect(moved.left == [.shelf, .timer, .calendar, .keepAwake])
-        #expect(moved.right == [.music])
+        #expect(moved.right == [.clipboard, .music])
         #expect(moved.side(of: .music) == .right)
-        #expect(moved.all == [.shelf, .timer, .calendar, .keepAwake, .music])
+        #expect(moved.all == [.shelf, .timer, .calendar, .keepAwake, .clipboard, .music])
     }
 
     @Test func aTabMovesBeforeOneOnTheOtherSide() {
-        let split = TabArrangement(left: ["music", "shelf"], right: ["timer", "calendar"])
+        let split = TabArrangement(left: ["music", "shelf", "clipboard"], right: ["timer", "calendar"])
         #expect(split.moving(.music, to: .right, before: .calendar).right == [.timer, .music, .calendar])
     }
 
@@ -37,7 +44,7 @@ struct TabArrangementTests {
 
     @Test func readingDropsUnknownNamesAndRepeats() {
         let read = TabArrangement(left: ["music", "radio", "music"], right: ["shelf", "timer", "calendar", "shelf"])
-        #expect(read.left == [.music, .keepAwake])
+        #expect(read.left == [.music, .clipboard, .keepAwake])
         #expect(read.right == [.shelf, .timer, .calendar])
     }
 
@@ -48,32 +55,37 @@ struct TabArrangementTests {
     @Test func aMissingTabGoesToTheSideWithMoreRoom() {
         // The right side always holds the gear and the battery, about three tabs' room.
         let read = TabArrangement(left: ["music", "shelf", "timer"], right: [])
-        #expect(read.left == [.music, .shelf, .timer, .calendar])
-        #expect(read.right == [.keepAwake])
+        #expect(read.left == [.music, .shelf, .timer, .clipboard, .keepAwake])
+        #expect(read.right == [.calendar])
         let full = TabArrangement(left: [], right: ["music", "shelf"])
-        #expect(full.left == [.timer, .calendar, .keepAwake])
+        #expect(full.left == [.clipboard, .timer, .calendar, .keepAwake])
     }
 }
 
 struct RailArrangementTests {
     @Test func everyTabStartsInTheUsualOrder() {
-        #expect(RailArrangement.standard.tabs == [.music, .shelf, .timer, .calendar, .keepAwake])
+        #expect(RailArrangement.standard.tabs == [.music, .shelf, .clipboard, .timer, .calendar, .keepAwake])
         #expect(RailArrangement(saved: []) == .standard)
     }
 
     @Test func readingDropsUnknownNamesAndRepeatsAndAddsMissingTabsAtTheEnd() {
         let read = RailArrangement(saved: ["timer", "radio", "timer", "music"])
-        #expect(read.tabs == [.timer, .music, .shelf, .calendar, .keepAwake])
+        #expect(read.tabs == [.timer, .music, .shelf, .clipboard, .calendar, .keepAwake])
     }
 
     @Test func aTabMovesBeforeAnother() {
         #expect(RailArrangement.standard.moving(.keepAwake, before: .music).tabs
-                == [.keepAwake, .music, .shelf, .timer, .calendar])
+                == [.keepAwake, .music, .shelf, .clipboard, .timer, .calendar])
+    }
+
+    @Test func anOrderSavedBeforeTheClipboardGetsItAtTheEnd() {
+        let read = RailArrangement(saved: ["timer", "music", "shelf", "calendar", "keepAwake"])
+        #expect(read.tabs == [.timer, .music, .shelf, .calendar, .keepAwake, .clipboard])
     }
 
     @Test func aTabMovesToTheEnd() {
         #expect(RailArrangement.standard.moving(.music, before: nil).tabs
-                == [.shelf, .timer, .calendar, .keepAwake, .music])
+                == [.shelf, .clipboard, .timer, .calendar, .keepAwake, .music])
     }
 
     @Test func movingATabBeforeItselfChangesNothing() {
