@@ -12,9 +12,10 @@ GPL-3.0). It is Ember's first outside dependency, added as a Swift package.
 ## How it works for the user
 
 - Once a day Ember reads a small file online, the **appcast**, which lists its versions.
-  When a newer one is there, Sparkle's own window shows the version's one-line summary and a
-  link, **See what's new in Ember <version>**, to the website's Updates page (since
-  2026-12-24; before, all the notes), with **Install Update**,
+  When a newer one is there, Sparkle's own window shows a small card in Ember's look (since
+  2026-12-24; before, all the notes): the glow at its top, "What's new in Ember <version>",
+  the version's one-line summary and **See all the changes**, which opens the website's
+  Updates page. It follows light and dark. Below it are **Install Update**,
   **Remind Me Later** and **Skip This Version**. Install downloads it, replaces Ember and
   opens it again. Nothing installs without the user's click.
 - Sparkle asks on the second launch whether to check automatically (its standard
@@ -23,6 +24,34 @@ GPL-3.0). It is Ember's first outside dependency, added as a Swift package.
 - **Settings → About → Check for updates automatically** (on once agreed): the daily check.
 - The check sends nothing about the Mac: Sparkle's anonymous system profile stays off. It
   is the one network call the website's privacy promise allows.
+
+## The notice in the notch (designed 2026-12-24, not built)
+
+What the daily check shows first, so an update arrives the way Ember's other news does. The
+window above stays as the place where an update is read about and installed.
+
+- **The closed notch:** a live activity with a download symbol on the left, the version
+  ("1.1.3") on the right, and the glow. It stays until the user chooses, so it cannot be
+  missed or lost. It comes before the song; a running timer and "Time's up" come before it,
+  and brief alerts (battery, a calendar heads-up) show over it as they do over everything.
+- **Hovering over it or clicking it** opens the panel on a card instead of the tabs: Ember's
+  icon, "Ember 1.1.3 is available", the version you have, and three buttons. Closing the
+  panel without choosing keeps the notice.
+  - **Update** closes the panel and opens the window above, in front. The changes are read
+    from there, so nothing on the card leads away from the update.
+  - **Remind Me Later** brings the notice back with the next daily check.
+  - **Skip This Version** says nothing more until a newer version. Check for Updates… still
+    offers the skipped one.
+- **The tabs stay in reach:** while a timer has the notch, the panel opens as usual; files
+  dragged to the notch open the Shelf.
+- **Straight to the window, as today:** Check for Updates…, also while a notice waits, and
+  when no screen has an island.
+- **How:** Ember's own user driver, a subclass of `SPUStandardUserDriver`, holds back an
+  update found by the daily check and gives Sparkle the card's answer (dismiss or skip), or
+  passes the update on to Sparkle's window. Downloading, checking and installing stay
+  Sparkle's.
+- **Seen from the version after the one that brings it:** the notice belongs to the Ember
+  that is installed when an update comes out.
 
 ## Trust
 
@@ -68,8 +97,8 @@ their first paragraph is the summary the update window shows, so keep it to one 
    (live since the launch, 2026-12-20; until then a "Coming soon" picture, not a link);
 3. signs the zip with Sparkle's `sign_update` (the key from the keychain);
 4. adds the version to `site/appcast.xml` with its signature, size, the download address
-   and the update window's text: Markdown in the entry itself, the notes' first
-   paragraph and a link to the website's Updates page (tested in `site/tests/updates-page.test.mjs`). Without
+   and the update window's card: `scripts/update-window.html` with the version and the
+   notes' first paragraph filled in (tested in `site/tests/updates-page.test.mjs`). Without
    `sparkle:releaseNotesLink`, which Sparkle would show instead;
 5. rebuilds the website's Updates page (`site/updates/`, `scripts/updates-page.mjs`) from
    the appcast and the notes (docs/specs/landing-page.md, "The Updates page").

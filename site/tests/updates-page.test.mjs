@@ -57,10 +57,9 @@ test('the update window shows the summary and a link to the Updates page, not th
   const version = /shortVersionString>([^<]+)/.exec(newest)[1];
   const summary = read(`docs/releases/${version}.md`).split('\n\n')[0].trim().replaceAll('\n', ' ')
     .replaceAll('&', '&amp;').replaceAll('<', '&lt;');
-  const text = (summary, version) => `<description sparkle:format="markdown">${summary}
-
-[See what's new in Ember ${version}](https://www.getember.online/updates/)</description>`;
-  assert.ok(newest.includes(text(summary, version)));
+  const page = read('scripts/update-window.html').trimEnd()
+    .replaceAll('{{VERSION}}', version).replaceAll('{{SUMMARY}}', summary);
+  assert.ok(newest.includes(`<description><![CDATA[${page}]]></description>`));
+  assert.ok(page.includes('href="https://www.getember.online/updates/"'));
   assert.ok(!newest.includes('releaseNotesLink'));   // Sparkle would show it instead
-  assert.ok(read('scripts/release.sh').replaceAll('\\"', '"').includes(text('$SUMMARY', '$VERSION')));
 });

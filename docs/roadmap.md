@@ -9,6 +9,8 @@
   out yet.
 - **Done, website (2026-12-24):** on phones the top bar hides while scrolling down and comes
   back on the way up (docs/plans/landing-page.md, Part 44).
+- **Designed, not built:** the notch announces an update found by the daily check
+  (docs/specs/auto-updates.md), for the next version.
 - **Next:**
   1. The text of the LinkedIn launch post. The feature film for it is ready.
   2. When AlternativeTo approves Ember: suggest it on the NotchNook, The Boring Notch and

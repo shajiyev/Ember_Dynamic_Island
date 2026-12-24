@@ -26,14 +26,18 @@ REPO="https://github.com/shajiyev/Ember_Dynamic_Island"
 DRY_RUN="${DRY_RUN:-0}"
 
 # The release notes: the GitHub Release's text and the website's Updates page. Sparkle's
-# update window shows their first paragraph, the summary, and a link to that page.
+# update window (scripts/update-window.html) shows their first paragraph, the summary, and
+# a link to that page.
 NOTES="docs/releases/$VERSION.md"
 if [ ! -f "$ROOT/$NOTES" ]; then
     echo "Write the release notes in $NOTES first." >&2
     exit 1
 fi
-# On one line, with & and < written the way XML needs.
+# On one line, with & and < written the way HTML needs.
 SUMMARY=$(awk '!NF { exit } { printf "%s%s", (NR > 1 ? " " : ""), $0 }' "$ROOT/$NOTES" | sed -e 's/&/\&amp;/g' -e 's/</\&lt;/g')
+WINDOW=$(cat "$ROOT/scripts/update-window.html")
+WINDOW=${WINDOW//'{{VERSION}}'/$VERSION}
+WINDOW=${WINDOW//'{{SUMMARY}}'/$SUMMARY}
 
 # 1. The version.
 BUILD=$(sed -n 's/.*"CURRENT_PROJECT_VERSION": "\([0-9]*\)".*/\1/p' "$PROJECT" | head -n 1)
@@ -101,9 +105,7 @@ ITEM="    <item>
       <sparkle:version>$BUILD</sparkle:version>
       <sparkle:shortVersionString>$VERSION</sparkle:shortVersionString>
       <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
-      <description sparkle:format=\"markdown\">$SUMMARY
-
-[See what's new in Ember $VERSION](https://www.getember.online/updates/)</description>
+      <description><![CDATA[$WINDOW]]></description>
       <enclosure url=\"$REPO/releases/download/v$VERSION/Ember-$VERSION.zip\" type=\"application/octet-stream\" $SIGNATURE />
     </item>"
 if [ "$DRY_RUN" = 1 ]; then
