@@ -1,15 +1,12 @@
 # Roadmap
 
 ## Current status (2026-12-24)
-- **Released:** 1.1.1 (build 6), on 2026-12-23: the Keep awake fix for the lid closed, and
-  Ember protected against other programs loading code into it (docs/releases/1.1.1.md). Every
+- **Released:** 1.1.2 (build 7), on 2026-12-24: Settings opens and closes like any other
+  app's window (docs/releases/1.1.2.md; docs/plans/settings.md, Part 21). Every
   Mac with macOS 14 or later, with or without a notch. All `v1` features are done
   (docs/features.md).
 - **Live:** https://www.getember.online, with the Download button on. The launch post is not
   out yet.
-- **Done, not released:** Settings opens and closes like a regular app's window
-  (docs/plans/settings.md, Part 21); checked by the user on macOS 26, and on 14 and 15
-  in the VMs (2026-12-24). For 1.1.2 (docs/releases/1.1.2.md).
 - **Done, website (2026-12-24):** on phones the top bar hides while scrolling down and comes
   back on the way up (docs/plans/landing-page.md, Part 44).
 - **Next:**
@@ -625,3 +622,6 @@ status above.
   closed (docs/plans/keep-awake.md, Part 4) and the app's protection (docs/specs/auto-updates.md,
   "Trust"). 693 app tests; checked by hand on macOS 26.6.2, in the macOS 14 and 15 VMs, and
   with a practice update from 1.1 (docs/plans/release.md, Part 5).
+- **Released 1.1.2** (build 7, 2026-12-24): Settings opens and closes like any other app's
+  window (docs/plans/settings.md, Part 21). 697 app tests; checked by hand on macOS 26.6.2
+  and in the macOS 14 and 15 VMs (docs/plans/release.md, Part 6).

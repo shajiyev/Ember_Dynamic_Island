@@ -52,5 +52,14 @@
       <sparkle:releaseNotesLink>https://raw.githubusercontent.com/shajiyev/Ember_Dynamic_Island/main/docs/releases/1.1.1.md</sparkle:releaseNotesLink>
       <enclosure url="https://github.com/shajiyev/Ember_Dynamic_Island/releases/download/v1.1.1/Ember-1.1.1.zip" type="application/octet-stream" sparkle:edSignature="YOq73nihBWBs7AkZdcvHh1wBAbvznKIHibwDdDBfwxgaosoM/UZpRX78OtJ15O60KTpm878wSrfbZpcrI4eJCw==" length="5347303" />
     </item>
+    <item>
+      <title>Version 1.1.2</title>
+      <pubDate>Thu, 24 Dec 2026 08:13:48 +0000</pubDate>
+      <sparkle:version>7</sparkle:version>
+      <sparkle:shortVersionString>1.1.2</sparkle:shortVersionString>
+      <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
+      <sparkle:releaseNotesLink>https://raw.githubusercontent.com/shajiyev/Ember_Dynamic_Island/main/docs/releases/1.1.2.md</sparkle:releaseNotesLink>
+      <enclosure url="https://github.com/shajiyev/Ember_Dynamic_Island/releases/download/v1.1.2/Ember-1.1.2.zip" type="application/octet-stream" sparkle:edSignature="4AmCr3yMwrz9BP4yJW+Z23U22DpSbQC4ndqxeAgusHOYjrRpicO9AbkxhvZIsKUHHGQDyIBgnGlEjJ7XT4ozBQ==" length="5354342" />
+    </item>
   </channel>
 </rss>

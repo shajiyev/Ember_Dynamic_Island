@@ -273,3 +273,12 @@ sure nothing Ember uses is missing on older releases of 14.
 - [x] Published by the user (2026-12-23): commit, tag v1.1.1, push, then the GitHub Release
   from the tag. GitHub took about two minutes to serve the new downloads. The user's own
   Ember then updated itself from the public feed.
+
+## Part 6: release 1.1.2 (Settings opens and closes like any other app's window)
+
+- [x] The fix checked by the user on macOS 26 and in the macOS 14 and 15 VMs, from a test DMG
+  of the same code (2026-12-24; docs/plans/settings.md, Part 21). 697 app tests pass.
+- [x] `scripts/release.sh 1.1.2` made build 7 (2026-12-24), and the checks listed in Part 4,
+  Task 4 passed.
+- [ ] Published by the user: commit, tag v1.1.2, push, then the GitHub Release from the tag.
+- [ ] The update checked on the user's Mac, through Check for Updates….
