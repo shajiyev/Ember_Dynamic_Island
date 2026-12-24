@@ -71,4 +71,22 @@ struct LastingChoiceTests {
         #expect(LastingChoice.choose(timer: timer, music: music, musicTabChosen: false,
                                      timerIsPaused: false, hidesPausedTimer: true) == timer)
     }
+
+    private let update = LiveActivity(symbolName: "arrow.down.circle.fill", symbolColor: .red, text: "1.1.3", glowColor: .red)
+
+    @Test func aWaitingUpdateStaysInFrontOfTheTimerAndTheSong() {
+        for priority in LastingPriority.allCases {
+            for isPaused in [false, true] {
+                #expect(LastingChoice.choose(timer: timer, music: music, update: update, musicTabChosen: true,
+                                             timerIsPaused: isPaused, priority: priority) == update)
+                #expect(LastingChoice.choose(timer: timer, music: nil, update: update, musicTabChosen: false,
+                                             timerIsPaused: isPaused, priority: priority) == update)
+            }
+            #expect(LastingChoice.choose(timer: nil, music: music, update: update, musicTabChosen: true, priority: priority) == update)
+        }
+    }
+
+    @Test func timesUpRingsUntilSeenSoItComesBeforeAnUpdate() {
+        #expect(LastingChoice.choose(timer: timesUp, music: music, update: update, musicTabChosen: true) == timesUp)
+    }
 }

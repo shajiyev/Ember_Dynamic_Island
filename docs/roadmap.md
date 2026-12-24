@@ -9,13 +9,14 @@
   out yet.
 - **Done, website (2026-12-24):** on phones the top bar hides while scrolling down and comes
   back on the way up (docs/plans/landing-page.md, Part 44).
-- **Designed, not built:** the notch announces an update found by the daily check
-  (docs/specs/auto-updates.md), for the next version.
+- **Done, for 1.1.3 (2026-12-24):** the notch announces an update found by the daily check
+  (docs/specs/auto-updates.md; docs/plans/auto-updates.md, Part 2).
 - **Next:**
-  1. The text of the LinkedIn launch post. The feature film for it is ready.
-  2. When AlternativeTo approves Ember: suggest it on the NotchNook, The Boring Notch and
+  1. Check the update notice on macOS 14 and 15 in the VMs, then release 1.1.3.
+  2. The text of the LinkedIn launch post. The feature film for it is ready.
+  3. When AlternativeTo approves Ember: suggest it on the NotchNook, The Boring Notch and
      Alcove pages (docs/plans/landing-page.md, Part 43).
-  3. Early January 2027: Search Console's Performance → Queries, to tune the site's wording.
+  4. Early January 2027: Search Console's Performance → Queries, to tune the site's wording.
 - **Promised on the site (Soon), not built:** Clipboard history (#16) and Color picker (#17).
 - **Not planned:** a check on macOS 27 (decisions 2026-12-22).
 - **Later for the site, when the user asks:** testimonials, donations, a live GitHub star count.

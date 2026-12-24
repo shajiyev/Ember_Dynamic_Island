@@ -282,4 +282,4 @@ sure nothing Ember uses is missing on older releases of 14.
   Task 4 passed.
 - [x] Published by the user (2026-12-24): commit, tag v1.1.2, push, then the GitHub Release.
   The downloads, the feed, the notes and the Updates page live, the same as the files built.
-- [ ] The update checked on the user's Mac, through Check for Updates….
+- [x] The update installed on the user's Mac (2026-12-24), from a test copy of the next version.

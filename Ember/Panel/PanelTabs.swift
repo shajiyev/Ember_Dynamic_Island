@@ -74,6 +74,12 @@ final class PanelSelection {
     /// The tab the panel always opens on (Settings → General); nil for the last tab.
     @ObservationIgnored var defaultTab: PanelTab?
     @ObservationIgnored var onChange: (() -> Void)?
+    /// The wings show a waiting update, set by the app: the panel opens on its card.
+    @ObservationIgnored var opensOnUpdate = false {
+        didSet { if !opensOnUpdate && showsUpdate { showsUpdate = false } }
+    }
+    /// The panel shows the waiting update's card instead of a tab.
+    private(set) var showsUpdate = false
 
     /// The Shelf tab shows instead of the chosen one until then: after files were dropped on
     /// the shelf or a screenshot was added (the cooldown in Settings → Shelf).
@@ -89,8 +95,10 @@ final class PanelSelection {
 
     /// The panel opens: on a fresh alert's tab; otherwise on the default tab; otherwise on the
     /// tab of what the wings show, unless it closed only moments ago, when it comes back to the
-    /// tab it was on.
+    /// tab it was on. A waiting update's card shows over the tab, except when the user comes
+    /// for an alert or for files (a drag, a fresh drop or screenshot).
     func panelOpened(at now: Date = .now) {
+        showsUpdate = opensOnUpdate && alertTab == nil && !isShelfHeld(at: now)
         if let alert = alertTab {
             alertTab = nil
             lastTabHeld = nil
@@ -109,6 +117,7 @@ final class PanelSelection {
     func panelClosed(showing shown: PanelTab?, at now: Date = .now) {
         let last = isShelfHeldForDrag ? tab : shown
         isShelfHeldForDrag = false
+        showsUpdate = false
         guard defaultTab == nil else { lastTabHeld = nil; return }
         if let last { lastTabHeld = (last, now.addingTimeInterval(returnCooldown)) }
     }
@@ -121,6 +130,7 @@ final class PanelSelection {
 
     func holdShelfForDrag() {
         isShelfHeldForDrag = true
+        showsUpdate = false
     }
 
     /// A tab picked in the tab row: it shows at once, and any hold on the Shelf tab ends.
@@ -128,6 +138,7 @@ final class PanelSelection {
         shelfHeldUntil = nil
         isShelfHeldForDrag = false
         lastTabHeld = nil
+        showsUpdate = false
         self.tab = tab
     }
 
@@ -136,10 +147,13 @@ final class PanelSelection {
     /// ago; otherwise the chosen one, or the first that is on when the chosen one is off; nil
     /// when every tab is off. The chosen tab is kept, so it comes back when it is turned on again.
     func visibleTab(among shown: [PanelTab], now: Date = .now) -> PanelTab? {
-        let isShelfHeld = isShelfHeldForDrag || (shelfHeldUntil.map { now < $0 } ?? false)
-        if isShelfHeld, shown.contains(.shelf) { return .shelf }
+        if isShelfHeld(at: now), shown.contains(.shelf) { return .shelf }
         if let lastTabHeld, now < lastTabHeld.until, shown.contains(lastTabHeld.tab) { return lastTabHeld.tab }
         return shown.contains(tab) ? tab : shown.first
+    }
+
+    private func isShelfHeld(at now: Date) -> Bool {
+        isShelfHeldForDrag || (shelfHeldUntil.map { now < $0 } ?? false)
     }
 }
 
@@ -261,7 +275,8 @@ struct PanelTabButton: View {
 /// as fits (`TopRowLayout`). `activeTabs` show their filled icon.
 struct PanelTabRow: View {
     let tabs: [PanelTab]
-    @Binding var selection: PanelTab
+    /// Nil while the panel shows something else than a tab.
+    @Binding var selection: PanelTab?
     var activeTabs: Set<PanelTab> = []
     let size: PanelTabSize
     let spacing: CGFloat

@@ -5,7 +5,8 @@ import SwiftUI
 /// top row, the tabs get smaller when they do not fit (`RailLayout.tabs`).
 struct PanelRail: View {
     let tabs: [PanelTab]
-    @Binding var selection: PanelTab
+    /// Nil while the panel shows something else than a tab.
+    @Binding var selection: PanelTab?
     var activeTabs: Set<PanelTab> = []
 
     var body: some View {

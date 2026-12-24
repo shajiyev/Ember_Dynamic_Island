@@ -178,8 +178,13 @@ How Ember is built today, kept up to date as it changes.
   - `CalendarPanelView.swift`, `MonthGridView.swift`, `CalendarListsView.swift`: the
     Calendar tab. `.opensApp(for:model:)` makes the month and the list headings open
     their app and close the panel.
-- `Ember/Updates/Updater.swift` — Sparkle's standard updater: started at launch (never in
-  the tests), Check for Updates, and the automatic check switch (#27).
+- `Ember/Updates/` — updates through Sparkle (#27).
+  - `Updater.swift`: started at launch (never in the tests), Check for Updates, and the
+    automatic check switch.
+  - `NotchUserDriver.swift`: Sparkle's standard windows, except that an update found by the
+    daily check is held back in `UpdateNotice` until the user chooses.
+  - `UpdateNotice.swift`: the waiting version and the answer; the app delegate shows it in the
+    wings through `LastingChoice`. `UpdateCard.swift`: the panel's body while it waits.
 - `Ember/Onboarding/` — onboarding (#0).
   - `OnboardingPage.swift`, `HelloPath.swift`: the pure parts: the pages in order, and the
     word "hello" as one line of curves (`HelloShape`), written on with `trim`.

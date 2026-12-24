@@ -2375,3 +2375,26 @@ release. Reproduced by restarting BetterDisplay after Ember; the tap list
   no link to the website: following it closed the panel and lost the update (the user).
 - **Not chosen:** installing from the notch or from a window of Ember's own. A fault in that
   part could leave people on a version that cannot update itself.
+
+## 2026-12-24 — A waiting update comes before everything but alerts, in a blue of its own
+- **Decision (the user, after trying it):** the update notice stays in front of a running
+  timer too, not only the song, until one of its three buttons is clicked.
+- **Kept over it:** "Time's up", because it rings until it is seen and would ring with
+  nothing on the screen to explain it, and the few seconds of a battery or calendar alert.
+- **Its colour:** blue (#2E8FFF), without a setting. Not Ember rose (the user), and not the
+  timer's orange or the battery's green, yellow and red.
+
+## 2026-12-24 — No automatic installs, and a link to the changes on the update card
+- **Decision (the user):** Sparkle's "Automatically download and install updates" goes, also
+  for those who had ticked it. **Why:** with it on, an update installs quietly when Ember
+  quits and the notice seldom shows; nothing should install without a click.
+- **Decision (the user):** the card has See all the changes after all, to the Updates page. It
+  was left out earlier the same day because following it lost the update; now the notice
+  stays until one of the three choices, so the link cannot lose it.
+
+## 2026-12-24 — Opening the update window does not end the notice
+- **Decision (the user, after trying it):** the notice goes only with Install Update, Skip This
+  Version or Remind Me Later. Until then it went as soon as Update opened Sparkle's window, so
+  closing that window by accident lost the update until the next day.
+- **Esc counts as closing,** although it is the shortcut of Remind Me Later in that window: it
+  is as easy to press by accident.

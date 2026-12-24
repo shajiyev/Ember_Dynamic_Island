@@ -770,7 +770,7 @@ Built 2026-11-18.
 ```
    [Ember icon]
    Ember
-   Version 1.0 (1)
+   Version 1.0
    A Dynamic Island for your MacBook's notch.
    Website ↗   GitHub ↗   License: GPL-3.0 ↗
    Small portions of code are adapted from Atoll and Boring Notch.

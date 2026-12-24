@@ -10,5 +10,8 @@
 	<string>4YCdKq/PJrp/VW3U91H9CSWPZVjxaz/2KSWT07vE0L4=</string>
 	<key>SUEnableSystemProfiling</key>
 	<false/>
+	<!-- No "Automatically download and install updates": nothing installs without a click. -->
+	<key>SUAllowsAutomaticUpdates</key>
+	<false/>
 </dict>
 </plist>

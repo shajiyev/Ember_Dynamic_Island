@@ -13,6 +13,7 @@ struct PanelView: View {
     let settings: AppSettings
     let shelf: ShelfModel
     let keepAwake: KeepAwakeModel
+    let updateNotice: UpdateNotice
     /// Opens the Settings window on a page: General from the gear, Music from the all-off message.
     let openSettings: (SettingsPage) -> Void
     @Environment(\.notchHeight) private var notchHeight
@@ -24,6 +25,7 @@ struct PanelView: View {
         // Shelf while it is held: during a file drag (until the panel closes) and for a few
         // seconds after a drop or a screenshot.
         let shownTab = selection.visibleTab(among: settings.shownTabs)
+        let updateVersion = selection.showsUpdate ? updateNotice.version : nil
         let isSidebar = settings.tabPlacement == .sidebar
         let leftTabs = isSidebar ? [] : settings.shownTabs(on: .left)
         let rightTabs = isSidebar ? [] : settings.shownTabs(on: .right)
@@ -32,12 +34,12 @@ struct PanelView: View {
                                        showsKeepAwake: settings.showsKeepAwakeCup,
                                        panelWidth: panelWidth, notchWidth: notchWidth, rowInset: topRowInset)
         let railSize = RailLayout.tabs(count: settings.shownTabs.count, panelHeight: PanelLayout.height).size
-        let tabSelection = Binding(get: { shownTab ?? .music }, set: { selection.choose($0) })
+        let tabSelection = Binding(get: { updateVersion == nil ? shownTab : nil }, set: { if let tab = $0 { selection.choose(tab) } })
         let activeTabs: Set<PanelTab> = keepAwake.session != nil ? [.keepAwake] : []
         VStack(spacing: 0) {
             HStack(spacing: TopRowLayout.groupGap) {
                 if isSidebar {
-                    if let shownTab {
+                    if let shownTab, updateVersion == nil {
                         TabNameLabel(tab: shownTab)
                             .frame(maxWidth: RailLayout.nameRoom(panelWidth: panelWidth, notchWidth: notchWidth),
                                    alignment: .leading)
@@ -66,15 +68,19 @@ struct PanelView: View {
             .frame(height: notchHeight)
 
             Group {
-                switch shownTab {
-                case .music: NowPlayingPanelView(model: nowPlaying, buttons: settings.musicButtons, style: settings.musicStyle)
-                case .timer: TimerPanelView(timer: timer, style: settings.timerStyle)
-                case .calendar: CalendarPanelView(model: calendar)
-                case .shelf: ShelfPanelView(model: shelf, color: settings.featureColors[.shelf] ?? settings.glowColor,
-                                               trashesFiles: settings.shelfTrashesFiles,
-                                               contentLeading: isSidebar ? RailLayout.contentLeading : PanelLayout.contentInset)
-                case .keepAwake: KeepAwakePanelView(model: keepAwake, settings: settings)
-                case nil: AllFeaturesOffView { openSettings(.music) }
+                if let updateVersion {
+                    UpdateCard(version: updateVersion, choose: updateNotice.choose)
+                } else {
+                    switch shownTab {
+                    case .music: NowPlayingPanelView(model: nowPlaying, buttons: settings.musicButtons, style: settings.musicStyle)
+                    case .timer: TimerPanelView(timer: timer, style: settings.timerStyle)
+                    case .calendar: CalendarPanelView(model: calendar)
+                    case .shelf: ShelfPanelView(model: shelf, color: settings.featureColors[.shelf] ?? settings.glowColor,
+                                                trashesFiles: settings.shelfTrashesFiles,
+                                                contentLeading: isSidebar ? RailLayout.contentLeading : PanelLayout.contentInset)
+                    case .keepAwake: KeepAwakePanelView(model: keepAwake, settings: settings)
+                    case nil: AllFeaturesOffView { openSettings(.music) }
+                    }
                 }
             }
             .frame(maxHeight: .infinity)
@@ -95,13 +101,14 @@ struct PanelView: View {
         .environment(\.colorScheme, .dark)   // the panel is always black
         .environment(\.monthGridWidth, PanelLayout.monthGridWidth(width: settings.panelWidth))
         .environment(\.timerPresets, settings.timerPresets)
-        // The panel glows in the song's colour on the Music tab, the timer's on Timer, and the
-        // shelf's chosen one on Shelf.
+        // The panel glows in the song's colour on the Music tab, the timer's on Timer, the
+        // shelf's chosen one on Shelf, and an update's own on its card.
         .preference(key: PanelGlowColorKey.self,
-                    value: shownTab?.glowColor(PanelTabColors(song: nowPlaying.songColor, timer: timer.color,
-                                                              shelf: settings.featureColors[.shelf])))
+                    value: updateVersion != nil ? UpdateLook.color
+                        : shownTab?.glowColor(PanelTabColors(song: nowPlaying.songColor, timer: timer.color,
+                                                             shelf: settings.featureColors[.shelf])))
         // The panel's content appears each time it opens.
         .onAppear { selection.panelOpened() }
-        .onDisappear { selection.panelClosed(showing: shownTab) }
+        .onDisappear { selection.panelClosed(showing: updateVersion == nil ? shownTab : nil) }
     }
 }

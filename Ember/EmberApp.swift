@@ -104,10 +104,12 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         settings.onChange = { [weak self] in self?.applySettings() }
         applySettings()
         keepAwake.checkAfterRestart()
-        updater.start()
+        updater.notice.onChange = { [weak self] in self?.showLastingActivity() }
+        updater.start(canShowNotice: { [islands] in islands.hasIsland })
         islands.start(panelContent: PanelView(battery: battery, timer: timer, nowPlaying: nowPlaying,
                                               calendar: calendar, selection: panelSelection,
                                               settings: settings, shelf: shelf, keepAwake: keepAwake,
+                                              updateNotice: updater.notice,
                                               openSettings: { [weak self] page in self?.settingsWindow.show(page: page) }))
         settingsWindow.prepare()
         if !settings.onboarded { startOnboarding() }
@@ -139,14 +141,16 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     }
 
     func showLastingActivity() {
-        let shown = LastingChoice.choose(timer: timerActivity, music: musicActivity,
+        let update = updater.notice.version.map(UpdateLook.activity)
+        let shown = LastingChoice.choose(timer: timerActivity, music: musicActivity, update: update,
                                          musicTabChosen: panelSelection.tab == .music,
                                          timerInWings: settings.timerInWings,
                                          timerIsPaused: timer.countdown.isPaused,
                                          hidesPausedTimer: settings.hidesPausedTimer,
                                          priority: settings.lastingPriority)
         islands.setOngoing(shown)
-        panelSelection.openingTab = shown == nil ? nil : shown == musicActivity ? .music : .timer
+        panelSelection.opensOnUpdate = update != nil && shown == update
+        panelSelection.openingTab = shown == nil || shown == update ? nil : shown == musicActivity ? .music : .timer
     }
 
     /// Shows the heads-up over whatever the wings show; the panel opens on the Calendar tab
@@ -214,6 +218,9 @@ struct PillMenu: View {
         }
         Button("Simulate Volume Change") {
             islands.showLevel(LevelLook.readout(volume: VolumeState(level: 0.62, isMuted: false)))
+        }
+        Button("Simulate Update Notice") {
+            updater.notice.wait(version: "1.2") { [updater] in if $0 == .update { updater.checkForUpdates() } }
         }
         Divider()
         #endif

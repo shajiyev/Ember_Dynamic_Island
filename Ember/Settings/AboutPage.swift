@@ -4,14 +4,21 @@ import SwiftUI
 /// What the About page shows besides the icon: the version and where to read more.
 nonisolated enum AboutInfo {
     static let website = URL(string: "https://www.getember.online")!
+    /// What changed in every version.
+    static let updates = URL(string: "https://www.getember.online/updates/")!
     static let github = URL(string: "https://github.com/shajiyev/Ember_Dynamic_Island")!
     static let license = URL(string: "https://github.com/shajiyev/Ember_Dynamic_Island/blob/main/LICENSE")!
 
-    /// "Version 1.0 (12)" from a bundle's info: the release, then the build.
+    /// "Version 1.0" from a bundle's info, for the About page.
+    static func releaseText(info: [String: Any]) -> String {
+        (info["CFBundleShortVersionString"] as? String).map { "Version \($0)" } ?? "Version unknown"
+    }
+
+    /// "Version 1.0 (12)": the release, then the build, for the feedback email.
     static func versionText(info: [String: Any]) -> String {
-        guard let release = info["CFBundleShortVersionString"] as? String else { return "Version unknown" }
-        guard let build = info["CFBundleVersion"] as? String else { return "Version \(release)" }
-        return "Version \(release) (\(build))"
+        let release = releaseText(info: info)
+        guard info["CFBundleShortVersionString"] is String, let build = info["CFBundleVersion"] as? String else { return release }
+        return "\(release) (\(build))"
     }
 }
 
@@ -30,7 +37,7 @@ struct AboutPage: View {
                         .frame(width: 96, height: 96)
                     Text("Ember")
                         .font(.title2.weight(.semibold))
-                    Text(AboutInfo.versionText(info: Bundle.main.infoDictionary ?? [:]))
+                    Text(AboutInfo.releaseText(info: Bundle.main.infoDictionary ?? [:]))
                         .foregroundStyle(.secondary)
                         .textSelection(.enabled)
                     Text("A Dynamic Island for your MacBook's notch.")
