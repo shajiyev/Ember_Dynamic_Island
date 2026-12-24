@@ -327,7 +327,7 @@ on the panel's left instead, with its own order (docs/specs/tab-sidebar.md).
 
 | Setting | Default | What it does |
 |---|---|---|
-| Tabs | Music, Shelf, Timer, Calendar, Keep awake on the left; Clipboard on the right (2026-12-24) | A drawing of the top of the open panel, at its real proportions (this Mac's notch, the panel's width, the same icon sizes and gaps as the panel, the real battery and the gear) and scaled down, so every tab sits exactly where it will in the panel: left tabs from the left edge, right tabs against the battery and gear. Dragging a tab onto another puts it just before that one; dropping it in the empty part of a side puts it at that side's inner end, by the notch. A tab whose feature is off is drawn faded and keeps its place (its room is drawn too). The battery and the gear do not move. The panel follows at once. |
+| Tabs | Music, Shelf, Timer, Calendar, Keep awake, Clipboard on the left (the Clipboard since 2026-12-25); nothing on the right | A drawing of the top of the open panel, at its real proportions (this Mac's notch, the panel's width, the same icon sizes and gaps as the panel, the real battery and the gear) and scaled down, so every tab sits exactly where it will in the panel: left tabs from the left edge, right tabs against the battery and gear. Dragging a tab onto another puts it just before that one; dropping it in the empty part of a side puts it at that side's inner end, by the notch. A tab whose feature is off is drawn faded and keeps its place (its room is drawn too). The battery and the gear do not move. The panel follows at once. |
 | Tab position (built 2026-11-27) | Sidebar (Top row until 2026-11-28) | Two cards above the drawing, **Top row** and **Sidebar** (docs/specs/tab-sidebar.md). With Sidebar the drawing becomes the rail, dragged the same way; the rail keeps its own order (`tabsRail`), and the panel grows by the rail's room. Saved as `tabPlacement`. |
 
 - **New tabs** (a feature built later, or one missing from what was saved) start at the
@@ -691,7 +691,7 @@ Built 2026-12-24 with the feature (#16), after Shelf.
 
 | Setting | Default | What it does |
 |---|---|---|
-| Clipboard | off | The Clipboard tab. Off, Ember never looks at the clipboard and the list is emptied. Saved under `clipboardOn`. |
+| Clipboard | off | The Clipboard tab. Off, Ember never looks at the clipboard and the list is emptied. Saved under `clipboardOn`. If macOS asks before Ember may read it (Apple's preview today), a row under it says "Not allowed yet" and opens System Settings. |
 | Keep the last | 50 texts | 10, 25, 50, 100 or 200. A smaller number drops the oldest at once. Greyed out while Clipboard is off. Saved under `clipboardLimit`. |
 | Colour | The glow colour | The Clipboard tab's panel glow. See "Each feature's colour". Greyed out while Clipboard is off. |
 

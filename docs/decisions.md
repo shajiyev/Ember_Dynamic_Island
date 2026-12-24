@@ -2423,3 +2423,13 @@ release. Reproduced by restarting BetterDisplay after Ember; the tap list
 ## 2026-12-24 — A Colour for the Clipboard and Keep awake tabs
 - **Decision (the user):** both get the Colour row the Shelf has: the glow colour until another is
   chosen. Keep awake's ring follows it, as the timer's does.
+
+## 2026-12-24 — If macOS asks before Ember reads the clipboard
+- **Decision (the user):** it is asked once, when Clipboard is turned on, in the welcome where
+  possible; whoever turned it on another way is told in the tab and in Settings. Until Ember is
+  allowed in System Settings it reads nothing. **Why:** tried with Apple's preview switch, the
+  question came again after Allow Paste, and a refusal would have left an empty tab with no reason.
+
+## 2026-12-25 — The Clipboard tab starts left of the notch
+- **Decision (the user, after using it):** last on the left, next to the notch, instead of on the
+  right beside the battery (2026-12-24). The panel is then about 41 pt wider while Clipboard is on.

@@ -7,18 +7,22 @@ struct OnboardingView: View {
     @Bindable var settings: AppSettings
     let calendar: CalendarModel
     let levels: LevelModel
+    let clipboard: ClipboardModel
     let askAccessibility: () -> Void
     let openSettings: () -> Void
     let finish: () -> Void
+    /// The page shown; the window gives the first one.
+    @State var page: OnboardingPage
 
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
-    @State private var page = OnboardingPage.allCases[0]
     /// Whether the last move was Back, so the pages slide the other way.
     @State private var goingBack = false
     /// Volume & Brightness: the two choices before Turn on, and whether it was pressed.
     @State private var showsVolume = true
     @State private var showsBrightness = true
     @State private var levelsTurnedOn = false
+    /// Clipboard: Turn on was pressed and macOS asks, so a pop-up says where to allow Ember.
+    @State private var explainsClipboard = false
     @State private var launchesAtLogin = LaunchAtLogin.status != .off
     @State private var thumbnailOn = ScreenshotThumbnail.isOn
 
@@ -39,6 +43,12 @@ struct OnboardingView: View {
         .frame(width: OnboardingLook.windowSize.width, height: OnboardingLook.windowSize.height)
         .modifier(OnboardingBackground(glowColor: settings.glowColor, glowOn: settings.glowOn))
         .animation(.smooth(duration: 0.35), value: page)
+        .alert("Allow Ember once in System Settings", isPresented: $explainsClipboard) {
+            Button("Open System Settings") { ClipboardPermission.openSystemSettings() }
+            Button("Later", role: .cancel) {}
+        } message: {
+            Text("Under Paste from Other Apps, change Ember to Allow, and macOS won't ask at every copy. If it offers Quit & Reopen, choose it: the welcome goes on from here.")
+        }
     }
 
     /// Moving on, the next page comes in from the right; Back brings the earlier one in from
@@ -141,6 +151,18 @@ struct OnboardingView: View {
         case .clipboard:
             OnboardingCard {
                 NoteRow("It stays in memory, never leaves your Mac, and is gone when Ember quits. Passwords marked as secret are never kept.")
+                if settings.welcomeWaitsForClipboard {
+                    if clipboard.needsPermission {
+                        CardRow("Waiting for System Settings…", detail: ClipboardPermission.note) {
+                            Button("Open System Settings") { ClipboardPermission.openSystemSettings() }
+                        }
+                    } else {
+                        CardCell {
+                            Label("Allowed", systemImage: "checkmark.circle.fill")
+                                .foregroundStyle(.green)
+                        }
+                    }
+                }
             }
         case .levels:
             OnboardingCard {
@@ -220,9 +242,18 @@ struct OnboardingView: View {
             Button("Not Now") { settings.screenshotsToShelf = false; moveOn() }
             Button("Turn On") { settings.screenshotsToShelf = true; moveOn() }
                 .modifier(MainButton())
-        case .clipboard:
+        case .clipboard where !settings.welcomeWaitsForClipboard:
             Button("Not Now") { settings.clipboardOn = false; moveOn() }
-            Button("Turn On") { settings.clipboardOn = true; moveOn() }
+            Button("Turn On") {
+                settings.clipboardOn = true
+                clipboard.start()   // looks at once, so if macOS asks, it asks here
+                settings.welcomeWaitsForClipboard = clipboard.needsPermission
+                explainsClipboard = clipboard.needsPermission
+                if !clipboard.needsPermission { moveOn() }
+            }
+                .modifier(MainButton())
+        case .clipboard:
+            Button("Continue") { settings.welcomeWaitsForClipboard = false; moveOn() }
                 .modifier(MainButton())
         case .levels where !levelsTurnedOn:
             Button("Not Now") {

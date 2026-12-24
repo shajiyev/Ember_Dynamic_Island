@@ -1127,15 +1127,32 @@ card: `site/index.html`, `site/cards.css`, `site/tests/shelf-scene.test.mjs`.
 
 ### Task 5: The older macOS versions, Apple's question, the cost
 
-- [ ] **Step 1: macOS 14 and 15 VMs** (with the user): a test DMG under a new name in the
+- [x] **Step 1: macOS 14 and 15 VMs** (with the user): a test DMG under a new name in the
   shared folder; steps 1, 3, 4 and 5 above in each.
-- [ ] **Step 2: Apple's clipboard question** (macOS 15.4+), with the user's yes: turn on the
+- [x] **Step 2: Apple's clipboard question** (macOS 15.4+; the results are in the spec, "Risks
+  to check first"), with the user's yes: turn on the
   preview for Ember with
   `defaults write ~/Library/Preferences/io.github.shajiyev.Ember EnablePasteboardPrivacyDeveloperPreview -bool yes`
-  (the full path: Ember is not sandboxed, and the bare name can reach an old container), start Ember, copy twice. Write down when macOS asks, and whether looking at the change
-  count or the types asks too. Turn it off again (`defaults delete` the same key). Decide with
-  the user what the tab should say.
-- [ ] **Step 3: CPU** (with the user's yes): the Release build, Clipboard on, nothing copied,
+  (the full path: Ember is not sandboxed, and the bare name can reach an old container),
+  start Ember, copy twice. Write down when macOS asks, and whether looking at the change count
+  or the types asks too. Turn it off again (`defaults delete` the same key, then `tccutil reset
+  Pasteboard io.github.shajiyev.Ember`).
+- [x] **Step 2b: If macOS asks** (the user's choice: once, when it is turned on).
+  `ClipboardAccess.needsPermission` (`accessBehavior` is Ask or always deny), `ClipboardPermission`
+  (the words, the way to System Settings), `ClipboardModel.needsPermission` (nothing is read
+  until allowed; no second question while one is open). Shown in the tab, Settings → Clipboard
+  and the welcome's page. Tests first, built.
+- [x] **Step 2c: After the user's first try** (2026-12-25): macOS offered Quit & Reopen, which lost
+  the welcome and opened the installed Ember, not Xcode's. A pop-up after macOS's question now
+  leads to System Settings, and the welcome goes on after a restart
+  (`welcomeWaitsForClipboard`). Such a check belongs in a VM, with only one Ember: `clip.sh` and
+  `clip-end.sh` in the shared folder, with `ember-clipboard-a.dmg`. There (macOS 15.6.1) the
+  question, the pop-up and System Settings worked, but the welcome did not come back: quitting
+  closes the window too, which counted as finishing it. Fixed (`OnboardingWindow.isQuitting`),
+  and checked by the user there with `clip-b.sh`: it works.
+- [x] **Step 3: CPU** (with the user's yes): the Release build, Clipboard on, nothing copied,
   Ember's CPU time over 20 s, twice, against Clipboard off. Into docs/performance.md.
-- [ ] **Step 4: Checkpoint and commit.** #16 is done in docs/features.md. At the release, the
+- [x] **Step 3b: The tab's place** (the user, 2026-12-25): last on the left by default, not on the
+  right (`TabArrangement.standard`).
+- [x] **Step 4: Checkpoint and commit.** #16 is done in docs/features.md. At the release, the
   website's Soon tag on Clipboard history goes.

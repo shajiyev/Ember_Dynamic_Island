@@ -5,6 +5,7 @@ import SwiftUI
 struct ClipboardPanelView: View {
     let model: ClipboardModel
     @Environment(\.panelTyping) private var typing
+    @Environment(\.closePanel) private var closePanel
     @State private var query = ""
     /// One for the whole list, as on the shelf, so × shows on one row at most.
     @State private var hoveredItem: UUID?
@@ -12,7 +13,20 @@ struct ClipboardPanelView: View {
 
     var body: some View {
         Group {
-            if model.list.items.isEmpty {
+            if model.needsPermission {
+                VStack(spacing: 10) {
+                    Text(ClipboardPermission.note)
+                        .font(.system(size: 12, weight: .medium))
+                        .multilineTextAlignment(.center)
+                        .foregroundStyle(.white.opacity(0.7))
+                    PanelTextButton(title: "Open System Settings", help: "Opens Privacy & Security → Paste from Other Apps") {
+                        ClipboardPermission.openSystemSettings()
+                        closePanel()
+                    }
+                }
+                .padding(.horizontal, 24)
+                .frame(maxWidth: .infinity, maxHeight: .infinity)
+            } else if model.list.items.isEmpty {
                 VStack(spacing: 6) {
                     Image(systemName: "clipboard")
                         .font(.system(size: 22))
@@ -39,8 +53,8 @@ struct ClipboardPanelView: View {
         .onDisappear { typing.set(false) }
         .onChange(of: typing.isOn) { _, isOn in isSearchFocused = isOn }
         // The search went with the list; the next copy brings it back empty.
-        .onChange(of: model.list.items.isEmpty) { _, isEmpty in
-            guard isEmpty else { return }
+        .onChange(of: model.list.items.isEmpty || model.needsPermission) { _, isGone in
+            guard isGone else { return }
             query = ""
             typing.set(false)
         }

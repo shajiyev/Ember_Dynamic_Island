@@ -4,31 +4,30 @@ import Testing
 struct TabArrangementTests {
     private let standard = TabArrangement.standard
 
-    @Test func everyTabStartsOnTheLeftButTheClipboard() {
-        // A sixth on the left would widen the panel.
-        #expect(standard.left == [.music, .shelf, .timer, .calendar, .keepAwake])
-        #expect(standard.right == [.clipboard])
-        #expect(standard.all == [.music, .shelf, .timer, .calendar, .keepAwake, .clipboard])
+    @Test func everyTabStartsOnTheLeftTheClipboardNextToTheNotch() {
+        #expect(standard.left == [.music, .shelf, .timer, .calendar, .keepAwake, .clipboard])
+        #expect(standard.right.isEmpty)
+        #expect(standard.all == standard.left)
     }
 
-    @Test func anArrangementSavedBeforeTheClipboardGetsItOnTheRight() {
+    @Test func anArrangementSavedBeforeTheClipboardGetsItWhereThereIsRoom() {
         let read = TabArrangement(left: ["shelf", "music", "timer", "calendar", "keepAwake"], right: [])
         #expect(read.left == [.shelf, .music, .timer, .calendar, .keepAwake])
         #expect(read.right == [.clipboard])
     }
 
     @Test func aTabMovesBeforeAnotherOnItsSide() {
-        #expect(standard.moving(.calendar, to: .left, before: .music).left == [.calendar, .music, .shelf, .timer, .keepAwake])
+        #expect(standard.moving(.calendar, to: .left, before: .music).left == [.calendar, .music, .shelf, .timer, .keepAwake, .clipboard])
     }
 
     @Test func aTabMovesToTheEndOfItsSide() {
-        #expect(standard.moving(.music, to: .left, before: nil).left == [.shelf, .timer, .calendar, .keepAwake, .music])
+        #expect(standard.moving(.music, to: .left, before: nil).left == [.shelf, .timer, .calendar, .keepAwake, .clipboard, .music])
     }
 
     @Test func aTabMovesAcrossTheNotch() {
         let moved = standard.moving(.music, to: .right, before: nil)
-        #expect(moved.left == [.shelf, .timer, .calendar, .keepAwake])
-        #expect(moved.right == [.clipboard, .music])
+        #expect(moved.left == [.shelf, .timer, .calendar, .keepAwake, .clipboard])
+        #expect(moved.right == [.music])
         #expect(moved.side(of: .music) == .right)
         #expect(moved.all == [.shelf, .timer, .calendar, .keepAwake, .clipboard, .music])
     }

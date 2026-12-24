@@ -301,6 +301,8 @@ How Ember is built today, kept up to date as it changes.
     one line).
   - `SystemClipboard.swift`: the only code that touches the clipboard (`ClipboardAccess`, a
     stand-in in the tests).
+  - `ClipboardPermission` (same file): what Ember says when macOS asks before it may read the
+    clipboard, and the way to System Settings; the model then reads nothing until allowed.
   - `ClipboardModel.swift`: the list; while on, compares the clipboard's change count twice a
     second and reads it only when it has changed.
   - `ClipboardPanelView.swift`: the Clipboard tab. Its search asks the pill for the keyboard

@@ -61,6 +61,19 @@ A sample showed Ember's own code almost absent with the event monitors: the cost
 delivering every pointer movement to the app. The look runs only while there is something
 to follow (that setting and more than one screen), so a MacBook alone pays nothing.
 
+## Clipboard history (#16), 2026-12-24
+
+On, Ember compares the clipboard's change count twice a second, and reads the clipboard only
+when it has changed. Release build, macOS 26.6.2, pill at rest, nothing copied, as Ember's CPU
+time over 20 s, twice each (steps of 0.05 %):
+
+| Clipboard | CPU |
+|---|---|
+| On | 0.05 %, 0.05 % |
+| Off | 0.10 %, 0 % |
+
+No difference that can be measured.
+
 ## Known, kept for after the beta
 
 - **Animations of the pill's size** (a level strip coming and going, the panel opening and

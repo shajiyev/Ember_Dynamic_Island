@@ -11,11 +11,16 @@ final class ClipboardModel {
         get { list.limit }
         set { if newValue != list.limit { list.limit = newValue } }
     }
+    /// macOS asks before Ember may read, or refuses: nothing is read until the user allows it in
+    /// System Settings, so the question does not come with every copy.
+    private(set) var needsPermission = false
     /// The row just clicked, for its ✓.
     private(set) var copiedItem: UUID?
     @ObservationIgnored private let clipboard: any ClipboardAccess
     /// Runs while the feature is on: macOS sends no notice of a copy.
     @ObservationIgnored private var timer: Timer?
+    /// macOS's question can be open while the text is read; the timer goes on meanwhile.
+    @ObservationIgnored private var isReading = false
     /// The change count last looked at.
     @ObservationIgnored private var seenChange: Int?
     /// Rows clicked since the panel opened, in order; they move up in `settle()`.
@@ -42,19 +47,37 @@ final class ClipboardModel {
         timer?.invalidate()
         timer = nil
         seenChange = nil
+        needsPermission = false
         clear()
     }
 
     /// Compares one number, and reads the clipboard only when it has changed.
     func check() {
-        guard timer != nil else { return }
+        guard timer != nil, !isReading else { return }
         let change = clipboard.changeCount
-        guard change != seenChange else { return }
+        guard change != seenChange || needsPermission else { return }
+        updatePermission()
+        guard !needsPermission, change != seenChange else { return }
         seenChange = change
-        guard ClipboardRules.mayRead(types: clipboard.types), let text = clipboard.text,
+        guard ClipboardRules.mayRead(types: clipboard.types), let text = readText(),
               ClipboardRules.keeps(text) else { return }
         settle()   // rows clicked before this copy stay below it
         list.add(text)
+    }
+
+    /// The copy's text. The first read can bring macOS's question, and waits for the answer.
+    private func readText() -> String? {
+        isReading = true
+        defer {
+            isReading = false
+            updatePermission()
+        }
+        return clipboard.text
+    }
+
+    private func updatePermission() {
+        let needsPermission = clipboard.needsPermission
+        if needsPermission != self.needsPermission { self.needsPermission = needsPermission }
     }
 
     /// Copies a row's text again and shows ✓ on it for a moment. The row stays where it is

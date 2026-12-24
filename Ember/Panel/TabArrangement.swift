@@ -11,11 +11,8 @@ nonisolated struct TabArrangement: Equatable {
     private(set) var right: [PanelTab]
 
     /// Every tab on the left, in the usual order (Keep awake too, since 2026-12-16), but the
-    /// Clipboard on the right, before the battery and the gear.
+    /// Clipboard last, next to the notch.
     static let standard = TabArrangement(left: [], right: [])
-
-    /// The tabs that start right of the notch: a sixth on the left would widen the panel.
-    private static let startsOnTheRight: Set<PanelTab> = [.clipboard]
 
     /// The right side always holds the gear and the battery, about three tabs' room.
     private static let rightSideFixedTabs = 3
@@ -25,8 +22,8 @@ nonisolated struct TabArrangement: Equatable {
     /// gives the standard arrangement.
     init(left: [String], right: [String]) {
         guard !left.isEmpty || !right.isEmpty else {
-            self.left = PanelTab.allCases.filter { !Self.startsOnTheRight.contains($0) }
-            self.right = PanelTab.allCases.filter { Self.startsOnTheRight.contains($0) }
+            self.left = PanelTab.allCases.filter { $0 != .clipboard } + [.clipboard]
+            self.right = []
             return
         }
         var seen = Set<PanelTab>()

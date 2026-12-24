@@ -1,4 +1,5 @@
 import CoreGraphics
+import Foundation
 import Testing
 @testable import Ember
 
@@ -37,5 +38,54 @@ struct OnboardingTests {
         let bounds = HelloPath.path(in: CGRect(x: 0, y: 0, width: 1000, height: 100)).boundingRect
         #expect(bounds.width < 400)
         #expect(abs(bounds.midX - 500) < 1)
+    }
+}
+
+private final class NoLevels: VolumeControl, BrightnessControl {
+    let canSetVolume = false
+    let canMute = false
+    let volume = 0.0
+    let isMuted = false
+    let isPointedAt = false
+    func setVolume(_ level: Double) {}
+    func setMuted(_ muted: Bool) {}
+    func brightness() -> Double? { nil }
+    func setBrightness(_ level: Double) {}
+}
+
+struct OnboardingWindowTests {
+    private let settings: AppSettings
+    private let window: OnboardingWindow
+
+    init() {
+        let defaults = UserDefaults(suiteName: "OnboardingWindowTests")!
+        defaults.removePersistentDomain(forName: "OnboardingWindowTests")
+        settings = AppSettings(defaults: defaults)
+        settings.welcomeWaitsForClipboard = true
+        window = OnboardingWindow(settings: settings, calendar: CalendarModel(defaults: defaults),
+                                  levels: LevelModel(volume: NoLevels(), brightness: NoLevels(), defaults: defaults),
+                                  clipboard: ClipboardModel(),
+                                  askAccessibility: {}, openSettings: {})
+    }
+
+    private func windowCloses() { window.windowWillClose(Notification(name: Notification.Name("closed"))) }
+
+    @Test func closingTheWindowFinishesTheWelcome() {
+        windowCloses()
+        #expect(settings.onboarded && !settings.welcomeWaitsForClipboard)
+    }
+
+    /// Quit & Reopen: AppKit closes the window too, right after `applicationWillTerminate`.
+    @Test func quittingWhileItWaitsForTheClipboardDoesNot() {
+        window.isQuitting = true
+        windowCloses()
+        #expect(!settings.onboarded && settings.welcomeWaitsForClipboard)
+    }
+
+    @Test func quittingOnAnotherPageStillDoes() {
+        settings.welcomeWaitsForClipboard = false
+        window.isQuitting = true
+        windowCloses()
+        #expect(settings.onboarded)
     }
 }

@@ -277,7 +277,7 @@ struct AppSettingsTests {
         settings.timerOn = false
 
         let relaunched = AppSettings(defaults: defaults)
-        #expect(relaunched.tabArrangement.right == [.clipboard, .music])
+        #expect(relaunched.tabArrangement.right == [.music])
         #expect(relaunched.shownTabs == [.shelf, .calendar, .keepAwake, .music])
         #expect(relaunched.shownTabs(on: .left) == [.shelf, .calendar, .keepAwake])
         #expect(relaunched.shownTabs(on: .right) == [.music])
@@ -287,11 +287,10 @@ struct AppSettingsTests {
         let defaults = freshDefaults()
         let settings = AppSettings(defaults: defaults)
         #expect(!settings.clipboardOn && !settings.shownTabs.contains(.clipboard))
-        let room = settings.openSideRoom
         settings.clipboardOn = true
         #expect(AppSettings(defaults: defaults).clipboardOn)
-        #expect(settings.shownTabs(on: .right) == [.clipboard])
-        #expect(settings.openSideRoom == room)   // the panel does not get wider for it
+        #expect(settings.shownTabs(on: .left).last == .clipboard && settings.shownTabs(on: .right).isEmpty)
+        #expect(settings.openSideRoom == TopRowLayout.sideRoom(left: 6, right: 0, showsBattery: true))
         settings.reset(.clipboard)
         #expect(!settings.clipboardOn && !AppSettings(defaults: defaults).clipboardOn)
     }
@@ -648,6 +647,20 @@ struct AppSettingsTests {
         settings.onboarded = true
         for page in AppSettings.resettablePages { settings.reset(page) }
         #expect(settings.onboarded && AppSettings(defaults: defaults).onboarded)
+    }
+
+    /// Allowing the clipboard in System Settings can quit and reopen Ember mid-welcome.
+    @Test func aRestartWhileTheWelcomeWaitsForTheClipboardDoesNotStartItAfresh() {
+        let defaults = freshDefaults()
+        let settings = AppSettings(defaults: defaults)
+        #expect(settings.startsWelcomeAfresh)
+        settings.welcomeWaitsForClipboard = true
+
+        let relaunched = AppSettings(defaults: defaults)
+        #expect(relaunched.welcomeWaitsForClipboard && !relaunched.startsWelcomeAfresh)
+        relaunched.welcomeWaitsForClipboard = false
+        relaunched.onboarded = true
+        #expect(!AppSettings(defaults: defaults).startsWelcomeAfresh)
     }
 
     @Test func beforeOnboardingMusicIsTurnedOffSoNothingAsksUnasked() {

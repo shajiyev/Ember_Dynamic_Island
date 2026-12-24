@@ -10,6 +10,7 @@ final class SettingsWindow: NSObject, NSWindowDelegate {
     private let settings: AppSettings
     private let calendar: CalendarModel
     private let levels: LevelModel
+    private let clipboard: ClipboardModel
     private let keepAwake: KeepAwakeModel
     private let updater: Updater
     /// The panel's keyboard shortcut, for the recorder (paused while recording; taken or not).
@@ -25,13 +26,14 @@ final class SettingsWindow: NSObject, NSWindowDelegate {
     /// The window's place is saved under this name.
     private static let frameName = "Settings"
 
-    init(settings: AppSettings, calendar: CalendarModel, levels: LevelModel, keepAwake: KeepAwakeModel, updater: Updater,
-         hotKey: GlobalHotKey,
+    init(settings: AppSettings, calendar: CalendarModel, levels: LevelModel, clipboard: ClipboardModel,
+         keepAwake: KeepAwakeModel, updater: Updater, hotKey: GlobalHotKey,
          notchWidth: @escaping () -> CGFloat?,
          showExample: @escaping (LiveActivity) -> Void, showWelcome: @escaping () -> Void) {
         self.settings = settings
         self.calendar = calendar
         self.levels = levels
+        self.clipboard = clipboard
         self.keepAwake = keepAwake
         self.updater = updater
         self.hotKey = hotKey
@@ -82,8 +84,8 @@ final class SettingsWindow: NSObject, NSWindowDelegate {
     private func makeWindow() -> NSWindow {
         // Without a notched display, a 14" MacBook Pro's notch (185 pt) for the drawings.
         let hosting = NSHostingController(rootView: SettingsView(navigation: navigation, settings: settings,
-                                                                 calendar: calendar, levels: levels, keepAwake: keepAwake,
-                                                                 updater: updater,
+                                                                 calendar: calendar, levels: levels, clipboard: clipboard,
+                                                                 keepAwake: keepAwake, updater: updater,
                                                                  hotKey: hotKey,
                                                                  notchWidth: notchWidth() ?? 185,
                                                                  showExample: showExample, showWelcome: showWelcome))
