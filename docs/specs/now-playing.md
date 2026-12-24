@@ -191,27 +191,46 @@ Ember's own. In Settings → Music, **Buttons** replaces Show shuffle and Show r
 The pill learns to draw artwork and an equalizer in the wings, but still knows nothing
 about music or timers: the app delegate decides which lasting activity it shows.
 
+### Key files
+
 | Unit | File | What it does | Depends on |
 |---|---|---|---|
 | Track | `Ember/NowPlaying/Track.swift` | `Track` (title, artist, album, length, position and when it was read, playing or not, artwork) and the player it came from. Pure. | Foundation |
 | Player choice | `Ember/NowPlaying/PlayerChoice.swift` | Which player's track to show, by the rules above. Pure. | Track |
 | Cover colour | `Ember/NowPlaying/CoverColor.swift` | The glow colour: the cover's dominant hue (not its average, which mixes colours into grey); soft white for covers without colour. Pure rule plus reading the cover's pixels. | SwiftUI `Color` |
 | Music look | `Ember/NowPlaying/NowPlayingLook.swift` | The playing activity (artwork left, equalizer right, cover colour glow), the time text (`1:12`, `1:02:05`). Pure. | Live activity |
-| Players | `Ember/NowPlaying/MusicPlayer.swift`, `SpotifyPlayer.swift` | Read the current track and send play/pause, next, previous and seek through short AppleScript commands (`NSAppleScript`). Never run while the player is closed. Spotify's artwork is downloaded from its artwork URL. | Track, AppKit |
+| Players | `Ember/NowPlaying/Player.swift`, `PlayerScripts.swift` | Read the current track and send play/pause, next, previous and seek through short AppleScript commands (`NSAppleScript`). Never run while the player is closed. Spotify's artwork is downloaded from its artwork URL. | Track, AppKit |
 | Now Playing model | `Ember/NowPlaying/NowPlayingModel.swift` | Listens to the players' change notices (`com.apple.Music.playerInfo`, `com.spotify.client.PlaybackStateChanged`) and to apps opening and quitting; reads the players on a change; publishes the chosen track; advances the position on its own clock between changes; hands the pill the playing activity. | Players, choice, look |
-| Lasting choice | `Ember/Activity/LastingChoice.swift` | Picks the one lasting activity for the wings: "Time's up" > timer > music. Pure. | Live activity |
+| Lasting choice | `Ember/Activity/LastingChoice.swift` | Picks the one lasting activity for the wings: "Time's up" > a waiting update (docs/specs/auto-updates.md) > timer or music, by the user's choice in Settings. Pure. | Live activity |
 | Live activity (changed) | `Ember/Activity/LiveActivity.swift` | Can carry artwork instead of a symbol in the left wing, and an equalizer instead of text in the right wing. | SwiftUI |
 | Pill view (changed) | `Ember/Pill/PillView.swift` | Draws the artwork and the equalizer in the wings. | Live activity |
 | Panel (changed) | `Ember/Panel/PanelView.swift`, `PanelTabs.swift` | The tab row and which tab the panel opens on. | Timer model, Now Playing model |
 | Music tab | `Ember/NowPlaying/NowPlayingPanelView.swift` | The player in the panel. | Now Playing model |
 | App delegate (changed) | `Ember/EmberApp.swift` | Creates the Now Playing model; passes the timer's and the music's lasting activities through the lasting choice to `PillController.setOngoing`. | All of the above |
-| Entitlements | `Ember/Ember.entitlements`, build settings | Apple Events to Music (`com.apple.Music.playback`, `com.apple.Music.library.read`) and Spotify (`com.spotify.playback`, `com.spotify.library`) as scripting targets; outgoing network connections for Spotify's artwork; the Automation prompt text (`NSAppleEventsUsageDescription`). | — |
+| Entitlements | `Ember/Ember.entitlements`, build settings | For the players: `com.apple.security.automation.apple-events`, which the hardened runtime needs, and the Automation prompt text (`NSAppleEventsUsageDescription`). The sandbox-only ones went with the App Sandbox (2026-11-14). | — |
 
 The change notices' names are the players' own and not documented by Apple (like the
 screen-lock notification the timer uses); they have been stable for many years. If they
 ever stop arriving, the panel still reads the players when it opens.
 
-## Testing
+## Gotchas
+
+- Never send an Apple Event to a player that is not running: it would launch it.
+- Music announces a pause two or three times. Reads wait 0.3 s for the notices to settle, and
+  a read replaced by a newer one is dropped, even after its cover has loaded; otherwise an
+  old "playing" answer lands last. A command cancels a read under way for the same reason.
+- The players' notices must be heard with `addImmediateObserver`: once Ember has been active
+  (Settings open), macOS holds other apps' notices back. A freshly launched Ember does not
+  show the fault.
+- A player does not announce everything (a seek, for one), so the open Music tab reads it
+  again every 2 s. Never in the background.
+- `NSAppleScript` is not safe across threads (docs/performance.md, "Known").
+- The equalizer must stay in Core Animation: redrawn by SwiftUI it cost 6.5% CPU.
+- The glow takes the cover's dominant hue, not its average, which turns most covers grey.
+- Spotify can repeat all or nothing from outside; only Music can repeat one song.
+- Spotify gives a song's length in milliseconds, Music in seconds.
+
+## Tests
 
 - Unit tests: player choice (each rule), cover colour (bright colours kept, dark and grey
   fall back, no artwork falls back), time text, the playing activity, the lasting choice

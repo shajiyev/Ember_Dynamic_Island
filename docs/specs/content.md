@@ -18,7 +18,7 @@ for them, not a list of features. The page must also say the thing that sets Emb
 
 ## Who we write for
 
-- **Main reader:** a MacBook owner who has never used a notch app, often not technical.
+- **Main reader:** a Mac owner who has never used a notch app, often not technical.
   The first wide release is through the author's university, to students of every major.
   If they understand the page, everyone does.
 - **Second reader:** people who already know notch apps. They get no separate text: the
@@ -56,16 +56,15 @@ comes back here first.
   works on any Mac. "Spark" was capitalised, then lowercase again the same day: a capital S
   read as Readdle's Spark mail app.) Before: "Every notch needs a spark." Kept, with its spark animation (the user's
   choice over "Your notch can do more." and "Meet your MacBook's Dynamic Island.").
-- **Subline** (it has to say what Ember is): "Ember is a free Dynamic Island for your
-  MacBook. The black notch lights up when something happens, and opens into quick tools
-  when you need them."
+- **Subline** (it has to say what Ember is): "A free, open-source Dynamic Island for your
+  Mac."
 - **No scene** (decided 2026-12-03): the Mac screen with the pill at rest and its glow,
   still. Every scene would show a feature, and the moment cards below show each one; the
   subline says what Ember is, and the first card proves it one scroll down.
 - **Good to know**, four facts with bold lead-ins:
   - **Free and open source.** No ads, no account, no catch.
   - **Private.** Nothing leaves your Mac.
-  - **Made for the notch.** MacBooks with a notch, macOS 15 or later.
+  - **Any Mac, notch or not.** macOS 14 or later. (Since 1.1; before, MacBooks with a notch.)
   - **Light on battery.** Almost no power at rest. (docs/performance.md: 0.00 % CPU at rest
     and while a song plays in the wings.)
 
@@ -182,9 +181,9 @@ In this order; unchanged answers stay as on today's page.
 ### Closing (agreed for now)
 
 - **Heading:** "Light up your notch.", with its burning letters.
-- **Intro:** "Free, for every MacBook with a notch." (replaces "Ember is almost ready…").
-- **Buttons:** Download for macOS first, as the main rose button; GitHub second. Under them,
-  small: "Ember 1.0 · macOS 15 or later" (the version follows each release).
+- **Intro:** "Ember is out. Download it free for any Mac with macOS 14 or later, then follow
+  the three steps below."
+- **Buttons:** Download for macOS first, as the main rose button; GitHub second.
 - **The three steps on the fuse:** unchanged (Download · Drag to Applications · Open
   Anyway).
 - **Outro:** "Then Ember says hello in the notch and walks you through the glow and each

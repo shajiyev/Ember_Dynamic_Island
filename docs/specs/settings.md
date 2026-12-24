@@ -314,7 +314,7 @@ dragging. Designed with the tabs to come in mind: the panel will hold **8 tabs**
 Shelf, Timer, Calendar; later Clipboard history #16, Color picker #17, Webcam mirror #19,
 Claude Code usage #24). Keep awake (#18) and Stats (#21) go to the menu bar instead.
 Changed 2026-11-27: Keep awake is a tab too (built; docs/specs/keep-awake.md, "The tab"),
-and a **Top row / Sidebar** choice (designed, not built) above this drawing puts the tabs in a rail
+and a **Top row / Sidebar** choice (built the same day) above this drawing puts the tabs in a rail
 on the panel's left instead, with its own order (docs/specs/tab-sidebar.md).
 
 ```
@@ -590,7 +590,7 @@ Chosen a second time on 2026-11-20 (the first choice, 2026-11-17, was rest 75% /
   the colour their activity uses; a change sends the playing song's activity again, so the
   wings change at once.
 
-### For onboarding (#0, not built)
+### For onboarding (#0, built: docs/specs/onboarding.md)
 
 Asked for 2026-11-16 and 2026-11-17: onboarding has a Glow step. It asks whether the user
 wants a glow (yes or no, the **Glow** switch above) and, with yes, shows the same colour
@@ -770,8 +770,8 @@ Built 2026-11-18.
 ```
    [Ember icon]
    Ember
-   Version 1.0
-   A Dynamic Island for your MacBook's notch.
+   Version 1.1.3
+   A Dynamic Island for your Mac.
    Website ↗   GitHub ↗   License: GPL-3.0 ↗
    Small portions of code are adapted from Atoll and Boring Notch.
 ```
@@ -806,7 +806,7 @@ brings the pill and every feature in line. The pill module never refers to the S
 module. The Calendar lists and Volume & Brightness keep their switches in their own models,
 with their permission flows; the pages bind to those models.
 
-### Files (`Ember/Settings/`)
+### Key files (`Ember/Settings/`)
 
 | File | Job |
 |---|---|
@@ -862,7 +862,7 @@ In `Ember/Panel/`: `PanelSettingsButton.swift` (the gear) and `AllFeaturesOffVie
 
 ---
 
-## Testing
+## Tests
 
 **How the window opens and closes** (2026-12-23): `WindowPlacementTests` for where it opens.
 The rest only shows on a real Mac with several desktops. Checked with real clicks, beside

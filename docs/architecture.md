@@ -55,6 +55,7 @@ How Ember is built today, kept up to date as it changes.
     one island. On a screen without a notch `NotchGeometry` draws a capsule or a drawn notch
     (`isDrawn`); `IslandVisibility.swift` says when a drawn island is tucked away (Hide
     automatically).
+  - `EqualizerView.swift`: the bouncing bars beside the notch, played by Core Animation.
   - `PillView.swift`, `NotchShape.swift`, `PillStyle.swift`: drawing, animation and the look
     (each state's shape and default glow). `PillView` draws the glow behind the black
     shape, masked so the light on the sides fades in from the top.
@@ -209,6 +210,7 @@ How Ember is built today, kept up to date as it changes.
   - `KeepAwakeModel.swift`: the session, the power assertion (lid open), running the
     lid-closed scripts through sudo when the rule is installed or as root through the
     password dialog (`UserShell`, `AdminShell`), the time left, the check after a restart.
+  - `KeepAwakeStyle.swift`: how it shows in the panel (Settings): a tab, or a cup in the top row with a menu.
   - `KeepAwakePanelView.swift`: the Keep awake tab (since 2026-11-27): the ring (`TimerRing`
     with the cup) counting down by the second while on screen (one `TimelineView`, so the
     ring keeps its identity and sweeps on start and Stop), the status and Stop, the column of
@@ -230,7 +232,7 @@ How Ember is built today, kept up to date as it changes.
   Glass, Ping), chosen in Settings with `AlertSoundPicker` (in `FeaturePages.swift`), which
   plays each as it is picked.
 - `Ember/Activity/LastingChoice.swift` — which lasting activity the wings show: "Time's
-  up" always; the countdown only while Settings → Timer lets it in the notch (and not while
+  up" always; then an update waiting for the user's choice; the countdown only while Settings → Timer lets it in the notch (and not while
   paused, with Hide the timer when paused on); then the
   `LastingPriority` chosen in Settings → General (the timer, the song, or the last tab
   used: the song if the panel was closed on the Music tab, otherwise the timer).
@@ -260,7 +262,9 @@ How Ember is built today, kept up to date as it changes.
   on: a fresh alert's (`alertTab`), else the default tab chosen in Settings
   (`defaultTab`), else the tab of what the wings show (`openingTab`) unless the panel closed
   within the last-tab cooldown. Holds on the Shelf tab (during a file drag; for a while
-  after a drop or a screenshot) outrank all of these; choosing a tab ends every hold. `PanelTabLayout` sizes the tab row to the room left of the notch: large icons with
+  after a drop or a screenshot) outrank all of these; choosing a tab ends every hold. While
+  the wings show a waiting update the panel opens on its card (`showsUpdate`), except for an
+  alert or files. `PanelTabLayout` sizes the tab row to the room left of the notch: large icons with
   the spare room spread between them, or the regular size where the notch is wider.
 - `Ember/Panel/AllFeaturesOffView.swift` — the panel's body with Music, Timer and Calendar
   all off, with an Open Settings button. `PanelSettingsButton.swift` — the gear at the
@@ -275,6 +279,7 @@ How Ember is built today, kept up to date as it changes.
     AirDrop (`NSSharingService`), Quick Look (Space: a `GlobalHotKey` held while the Shelf
     tab shows a selection). `ShelfThumbnails.swift`: Quick Look thumbnails.
     `ShelfQuickLook.swift`: the Quick Look panel's controller and data source.
+  - `ShelfRowScroller.swift`: scrolls the row sideways while a selection box is drawn against its edge.
   - `ShelfPanelView.swift`, `ShelfDropFrame.swift`: the Shelf tab (AirDrop area and shelf).
     `ShelfItemInteraction.swift`: an item's AppKit side (clicks, menu, hover, drag source).
   - `ScreenshotWatcher.swift`: new screenshots, through a Spotlight query, started only
@@ -324,7 +329,11 @@ How Ember is built today, kept up to date as it changes.
     Custom popup (colour square, hue bar, hex field). `TabsPreview.swift`: the drawing of
     the panel's top in General → Tabs, drawn with `TopRowLayout`, where tabs are dragged. `StyleCards.swift`: the clickable Style
     cards on the Music and Timer pages, each a small drawing of the tab (`ChoiceCard`,
-    shared with the tab position cards).
+    shared with the tab position cards, `TabPlacementCards.swift`). `RailPreview.swift`: the
+    sidebar's drawing, where its tabs are dragged. `SlidingPicker.swift`: the segmented
+    button whose selection slides. `DisplaysPage.swift` with `DisplaysSummary.swift` (pure:
+    what the page says about the screens connected now). `FeatureColor.swift` and
+    `FeatureGlowSection.swift`: a feature's own colour, and its Off, Shared or Custom glow.
   - `LaunchAtLogin.swift` (the only `SMAppService` code) and `Feedback.swift` (the feedback
     destination, nil until chosen).
 - `Ember/EmberApp.swift` — app entry, app delegate (connects features to the pill), menu

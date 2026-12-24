@@ -66,6 +66,9 @@ instead of having the numbers written into its logic.
 
 ### Where it appears
 
+Since 1.1 Ember also shows on screens without a notch (docs/specs/no-notch-screens.md). This
+is the first milestone's rule:
+
 - Only on the display that has a notch (the MacBook's built-in screen), also when an
   external monitor is the main display.
 - If no display has a notch (lid closed, or a Mac without a notch), there is no pill. It
@@ -90,6 +93,8 @@ instead of having the numbers written into its logic.
 ## How it is built
 
 Each piece has one job and can be understood without reading the others.
+
+### Key files
 
 | Piece | File | Job | Depends on |
 |---|---|---|---|
@@ -125,7 +130,25 @@ The notch outline (`NotchShape`) and the starting corner radii are adapted from 
 (GPL-3.0). This is partial reuse inside our own files, covered by the credit in the
 README.
 
-## Testing
+## Gotchas
+
+- The window never becomes active, so SwiftUI's first click would be lost:
+  `FirstMouseHostingView` takes it. The panel cannot receive typing either.
+- The window is always as large as the open panel with its strip and glow. Only the drawn
+  shape changes; clicks pass through wherever nothing is drawn.
+- macOS reports the notch from whole-point areas beside it, half a point off centre; Ember
+  keeps the width and centres it.
+- The physical notch is about 0.5 pt taller than reported, so it hides the top of the edge
+  line below it. Accepted (`PillMetrics.bottomExtension` is 0).
+- The glow is its own equatable view (`PillLight`), redrawn only when the light changes. With
+  the wings' text inside it, a running timer cost 5.7% CPU.
+- Hidden in full-screen apps, the pill is drawn as the bare notch and its window stays: a
+  window off the screen gets no pointer events, so hovering could not open it.
+- macOS sends no notice of full screen on a screen with a notch; `FullScreenCheck` reads the
+  window list once a second.
+- Closing must not bounce (damping 1.0): with 0.8 the panel overshot into the notch.
+
+## Tests
 
 - **Unit tests**, written before the code they test, in a new `EmberTests` target:
   - Notch geometry: notch rectangle for a 14" screen, a screen with no notch, an external

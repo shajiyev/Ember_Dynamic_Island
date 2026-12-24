@@ -226,14 +226,14 @@ Today's layout, unchanged.
 
 ## How it is built
 
-### Files
+### Key files
 
 New:
 
 | File | Job |
 |---|---|
 | `Ember/Panel/PanelLayout.swift` | `PanelLayout` (`compact`, `wide`): each layout's panel size and name. Pure, `nonisolated`. |
-| `Ember/Settings/LayoutCards.swift` | The two clickable preview cards for Settings → General. |
+| `Ember/Settings/LayoutCards.swift` | The two clickable preview cards for Settings → General. Gone since the layouts became a width and two styles (2026-11-27); `StyleCards.swift` took its place. |
 | `Ember/NowPlaying/CompactMusicView.swift` | The Music tab's compact layout. |
 | `Ember/NowPlaying/NowPlayingParts.swift` | What both Music layouts share: cover, title line, artist, the bar with its clickable length, the controls with shuffle and repeat. |
 | `Ember/Timer/TimerParts.swift` | What both Timer layouts share: the time setter, the buttons, the preset chip. |
@@ -268,12 +268,25 @@ Changed:
 The length or time-left choice is a small view preference, kept in UserDefaults by the bar
 (`showsTimeLeft`), not in `AppSettings`.
 
-## Testing
+## Gotchas
+
+- A style never changes the panel's width, and must fit every width from 420 to 760 pt.
+- The width slider's lowest point rises when the top row needs more room, so a tab or a
+  button added there can widen the panel.
+- The Music and Timer controls sit in one place: move them in one tab and the other must
+  follow, or they jump when switching tabs.
+- `PillController.openSize` keeps its own copy of the panel's height (the pill never refers
+  to the panel); `PanelHeightTests` keeps the two in step.
+- Shuffle and repeat are read in a `try` of their own, so a player that cannot report them
+  still shows its song.
+
+## Tests
 
 Unit tests, written first:
-- `PanelLayoutTests`: compact is 460 × 200, wide is 620 × 200; compact is the default.
-- `AppSettingsTests`: `panelLayout` defaults to compact and survives a relaunch; Show
-  shuffle and Show repeat default to off and survive a relaunch.
+- `PanelLayoutTests`: the panel is 187 pt tall, 420–760 pt wide and 460 at first; the month
+  grid grows from 560; Music and Timer each have a Style A and B.
+- `AppSettingsTests`: the width and the two styles, their defaults and that they survive a
+  relaunch.
 - `NotchGeometryTests`: the open rectangle follows the size it is given.
 - `NowPlayingLookTests`: the time-left text (`-3:30`, `-0:00` at the end, hours when
   longer than an hour).

@@ -64,7 +64,7 @@ the wing width does not change.
   plugged in. It updates live.
 - Left side: empty. The tab row goes there when a second feature needs a tab.
 - Below the row: the existing "Ember" placeholder, unchanged.
-- If no battery is found (not expected on a notch MacBook), the status item is hidden
+- If no battery is found (a desktop Mac), the status item is hidden
   and no alerts fire.
 
 ### Menu bar (development builds only)
@@ -77,6 +77,8 @@ the four alerts, so colours and timing can be tuned without draining the battery
 The pill module knows nothing about battery. Features hand it `LiveActivity` values, and
 the open panel's content is handed to it from the app shell. Later features plug in the
 same way.
+
+### Key files
 
 | Piece | File | Job | Depends on |
 |---|---|---|---|
@@ -98,7 +100,17 @@ The development-only "Simulate Activity" code (`setSimulatedActivity`,
 `isSimulatingActivity`) is removed; the debug submenu calls `controller.show` with the
 same `LiveActivity` values the rules produce.
 
-## Testing
+## Gotchas
+
+- "Plugged in" means the adapter is connected, not that the battery is charging, so the
+  alert also shows while macOS holds the charge.
+- The first reading after launch never gives an alert: there is nothing to compare it with.
+- `BatteryMonitor` hands IOKit an unretained pointer to itself, so it must live as long as
+  the app.
+- Unplugged is off by default (since 2026-12-07); a test of it by hand needs the switch on.
+- An alert that runs out while the panel is open must not close the panel.
+
+## Tests
 
 - **Unit tests**, written before the code they test:
   - Battery reading: plugged in and charging; plugged in but not charging; on battery;

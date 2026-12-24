@@ -2398,3 +2398,8 @@ release. Reproduced by restarting BetterDisplay after Ember; the tap list
   closing that window by accident lost the update until the next day.
 - **Esc counts as closing,** although it is the shortcut of Remind Me Later in that window: it
   is as easy to press by accident.
+
+## 2026-12-24 — docs/architecture.md stays one file
+- **Decision (the user):** no split, although it is almost 500 lines. **Why:** Ember is one
+  app with no separately built parts; most of the file is the list of modules, which is
+  easier to search in one place.

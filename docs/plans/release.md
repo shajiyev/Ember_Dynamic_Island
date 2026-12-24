@@ -207,7 +207,7 @@ sure nothing Ember uses is missing on older releases of 14.
 - [x] `scripts/release.sh` writes `minimumSystemVersion` 14.0 for new appcast entries; the
   entries already in `site/appcast.xml` keep 15.0 (those builds need 15).
 - [x] "macOS 14 or later" in CLAUDE.md and `docs/vision.md`.
-- [ ] "macOS 14 or later" in `site/index.html` (badge and FAQ), README (requirements and the
+- [x] "macOS 14 or later" in `site/index.html` (badge and FAQ), README (requirements and the
   download button's alt text) and both download button pictures in `assets/`: made, then put
   back on 2026-12-12 so the commit before 1.1 does not claim it publicly; redone at release
   (with the wording for Macs without a notch).
@@ -240,7 +240,8 @@ sure nothing Ember uses is missing on older releases of 14.
   appcast entry), signed with Ember Code Signing, the zip's Sparkle signature verified and
   its length matching the feed, the app's `SUPublicEDKey` matching the signing key, the
   DMG's checksum valid.
-- [ ] Published by the user: commit, tag v1.1, push, then the GitHub Release from the tag.
+- [x] Published by the user (2026-12-18): commit, tag v1.1, push, then the GitHub Release from
+  the tag.
 - [ ] The update checked on the user's Mac (from 1.0.2) and in the macOS 15 VM; in the macOS
   14 VM, the DMG downloaded from the Release in Safari, to see the Gatekeeper warning macOS 14
   users get (the shared-folder copy showed none) and add a line for it to the install steps
@@ -291,5 +292,7 @@ sure nothing Ember uses is missing on older releases of 14.
   tests pass.
 - [x] `scripts/release.sh 1.1.3` made build 8 (2026-12-24), and the checks listed in Part 4,
   Task 4 passed.
-- [ ] Published by the user: commit, tag v1.1.3, push, then the GitHub Release.
-- [ ] The update from 1.1.2 on the user's Mac, through Check for Updates….
+- [x] Published by the user (2026-12-24): commit, tag v1.1.3, push, then the GitHub Release.
+  The downloads, the feed, the notes and the Updates page live, the same as the files built.
+- [x] 1.1.3 on the user's Mac, installed from the website's download like a new user
+  (2026-12-24). The settings were kept.

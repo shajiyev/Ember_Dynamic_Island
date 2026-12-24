@@ -194,7 +194,7 @@ demo, so it is not re-rendered when the app's look changes.
 - A moment for tabs in a sidebar, the charger alert, or the hello (the first film's).
 - In the Any screen moment: the pointer, the panel, a timer, or a MacBook without a notch
   (the website card shows them; the film has shown music and a timer already).
-- The website's own tagline, still "A Dynamic Island for your MacBook": a separate change.
+- The website's own tagline: changed separately, to "…for your Mac" (2026-12-20).
 
 ## Design
 

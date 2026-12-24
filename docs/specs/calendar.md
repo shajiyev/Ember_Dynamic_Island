@@ -109,10 +109,11 @@ keeps that until the user changes it.
 
 Only while "Show Calendar Events" is on.
 
-- **When:** 5 minutes before each timed event starts. One alert per event.
+- **When:** 5 minutes before each timed event starts, or up to three times of the user's
+  choice (Settings → Calendar, since 2026-11-23).
 - **Not for:** all-day events, or events that have already started.
-- **Late start:** if Ember only finds out inside the 5 minutes (the Mac woke up, or the
-  event was just created), it alerts at once, as long as the event has not started.
+- **Too late:** a heads-up whose moment has passed when Ember finds the event (the Mac woke
+  up, or the event was just created) is skipped (since 2026-11-23; before, it showed at once).
 - **Two events at the same start:** one alert, for the event first in the sorted list.
 - **Looks:** a brief live activity. Left wing: the `calendar` symbol in the event's
   calendar colour. Right wing: the minutes left, rounded up (normally `5 min`). Glow:
@@ -137,7 +138,7 @@ Agreed now, built with or after the Settings window. Added to docs/features.md:
 
 ## How it works
 
-### Files
+### Key files
 
 New folder `Ember/Calendar/`:
 
@@ -160,9 +161,8 @@ Changes elsewhere:
 - `Ember/EmberApp.swift`: the two menu items; connects the model's heads-up to
   `PillController.show`, and sets `PanelSelection.openingTab = .calendar` while it shows
   (cleared when it ends).
-- `Ember/Ember.entitlements`: the App Sandbox Calendars entitlement
-  (`com.apple.security.personal-information.calendars`). The plan's first task checks
-  whether Reminders needs anything more inside the sandbox.
+- `Ember/Ember.entitlements`: the Calendars entitlement
+  (`com.apple.security.personal-information.calendars`), which the hardened runtime needs.
 - Info.plist (build settings): `NSCalendarsFullAccessUsageDescription` and
   `NSRemindersFullAccessUsageDescription`.
 - `README.md`: the two permissions, each tied to its switch.
@@ -187,7 +187,21 @@ following each event's own alarms (dropped: macOS already shows those as notific
 **Midnight:** `NSCalendarDayChanged` moves today's circle, selects today, and
 recalculates the heads-up.
 
-## Testing
+## Gotchas
+
+- All EventKit code is in `CalendarStore`. EventKit answers on its own queue, so its
+  callbacks must not belong to the main actor.
+- An answer can arrive late, after another day was chosen or a switch turned off:
+  `CalendarModel` drops it, or the tab would show the wrong day's lists.
+- A heads-up whose moment has already passed is skipped, even the only one (2026-11-23).
+- Waking, a clock or time zone change and midnight each move the next heads-up; there is one
+  timer, set again after each.
+- Done reminders are grouped by the day they were completed: one ticked while a future day is
+  selected moves to today's list.
+- A reminder in a read-only list cannot be saved as done; it stays in its place.
+- Revoking access makes System Settings offer to quit and reopen Ember; that is macOS.
+
+## Tests
 
 **Unit tests** (pure rules):
 - `MonthGrid`: months that start on each weekday; Monday-first and Sunday-first; February
@@ -196,8 +210,8 @@ recalculates the heads-up.
   reminders first, then by due time; overdue means due before today and not completed.
 - `CalendarLook.reminderNote`: the second line under a reminder: its time, "Yesterday" or
   the date when overdue, nothing for an all-day reminder.
-- `HeadsUpSchedule`: the next event in 10 minutes gives a heads-up in 5; an event in 3
-  minutes (inside the lead time, not yet started) gives a heads-up now, with `3 min`;
+- `HeadsUpSchedule`: the next event in 10 minutes gives a heads-up in 5; one whose moment has
+  passed gives none; each lead time gives its own, earliest first;
   all-day events and started events give none; two events at the same start give one;
   announced events are skipped; nothing coming gives none.
 

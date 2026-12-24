@@ -9,11 +9,15 @@
   out yet.
 - **Done, website (2026-12-24):** on phones the top bar hides while scrolling down and comes
   back on the way up (docs/plans/landing-page.md, Part 44).
+- **Ready, not committed (2026-12-24):** Settings → About and the welcome screens say "Mac", not
+  "MacBook's notch" (docs/releases/1.2.md); every feature's spec has its Gotchas and Tests.
 - **Next:**
-  1. The text of the LinkedIn launch post. The feature film for it is ready.
-  2. When AlternativeTo approves Ember: suggest it on the NotchNook, The Boring Notch and
+  1. Release 1.2 (what goes in it is not decided yet).
+  2. Then the LinkedIn launch post: it waits for 1.2, a cleaner number to launch with (the
+     user, 2026-12-24). The feature film for it is ready; the text is not written.
+  3. When AlternativeTo approves Ember: suggest it on the NotchNook, The Boring Notch and
      Alcove pages (docs/plans/landing-page.md, Part 43).
-  3. Early January 2027: Search Console's Performance → Queries, to tune the site's wording.
+  4. Early January 2027: Search Console's Performance → Queries, to tune the site's wording.
 - **Promised on the site (Soon), not built:** Clipboard history (#16) and Color picker (#17).
 - **Not planned:** a check on macOS 27 (decisions 2026-12-22).
 - **Later for the site, when the user asks:** testimonials, donations, a live GitHub star count.

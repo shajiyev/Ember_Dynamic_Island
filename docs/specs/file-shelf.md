@@ -282,7 +282,7 @@ file on the Mac too, one by one or with Clear all.
 - **Nothing saved:** the shelf is for the work at hand, so it starts empty at each launch.
   Items are still bookmarks, so they follow moved files while Ember runs.
 
-### Files
+### Key files
 
 New folder `Ember/Shelf/`:
 
@@ -320,7 +320,29 @@ Changed:
   screenshot watcher, connect a drag to the Shelf tab, apply the settings, and pass alerts
   as the panel's alert tab.
 
-## Testing
+## Gotchas
+
+- The shelf keeps bookmarks, never copies: a file that is deleted, or on a disk that is not
+  connected, is missing from the shelf's point of view.
+- Screenshots: the Desktop is protected, and Spotlight leaves its files out without asking
+  anything. Ember must open the folder once first (`ScreenshotFolder.requestAccess()`). Run
+  from Xcode it works without, because macOS counts Xcode's access: test a packaged copy.
+- With macOS's floating thumbnail on, a screenshot reaches the shelf only when the thumbnail
+  goes: macOS writes the file then.
+- The panel never has the keyboard, so Space (Quick Look) is a hot key held only while the
+  Shelf tab shows a selection. Held any longer, it would take Space from every other app.
+- Quick Look's window needs `canJoinAllSpaces` and `fullScreenAuxiliary`, or it opens on the
+  desktop behind a full-screen app.
+- macOS skips some pointer exits, so the shelf keeps the one item that shows ×, not each item.
+- A drag's end must arrive even after the tab has gone, and a box let go outside the panel
+  gets no release: `followBox()` looks at the mouse button itself.
+- A dragged selection is handed over last-selected first, so the files land as selected.
+- AirDrop's receiving mode is not a public API (`DiscoverableMode`, then restarting
+  `sharingd`). Set this way, Everyone never ends by itself: Ember ends it after 10 minutes,
+  but not if it has quit by then.
+- macOS can open Mission Control when a file is held at the top of the screen (README, Tips).
+
+## Tests
 
 Unit tests, written first:
 - `ShelfItemsTests`: adding puts items first, in the dropped order; a file already there moves

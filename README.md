@@ -46,8 +46,8 @@ its own island in the menu bar.
   layout and width, which tabs show and where, a keyboard shortcut to open the panel.
 - **Private**: hidden in screenshots and screen sharing, and, if you like, in full-screen
   apps.
-- **Updates**: Ember checks for new versions once a day (if you allow it) and nothing
-  installs without your click.
+- **Updates**: Ember checks for new versions once a day (if you allow it), the notch shows a
+  new one until you choose what to do, and nothing installs without your click.
 
 The full list, including what comes later, is in [docs/features.md](docs/features.md).
 

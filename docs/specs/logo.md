@@ -41,7 +41,7 @@ as the first, orange version (strength 1.30, width 0.90 in the tuner). Units are
 measured from the first logo (bar 240 × 791, blocks 240 × 239, gaps 36–37, corner
 radius 28), scaled by 66/49 around the centre.
 
-## Files
+## Key files
 
 - `assets/Ember_logo.svg`: the master. Every other image comes from it.
 - `assets/Ember_logo.png`: the master exported at 1600 × 1600, with Chrome:

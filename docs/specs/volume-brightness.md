@@ -184,6 +184,8 @@ holds for each, and Accessibility is asked for when the first one is turned on.
 The level is **not** a `LiveActivity`: an activity makes the pill active, but the level
 must keep the pill's current state and only add height. It gets its own small type.
 
+### Key files
+
 New folder `Ember/Levels/`:
 - `LevelKey.swift` (pure): turns a raw system-defined key event (its subtype and `data1`)
   into volume up / down / mute / brightness up / down, key down or up, and whether
@@ -235,7 +237,25 @@ the key on, or takes it, sets the volume or brightness, and builds a `LevelReado
 `LevelLook`. The app delegate passes it to `PillController.showLevel`, and `PillView`
 animates to the taller shape.
 
-## Testing
+## Gotchas
+
+- The key tap must stay at the HID level (`.cghidEventTap`). A session tap loses the keys to
+  any app that creates its own later, such as BetterDisplay.
+- macOS switches a slow tap off; `MediaKeyTap` switches it on again.
+- A key's press decides where its repeats and its release go, so macOS never sees half a
+  press.
+- A brightness key is Ember's only while the pointer is on the built-in screen; elsewhere it
+  goes on to macOS and other tools.
+- Command, Control or Option without Shift leaves a key to macOS (Option-Volume opens its
+  settings).
+- Some outputs (HDMI, USB) cannot change volume or mute; those keys stay with macOS.
+- Brightness uses Apple's private `DisplayServices`, loaded at run time; if it is missing the
+  keys stay with macOS. It does not work inside the App Sandbox, which is why Ember has none.
+- Accessibility belongs to the app's signature: every build must be signed with the same
+  certificate, or the permission looks on and the tap fails.
+- The strip never touches the live activity: a level and an alert must not clear each other.
+
+## Tests
 
 Unit tests:
 - `LevelKey`: each key's down, up and repeat; Shift-Option; other system-defined events
@@ -262,8 +282,8 @@ quitting Ember brings back macOS's indicator.
 
 - **Brightness API:** checked on 2026-11-14 on macOS 26.6.2: `DisplayServicesGetBrightness`
   reads the built-in screen (0.62) and fails (error 1000) for an external monitor, which
-  is why the built-in screen is found by name. Setting it is still to be tried, and the
-  check is to be repeated on macOS 15 before release.
+  is why the built-in screen is found by name. Setting it works too, outside the App Sandbox
+  (docs/decisions.md, 2026-11-14).
 - **Event tap and an unsigned app:** each rebuild changed Ember's code signature, so
   macOS kept Ember ticked in Accessibility while the tap failed. Fixed on 2026-11-15:
   builds are signed with a self-signed certificate, so the signature stays the same (see

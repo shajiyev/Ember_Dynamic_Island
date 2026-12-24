@@ -5,8 +5,7 @@ Date: 2026-11-11. Status: built 2026-11-11.
 ## Goal
 
 While nothing is happening, the notch keeps a soft Ember glow instead of being invisible.
-It is on for now; a Settings toggle (feature #26a/#26b) will later turn it off, which
-brings back the invisible rest.
+It is on by default; Settings → Glow turns it off, which brings back the invisible rest.
 
 ## What the user sees
 
@@ -18,6 +17,9 @@ brings back the invisible rest.
   countdown. How the timer and the always-on glow work together is decided separately.
 
 ## Values
+
+The first ones, from 2026-11-11. Today's defaults, chosen again on 2026-11-20, are in
+`PillStyle.swift` and docs/specs/settings.md, "Glow".
 
 Chosen by eye on a 14" MacBook Pro with temporary sliders and menu items (removed afterwards):
 
@@ -32,8 +34,8 @@ Chosen by eye on a 14" MacBook Pro with temporary sliders and menu items (remove
 
 ## How it works
 
-- **One switch:** `PillStyle.alwaysOnGlow`. Off gives the old invisible rest. The Settings
-  toggle will drive this value.
+- **One switch:** Settings → Glow (`AppSettings.alwaysOnGlow`). Off gives the old invisible
+  rest.
 - **The edge line lies wholly outside the shape, touching it** (since 2026-11-15, in every
   state; see docs/decisions.md). At rest the shape is exactly the notch, with no top flare,
   so the line runs just outside the physical notch's edges, where the screen has pixels.
@@ -48,7 +50,25 @@ Chosen by eye on a 14" MacBook Pro with temporary sliders and menu items (remove
   Pro), so their edges put it half a point left of the physical notch. Ember keeps the
   reported width and centres it, so both sides of the line are equally far out.
 
-## Testing
+## Key files
+
+- `Ember/Pill/PillStyle.swift`: each state's glow and edge line (`edgeOutset`).
+- `Ember/Pill/GlowSettings.swift`: the glow after the user's settings; `AppSettings.glow`
+  builds it.
+- `Ember/Pill/PillView.swift` (`PillLight`): draws the glow and the edge line.
+- `Ember/Pill/NotchGeometry.swift`: the rest shape and `PillMetrics.bottomExtension`.
+
+## Gotchas
+
+- The edge line lies wholly outside the shape in every state. Centred on the edge, the notch
+  hid its inner half beside the notch but not below it.
+- At rest the black must be exactly the notch: no flare at the top.
+- The line below the notch looks slightly thinner than beside it (the notch hides its top half
+  point). Accepted.
+- On a 1× screen never draw the line on a half-point frame (docs/specs/no-notch-screens.md,
+  Gotchas).
+
+## Tests
 
 - Geometry: the notch is centred on the screen; rest is exactly the reported notch.
 - Style: rest glows, softer than active and centred; the rest edge line starts at the top

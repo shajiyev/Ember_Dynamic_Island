@@ -40,7 +40,7 @@ struct AboutPage: View {
                     Text(AboutInfo.releaseText(info: Bundle.main.infoDictionary ?? [:]))
                         .foregroundStyle(.secondary)
                         .textSelection(.enabled)
-                    Text("A Dynamic Island for your MacBook's notch.")
+                    Text("A Dynamic Island for your Mac")
                 }
                 .frame(maxWidth: .infinity)
                 .padding(.vertical, 8)

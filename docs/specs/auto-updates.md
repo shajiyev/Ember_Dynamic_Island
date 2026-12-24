@@ -12,7 +12,8 @@ GPL-3.0). It is Ember's first outside dependency, added as a Swift package.
 ## How it works for the user
 
 - Once a day Ember reads a small file online, the **appcast**, which lists its versions.
-  When a newer one is there, Sparkle's own window shows a small card in Ember's look (since
+  When a newer one is there, the notch says so first (since 1.1.3, the next section), and
+  Update there opens Sparkle's own window. It shows a small card in Ember's look (since
   2026-12-24; before, all the notes): the glow at its top, "What's new in Ember <version>",
   the version's one-line summary and **See all the changes**, which opens the website's
   Updates page. It follows light and dark. Below it are **Install Update**,
@@ -118,11 +119,6 @@ the DMG and the notes in `docs/releases/<version>.md`:
 `gh release create v<version> build/release/Ember.dmg build/release/Ember-<version>.zip
 --title "Ember <version>" --notes-file docs/releases/<version>.md --verify-tag`.
 Installed copies see it within a day.
-
-## Before the first release
-
-- Check a real update: install version N on a test account, publish N+1, update from the
-  app, and confirm the permissions are kept.
 
 ## Not in this feature
 

@@ -38,7 +38,7 @@ nonisolated enum OnboardingPage: CaseIterable {
     /// The few lines under the title.
     var lines: String {
         switch self {
-        case .overview: return "Your notch lights up when something happens, and opens into quick tools."
+        case .overview: return "The top of your screen lights up when something happens, and opens into quick tools."
         case .glow: return "A soft glow around the notch shows when something is happening. Watch the notch as you choose."
         case .music: return "Show what's playing in Apple Music or Spotify, with its controls in the panel."
         case .calendar: return "Your day's events and reminders beside the month. The month itself needs no permission."
@@ -46,7 +46,7 @@ nonisolated enum OnboardingPage: CaseIterable {
         case .keepAwake: return "Keep your Mac awake for a while from the cup tab, for an export, a download or a long task."
         case .levels: return "Show the volume and the screen's brightness in the pill, instead of macOS's own."
         case .howTo: return "A few things worth knowing."
-        case .done: return "Ember is in your notch. You can change any of this later in Settings."
+        case .done: return "Ember is at the top of your screen. You can change any of this later in Settings."
         }
     }
 

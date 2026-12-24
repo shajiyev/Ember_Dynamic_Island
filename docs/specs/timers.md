@@ -145,6 +145,8 @@ Mockups of today's first version, A, B and a third option (C, "Wide") at real si
 The pill module still knows nothing about features. The timer hands the pill
 `LiveActivity` values like the battery does, through a second, lasting slot.
 
+### Key files
+
 | Piece | File | Job | Depends on |
 |---|---|---|---|
 | Live activity (changed) | `Ember/Activity/LiveActivity.swift` | `duration` becomes optional: a value for brief activities, none for lasting ones. `glowColor` becomes optional: none means no glow. New `endsWhenSeen` flag. | SwiftUI `Color` |
@@ -164,7 +166,22 @@ The pill module still knows nothing about features. The timer hands the pill
 `PillModel` (the open/close rules) does not change. Battery alerts use the brief slot as
 before; their values gain only the explicit "brief" duration they already have.
 
-## Testing
+## Gotchas
+
+- The end is a clock time, not a count of ticks, so sleep is only a jump of the clock.
+- The model updates at once on Start, Resume and +1; waiting for the next tick showed the old
+  time for a moment.
+- "Time's up" is cleared when the panel opens, not on hover, or the pill shrinks to rest
+  before it grows into the panel. Hover only stops the sound.
+- The sound rings once, without repeating, when nobody can hear it: the screen locked or off,
+  or the Mac asleep at the end.
+- The screen lock's notices (`com.apple.screenIsLocked`, `screenIsUnlocked`) are not
+  documented by Apple, and must be heard with `addImmediateObserver`. If they stop, the sound
+  repeats for up to a minute while locked.
+- The ring's arc is always drawn, and hidden at zero, so a change sweeps instead of fading.
+- The timer keeps its own orange (#FF7A1E), and "Time's up" its amber: neither is Ember rose.
+
+## Tests
 
 - **Unit tests**, written before the code they test:
   - Timer setting: up and down in each unit; wrapping at both ends of hours (0, 23),
