@@ -2351,3 +2351,13 @@ release. Reproduced by restarting BetterDisplay after Ember; the tap list
   the front over Xcode is checked with a packaged copy.
 - **Why:** the copy started by Run is the only one that fails. Xcode being attached to it as
   its debugger is the likely reason, not proven.
+
+## 2026-12-24 — On phones the site's top bar hides on the way down and comes back on the way up
+- **Decision (the user's request):** on the landing page and the Updates page, at 760 px and
+  narrower. Wider windows keep the bar pinned (docs/specs/landing-page.md, section 0).
+- **Get Ember:** brought back on 2026-12-21 so a way to the steps stays on screen; on phones
+  it now goes with the bar. Fine, the user's call: one small scroll up shows it again.
+- **How:** each scroll is measured from where the page last turned round, not from the scroll
+  event before, so slow scrolls count and a resting thumb does not. A small script, because
+  the CSS that can do this was not expected to work in Safari. A file of its own, so the
+  Updates page does not load all of `motion.js`.

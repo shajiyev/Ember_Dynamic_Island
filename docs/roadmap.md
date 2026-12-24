@@ -622,6 +622,9 @@ status above.
   closed (docs/plans/keep-awake.md, Part 4) and the app's protection (docs/specs/auto-updates.md,
   "Trust"). 693 app tests; checked by hand on macOS 26.6.2, in the macOS 14 and 15 VMs, and
   with a practice update from 1.1 (docs/plans/release.md, Part 5).
+- **Done (2026-12-24, website):** on phones the top bar hides while scrolling down and comes
+  back on the way up, on both pages (docs/plans/landing-page.md, Part 44). 118 site tests;
+  headless Chrome, Safari in the iPhone Simulator, and the user.
 - **Released 1.1.2** (build 7, 2026-12-24): Settings opens and closes like any other app's
   window (docs/plans/settings.md, Part 21). 697 app tests; checked by hand on macOS 26.6.2
   and in the macOS 14 and 15 VMs (docs/plans/release.md, Part 6).
